@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "what-roar", "text": "The ROAR, the Risk and Opportunities Assessment Report, is the flagship deliverable a provider gives each client, branded on the cover. It runs from an executive summary through scope, risk landscape, findings, a five-by-five risk analysis, opportunities, a remediation roadmap, trends and an appendix. It is what the client is really paying for, so its trustworthiness is everything." },
+    { "section": "generated", "text": "A report is only as good as its pipeline, and Client Vision uses one clear path: fetch, normalize, persist, serve. Data is fetched from the source, normalized, persisted into the store, and served to the report. The report reads the store, not the source, which makes it fast, stable and consistent, and every sync is stamped with a time." },
+    { "section": "two-sources", "text": "The same seam accepts two sources: a live CloudSignals connection that pulls real posture, and a simulated feed for demos. Both produce a ROAR that looks the same, which is why the rule matters: a live workspace never silently falls back to simulated numbers. A failed sync is recorded and shown, so a provider's credibility rests on the client's numbers being their own." },
+    { "section": "connect", "text": "When a client is not born live, connecting is simple: on Settings, paste the connection key from the welcome pack and press Connect & sync. The key is sealed and shown only as its last four characters, and removable in two steps. Advanced holds the server address and diagnostics. A provenance chip, Demo, No scan yet, Synced, Live or Projected, says what you are looking at." },
+    { "section": "check", "text": "Next, put the pipeline in order and choose the honest handling of a source, then take the knowledge check. The heart of the lesson: the ROAR is served from a persisted store, two sources plug into one seam, and a live workspace never dresses a failed sync up as healthy data." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "generated",
+      "title": "From source to report",
+      "prompt": "Put the ROAR pipeline in order.",
+      "steps": [
+        "A source, live or simulated, plugs into the sync seam",
+        "Data is fetched from the source",
+        "It is normalized into a consistent shape",
+        "It is persisted into the workspace store with a sync time",
+        "The ROAR is served from the store",
+        "A provenance chip states whether it is Demo, Synced or Live"
+      ],
+      "why": "The order is the pipeline itself: fetch before normalize, persist before serve, and the chip reads the persisted provenance so no one mistakes a demo for live posture."
+    },
+    {
+      "type": "choose",
+      "after": "two-sources",
+      "title": "Keep the report honest",
+      "prompt": "For each case, choose the trustworthy behavior.",
+      "pairs": [
+        {
+          "a": "A live sync fails: record it and show the failure",
+          "b": "A live sync fails: quietly show simulated numbers so the dashboard looks fine",
+          "better": "a",
+          "why": "No silent fallback is the rule that lets a provider trust the client's numbers; hiding a failure behind fake data destroys that trust."
+        },
+        {
+          "a": "Before a board meeting: confirm the last successful live sync",
+          "b": "Before a board meeting: present a suspiciously perfect report without checking",
+          "better": "a",
+          "why": "Checking the sync history guards against presenting stale or failed data, even though the design aims to make that impossible."
+        },
+        {
+          "a": "Storing a client's key: sealed, shown only as its last four characters",
+          "b": "Storing a client's key: in plain text so it is easy to copy",
+          "better": "a",
+          "why": "The key is a credential; sealing it and showing only the last four characters protects it, while plain text leaks it."
+        }
+      ]
+    }
+  ]
+}

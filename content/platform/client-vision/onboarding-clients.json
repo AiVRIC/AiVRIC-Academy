@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Create a sealed client workspace from the Provider Console",
+    "Explain a born-live workspace and why it improves onboarding",
+    "Describe the audited access-by-authority model that replaced Join",
+    "Assign client roles and run the invitation flow"
+  ],
+  "checks": [
+    {
+      "q": "What makes a client workspace \"born live\"?",
+      "options": [
+        "The client pastes a key in Settings after first sign-in",
+        "The provider emails the client a demo dataset",
+        "A connection key is entered on the create form, so the workspace is connected to its data source the instant it exists",
+        "It syncs only after a support ticket"
+      ],
+      "answer": 2,
+      "why": "Born live means the create form took a CloudSignals key, so the workspace is connected on creation and the client's first sign-in already shows real posture."
+    },
+    {
+      "q": "Older documentation tells a provider operator to \"Join\" a client workspace. What should they do?",
+      "options": [
+        "Ignore it: Join is retired, and access is now by authority, audited on the client's trail",
+        "Follow it; Join is the current way to get access",
+        "Join only for read-only access",
+        "Ask the client to add them as a member"
+      ],
+      "answer": 0,
+      "why": "Join has been retired. A provider administrator reaches assigned workspaces by authority, not membership, and every entry is audited on the client's own trail."
+    },
+    {
+      "q": "Why is provisioning a client kept separate from having access to its data?",
+      "options": [
+        "To make onboarding slower",
+        "There is no separation; they are the same action",
+        "Because provisioning is done by the client, not the provider",
+        "So setting up many clients does not silently grant data access to all of them"
+      ],
+      "answer": 3,
+      "why": "Creating a workspace sets it up; reaching into it to work is a separate, audited act. Keeping them apart prevents provisioning from quietly granting broad data access."
+    },
+    {
+      "q": "A client's Executive user cannot manage the client's other users. Is that correct?",
+      "options": [
+        "No; every client user can manage users",
+        "Yes; managing the client's users is the Client Admin role, while the Executive reads reports and posture",
+        "No; only the provider can manage client users",
+        "Yes, because executives never log in"
+      ],
+      "answer": 1,
+      "why": "Client roles are scoped. Managing the client's users and settings is the Client Admin role; the Executive role is the leadership reading view."
+    },
+    {
+      "q": "What does accepting an invitation do in one step?",
+      "options": [
+        "Only sends a welcome email",
+        "Grants super administrator access",
+        "Adds the person's membership, their role and an audit entry together",
+        "Nothing until an admin approves separately"
+      ],
+      "answer": 2,
+      "why": "The invitation flow is invite, token link, then an atomic accept that adds membership, role and an audit entry in one go."
+    }
+  ]
+}

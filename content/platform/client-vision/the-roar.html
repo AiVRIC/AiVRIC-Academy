@@ -1,0 +1,80 @@
+<section class="lx-sec" id="what-roar">
+  <h2><span class="lx-n">1</span>The ROAR: the report your client reads</h2>
+  <p>The <strong>ROAR</strong>, the Risk and Opportunities Assessment Report, is the flagship deliverable a provider gives each client. It is the document a client's leadership reads to understand where they stand and what to do next, and it carries the provider's brand on the cover. If Client Vision were judged by one thing, it would be the quality and trustworthiness of this report, because it is what the client is really paying for.</p>
+  <p>The ROAR runs as a sequence of sections that take a reader from the headline to the detail: an executive summary, the scope and how the assessment was done, the risk landscape, the findings, a risk analysis on the familiar five-by-five scale, an opportunity analysis of the quick wins worth taking, a remediation roadmap, the trends over time, and an appendix of evidence and accepted risks. This lesson follows Keystone Security delivering Meridian's ROAR, and focuses on the thing that makes it trustworthy: knowing exactly where its numbers come from.</p>
+  <p>The opportunity analysis deserves a word, because it is what separates a ROAR from a plain audit report. An audit tells a client everything that is wrong; a ROAR also tells them what is most worth doing about it, ranking opportunities by the value they return against the effort they take, so the client's limited budget goes to the quick wins first. For a provider, this is where the report earns its keep: a client does not want a longer list of problems, they want a shorter list of the right next moves. Pairing the risks with the opportunities, in one document drawn from the same data, is what turns the ROAR from a verdict into a plan the client can act on. A client who receives only problems feels audited; a client who receives a ranked set of next moves feels advised, and the second is what keeps a provider engagement renewing year after year. That is why a provider should read the opportunity analysis as carefully as the risk analysis before every delivery, and shape it into advice the client can actually follow.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>ROAR</strong> is the branded, client-facing risk and opportunity report, generated from a client workspace's own data.</p></aside>
+</section>
+
+<section class="lx-sec" id="generated">
+  <h2><span class="lx-n">2</span>How the ROAR is generated</h2>
+  <p>A report is only as good as the pipeline behind it, and Client Vision uses one clear path: <strong>fetch, normalize, persist, serve</strong>. Data is fetched from the source, normalized into a consistent shape, persisted into the workspace's store, and then served to the report. The report never reads the source directly; it reads the persisted store, which is what makes it fast, stable and consistent across every section. Every sync is stamped with a time, so a figure always knows how fresh it is.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Two sources at one seam</title>
+      <desc id="fig1-d">A live CloudSignals source and a simulated feed both plug into the same sync seam, which fetches, normalizes and persists into the store; the ROAR is served from the store. A note says failures are shown, never silently replaced with simulated data.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="85" y="62">Live CloudSignals</text>
+        <rect x="10" y="100" width="150" height="34" rx="8" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="85" y="122">Simulated feed</text>
+        <rect x="210" y="68" width="150" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="86">One sync seam</text><text x="285" y="101" font-size="10" fill="#b6bfce">fetch, normalize</text>
+        <rect x="410" y="68" width="130" height="40" rx="9" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="475" y="92">Persisted store</text>
+        <rect x="590" y="68" width="160" height="40" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="670" y="92">ROAR served</text>
+        <text x="380" y="160" text-anchor="middle" font-size="11.5" fill="#ff6b6b">A failed live sync is shown, never silently replaced with simulated numbers</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M160 57 C 190 57, 190 82, 208 82" marker-end="url(#fig1-a)"/>
+          <path d="M160 117 C 190 117, 190 94, 208 94" marker-end="url(#fig1-a)"/>
+          <path d="M360 88 L 408 88" marker-end="url(#fig1-a)"/>
+          <path d="M540 88 L 588 88" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Two sources plug into one seam; the ROAR is served from the persisted store, and a failed live sync is surfaced, not papered over.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="two-sources">
+  <h2><span class="lx-n">3</span>Two sources, one seam, no silent fallback</h2>
+  <p>Here is the design choice that defines the product's honesty. The same sync seam accepts two kinds of source: the <strong>live CloudSignals</strong> connection, which pulls the client's real posture over an authenticated connection, and a <strong>simulated feed</strong>, a deterministic demo dataset for showing the product before a client is connected. Both produce a ROAR that looks the same, which is exactly why the next rule matters so much.</p>
+  <p>A live workspace <strong>never silently falls back</strong> to simulated numbers. If a live sync fails, the failure is recorded in the sync history and shown on screen; the report does not quietly substitute fake data so the dashboard looks healthy. This is the difference between a tool you can put in front of a client's board and one you cannot. A provider's entire credibility rests on the client being able to trust that the numbers in their report are their numbers, and the no-silent-fallback rule is what protects that trust even when something upstream breaks.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If a client's figures ever look suspiciously perfect, check the sync history before you present them. A healthy-looking report on a failed sync should be impossible here by design, but confirming the last successful live sync is a habit worth keeping before any board meeting.</p></aside>
+</section>
+
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">4</span>Connecting a source, and reading provenance</h2>
+  <p>When a client is not born live, connecting them is deliberately simple. On Settings, the client or the provider pastes the <strong>connection key</strong> from the welcome pack and presses <strong>Connect &amp; sync</strong>. The app checks the server, pulls the first snapshot, and the status flips to Live. The key is sealed before it is stored and only ever shown as its last four characters, and it can be removed in a couple of clearly labelled steps. The deeper settings, the server address, operational key references and raw connection diagnostics, sit under an Advanced area for operators.</p>
+  <p>Throughout, a <strong>provenance chip</strong> tells everyone what they are looking at, so a demo is never mistaken for live posture. Reading the chip should become reflexive: it is the first thing to glance at on any report, because it is the one-word answer to the question that matters most before you trust a number, namely where that number came from.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Demo</p><p>Simulated data, for showing the product.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">No scan yet</p><p>Connected, but never synced.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Synced</p><p>Served from the store after a sync.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Live</p><p>From this client's connected scanner.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Projected</p><p>Figures that are projected rather than measured.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: deliver a ROAR</h2>
+  <p>Spend about forty-five minutes in a provider demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Walk the sections.</strong> Open a ROAR and read its sections in order, from the executive summary to the appendix.</li>
+    <li><strong>Trace the pipeline.</strong> Say how a figure on the report got there: fetched, normalized, persisted, served.</li>
+    <li><strong>Read the chip.</strong> Find the provenance chip and say whether the workspace is Demo, Synced, Live or No scan yet.</li>
+    <li><strong>Connect a source.</strong> On Settings, describe the Connect &amp; sync flow and how the key is stored and shown.</li>
+    <li><strong>Check the sync.</strong> Find the sync history and confirm a failed sync would be shown rather than hidden behind simulated numbers.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>ROAR</dt><dd>The branded, client-facing Risk and Opportunities Assessment Report.</dd></div>
+    <div><dt>Fetch, normalize, persist, serve</dt><dd>The pipeline that turns source data into a report.</dd></div>
+    <div><dt>Sync seam</dt><dd>The one point where a live or simulated source plugs in.</dd></div>
+    <div><dt>Live CloudSignals source</dt><dd>The authenticated connection that pulls a client's real posture.</dd></div>
+    <div><dt>Simulated feed</dt><dd>A deterministic demo dataset for showing the product.</dd></div>
+    <div><dt>No silent fallback</dt><dd>The rule that a failed live sync is shown, never replaced with simulated data.</dd></div>
+    <div><dt>Connect &amp; sync</dt><dd>The Settings action that connects a source and pulls the first snapshot.</dd></div>
+    <div><dt>Provenance chip</dt><dd>The label saying whether data is Demo, No scan yet, Synced, Live or Projected.</dd></div>
+  </dl>
+</section>

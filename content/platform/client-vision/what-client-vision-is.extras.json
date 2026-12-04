@@ -1,0 +1,54 @@
+{
+  "tldr": [
+    { "section": "what-it-is", "text": "Enterprise Vision is the workspace a company runs for itself; Client Vision is the same kind of workspace for a service provider running many organizations at once. An MSP, MSSP or vCISO delivers a real program to each client, sealed in its own space, from one console and under its own brand. The white-label part is not cosmetic: clients see your domain, logo and report covers." },
+    { "section": "hierarchy", "text": "Client Vision has three levels, not two. The platform is AiVRIC itself, with super administrators. The provider is your practice, with provider administrators running the Provider Console. The client is each organization you serve, sealed in its own workspace. The levels nest, and authority flows downward, never sideways: one client can never see another." },
+    { "section": "relationship", "text": "Client Vision and Enterprise Vision are siblings from the same core: same scoring, report model, data seam and look. Most of what you learned about the estate, control baseline, decisions and the ROAR carries over. The difference is who runs it: one provider for many clients, so it adds the Provider Console, branding, onboarding and a delivery view." },
+    { "section": "check", "text": "Next, sort each capability or person by the level they belong to and choose the accurate statement about the two editions, then take the knowledge check. The foundation to carry: three nested levels, authority flowing down, and the same machinery as Enterprise Vision under your own brand." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "hierarchy",
+      "title": "Which level?",
+      "prompt": "Sort each person or surface into the level it belongs to.",
+      "buckets": [
+        { "id": "platform", "label": "Platform" },
+        { "id": "provider", "label": "Provider" },
+        { "id": "client", "label": "Client" }
+      ],
+      "items": [
+        { "text": "A super administrator operating the central console", "bucket": "platform", "why": "Super administrators run the platform level at AiVRIC." },
+        { "text": "The Provider Console that manages the book of clients", "bucket": "provider", "why": "The Provider Console is a provider-level surface." },
+        { "text": "A single client's sealed workspace", "bucket": "client", "why": "Each client is its own workspace at the client level." },
+        { "text": "The branding studio that sets the practice's logo and colors", "bucket": "provider", "why": "Branding is set by the provider for its clients." },
+        { "text": "A client's own analyst who sees only their organization", "bucket": "client", "why": "A client user is at the client level and sees one workspace." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "relationship",
+      "title": "Provider or client view?",
+      "prompt": "For each case, choose the accurate statement.",
+      "pairs": [
+        {
+          "a": "A provider administrator sees across the clients assigned to them from the console",
+          "b": "A provider administrator sees only one client at a time and no console",
+          "better": "a",
+          "why": "The console exists precisely so a provider can see across its book of clients."
+        },
+        {
+          "a": "A client's user sees only their own workspace",
+          "b": "A client's user can browse other clients of the same provider",
+          "better": "a",
+          "why": "Clients are sealed; authority never flows sideways, so one client cannot see another."
+        },
+        {
+          "a": "The estate and ROAR knowledge from Enterprise Vision carries into Client Vision",
+          "b": "Client Vision shares nothing with Enterprise Vision",
+          "better": "a",
+          "why": "They are siblings from the same core, so the shared machinery and most of the knowledge carry over."
+        }
+      ]
+    }
+  ]
+}

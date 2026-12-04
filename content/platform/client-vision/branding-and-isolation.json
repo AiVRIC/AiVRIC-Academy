@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Describe the three layers of branding and the neutral default",
+    "Explain why isolation is the foundation of a multi-client product",
+    "Explain how row-level security keeps queries within one tenant",
+    "Describe per-deployment separation, key encryption and the hash-chained audit trail"
+  ],
+  "checks": [
+    {
+      "q": "Why is isolation treated as the foundation of Client Vision rather than one feature among many?",
+      "options": [
+        "Because it makes the product look complex",
+        "Because branding depends on it",
+        "Because a single leak across clients can end a provider's reputation and business, so it is enforced in depth",
+        "Because clients ask for it in contracts only"
+      ],
+      "answer": 2,
+      "why": "A provider's business rests on the promise that one client's data never reaches another. A cross-client leak is existential, so isolation is enforced at several independent layers."
+    },
+    {
+      "q": "How does row-level security protect a client even if the application code has a bug?",
+      "options": [
+        "The policy lives in the database below the app, tying each row to its tenant, so a query cannot return another tenant's rows",
+        "It asks developers to be careful",
+        "It encrypts the whole database",
+        "It disables queries entirely"
+      ],
+      "answer": 0,
+      "why": "Row-level security enforces the tenant boundary in the database, below the application, so it holds even when the layer above makes a mistake."
+    },
+    {
+      "q": "What does per-deployment separation protect that row-level security within a deployment does not?",
+      "options": [
+        "Nothing; they are the same control",
+        "It speeds up queries",
+        "It only changes the branding",
+        "It isolates one provider entirely from all others, since each provider runs on its own deployment and database"
+      ],
+      "answer": 3,
+      "why": "Row-level security isolates clients of the same provider; the separate deployment and database isolate one provider's whole world from every other provider."
+    },
+    {
+      "q": "An operator with database access should not be able to read a client's raw connection key. What ensures that?",
+      "options": [
+        "A policy asking them not to look",
+        "Keys are encrypted before storage and shown only as their last few characters",
+        "Keys are printed on report covers",
+        "Keys are stored in plain text but hidden in the UI"
+      ],
+      "answer": 1,
+      "why": "Connection keys are sealed with strong encryption and only ever displayed as their last characters, so even database access does not reveal the raw credential."
+    },
+    {
+      "q": "A client worries a provider could quietly alter the record of who accessed their workspace. What reassures them?",
+      "options": [
+        "The provider's promise alone",
+        "The record is deleted regularly",
+        "The audit trail is append-only and hash-chained, and the chain can be verified for tampering",
+        "Only the provider can see the audit trail"
+      ],
+      "answer": 2,
+      "why": "The audit trail cannot be edited or deleted and its hash chain can be verified, so a client can trust the record of who did what has not been tampered with."
+    }
+  ]
+}

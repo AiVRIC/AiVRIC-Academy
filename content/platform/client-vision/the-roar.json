@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Describe the ROAR and its sections as the client-facing deliverable",
+    "Explain the fetch-normalize-persist-serve pipeline",
+    "State the two-sources-one-seam design and the no-silent-fallback rule",
+    "Connect a source and read provenance chips correctly"
+  ],
+  "checks": [
+    {
+      "q": "Why does the ROAR read from the persisted store rather than the source directly?",
+      "options": [
+        "To avoid ever updating the data",
+        "Because the source cannot be read",
+        "So the report is fast, stable and consistent across sections, each figure stamped with a sync time",
+        "To hide where the data came from"
+      ],
+      "answer": 2,
+      "why": "Fetch, normalize, persist, serve means the report reads a consistent persisted store, which is fast and stable, and every figure carries its sync time."
+    },
+    {
+      "q": "A live client workspace's sync to CloudSignals fails. What does Client Vision do?",
+      "options": [
+        "Records the failure in the sync history and shows it, never replacing real data with simulated numbers",
+        "Silently substitutes simulated data so the dashboard looks healthy",
+        "Deletes the client's report",
+        "Switches the workspace to demo permanently"
+      ],
+      "answer": 0,
+      "why": "A live workspace never silently falls back to simulated data. A failed sync is recorded and surfaced, which is what lets a provider trust the report in front of a board."
+    },
+    {
+      "q": "Both a live and a simulated source produce a ROAR that looks the same. Why does that make the provenance chip essential?",
+      "options": [
+        "It does not; the chip is decorative",
+        "Because live data is never shown to clients",
+        "Because simulated reports are always wrong",
+        "Because without the chip a demo could be mistaken for live posture, so the chip states which it is"
+      ],
+      "answer": 3,
+      "why": "Since both look alike, the provenance chip, Demo, No scan yet, Synced, Live or Projected, is what keeps a demo from being taken for a client's real posture."
+    },
+    {
+      "q": "How is a client connected when they are not born live?",
+      "options": [
+        "By emailing their password to support",
+        "On Settings, paste the connection key from the welcome pack and press Connect & sync; the key is sealed and shown only as its last four characters",
+        "By granting admin access to their whole cloud",
+        "Automatically, with no key"
+      ],
+      "answer": 1,
+      "why": "The Connect & sync flow takes the welcome-pack key, checks the server and pulls the first snapshot. The key is sealed and displayed only as its last four characters."
+    },
+    {
+      "q": "A client's report looks suspiciously perfect before a board meeting. What is the habit to keep?",
+      "options": [
+        "Present it as-is; perfect is good",
+        "Switch to the simulated feed to be safe",
+        "Check the sync history for the last successful live sync before presenting",
+        "Delete the report and start over"
+      ],
+      "answer": 2,
+      "why": "A healthy report on a failed sync should be impossible by design, but confirming the last successful live sync before a board meeting is a sound habit."
+    }
+  ]
+}

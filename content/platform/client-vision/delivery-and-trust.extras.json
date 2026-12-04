@@ -1,0 +1,55 @@
+{
+  "tldr": [
+    { "section": "delivery", "text": "A provider does not only report on a client; it does work for them, and that work has to be shown. The Delivery view brings the provider's delivery projects into Client Vision, drawn live from project management, so each client's engagement, its health, milestones, throughput and hours, sits alongside their security program. It shows milestones late-first, surfacing what is slipping, not what is comfortable." },
+    { "section": "why-delivery", "text": "Keeping delivery with the program is a decision about transparency. When a client sees what work is being done on their behalf and how it is going, the relationship stops being a black box. That cuts in the provider's favor too: a client who sees the hours and milestones is a client who renews, and a provider who shows its work has an answer when asked what it delivers." },
+    { "section": "trust", "text": "Where delivery faces the client, the trust center faces the client's customers. Built with TrustSignals, it is a public or gated page sharing an approved snapshot of the client's posture, under the client's brand. It shares an approved snapshot, never raw findings; gated artifacts go through an approval queue. It gives the client a professional way to demonstrate their security." },
+    { "section": "govdocs", "text": "A provider runs on its own documented practices, and Client Vision includes a governance documentation studio for that provider-internal work: the standards, processes and playbooks that keep service consistent across clients, authored and versioned through a lifecycle. It is provider-level, not client-facing, so a growing practice delivers the same quality as it adds staff." },
+    { "section": "check", "text": "Next, sort each surface by who it faces and choose the practice that builds trust, then take the knowledge check. The theme: a client workspace faces two ways, showing the provider's work to the client and the client's posture to their customers, both honestly and under the right brand." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "trust",
+      "title": "Who faces which surface?",
+      "prompt": "Sort each by who it is for.",
+      "buckets": [
+        { "id": "client", "label": "Shown to the client" },
+        { "id": "customer", "label": "Shown to the client's customers" },
+        { "id": "provider", "label": "Provider-internal" }
+      ],
+      "items": [
+        { "text": "The Delivery view of projects, milestones and hours", "bucket": "client", "why": "Delivery shows the provider's work to the client." },
+        { "text": "A trust center page sharing an approved posture snapshot", "bucket": "customer", "why": "The trust center faces the client's own customers." },
+        { "text": "The provider's own standards and playbooks", "bucket": "provider", "why": "The governance documentation studio is provider-internal." },
+        { "text": "The late-first milestones for a client engagement", "bucket": "client", "why": "Milestones are part of the client-facing Delivery view." },
+        { "text": "A gated SOC-2-style artifact a customer requests", "bucket": "customer", "why": "Trust-center artifacts are shared with the client's customers." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "why-delivery",
+      "title": "Build trust, not a black box",
+      "prompt": "For each case, choose the practice that builds trust.",
+      "pairs": [
+        {
+          "a": "Show the client their late milestones and the hours spent",
+          "b": "Show the client only the completed work and hide slippage",
+          "better": "a",
+          "why": "Honesty about the work, slippage included, builds trust; hiding it makes the relationship a black box the client cannot rely on."
+        },
+        {
+          "a": "A trust page shares an approved snapshot the client has signed off",
+          "b": "A trust page publishes the client's raw findings to their customers",
+          "better": "a",
+          "why": "The trust center shares a curated, approved snapshot; raw findings are not for a client's customers and were never approved for it."
+        },
+        {
+          "a": "Write the provider's processes in the studio so quality holds as the team grows",
+          "b": "Keep the provider's processes in each person's head",
+          "better": "a",
+          "why": "Documented, versioned processes keep a growing practice consistent; tribal knowledge leaves with whoever held it."
+        }
+      ]
+    }
+  ]
+}

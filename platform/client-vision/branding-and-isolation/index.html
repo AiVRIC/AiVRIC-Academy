@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Branding and tenant isolation — Client Vision | AiVRIC Learning</title>
+    <meta name="description" content="Apply the three layers of branding, and understand the isolation that seals each client: row-level security, per-deployment separation, encrypted keys and a hash-chained audit trail." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/client-vision/branding-and-isolation/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Branding and tenant isolation — Client Vision | AiVRIC Learning" />
+    <meta property="og:description" content="Apply the three layers of branding, and understand the isolation that seals each client: row-level security, per-deployment separation, encrypted keys and a hash-chained audit trail." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/client-vision/branding-and-isolation/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · Client Vision</small><b>Client Vision for Providers</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="client-vision" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-client-vision-is/" data-course="client-vision" data-lesson="what-client-vision-is"><span class="lx-rail-n"><span>1</span></span><span>What Client Vision is: one console, every client</span></a></li><li><a href="../onboarding-clients/" data-course="client-vision" data-lesson="onboarding-clients"><span class="lx-rail-n"><span>2</span></span><span>Onboarding a client workspace</span></a></li><li><a href="../the-roar/" data-course="client-vision" data-lesson="the-roar"><span class="lx-rail-n"><span>3</span></span><span>Delivering the ROAR</span></a></li><li><a href="../delivery-and-trust/" data-course="client-vision" data-lesson="delivery-and-trust"><span class="lx-rail-n"><span>4</span></span><span>Delivery and the trust center</span></a></li><li><a href="../branding-and-isolation/" data-course="client-vision" data-lesson="branding-and-isolation" aria-current="page"><span class="lx-rail-n"><span>5</span></span><span>Branding and tenant isolation</span></a></li><li><a href="../running-the-book/" data-course="client-vision" data-lesson="running-the-book"><span class="lx-rail-n"><span>6</span></span><span>Running the book from the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#branding">Three layers of branding</a><a href="#why-isolation">Why isolation is the whole game</a><a href="#rls">Row-level security</a><a href="#deployment">Per-deployment separation, keys and the audit trail</a><a href="#practice">In practice: brand and seal</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Client Vision</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 5 of 6 · 40 min</p>
+            <h1>Branding and tenant isolation</h1>
+            <p class="sx-lede">Apply the three layers of branding, and understand the isolation that seals each client: row-level security, per-deployment separation, encrypted keys and a hash-chained audit trail.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Describe the three layers of branding and the neutral default</li><li>Explain why isolation is the foundation of a multi-client product</li><li>Explain how row-level security keeps queries within one tenant</li><li>Describe per-deployment separation, key encryption and the hash-chained audit trail</li></ul></div>
+          </header>
+<section class="lx-sec" id="branding">
+  <h2><span class="lx-n">1</span>Three layers of branding</h2>
+  <p>White-labeling is more than dropping in a logo, and Client Vision models it as three layers that stack. Getting them right is what makes a client's experience feel like the provider's own product rather than a rebadged tool.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Provider brand</p><p>Set in the branding studio: the logo, wordmark, light and dark colors, the "Prepared by" name on report covers, and the provider's own CloudSignals address. This is the identity every client inherits.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Workspace accent</p><p>A per-client accent color, so an individual client's workspace can carry a touch of its own identity within the provider's frame.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Theme</p><p>Light or dark, the display preference that sits on top of the brand.</p></div>
+  </div>
+  <p>The default, before a provider sets anything, is a neutral AiVRIC look, so a new deployment is presentable immediately and the provider replaces it deliberately. This lesson covers branding briefly and then spends most of its time on the thing that actually makes multi-client work safe: isolation.</p>
+  <p>Branding is where a provider's own identity meets the product, and it is worth doing with care, because it is the first thing a client sees and the frame around everything else. A consistent brand, the right logo on the sign-in page, the provider's colors in the chrome, the provider's name on the report a client takes into their board, tells the client they are dealing with a serious, established practice rather than a reseller of someone else's tool. The studio makes that a configuration rather than a project, so a provider can get it right once and have it apply everywhere a client looks. Spending an hour on the brand at setup pays back every time a client opens the product or reads a report.</p>
+</section>
+
+<section class="lx-sec" id="why-isolation">
+  <h2><span class="lx-n">2</span>Why isolation is the whole game</h2>
+  <p>A provider's business depends on a promise it cannot afford to break: that one client's data never reaches another. A single leak across clients is not a bug to patch; it is the kind of event that ends a provider's reputation and, often, its business. So in Client Vision, isolation is not one feature among many. It is the foundation the whole product is built to protect, and it is enforced at several layers at once, so that no single mistake can expose one client to another.</p>
+  <p>It helps to think of isolation as defense in depth. Any one control could, in principle, be misconfigured; the point of stacking several independent controls is that a failure in one is caught by the next. A provider does not have to take the platform's word that clients are sealed; the mechanisms are specific, and a provider should understand them well enough to answer a client who asks, "how do you know my data is not visible to the company you serve down the hall".</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Isolation in depth</title>
+      <desc id="fig1-d">Three nested rings of isolation around a client's data: per-deployment separation on the outside, row-level security in the middle, and encrypted keys at the core, with an audit trail recording access across all of them.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="90" y="24" width="580" height="130" rx="14" fill="none" stroke="#a78bfa" stroke-width="1.6"/><text x="250" y="44" fill="#a78bfa" font-size="11">PER-DEPLOYMENT SEPARATION</text>
+        <rect x="150" y="54" width="460" height="86" rx="12" fill="none" stroke="#00d1ff" stroke-width="1.6"/><text x="270" y="72" fill="#00d1ff" font-size="11">ROW-LEVEL SECURITY</text>
+        <rect x="300" y="84" width="160" height="40" rx="9" fill="rgba(46,229,157,.1)" stroke="#2ee59d"/><text x="380" y="103">Client data</text><text x="380" y="118" font-size="10" fill="#b6bfce">keys encrypted</text>
+        <text x="380" y="170" text-anchor="middle" font-size="11" fill="#b6bfce">Every access recorded on a hash-chained audit trail</text>
+      </g>
+    </svg>
+    <figcaption>Independent layers protect a client's data: a separate deployment, row-level security, encrypted keys, and an audit trail over all of it.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="rls">
+  <h2><span class="lx-n">3</span>Row-level security</h2>
+  <p>The core control is <strong>row-level security</strong> in the database. Every table that holds tenant data carries a policy that ties each row to its tenant, and the application connects as a role that cannot bypass those policies. Each request sets the tenant context inside a transaction, so a query can only ever return the current tenant's rows, even if the application code above it had a bug. The protection lives in the database, below the application, which is the right place for it: it holds even when the layer above makes a mistake.</p>
+  <p>This is not taken on faith. Client Vision carries an automated isolation suite, a large and growing set of checks that prove the boundaries hold, run as part of the build so a change that would weaken isolation is caught before it ships. A provider can point to that as evidence rather than assurance.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Brand versus seal: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="deployment">
+  <h2><span class="lx-n">4</span>Per-deployment separation, keys and the audit trail</h2>
+  <p>Above row-level security sits a coarser, stronger boundary: each provider runs on its own <strong>deployment and database</strong>, with its own logins and scoped secrets. One provider's entire world is physically separate from another's, so the row-level security within a deployment is isolating clients of the same provider, while the deployment boundary isolates one provider from all others entirely.</p>
+  <p>These layers matter most on the day something goes wrong elsewhere, because that is when a single boundary would have been the thing standing between a mistake and a disaster. Two more controls complete the picture. Connection <strong>keys are encrypted</strong> before they are stored, with strong encryption, and are only ever shown as their last few characters, so even an operator with database access does not see a client's raw credential. And every consequential action is written to an <strong>append-only, hash-chained audit trail</strong>: entries cannot be edited or deleted, and the chain can be verified, so a client can trust that the record of who did what has not been tampered with. Access by a provider administrator, which you met in the onboarding lesson, lands here too, on the client's own trail.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Branding and isolation are not related, and should never be confused. A workspace can look completely like the provider's own product and still be rigorously sealed from every other client. The brand is what the client sees; the isolation is what protects them.</p></aside>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>What protects what?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: brand and seal</h2>
+  <p>Spend about forty minutes in a provider demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Set the brand.</strong> In the branding studio, change the logo and colors and see where they appear, including a report cover.</li>
+    <li><strong>Add an accent.</strong> Give one client workspace its own accent color within the provider frame.</li>
+    <li><strong>Explain RLS.</strong> In your own words, say how row-level security keeps a query from returning another tenant's rows.</li>
+    <li><strong>Find the boundary.</strong> Say what the per-deployment separation protects that row-level security does not.</li>
+    <li><strong>Answer a client.</strong> Draft a two-sentence answer to a client asking how you know their data is sealed from your other clients.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Branding studio</dt><dd>Where the provider sets its logo, wordmark, colors, cover name and CloudSignals address.</dd></div>
+    <div><dt>Workspace accent</dt><dd>A per-client accent color within the provider's brand.</dd></div>
+    <div><dt>Isolation in depth</dt><dd>Stacking independent controls so no single failure exposes one client to another.</dd></div>
+    <div><dt>Row-level security</dt><dd>The database control that ties each row to its tenant and cannot be bypassed by the app.</dd></div>
+    <div><dt>Isolation suite</dt><dd>The automated checks that prove the tenant boundaries hold, run in the build.</dd></div>
+    <div><dt>Per-deployment separation</dt><dd>Each provider on its own deployment and database, with scoped secrets.</dd></div>
+    <div><dt>Key encryption</dt><dd>Connection keys sealed with strong encryption, shown only as their last characters.</dd></div>
+    <div><dt>Hash-chained audit trail</dt><dd>An append-only record whose chain can be verified for tampering.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why is isolation treated as the foundation of Client Vision rather than one feature among many?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because it makes the product look complex</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because branding depends on it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because a single leak across clients can end a provider's reputation and business, so it is enforced in depth</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because clients ask for it in contracts only</span></button></div>
+              <p class="lx-why" data-why="A provider's business rests on the promise that one client's data never reaches another. A cross-client leak is existential, so isolation is enforced at several independent layers." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>How does row-level security protect a client even if the application code has a bug?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The policy lives in the database below the app, tying each row to its tenant, so a query cannot return another tenant's rows</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It asks developers to be careful</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It encrypts the whole database</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It disables queries entirely</span></button></div>
+              <p class="lx-why" data-why="Row-level security enforces the tenant boundary in the database, below the application, so it holds even when the layer above makes a mistake." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What does per-deployment separation protect that row-level security within a deployment does not?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing; they are the same control</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It speeds up queries</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It only changes the branding</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It isolates one provider entirely from all others, since each provider runs on its own deployment and database</span></button></div>
+              <p class="lx-why" data-why="Row-level security isolates clients of the same provider; the separate deployment and database isolate one provider's whole world from every other provider." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>An operator with database access should not be able to read a client's raw connection key. What ensures that?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A policy asking them not to look</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Keys are encrypted before storage and shown only as their last few characters</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Keys are printed on report covers</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Keys are stored in plain text but hidden in the UI</span></button></div>
+              <p class="lx-why" data-why="Connection keys are sealed with strong encryption and only ever displayed as their last characters, so even database access does not reveal the raw credential." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A client worries a provider could quietly alter the record of who accessed their workspace. What reassures them?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The provider's promise alone</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The record is deleted regularly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The audit trail is append-only and hash-chained, and the chain can be verified for tampering</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only the provider can see the audit trail</span></button></div>
+              <p class="lx-why" data-why="The audit trail cannot be edited or deleted and its hash chain can be verified, so a client can trust the record of who did what has not been tampered with." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../delivery-and-trust/"><small>← Previous</small><b>Delivery and the trust center</b></a>
+            <a class="is-next" href="../running-the-book/"><small>Next lesson →</small><b>Running the book from the Provider Console</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"client-vision","lesson":"branding-and-isolation","title":"Branding and tenant isolation","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":1},{"answer":2}],"tldr":[{"section":"branding","text":"White-labeling is three layers that stack. The provider brand, set in the branding studio, is the logo, wordmark, colors, cover name and the provider's CloudSignals address, inherited by every client. A per-client workspace accent adds a touch of the client's identity within the provider frame. Theme is light or dark on top. The default is a neutral AiVRIC look you replace deliberately."},{"section":"why-isolation","text":"A provider's business depends on a promise it cannot break: one client's data never reaches another. A cross-client leak is existential, so isolation is not one feature; it is the foundation, enforced at several layers at once. Think of it as defense in depth: any one control could be misconfigured, so stacking independent controls means a failure in one is caught by the next."},{"section":"rls","text":"The core control is row-level security in the database. Every tenant table ties each row to its tenant, and the app connects as a role that cannot bypass the policies; each request sets the tenant context in a transaction. The protection lives below the application, so it holds even with a bug above. An automated isolation suite proves the boundaries hold, run in the build."},{"section":"deployment","text":"Above row-level security, each provider runs on its own deployment and database with scoped secrets, isolating one provider entirely from all others. Connection keys are encrypted before storage and shown only as their last characters, so even database access does not reveal them. And every action lands on an append-only, hash-chained audit trail whose chain can be verified."},{"section":"check","text":"Next, sort the isolation controls by what they protect and choose the accurate statement, then take the knowledge check. The point to carry: branding is what a client sees, isolation is what protects them, and the isolation is layered so no single mistake can expose one client to another."}],"activities":[{"type":"sort","after":"deployment","title":"What protects what?","prompt":"Sort each control by what it does.","buckets":[{"id":"rls","label":"Row-level security"},{"id":"deploy","label":"Per-deployment separation"},{"id":"keys","label":"Key encryption"},{"id":"audit","label":"Hash-chained audit"}],"items":[{"text":"Keeps a query from returning another client's rows within a provider","bucket":"rls","why":"Row-level security isolates clients of the same provider in the database."},{"text":"Puts one provider's whole world on its own deployment and database","bucket":"deploy","why":"Per-deployment separation isolates one provider from all others."},{"text":"Stops even an operator with database access from reading a raw key","bucket":"keys","why":"Keys are encrypted and shown only as their last characters."},{"text":"Lets a client verify the record of access has not been altered","bucket":"audit","why":"The append-only, hash-chained trail can be verified for tampering."},{"text":"Holds even if the application code above has a bug","bucket":"rls","why":"Row-level security lives below the app, so it holds when the layer above errs."}]},{"type":"choose","after":"rls","title":"Brand versus seal","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"A workspace can look entirely like the provider's product and still be rigorously sealed from other clients","b":"A branded workspace is less isolated because the brand is shared","better":"a","why":"Branding and isolation are unrelated: the brand is what the client sees, the isolation is what protects them, and both hold at once."},{"a":"Isolation is proven by an automated suite run in the build","b":"Isolation is only a promise in the contract","better":"a","why":"The isolation suite is evidence, not assurance: it catches a change that would weaken a boundary before it ships."},{"a":"Per-deployment separation plus row-level security is defense in depth","b":"One control is enough, so only row-level security is needed","better":"a","why":"Stacking independent controls means a failure in one is caught by the next, which is the whole point of defense in depth."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Client Vision for Providers","item":"https://academy.aivric.com/platform/client-vision/"},{"@type":"ListItem","position":4,"name":"Branding and tenant isolation","item":"https://academy.aivric.com/platform/client-vision/branding-and-isolation/"}]},{"@type":"LearningResource","name":"Branding and tenant isolation","description":"Apply the three layers of branding, and understand the isolation that seals each client: row-level security, per-deployment separation, encrypted keys and a hash-chained audit trail.","url":"https://academy.aivric.com/platform/client-vision/branding-and-isolation/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Client Vision for Providers","url":"https://academy.aivric.com/platform/client-vision/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>
