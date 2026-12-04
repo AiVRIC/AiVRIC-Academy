@@ -1,0 +1,51 @@
+{
+  "tldr": [
+    { "section": "ladder-idea", "text": "AIRE's central governance idea is that automation's authority is a dial, not a switch, turned up as trust is earned. An organization should not hand software broad power overnight, nor stay manual forever. The trust ladder is the rungs between those extremes, so you grant exactly as much authority as you are comfortable with and move up deliberately." },
+    { "section": "rungs", "text": "The ladder runs L0 to L4. L0 Observe watches only. L1 Recommend proposes a fix. L2 Approve to execute acts only after a human approves. L3 Auto with guardrails acts within defined limits. L4 Autonomous within budget acts freely up to a bounded budget. Each rung keeps a human in control; even L4 is bounded, so autonomous never means unlimited." },
+    { "section": "climb", "text": "You do not climb the ladder once for everything; you set a rung per kind of action. Trust automation to act alone on a low-risk, well-understood fix while requiring approval for anything sensitive and observe-only for something new. An organization earns each climb by watching automation perform at the level below, exactly how a manager delegates to a new team member." },
+    { "section": "floors", "text": "Some actions are so consequential no rung permits automation to take them alone: the hard floors, below L0. Deleting data or keys, break-glass identity changes, and disabling logging. They say a human must always stand behind a category of action. That disabling logging is on the list closes the loophole where automation could act and then hide the evidence." },
+    { "section": "check", "text": "Next, put the rungs in order and choose the right autonomy for each case, then take the knowledge check. The frame: autonomy is graduated and per-action, climbed as trust is earned, and some actions sit below the ladder entirely, forever a human's to stand behind." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "rungs",
+      "title": "Climb the ladder",
+      "prompt": "Put the rungs in order from least to most autonomy.",
+      "steps": [
+        "L0 Observe: watch and report only",
+        "L1 Recommend: propose a fix for a human",
+        "L2 Approve to execute: act after human approval",
+        "L3 Auto with guardrails: act within defined limits",
+        "L4 Autonomous within budget: act freely up to a budget"
+      ],
+      "why": "Each rung grants more than the last while keeping a human in control, and even the top rung is bounded by a budget, so autonomy is never unlimited."
+    },
+    {
+      "type": "choose",
+      "after": "climb",
+      "title": "Set the right rung",
+      "prompt": "For each case, choose the sounder setting.",
+      "pairs": [
+        {
+          "a": "A low-risk, well-understood, reversible fix: a higher rung with guardrails",
+          "b": "The same fix: keep it observe-only forever",
+          "better": "a",
+          "why": "Low-risk, reversible, well-understood actions are exactly where more autonomy is appropriate once trust is earned."
+        },
+        {
+          "a": "A change touching a sensitive production system: require approval",
+          "b": "A sensitive change: let automation act fully on its own immediately",
+          "better": "a",
+          "why": "Sensitive actions keep a human in the loop; the ladder lets you demand approval there while automating elsewhere."
+        },
+        {
+          "a": "Deleting cryptographic keys: a hard floor, never automated alone",
+          "b": "Deleting keys: fine at L4 if the budget allows",
+          "better": "a",
+          "why": "Deleting keys is a hard floor below the ladder; no rung permits automation to do it alone, whatever the budget."
+        }
+      ]
+    }
+  ]
+}

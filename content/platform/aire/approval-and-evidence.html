@@ -1,0 +1,72 @@
+<section class="lx-sec" id="two-person">
+  <h2><span class="lx-n">1</span>Two-person approval</h2>
+  <p>The trust ladder decides how much automation may do on its own; for the actions that still need a human, AIRE adds a second safeguard: for consequential changes, approval is <strong>two-person</strong>, and <strong>signed</strong>. No single individual can authorize a high-impact automated action alone. Two people have to agree, and their agreement is recorded cryptographically, so the approval is both a real check and a permanent record of who approved what.</p>
+  <p>This is one of the oldest controls in serious operations, the two-person rule used for launching weapons, accessing vaults and signing large payments, applied to automated remediation. Its logic is simple and strong: a single person can be wrong, be rushed, be tricked, or act in bad faith, and requiring a second agreement defends against all four at once. For an organization nervous about automation touching production, two-person approval on the actions that matter is often the control that makes the whole thing acceptable, because it guarantees a human conspiracy of at least two before anything consequential happens.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Two-person approval</strong> requires two people to agree, with a signed record, before a consequential automated action proceeds.</p></aside>
+</section>
+
+<section class="lx-sec" id="canary">
+  <h2><span class="lx-n">2</span>Canary rollout and rollback</h2>
+  <p>Even an approved, correct-looking change can have unexpected effects, so AIRE does not apply a change everywhere at once. It uses a <strong>canary rollout</strong>: the change goes to a small part of the estate first, and its effect is watched before it spreads further. If the canary shows a problem, the change is held or reversed before it reaches everything. And paired with that is automatic <strong>rollback</strong>: if a change misbehaves, it can be undone without a human having to scramble to reconstruct the previous state.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Safe change, with a way back</title>
+      <desc id="fig1-d">A flow: two-person approval, then a canary rollout to a small part, then watch; if good, roll out wider; if bad, automatic rollback.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="56" width="140" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="82" y="74">Two-person</text><text x="82" y="89">approval</text>
+        <rect x="190" y="56" width="140" height="40" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="260" y="74">Canary</text><text x="260" y="89">small part first</text>
+        <rect x="368" y="56" width="120" height="40" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="428" y="80">Watch</text>
+        <rect x="540" y="22" width="200" height="34" rx="8" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="640" y="44">Good: roll out wider</text>
+        <rect x="540" y="96" width="200" height="34" rx="8" fill="rgba(255,107,107,.08)" stroke="#ff6b6b"/><text x="640" y="118">Bad: automatic rollback</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M152 76 L188 76" marker-end="url(#fig1-a)"/>
+          <path d="M330 76 L366 76" marker-end="url(#fig1-a)"/>
+          <path d="M488 70 C 515 70, 515 39, 538 39" marker-end="url(#fig1-a)"/>
+          <path d="M488 82 C 515 82, 515 113, 538 113" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Approved changes roll out to a canary first and are watched, so a bad change is rolled back before it spreads.</figcaption>
+  </figure>
+  <p>Together these turn a change from a leap into a step you can retrace. The worst outcome of a bad automated change is not that it happened but that it could not be undone; canary and rollback attack exactly that, so the downside of letting automation act is bounded and recoverable rather than open-ended. This changes the psychology of adoption as much as the risk: a team that knows a bad change hits only a canary and can be undone in moments will try automation it would never dare to if every change went straight to the whole estate with no way back, so the safety features are also what make the capability usable in the first place.</p>
+</section>
+
+<section class="lx-sec" id="validation">
+  <h2><span class="lx-n">3</span>Independent validation</h2>
+  <p>A change that was applied is not the same as a problem that was fixed. AIRE's governance closes that gap with <strong>independent validation</strong>: after a remediation, the fix is checked, by something other than the thing that made it, to confirm it actually worked. Only then does the remediation count as done, and the loop back to the decision system of record closes on <strong>proof rather than assertion</strong>. An item does not become resolved because automation reported success; it becomes resolved because the fix was independently confirmed.</p>
+  <p>This matters because "I applied the fix" and "the problem is gone" are different claims, and automation, like anyone, can be confidently wrong about the second. Separating the act of fixing from the act of checking, and requiring the check before closing, is the same separation-of-powers instinct that runs through the whole platform, applied to the last step. It is what lets an organization trust a closed remediation item without re-verifying it by hand.</p>
+</section>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">4</span>Hash-chained evidence</h2>
+  <p>Everything AIRE does is recorded on a <strong>hash-chained</strong> evidence trail, the same tamper-evident structure the Vision apps use for their audit. Every action, every approval, every rollout and rollback, every validation, is written to a record where each entry is linked to the last, so the whole history of what automation did can be verified and nothing can be quietly removed. For automation acting on production, this is not optional bookkeeping; it is the thing that makes the whole arrangement defensible.</p>
+  <p>The reason the evidence trail completes the governance model is that trust without a record is just hope. Two-person approval, canary rollouts and validation all produce their value only if you can later show they happened, to an auditor, to a regulator, or to yourself after an incident. A hash-chained record turns every control in this course from a promise into a fact on an unalterable ledger, which is the final piece of what it means for remediation to be genuinely governed rather than merely careful. Careful, after all, is a quality of a person on a particular day; governed is a property of a system that holds whoever is on shift and however tired they are, and the difference between the two is precisely the records and controls this course has described.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The controls in this course work as a set, not a menu. Two-person approval without a record, or automation without rollback, each leaves a gap the others were meant to close. Governed remediation is the whole model together, which is why it is worth learning as one thing. An organization evaluating automated remediation should ask not whether a tool can act, which many can, but whether it brings all of these controls, because a tool that can change production without them is not a faster path to the same place; it is a different and far more dangerous thing wearing the same name.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: trace a governed fix</h2>
+  <p>Spend about thirty minutes thinking this through, with a colleague if you can.</p>
+  <ol class="lx-steps">
+    <li><strong>Justify two people.</strong> Say what a two-person signed approval defends against that one person does not.</li>
+    <li><strong>Bound the downside.</strong> Explain how canary and rollback make a bad change recoverable.</li>
+    <li><strong>Demand proof.</strong> Say why a remediation closes on independent validation rather than on a report of success.</li>
+    <li><strong>Keep the record.</strong> Explain why a hash-chained trail is what makes the whole model defensible.</li>
+    <li><strong>See the set.</strong> Pick one control and say which gap it closes that the others do not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Two-person approval</dt><dd>Two people, with a signed record, must agree before a consequential action.</dd></div>
+    <div><dt>Canary rollout</dt><dd>Applying a change to a small part first and watching before spreading it.</dd></div>
+    <div><dt>Rollback</dt><dd>Automatically undoing a change that misbehaves.</dd></div>
+    <div><dt>Independent validation</dt><dd>Checking, by something other than the fixer, that a fix actually worked.</dd></div>
+    <div><dt>Close on proof</dt><dd>Resolving an item only once the fix is confirmed, not on a report of success.</dd></div>
+    <div><dt>Hash-chained evidence</dt><dd>A tamper-evident record of every action, linked entry to entry.</dd></div>
+    <div><dt>Defensible</dt><dd>Able to be shown and justified after the fact, which the evidence trail provides.</dd></div>
+    <div><dt>The whole model</dt><dd>The controls working together; each closes a gap the others leave.</dd></div>
+  </dl>
+</section>

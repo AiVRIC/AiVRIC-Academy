@@ -1,0 +1,83 @@
+<section class="lx-sec" id="ladder-idea">
+  <h2><span class="lx-n">1</span>Trust is a dial, not a switch</h2>
+  <p>The central idea of AIRE's governance is that automation's authority is not on or off; it is a <strong>dial</strong> you turn up as trust is earned. An organization that has never let software touch its production systems is not going to, and should not, hand it broad power overnight. But neither should it be stuck doing everything by hand forever. The <strong>trust ladder</strong> is the set of rungs between those two extremes, so an organization can grant automation exactly as much authority as it is comfortable with, and no more, and move up deliberately over time. The ladder also gives everyone a shared language for a conversation that is otherwise vague: instead of arguing about whether to trust automation at all, a team can agree that a particular kind of fix sits at a particular rung today, and revisit that as evidence accumulates, which turns a hard, abstract debate into a concrete, revisable decision.</p>
+  <p>This graduated approach is what makes automated remediation adoptable by careful organizations rather than only by reckless ones. You do not have to choose between no automation and full automation; you choose a rung, for a given kind of action, that matches how much you trust the automation to get that kind of action right. This lesson walks the rungs and then covers the actions that sit below the bottom rung entirely, the things automation is never allowed to do on its own.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>trust ladder</strong> is the graduated set of autonomy levels, from observe-only to autonomous-within-limits, that an organization grants automation deliberately.</p></aside>
+</section>
+
+<section class="lx-sec" id="rungs">
+  <h2><span class="lx-n">2</span>The five rungs</h2>
+  <p>The ladder runs from level zero to level four, each a meaningful step up in what automation may do without a human in the moment.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>What automation may do</th></tr></thead>
+      <tbody>
+        <tr><td>L0</td><td>Observe</td><td>Watch only; it sees and reports, but changes nothing</td></tr>
+        <tr><td>L1</td><td>Recommend</td><td>Propose a fix for a human to carry out</td></tr>
+        <tr><td>L2</td><td>Approve to execute</td><td>Carry out a fix, but only after a human approves it</td></tr>
+        <tr><td>L3</td><td>Auto with guardrails</td><td>Act on its own, within defined guardrails and limits</td></tr>
+        <tr><td>L4</td><td>Autonomous within budget</td><td>Act freely, up to a bounded budget of change</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The progression is intuitive. At the bottom, automation is a pair of eyes; one step up, an adviser; then a hand that waits for a go-ahead; then a hand that acts within a fence; and at the top, a trusted operator working to a budget. Each rung keeps a human meaningfully in control: even L4 is bounded, acting only within a budget a human set, so "autonomous" never means "unlimited". The budget at the top rung is worth pausing on, because it is what keeps even the most trusted automation honest: a bounded budget of change means that if something does go wrong, the damage is capped at whatever the budget allowed, rather than running until a human happens to notice, which is the difference between a bad day and a disaster.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The trust ladder</title>
+      <desc id="fig1-d">Five rising steps from L0 Observe, through L1 Recommend, L2 Approve to execute, L3 Auto with guardrails, to L4 Autonomous within budget, with a line below marking actions never automated.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="130" width="130" height="24" rx="5" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="85" y="147">L0 Observe</text>
+        <rect x="165" y="104" width="130" height="24" rx="5" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="230" y="121">L1 Recommend</text>
+        <rect x="310" y="78" width="140" height="24" rx="5" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="380" y="95">L2 Approve</text>
+        <rect x="465" y="52" width="140" height="24" rx="5" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="535" y="69">L3 Guardrails</text>
+        <rect x="620" y="26" width="130" height="24" rx="5" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="685" y="43">L4 Budget</text>
+        <line x1="20" y1="168" x2="740" y2="168" stroke="#ff6b6b" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="380" y="178" font-size="9.5" fill="#ff6b6b">below the ladder: actions automation may never take</text>
+      </g>
+    </svg>
+    <figcaption>Autonomy climbs rung by rung; even the top rung is bounded, and some actions sit below the ladder entirely.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="climb">
+  <h2><span class="lx-n">3</span>Climbing at your own pace</h2>
+  <p>The ladder is not something you climb once, for everything. The right way to use it is per <strong>kind of action</strong>: you might trust automation to act on its own for a low-risk, well-understood fix, while still requiring approval for anything touching a sensitive system, and observe-only for a kind of change you have never automated before. An organization earns its way up each action's rung by watching automation perform at the level below and gaining confidence before granting more.</p>
+  <p>This is exactly how a sensible manager delegates to a new team member: small, reversible tasks first, with review, then more autonomy as trust is earned, and always keeping the high-stakes decisions close. The trust ladder encodes that instinct into a control an organization can set explicitly, rather than leaving it to the nerve of whoever turned the automation on. Starting low and climbing deliberately is not timidity; it is the only responsible way to adopt something this powerful. The organizations that get automation badly wrong are almost always the ones that skipped the lower rungs, granting broad authority before they had watched the automation behave at all, and then discovered its failure modes in production rather than in observation. The ladder exists precisely so that discovery happens safely, one rung at a time.</p>
+</section>
+
+<section class="lx-sec" id="floors">
+  <h2><span class="lx-n">4</span>The hard floors</h2>
+  <p>Some actions are so consequential that no rung of the ladder permits automation to take them alone. These are the <strong>hard floors</strong>, and they sit below L0 entirely.</p>
+  <ul class="lx-checklist">
+    <li>Deleting data or cryptographic keys, where a mistake can be irreversible and catastrophic.</li>
+    <li>Break-glass identity changes, the emergency access that must always stay under human control.</li>
+    <li>Disabling logging, because an automation that could turn off the very record of what it did is a contradiction no governance can allow.</li>
+  </ul>
+  <p>The hard floors are the clearest expression of AIRE's governance-first design. They say that no matter how much an organization trusts automation, there is a category of action that a human must always stand behind, because the cost of getting it wrong, or of an automation being manipulated into it, is too high to delegate. That disabling logging is on the list is especially telling: it closes the loophole where automation could act and then hide the evidence, which is exactly the kind of failure a governed system must make impossible by design. The hard floors are short and absolute on purpose: a long, negotiable list of exceptions would invite the slow erosion by which "never" quietly becomes "usually not", so the line is drawn clearly and held, and anything on the wrong side of it stays a human responsibility no matter how trusted the automation becomes.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: set the dial</h2>
+  <p>Spend about thirty minutes thinking this through, with a colleague if you can.</p>
+  <ol class="lx-steps">
+    <li><strong>Walk the rungs.</strong> Put the five levels in order and say what changes at each.</li>
+    <li><strong>Vary by action.</strong> Pick three kinds of fix and choose a different rung for each, with a reason.</li>
+    <li><strong>Earn the climb.</strong> Say what you would want to see before moving one action up a rung.</li>
+    <li><strong>Respect the floors.</strong> Name the hard floors and why disabling logging is among them.</li>
+    <li><strong>Bound the top.</strong> Explain why even L4 is not unlimited.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Trust ladder</dt><dd>The graduated levels of automation autonomy, L0 to L4.</dd></div>
+    <div><dt>L0 Observe</dt><dd>Watch and report only; change nothing.</dd></div>
+    <div><dt>L1 Recommend</dt><dd>Propose a fix for a human to carry out.</dd></div>
+    <div><dt>L2 Approve to execute</dt><dd>Carry out a fix only after human approval.</dd></div>
+    <div><dt>L3 Auto with guardrails</dt><dd>Act on its own within defined limits.</dd></div>
+    <div><dt>L4 Autonomous within budget</dt><dd>Act freely up to a bounded budget of change.</dd></div>
+    <div><dt>Per-action rung</dt><dd>Setting the level separately for each kind of action.</dd></div>
+    <div><dt>Hard floor</dt><dd>An action automation may never take alone, such as deleting keys or disabling logging.</dd></div>
+  </dl>
+</section>

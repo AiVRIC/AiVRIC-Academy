@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approval, rollout and evidence — AIRE Agentic Mesh | AiVRIC Learning</title>
+    <meta name="description" content="Two-person signed approval for consequential actions, canary rollout with automatic rollback, independent validation that a fix worked, and a hash-chained record of everything changed." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aire/approval-and-evidence/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Approval, rollout and evidence — AIRE Agentic Mesh | AiVRIC Learning" />
+    <meta property="og:description" content="Two-person signed approval for consequential actions, canary rollout with automatic rollback, independent validation that a fix worked, and a hash-chained record of everything changed." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aire/approval-and-evidence/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations to Practitioner · AIRE Agentic Mesh</small><b>AIRE Agentic Mesh: Governed Remediation</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aire" data-total="3"><span></span></div></a>
+          <ol><li><a href="../what-aire-is/" data-course="aire" data-lesson="what-aire-is"><span class="lx-rail-n"><span>1</span></span><span>What AIRE is: the Act stage, governed first</span></a></li><li><a href="../the-trust-ladder/" data-course="aire" data-lesson="the-trust-ladder"><span class="lx-rail-n"><span>2</span></span><span>The trust ladder and the hard floors</span></a></li><li><a href="../approval-and-evidence/" data-course="aire" data-lesson="approval-and-evidence" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Approval, rollout and evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#two-person">Two-person approval</a><a href="#canary">Canary rollout and rollback</a><a href="#validation">Independent validation</a><a href="#evidence">Hash-chained evidence</a><a href="#practice">In practice: trace a governed fix</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AIRE Agentic Mesh</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 3 · 30 min</p>
+            <h1>Approval, rollout and evidence</h1>
+            <p class="sx-lede">Two-person signed approval for consequential actions, canary rollout with automatic rollback, independent validation that a fix worked, and a hash-chained record of everything changed.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain two-person signed approval and what it defends against</li><li>Describe canary rollout and rollback and how they bound the downside</li><li>Explain independent validation and closing on proof</li><li>Explain why a hash-chained evidence trail makes the model defensible</li></ul></div>
+          </header>
+<section class="lx-sec" id="two-person">
+  <h2><span class="lx-n">1</span>Two-person approval</h2>
+  <p>The trust ladder decides how much automation may do on its own; for the actions that still need a human, AIRE adds a second safeguard: for consequential changes, approval is <strong>two-person</strong>, and <strong>signed</strong>. No single individual can authorize a high-impact automated action alone. Two people have to agree, and their agreement is recorded cryptographically, so the approval is both a real check and a permanent record of who approved what.</p>
+  <p>This is one of the oldest controls in serious operations, the two-person rule used for launching weapons, accessing vaults and signing large payments, applied to automated remediation. Its logic is simple and strong: a single person can be wrong, be rushed, be tricked, or act in bad faith, and requiring a second agreement defends against all four at once. For an organization nervous about automation touching production, two-person approval on the actions that matter is often the control that makes the whole thing acceptable, because it guarantees a human conspiracy of at least two before anything consequential happens.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Two-person approval</strong> requires two people to agree, with a signed record, before a consequential automated action proceeds.</p></aside>
+</section>
+
+<section class="lx-sec" id="canary">
+  <h2><span class="lx-n">2</span>Canary rollout and rollback</h2>
+  <p>Even an approved, correct-looking change can have unexpected effects, so AIRE does not apply a change everywhere at once. It uses a <strong>canary rollout</strong>: the change goes to a small part of the estate first, and its effect is watched before it spreads further. If the canary shows a problem, the change is held or reversed before it reaches everything. And paired with that is automatic <strong>rollback</strong>: if a change misbehaves, it can be undone without a human having to scramble to reconstruct the previous state.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Safe change, with a way back</title>
+      <desc id="fig1-d">A flow: two-person approval, then a canary rollout to a small part, then watch; if good, roll out wider; if bad, automatic rollback.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="56" width="140" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="82" y="74">Two-person</text><text x="82" y="89">approval</text>
+        <rect x="190" y="56" width="140" height="40" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="260" y="74">Canary</text><text x="260" y="89">small part first</text>
+        <rect x="368" y="56" width="120" height="40" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="428" y="80">Watch</text>
+        <rect x="540" y="22" width="200" height="34" rx="8" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="640" y="44">Good: roll out wider</text>
+        <rect x="540" y="96" width="200" height="34" rx="8" fill="rgba(255,107,107,.08)" stroke="#ff6b6b"/><text x="640" y="118">Bad: automatic rollback</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M152 76 L188 76" marker-end="url(#fig1-a)"/>
+          <path d="M330 76 L366 76" marker-end="url(#fig1-a)"/>
+          <path d="M488 70 C 515 70, 515 39, 538 39" marker-end="url(#fig1-a)"/>
+          <path d="M488 82 C 515 82, 515 113, 538 113" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Approved changes roll out to a canary first and are watched, so a bad change is rolled back before it spreads.</figcaption>
+  </figure>
+  <p>Together these turn a change from a leap into a step you can retrace. The worst outcome of a bad automated change is not that it happened but that it could not be undone; canary and rollback attack exactly that, so the downside of letting automation act is bounded and recoverable rather than open-ended. This changes the psychology of adoption as much as the risk: a team that knows a bad change hits only a canary and can be undone in moments will try automation it would never dare to if every change went straight to the whole estate with no way back, so the safety features are also what make the capability usable in the first place.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>A governed fix, end to end: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="validation">
+  <h2><span class="lx-n">3</span>Independent validation</h2>
+  <p>A change that was applied is not the same as a problem that was fixed. AIRE's governance closes that gap with <strong>independent validation</strong>: after a remediation, the fix is checked, by something other than the thing that made it, to confirm it actually worked. Only then does the remediation count as done, and the loop back to the decision system of record closes on <strong>proof rather than assertion</strong>. An item does not become resolved because automation reported success; it becomes resolved because the fix was independently confirmed.</p>
+  <p>This matters because "I applied the fix" and "the problem is gone" are different claims, and automation, like anyone, can be confidently wrong about the second. Separating the act of fixing from the act of checking, and requiring the check before closing, is the same separation-of-powers instinct that runs through the whole platform, applied to the last step. It is what lets an organization trust a closed remediation item without re-verifying it by hand.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Governed, not just careful: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">4</span>Hash-chained evidence</h2>
+  <p>Everything AIRE does is recorded on a <strong>hash-chained</strong> evidence trail, the same tamper-evident structure the Vision apps use for their audit. Every action, every approval, every rollout and rollback, every validation, is written to a record where each entry is linked to the last, so the whole history of what automation did can be verified and nothing can be quietly removed. For automation acting on production, this is not optional bookkeeping; it is the thing that makes the whole arrangement defensible.</p>
+  <p>The reason the evidence trail completes the governance model is that trust without a record is just hope. Two-person approval, canary rollouts and validation all produce their value only if you can later show they happened, to an auditor, to a regulator, or to yourself after an incident. A hash-chained record turns every control in this course from a promise into a fact on an unalterable ledger, which is the final piece of what it means for remediation to be genuinely governed rather than merely careful. Careful, after all, is a quality of a person on a particular day; governed is a property of a system that holds whoever is on shift and however tired they are, and the difference between the two is precisely the records and controls this course has described.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The controls in this course work as a set, not a menu. Two-person approval without a record, or automation without rollback, each leaves a gap the others were meant to close. Governed remediation is the whole model together, which is why it is worth learning as one thing. An organization evaluating automated remediation should ask not whether a tool can act, which many can, but whether it brings all of these controls, because a tool that can change production without them is not a faster path to the same place; it is a different and far more dangerous thing wearing the same name.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: trace a governed fix</h2>
+  <p>Spend about thirty minutes thinking this through, with a colleague if you can.</p>
+  <ol class="lx-steps">
+    <li><strong>Justify two people.</strong> Say what a two-person signed approval defends against that one person does not.</li>
+    <li><strong>Bound the downside.</strong> Explain how canary and rollback make a bad change recoverable.</li>
+    <li><strong>Demand proof.</strong> Say why a remediation closes on independent validation rather than on a report of success.</li>
+    <li><strong>Keep the record.</strong> Explain why a hash-chained trail is what makes the whole model defensible.</li>
+    <li><strong>See the set.</strong> Pick one control and say which gap it closes that the others do not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Two-person approval</dt><dd>Two people, with a signed record, must agree before a consequential action.</dd></div>
+    <div><dt>Canary rollout</dt><dd>Applying a change to a small part first and watching before spreading it.</dd></div>
+    <div><dt>Rollback</dt><dd>Automatically undoing a change that misbehaves.</dd></div>
+    <div><dt>Independent validation</dt><dd>Checking, by something other than the fixer, that a fix actually worked.</dd></div>
+    <div><dt>Close on proof</dt><dd>Resolving an item only once the fix is confirmed, not on a report of success.</dd></div>
+    <div><dt>Hash-chained evidence</dt><dd>A tamper-evident record of every action, linked entry to entry.</dd></div>
+    <div><dt>Defensible</dt><dd>Able to be shown and justified after the fact, which the evidence trail provides.</dd></div>
+    <div><dt>The whole model</dt><dd>The controls working together; each closes a gap the others leave.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>4 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What does two-person signed approval defend against that a single approver does not?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Only slow approvals</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A single person being wrong, rushed, tricked or acting in bad faith, all at once</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Nothing; it is just paperwork</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The need for any record</span></button></div>
+              <p class="lx-why" data-why="Requiring two agreements, recorded cryptographically, defends against a single person being mistaken, hurried, manipulated or malicious, the classic two-person rule." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does AIRE roll a change out to a canary first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make changes slower for no reason</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because changes cannot be applied widely</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>So an unexpected effect is caught on a small part and the change is held or reversed before it spreads</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To skip approval</span></button></div>
+              <p class="lx-why" data-why="A canary applies the change to a small part and watches it, so a problem is caught early and, with rollback, undone before reaching the whole estate." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>When does a remediation count as done in AIRE's governance?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>When automation reports success</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>When it is scheduled</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>When two people approve it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>When independent validation confirms the fix actually worked, so the item closes on proof</span></button></div>
+              <p class="lx-why" data-why="Applying a fix and fixing the problem are different claims. Independent validation confirms the second, so the item closes on proof rather than on a report of success." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why is the hash-chained evidence trail essential rather than optional bookkeeping?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Trust without a record is just hope; the trail turns every control into a verifiable fact, making the model defensible</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It is only for storage</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It replaces the need for approval</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It makes automation faster</span></button></div>
+              <p class="lx-why" data-why="Approvals, canaries and validation only have value if you can later show they happened. A tamper-evident record makes each control a fact on an unalterable ledger." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../the-trust-ladder/"><small>← Previous</small><b>The trust ladder and the hard floors</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aire","lesson":"approval-and-evidence","title":"Approval, rollout and evidence","checks":[{"answer":1},{"answer":2},{"answer":3},{"answer":0}],"tldr":[{"section":"two-person","text":"The trust ladder decides how much automation may do alone; for actions that still need a human, AIRE adds two-person, signed approval. No single individual can authorize a high-impact automated action; two people must agree, recorded cryptographically. It is the two-person rule from vaults and payments, applied to remediation: it defends against a single person being wrong, rushed, tricked or malicious."},{"section":"canary","text":"Even an approved change can have unexpected effects, so AIRE uses a canary rollout: the change goes to a small part first and is watched before spreading, and automatic rollback undoes a change that misbehaves. Together they turn a change from a leap into a step you can retrace, so the downside of letting automation act is bounded and recoverable rather than open-ended."},{"section":"validation","text":"A change applied is not a problem fixed. AIRE closes that gap with independent validation: after a remediation, the fix is checked, by something other than the thing that made it, to confirm it worked. Only then does it count as done, and the loop to the decision system of record closes on proof rather than assertion, so a closed item can be trusted without re-checking it by hand."},{"section":"evidence","text":"Everything AIRE does is recorded on a hash-chained evidence trail, tamper-evident, each entry linked to the last. Every action, approval, rollout, rollback and validation is written where nothing can be quietly removed. Trust without a record is just hope; the trail turns every control into a verifiable fact, which is the final piece of what makes remediation genuinely governed."},{"section":"check","text":"Next, put the safe-change flow in order and choose the accurate statements, then take the knowledge check, and with it this course. The frame: two-person approval, canary and rollback, independent validation, and a hash-chained record, working as one set, are what turn a fix into something you can defend."}],"activities":[{"type":"sequence","after":"canary","title":"A governed fix, end to end","prompt":"Put the steps of a governed remediation in order.","steps":["A decision to remediate arrives from RiskOps","Two people approve the consequential action, signed","The change rolls out to a canary first","The canary is watched; a bad change is rolled back automatically","Independent validation confirms the fix worked","The item closes on proof, recorded on the hash-chained trail"],"why":"Each step guards the next: approval before acting, canary before wide rollout, validation before closing, and a tamper-evident record over all of it so the whole fix is defensible."},{"type":"choose","after":"validation","title":"Governed, not just careful","prompt":"For each pair, choose the governed practice.","pairs":[{"a":"A consequential action needs two signed approvals","b":"A consequential action needs one person's say-so","better":"a","why":"Two-person approval defends against a single person being wrong, rushed, tricked or malicious."},{"a":"Close a remediation on independent validation of the fix","b":"Close it when automation reports success","better":"a","why":"Applying a fix and fixing the problem are different; validation confirms the second, so the item closes on proof."},{"a":"Record every action on a hash-chained, tamper-evident trail","b":"Trust the controls happened without keeping a record","better":"a","why":"Controls have value only if you can show they happened; the record turns each into a verifiable fact."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AIRE Agentic Mesh: Governed Remediation","item":"https://academy.aivric.com/platform/aire/"},{"@type":"ListItem","position":4,"name":"Approval, rollout and evidence","item":"https://academy.aivric.com/platform/aire/approval-and-evidence/"}]},{"@type":"LearningResource","name":"Approval, rollout and evidence","description":"Two-person signed approval for consequential actions, canary rollout with automatic rollback, independent validation that a fix worked, and a hash-chained record of everything changed.","url":"https://academy.aivric.com/platform/aire/approval-and-evidence/","isAccessibleForFree":true,"timeRequired":"PT30M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AIRE Agentic Mesh: Governed Remediation","url":"https://academy.aivric.com/platform/aire/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

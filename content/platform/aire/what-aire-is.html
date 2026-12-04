@@ -1,0 +1,50 @@
+<section class="lx-sec" id="act">
+  <h2><span class="lx-n">1</span>The stage that acts</h2>
+  <p>So far this school has covered sensing, with CloudSignals and AISignals, deciding, with RiskOps, and reporting, with the Vision apps. The stage that remained is the one that actually does something: <strong>AIRE Agentic Mesh</strong>, the platform's <strong>Act</strong> stage. When a decision has been made that a problem should be fixed, AIRE is the part that can carry out the fix, and, crucially, carry it out in a way the organization can defend afterward.</p>
+  <p>The word that matters most in its description is <strong>governed</strong>. It is not hard to write automation that changes a cloud configuration; what is hard, and what AIRE is really about, is doing so safely, accountably, and within limits a human set, so that automated remediation is a controlled tool rather than a loaded gun pointed at production. This short course teaches that governance model. It is the durable part: whatever the automation is capable of in any given release, the controls around it, the trust ladder, the approvals, the evidence, are the thing worth understanding, because they are what make the capability usable at all.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>AIRE Agentic Mesh</strong> is the platform's Act stage: it carries out remediation on a decision, under a governance model designed to make every action safe and defensible.</p></aside>
+</section>
+
+<section class="lx-sec" id="why-governed">
+  <h2><span class="lx-n">2</span>Why remediation is built governance-first</h2>
+  <p>Letting software change a production system on its own is one of the most consequential things an organization can allow, and the history of automation is full of cautionary tales where a well-meaning script did enormous damage very quickly. A fix applied to the wrong resource, a change that cascades, an action taken on a misread signal: automation does not just make mistakes, it makes them at machine speed and scale. Any serious approach to automated remediation has to start from that danger, not add safety as an afterthought.</p>
+  <p>AIRE is built the other way round from a naive automation tool. Instead of "here is a powerful engine, be careful", it starts from "here are the controls, and the power is granted within them". That is why this course teaches the governance before anything else: in AIRE the governance is not a wrapper around the capability, it is the point of the product. An organization adopts AIRE not because it wants automation, which it could get anywhere, but because it wants automation it can trust, audit and bound, which is much rarer and much harder to build. That is the shift worth internalizing before anything else: the value AIRE offers is not speed or cleverness, which plenty of tools claim, but the ability to let automation act on production and still be able to look a regulator, a board or an incident reviewer in the eye afterward and account for every change it made.</p>
+</section>
+
+<section class="lx-sec" id="where-it-fits">
+  <h2><span class="lx-n">3</span>Where it fits, and its handoffs</h2>
+  <p>AIRE sits downstream of RiskOps. A decision to remediate something is made in the decision system of record, and AIRE acts on it; it does not decide for itself what should be fixed. And after AIRE acts, the loop closes: the fact that a remediation was carried out, and ideally that it was independently checked to have worked, flows back so that the item can be marked resolved on proof rather than assertion. This keeps AIRE in its lane, acting on decisions and reporting outcomes, rather than becoming a second place where risk is decided.</p>
+  <p>That placement is the same discipline the whole platform follows, and it is worth naming because it is what makes automated remediation safe to add at all. If the thing that could change production were also the thing that decided what to change, a single compromised or mistaken component could both choose a harmful action and carry it out. By keeping deciding in RiskOps and acting in AIRE, with an authenticated handoff between them, the platform ensures that no one part holds both the judgement and the power to act on it alone. This is the same reasoning that keeps the person who approves a payment separate from the person who requests it, scaled to automation: the separation is not a lack of trust in any one component, it is a structural guarantee that a single failure, whether a bug, a misread signal or an attacker, cannot both decide on a harmful action and carry it out.</p>
+</section>
+
+<section class="lx-sec" id="status">
+  <h2><span class="lx-n">4</span>An honest note on status</h2>
+  <p>It is worth being straight about where this capability is. The governance model you will learn, the trust ladder, the approvals, the evidence, is the designed approach to governed remediation, and it is the right way to think about the problem. The depth of what AIRE can do on its own is rolling out over time, as any such capability must, carefully and in stages. Treat this course as teaching the model and the controls, which are stable and worth knowing now, rather than a click-by-click guide to a finished product. When you come to use AIRE, the governance you learn here is what you will be configuring; the catalog of what it can act on will have grown to wherever it has reached.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Automated remediation is a capability to adopt deliberately and gradually, starting from the lowest, safest rungs of the trust ladder. Treat any claim that it is safe to hand automation broad power over production from day one with suspicion; the whole design of AIRE argues the opposite.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: frame the problem</h2>
+  <p>Spend about twenty-five minutes thinking this through, with a colleague if you can.</p>
+  <ol class="lx-steps">
+    <li><strong>Place the stage.</strong> Say where AIRE sits in the four stages and what it acts on.</li>
+    <li><strong>Name the danger.</strong> Write down one way automated remediation could go badly wrong at machine speed.</li>
+    <li><strong>Flip the framing.</strong> Explain the difference between "powerful engine, be careful" and "controls first, power within them".</li>
+    <li><strong>Keep the lanes.</strong> Say why deciding stays in RiskOps and acting stays in AIRE.</li>
+    <li><strong>Be honest about status.</strong> State what is stable to learn now and what is still rolling out.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AIRE Agentic Mesh</dt><dd>The platform's Act stage, carrying out remediation under a governance model.</dd></div>
+    <div><dt>Act stage</dt><dd>The stage that does something about a decision, after sense and decide.</dd></div>
+    <div><dt>Governed remediation</dt><dd>Automation that acts only safely, accountably and within human-set limits.</dd></div>
+    <div><dt>Governance-first</dt><dd>Building the controls before the capability, so power is granted within them.</dd></div>
+    <div><dt>Handoff</dt><dd>The authenticated flow of a decision from RiskOps to AIRE, and the outcome back.</dd></div>
+    <div><dt>Close the loop</dt><dd>Reporting that a remediation was done, ideally validated, so an item resolves on proof.</dd></div>
+    <div><dt>Separation of powers</dt><dd>Keeping deciding and acting in different stages, so no part holds both alone.</dd></div>
+    <div><dt>Rollout</dt><dd>The gradual expansion of what the capability can do, adopted in stages.</dd></div>
+  </dl>
+</section>
