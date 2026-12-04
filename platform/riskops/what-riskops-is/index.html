@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What RiskOps is: the decision system of record — RiskOps | AiVRIC Learning</title>
+    <meta name="description" content="Why the platform separates deciding from sensing, the Finding-versus-Issue distinction, where RiskOps runs today, and the roles that make and approve decisions." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/riskops/what-riskops-is/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="What RiskOps is: the decision system of record — RiskOps | AiVRIC Learning" />
+    <meta property="og:description" content="Why the platform separates deciding from sensing, the Finding-versus-Issue distinction, where RiskOps runs today, and the roles that make and approve decisions." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/riskops/what-riskops-is/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · RiskOps</small><b>RiskOps: Risk Operations</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="riskops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-riskops-is/" data-course="riskops" data-lesson="what-riskops-is" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>What RiskOps is: the decision system of record</span></a></li><li><a href="../registers/" data-course="riskops" data-lesson="registers"><span class="lx-rail-n"><span>2</span></span><span>The registers: risk, threat and scenario</span></a></li><li><a href="../treatments/" data-course="riskops" data-lesson="treatments"><span class="lx-rail-n"><span>3</span></span><span>Treatments, acceptances and exceptions</span></a></li><li><a href="../quantification/" data-course="riskops" data-lesson="quantification"><span class="lx-rail-n"><span>4</span></span><span>Quantification and portfolio analytics</span></a></li><li><a href="../projects-poam/" data-course="riskops" data-lesson="projects-poam"><span class="lx-rail-n"><span>5</span></span><span>Risk operations: projects, POA&amp;M and the Request Hub</span></a></li><li><a href="../third-party-and-signals/" data-course="riskops" data-lesson="third-party-and-signals"><span class="lx-rail-n"><span>6</span></span><span>Third-party risk, and how the signals arrive</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#decide">The stage where the platform decides</a><a href="#finding-issue">Finding versus Issue</a><a href="#where">Where RiskOps runs</a><a href="#roles">Who decides, and who approves</a><a href="#practice">In practice: trace a decision</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">RiskOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 6 · 35 min</p>
+            <h1>What RiskOps is: the decision system of record</h1>
+            <p class="sx-lede">Why the platform separates deciding from sensing, the Finding-versus-Issue distinction, where RiskOps runs today, and the roles that make and approve decisions.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why the platform separates deciding from sensing and reporting</li><li>Tell a Finding from an Issue and describe the journey between them</li><li>Describe where the RiskOps capability runs today and what gates it</li><li>Name the risk roles and who may accept risk</li></ul></div>
+          </header>
+<section class="lx-sec" id="decide">
+  <h2><span class="lx-n">1</span>The stage where the platform decides</h2>
+  <p>The platform is built so that each stage does one job. The Signals apps sense and publish; the Vision apps report; and in between sits <strong>RiskOps</strong>, the stage where decisions are made and kept. When CloudSignals finds a misconfiguration, that is an observation, not yet a decision. RiskOps is where someone decides what the organization is going to do about it, records that decision with an owner, and tracks it to a close. It is, in the platform's words, the system of record for risk: the authoritative home of risks, treatments, exceptions, acceptances and the remediation that follows.</p>
+  <p>Separating deciding from sensing is not bureaucracy; it is what keeps either from corrupting the other. A scanner that also decided which findings mattered would quietly bury the inconvenient ones. A decision log fed straight from raw findings, with no one owning the call, would drown in noise. By giving deciding its own stage, with its own record, the platform makes the judgement visible: you can always see what was decided, by whom, and why. This course follows that operation as it runs today inside CloudSignals, where RiskOps lives as a group of pages, and where a finding becomes an owned, evidenced decision.</p>
+  <p>There is a second reason the separation matters, and it becomes obvious the first time an auditor or a board asks a hard question. The question is rarely "how many findings do you have"; it is "how did you decide to live with this one", or "who signed off on carrying that risk, and when". A pile of findings cannot answer that. A decision record can. By making RiskOps the one place decisions live, the platform means the answer to those questions is always in a single, consistent store, rather than scattered across email threads, spreadsheets and the memory of whoever happened to make the call. That is the difference between a program that can prove it is governed and one that merely hopes it is.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>RiskOps</strong> is the platform's decision system of record: where findings become owned risks, treatments, exceptions and tracked remediation.</p></aside>
+</section>
+
+<section class="lx-sec" id="finding-issue">
+  <h2><span class="lx-n">2</span>Finding versus Issue</h2>
+  <p>The single most useful distinction to carry through this course is between a <strong>Finding</strong> and an <strong>Issue</strong>. They sound similar and mean quite different things, and the platform keeps them apart on purpose.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Finding</p><p>An observation. CloudSignals checked a resource and it failed a control. A finding is true or false, and it is produced by a machine. Nobody has yet decided it matters.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Issue</p><p>A decision. A person has looked at one or more findings and judged that they represent a risk worth tracking, owning and treating. An issue has a human behind it.</p></div>
+  </div>
+  <p>The journey of this course is the journey from the first to the second: from a machine's observation to a person's accountable decision. Thousands of findings may collapse into a handful of issues, because many findings are symptoms of one underlying problem, or are accepted, or do not apply. Confusing the two is how teams end up either ignoring a real risk because it looked like just another finding, or drowning because they treated every finding as an issue to project-manage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">From finding to closed issue</title>
+      <desc id="fig1-d">Left to right: many findings from CloudSignals funnel into a judgement, becoming a smaller number of owned issues, which get a treatment and are tracked to closed.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="85" y="82">Many findings</text><text x="85" y="100" font-size="11" fill="#b6bfce">observations</text>
+        <rect x="200" y="60" width="140" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="270" y="82">A person judges</text><text x="270" y="100" font-size="11" fill="#b6bfce">worth tracking?</text>
+        <rect x="380" y="60" width="150" height="54" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="455" y="82">Owned issues</text><text x="455" y="100" font-size="11" fill="#b6bfce">decisions</text>
+        <rect x="570" y="60" width="180" height="54" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="660" y="82">Treated &amp; closed</text><text x="660" y="100" font-size="11" fill="#b6bfce">evidenced</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M160 87 L198 87" marker-end="url(#fig1-a)"/>
+          <path d="M340 87 L378 87" marker-end="url(#fig1-a)"/>
+          <path d="M530 87 L568 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Many machine findings become a few human-owned issues, each treated and tracked to a close.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Finding or Issue?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="where">
+  <h2><span class="lx-n">3</span>Where RiskOps runs</h2>
+  <p>It helps to be clear about the product picture, because the naming can confuse. RiskOps is both a capability that runs today inside CloudSignals, as the RiskOps group of pages, and the name of a dedicated application the platform is building to be the one decision engine every app feeds. This course teaches the capability as it ships now: the registers, treatments, projects and third-party risk you reach from inside CloudSignals. The workflow you learn here is the workflow that carries forward, whichever surface it is presented on.</p>
+  <p>On a white-label provider deployment, the RiskOps capability is often off by default and switched on per client, so if you do not see the RiskOps pages, that is an entitlement, not a missing feature. The permissions also matter: the risk work is gated, so seeing the registers and making decisions in them depends on the access your role carries.</p>
+  <p>It is worth holding both pictures in mind at once. Today, the operation you are learning is reached from inside CloudSignals, and for most learners that is simply where RiskOps is. As the platform matures toward a dedicated decision engine that every app feeds, the surface may move, but the objects and the workflow, the registers, the treatments, the acceptances, the projects and the POA&amp;M, are the stable part. Learn the operation, not the pixels, and the knowledge carries across whichever door you walk in through. Everything that follows in this course is about that operation: what the registers hold, how a risk is assessed and treated, and how the work is tracked to a defensible close.</p>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">4</span>Who decides, and who approves</h2>
+  <p>Because RiskOps is about decisions, roles are central. The platform separates the people who do the risk work from the people who have the authority to accept risk on the organization's behalf, and it does so with governance roles layered over the base permissions.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Analyst</p><p>Identifies and assesses risks, drafts treatments, and keeps the registers current. Does the work, proposes the decision.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Risk owner</p><p>The named person accountable for a specific risk, who owns its treatment and its outcome.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Approver</p><p>Holds the authority to approve an acceptance or an exception, the decisions that commit the organization to carrying a risk.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Auditor</p><p>Reads the record to confirm that decisions were made and evidenced properly, without changing them.</p></div>
+  </div>
+  <p>Keeping these apart is what lets an analyst move quickly on the day-to-day while the decisions that really matter, accepting a risk above appetite, granting an exception to a standard, still require someone with the authority to carry that weight.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Who does what?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: trace a decision</h2>
+  <p>Spend about thirty minutes in a workspace where the RiskOps pages are available.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the boundary.</strong> Pick one finding and say what would have to be true for it to become an issue worth tracking.</li>
+    <li><strong>Name the record.</strong> Open the risk register and confirm it, not the findings list, is where decisions live.</li>
+    <li><strong>Read your authority.</strong> Check your own role and say whether you could accept a risk, or only propose one.</li>
+    <li><strong>Spot the collapse.</strong> Find a case where many findings would become one issue, and say why.</li>
+    <li><strong>Place it in the platform.</strong> Say which stage produced the finding and which stage will report the decision.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>RiskOps</dt><dd>The platform's decision system of record for risk.</dd></div>
+    <div><dt>Finding</dt><dd>A machine observation: a check that failed on a resource, not yet a decision.</dd></div>
+    <div><dt>Issue</dt><dd>A human decision that one or more findings represent a risk worth tracking and owning.</dd></div>
+    <div><dt>System of record</dt><dd>The authoritative home of an object; for risk, that is RiskOps.</dd></div>
+    <div><dt>Risk owner</dt><dd>The named person accountable for a specific risk and its treatment.</dd></div>
+    <div><dt>Approver</dt><dd>The role with authority to approve an acceptance or an exception.</dd></div>
+    <div><dt>Entitlement</dt><dd>Whether the RiskOps capability is switched on for a workspace or client.</dd></div>
+    <div><dt>Analyst</dt><dd>The role that identifies, assesses and proposes, but does not accept risk alone.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>CloudSignals reports that a database is publicly accessible. In platform terms, what is that, before anyone acts?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>An Issue, because it is clearly serious</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A Finding: a machine observation that is not yet a decision</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>An acceptance, because nothing has been done</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A treatment, because a fix is implied</span></button></div>
+              <p class="lx-why" data-why="A finding is a machine observation, true or false, that nobody has yet decided matters. It becomes an issue only when a person judges it a risk worth tracking." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does the platform give deciding its own stage rather than letting the scanner decide what matters?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>So judgement is visible and owned; a scanner that decided could quietly bury inconvenient findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To add steps and slow teams down</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because scanners cannot detect serious issues</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To avoid keeping any record of decisions</span></button></div>
+              <p class="lx-why" data-why="Separating deciding from sensing keeps either from corrupting the other and makes the judgement visible: who decided, what, and why, in an owned record." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A workspace on a provider deployment shows no RiskOps pages. What is the most likely reason?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>RiskOps has been removed from the product</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The RiskOps capability is an entitlement, often off by default and switched on per client</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The scans have not run yet</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The user is an auditor and auditors never see RiskOps</span></button></div>
+              <p class="lx-why" data-why="On white-label provider deployments the RiskOps capability is commonly off by default and enabled per client. Missing pages are usually an entitlement, not a bug." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>An analyst has assessed a risk that exceeds appetite and wants to accept it. What does the role model require?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing; any analyst can accept risk</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The auditor must accept it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The scanner must re-confirm the finding first</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>An approver with the authority to accept risk must make that call; the analyst proposes</span></button></div>
+              <p class="lx-why" data-why="The platform separates doing the work from the authority to commit the organization. Accepting a risk is an approver's decision; the analyst identifies and proposes." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Forty findings turn out to be symptoms of one misconfiguration pattern. How should they be handled in RiskOps?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>As forty separate issues to project-manage</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>As one issue representing the underlying problem, so the decision is about the real risk</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Deleted, because duplicates are noise</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Left as findings forever, since they are not issues</span></button></div>
+              <p class="lx-why" data-why="Many findings often collapse into one issue. Tracking the underlying problem as a single owned decision avoids both drowning in duplicates and losing the real risk." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>RiskOps: Risk Operations</b></a>
+            <a class="is-next" href="../registers/"><small>Next lesson →</small><b>The registers: risk, threat and scenario</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"riskops","lesson":"what-riskops-is","title":"What RiskOps is: the decision system of record","checks":[{"answer":1},{"answer":0},{"answer":1},{"answer":3},{"answer":1}],"tldr":[{"section":"decide","text":"The platform is built so each stage does one job. Signals sense and publish, Vision reports, and in between sits RiskOps, where decisions are made and kept. A finding from CloudSignals is an observation, not a decision; RiskOps is where someone decides what to do about it, records it with an owner, and tracks it to a close. It is the system of record for risk."},{"section":"finding-issue","text":"The key distinction is Finding versus Issue. A finding is a machine observation: a check failed on a resource. An issue is a human decision that one or more findings represent a risk worth tracking and owning. The course is the journey from the first to the second, and thousands of findings often collapse into a handful of issues."},{"section":"where","text":"RiskOps is both a capability running today inside CloudSignals, as the RiskOps group of pages, and the name of a dedicated app the platform is building. This course teaches the capability as it ships now. On provider deployments it is often off by default and switched on per client, and the risk work is gated by permissions."},{"section":"roles","text":"Because RiskOps is about decisions, roles are central. An analyst identifies, assesses and proposes. A risk owner is accountable for a specific risk. An approver has the authority to accept a risk or grant an exception. An auditor reads the record without changing it. Keeping these apart lets analysts move fast while the weighty decisions need real authority."},{"section":"check","text":"Next, sort observations from decisions and choose who may do what, then take the knowledge check. The one idea to carry through the course: a finding is a machine's observation, an issue is a person's accountable decision, and RiskOps is where the second is made and kept."}],"activities":[{"type":"sort","after":"finding-issue","title":"Finding or Issue?","prompt":"Sort each item into whether it is a finding or an issue.","buckets":[{"id":"finding","label":"Finding"},{"id":"issue","label":"Issue"}],"items":[{"text":"A scan reports an open security group on one instance","bucket":"finding","why":"A machine observation of a failed check is a finding."},{"text":"A risk owner has accepted a tracked risk with a justification","bucket":"issue","why":"A human decision that is tracked and owned is an issue."},{"text":"A check failed on a storage bucket","bucket":"finding","why":"A failed check is an observation, not yet a decision."},{"text":"The team has decided a recurring misconfiguration is a risk to remediate","bucket":"issue","why":"A judged, owned risk worth tracking is an issue."},{"text":"Three hundred resources each fail the same encryption check","bucket":"finding","why":"These are observations until someone decides they form a risk to track."},{"text":"A deviation from a standard has been approved with an expiry","bucket":"issue","why":"An approved, recorded decision is an issue, not an observation."}]},{"type":"choose","after":"roles","title":"Who does what?","prompt":"For each action, choose who is the right person.","pairs":[{"a":"Accepting a risk above appetite: an approver with that authority","b":"Accepting a risk above appetite: any analyst who found it","better":"a","why":"Accepting a risk commits the organization, so it is an approver's decision, not an analyst's."},{"a":"Keeping the risk register current and drafting treatments: an analyst","b":"Keeping the register current: only an approver may touch it","better":"a","why":"Analysts do the day-to-day identification, assessment and drafting; reserving all of that for approvers would grind the work to a halt."},{"a":"Confirming decisions were made and evidenced properly: an auditor who reads but does not change","b":"Confirming decisions: the same analyst who made them edits the record to tidy it","better":"a","why":"An auditor's independence comes from reading the record without changing it; letting the author tidy their own decisions defeats the check."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"RiskOps: Risk Operations","item":"https://academy.aivric.com/platform/riskops/"},{"@type":"ListItem","position":4,"name":"What RiskOps is: the decision system of record","item":"https://academy.aivric.com/platform/riskops/what-riskops-is/"}]},{"@type":"LearningResource","name":"What RiskOps is: the decision system of record","description":"Why the platform separates deciding from sensing, the Finding-versus-Issue distinction, where RiskOps runs today, and the roles that make and approve decisions.","url":"https://academy.aivric.com/platform/riskops/what-riskops-is/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"RiskOps: Risk Operations","url":"https://academy.aivric.com/platform/riskops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

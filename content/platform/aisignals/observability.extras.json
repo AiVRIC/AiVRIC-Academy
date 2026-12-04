@@ -1,0 +1,45 @@
+{
+  "tldr": [
+    { "section": "trace", "text": "You cannot secure what you cannot see, and the first thing AISignals gives you is sight. The unit is the trace: a record of one AI interaction, what went in, what the model did, what came out. You instrument your app with the SDK, and traces arrive over the standard open telemetry protocol. A trace is the atom everything else is built on." },
+    { "section": "metrics", "text": "Every trace carries the numbers that decide whether an AI feature is viable: tokens in and out, the cost per call and per feature across models, and latency at the typical case and the slow tail. These are business concerns, not just engineering: a feature that costs more than it returns, or is reliably slow, is caught while still a prototype." },
+    { "section": "agents", "text": "A single model call is easy to understand; an agent that plans, calls tools and loops is not. AISignals stitches the steps of one agent run into a single trace, so you see the whole reasoning as one connected story. This matters for security too: many of the worst AI failures happen inside an agent's reasoning, and a stitched trace makes that behavior auditable." },
+    { "section": "replay", "text": "When something goes wrong, it gave a bad answer is not enough to fix it. Session replay steps back through exactly what happened: the real inputs, actual responses and tools called, in order. It turns a vague report into a concrete case to examine and build a test from. Because it shows real data, access is controlled and sensitive content redacted." },
+    { "section": "check", "text": "Next, put the observability concepts in order and choose the accurate statements, then take the knowledge check. The theme: the trace is the atom, its numbers decide viability, stitching makes agents auditable, and replay turns a mystery into a fixable case, all without sacrificing privacy." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "agents",
+      "title": "From blind to auditable",
+      "prompt": "Put the steps of gaining visibility into an AI system in order.",
+      "steps": [
+        "Instrument the application with the AISignals SDK",
+        "Each AI interaction emits a trace over the open telemetry protocol",
+        "The trace carries its tokens, cost and latency",
+        "An agent's multi-step run is stitched into one trace",
+        "A bad interaction is reconstructed with session replay",
+        "The real cause is found and a test is built from it"
+      ],
+      "why": "Each step enables the next: no instrumentation, no traces; no stitched trace, no auditable agent; and only a replayable session turns a complaint into a fixable, testable case."
+    },
+    {
+      "type": "sort",
+      "after": "metrics",
+      "title": "What does the trace tell you?",
+      "prompt": "Sort each question into what part of a trace answers it.",
+      "buckets": [
+        { "id": "cost", "label": "Cost & tokens" },
+        { "id": "latency", "label": "Latency" },
+        { "id": "agent", "label": "Agent steps" },
+        { "id": "replay", "label": "Session replay" }
+      ],
+      "items": [
+        { "text": "Is this feature affordable at a million calls a month?", "bucket": "cost", "why": "Cost and token metrics answer affordability." },
+        { "text": "Why does this feature feel slow sometimes?", "bucket": "latency", "why": "The latency tail shows occasional slowness." },
+        { "text": "Which tools did the agent call to answer this?", "bucket": "agent", "why": "The stitched agent trace shows the tool calls." },
+        { "text": "Exactly what went wrong in this customer's interaction?", "bucket": "replay", "why": "Session replay reconstructs the real interaction." },
+        { "text": "How many tokens did this prompt consume?", "bucket": "cost", "why": "Tokens are the billed unit, part of cost." }
+      ]
+    }
+  ]
+}

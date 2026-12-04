@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Running the Provider Console — Control Panel | AiVRIC Learning</title>
+    <meta name="description" content="The client lifecycle from prospect to archived, entitlements that switch capabilities on per client, branding profiles, default packages, and provider staff roles." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/control-panel/provider-operations/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Running the Provider Console — Control Panel | AiVRIC Learning" />
+    <meta property="og:description" content="The client lifecycle from prospect to archived, entitlements that switch capabilities on per client, branding profiles, default packages, and provider staff roles." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/control-panel/provider-operations/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Control Panel</small><b>Platform Administration: Control Panel</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="control-panel" data-total="3"><span></span></div></a>
+          <ol><li><a href="../what-control-panel-is/" data-course="control-panel" data-lesson="what-control-panel-is"><span class="lx-rail-n"><span>1</span></span><span>The operator surfaces behind the apps</span></a></li><li><a href="../provisioning-and-environments/" data-course="control-panel" data-lesson="provisioning-and-environments"><span class="lx-rail-n"><span>2</span></span><span>Provisioning and the central console</span></a></li><li><a href="../provider-operations/" data-course="control-panel" data-lesson="provider-operations" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Running the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#lifecycle">The client lifecycle</a><a href="#entitlements">Entitlements: switching capabilities per client</a><a href="#branding-packages">Branding profiles and default packages</a><a href="#staff-roles">Provider staff roles</a><a href="#practice">In practice: run the console</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Control Panel</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 3 · 40 min</p>
+            <h1>Running the Provider Console</h1>
+            <p class="sx-lede">The client lifecycle from prospect to archived, entitlements that switch capabilities on per client, branding profiles, default packages, and provider staff roles.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Move a client through the lifecycle states and explain what each implies</li><li>Use entitlements to offer real service tiers per client</li><li>Use branding profiles and default packages for consistent delivery</li><li>Assign provider staff roles that match their jobs</li></ul></div>
+          </header>
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">1</span>The client lifecycle</h2>
+  <p>A provider's clients are not all in the same state at once: one is a prospect being shown a demo, another is onboarding, several are active, one is paused over a billing dispute, and an old one has been wound down. The Provider Console models this as a <strong>client lifecycle</strong>, a set of states a client moves through, so a provider always knows where each client stands and the console can behave correctly for each.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Prospect</p><p>A potential client, perhaps in a demo or a sales conversation, not yet onboarded.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Onboarding</p><p>Being set up: workspace created, sources being connected, people being invited.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Active</p><p>Live and being served, the normal running state.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Suspended</p><p>Paused, perhaps over billing or at the client's request, without being removed.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Archived</p><p>Wound down and retained for the record, no longer active.</p></div>
+  </div>
+  <p>The value of explicit states is that they let a provider manage a book as a portfolio rather than a pile. A prospect and an active client need different attention; a suspended client should not be quietly accruing work; an archived client should not clutter the live view. This lesson is about running clients through that lifecycle, and the entitlements, branding and roles that go with it. These are the tools that turn a security practice into a business: the lifecycle tracks where each client is, entitlements and packages define what each one buys, branding makes it all look like the provider's own, and staff roles organize the team that delivers it. A provider that uses them well runs a tidy, scalable operation; one that does not ends up managing a growing book from memory and goodwill, which works until it very suddenly does not.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>What state is the client in?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="entitlements">
+  <h2><span class="lx-n">2</span>Entitlements: switching capabilities per client</h2>
+  <p>Not every client gets every capability, and a provider controls that through <strong>entitlements</strong>, set per client from the Provider Console. A capability such as risk operations can be off by default and switched on for the clients who are paying for it, so a provider can offer tiers of service that are real differences in the product rather than just differences in price. Entitlements are how a provider packages the platform into the service it actually sells.</p>
+  <p>This is a genuinely useful lever. A provider might offer a basic monitoring service to smaller clients and a full governance program to larger ones, and entitlements make that the same platform configured two ways rather than two separate things to maintain. When a client upgrades, the provider switches on the entitlement and the client gains the capability, with that change recorded as the consequential action it is. Getting entitlements right is a large part of turning the platform into a profitable, scalable service. It also keeps the relationship honest: a client is entitled to exactly what they are paying for, no more and no less, so there is never an awkward conversation about a capability that was quietly left on or a feature a client assumed they had. The entitlement is the record of the deal, expressed in the product.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Run the book well: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="branding-packages">
+  <h2><span class="lx-n">3</span>Branding profiles and default packages</h2>
+  <p>Two more Provider Console tools shape how a provider delivers. <strong>Branding profiles</strong> carry the provider's identity, the logos, colors and names that white-label the client-facing experience, so a provider sets its brand once and applies it across clients rather than configuring each from scratch. And <strong>default packages</strong> bundle entitlements and settings into named service offerings, so onboarding a client to a particular tier is choosing a package rather than setting a dozen switches.</p>
+  <p>Packages such as a standard monitoring tier, a managed compliance tier and a mission-critical tier are how a provider makes its service consistent and fast to sell. A new client is onboarded to a package, inheriting the right entitlements and defaults, which means every client on a given tier gets the same thing and the provider is not reinventing the setup each time. This is the same consistency the governance documentation studio brings to a provider's processes, applied to the shape of its service offerings.</p>
+</section>
+
+<section class="lx-sec" id="staff-roles">
+  <h2><span class="lx-n">4</span>Provider staff roles</h2>
+  <p>A provider's own team is not one undifferentiated group, and the Provider Console gives its staff roles that match the jobs they do. There is a <strong>Provider Admin</strong> who runs the console, an <strong>Operations</strong> role for the people delivering the service, a <strong>Support</strong> role for client support, a <strong>Billing</strong> role for the commercial side, and a <strong>Read-only</strong> role for those who need visibility without the ability to change things.</p>
+  <p>Separating these is the same discipline as role management inside a workspace, applied to the provider's own staff. The person who handles billing does not need to change a client's security configuration; the support agent does not need to see commercial terms. Giving each provider staff member the role that matches their job keeps the provider's own operation tidy and safe, and it scales: as a provider grows from a handful of people to a real team, the roles are already there to organize them. That readiness matters because the moment a provider most needs structure, when it is growing fastest, is exactly the moment it has least time to invent it, so having the roles in place from the start is what lets growth happen without the operation descending into chaos.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A suspended client is paused, not gone. Make sure suspended clients are genuinely not being worked, and that the reason for suspension is clear, so a client does not sit forgotten in a state that stops their program without anyone deciding to resume or wind it down.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: run the console</h2>
+  <p>Spend about forty minutes in a provider demo or console you can reach.</p>
+  <ol class="lx-steps">
+    <li><strong>Place your clients.</strong> Put three example clients into lifecycle states and say what each state implies.</li>
+    <li><strong>Set an entitlement.</strong> Describe switching on a capability for a client who upgrades, and why that is a recorded action.</li>
+    <li><strong>Choose a package.</strong> Match a new client to a service tier and say what they inherit.</li>
+    <li><strong>Assign staff roles.</strong> Give three provider staff the right roles and say what each can and cannot do.</li>
+    <li><strong>Check a suspension.</strong> Say how you would make sure a suspended client does not sit forgotten.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Client lifecycle</dt><dd>The states a client moves through: prospect, onboarding, active, suspended, archived.</dd></div>
+    <div><dt>Entitlement</dt><dd>A capability switched on or off per client from the Provider Console.</dd></div>
+    <div><dt>Branding profile</dt><dd>The provider's identity applied across its clients.</dd></div>
+    <div><dt>Default package</dt><dd>A named bundle of entitlements and settings for a service tier.</dd></div>
+    <div><dt>Service tier</dt><dd>An offering such as standard monitoring, managed compliance or mission-critical.</dd></div>
+    <div><dt>Provider Admin</dt><dd>The provider staff role that runs the console.</dd></div>
+    <div><dt>Provider staff roles</dt><dd>Operations, Support, Billing and Read-only, matched to the jobs people do.</dd></div>
+    <div><dt>Suspended</dt><dd>A client paused without being removed, which should not be forgotten.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>4 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why does the Provider Console model an explicit client lifecycle?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the console harder to use</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So a provider can manage a book as a portfolio, giving each client the right attention for its state</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because clients never change state</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To hide active clients</span></button></div>
+              <p class="lx-why" data-why="Explicit states, prospect, onboarding, active, suspended, archived, let a provider manage a book as a portfolio rather than a pile, behaving correctly for each." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A client upgrades and should now have risk operations. How does a provider deliver that?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>By switching on the entitlement for that client, a recorded change</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>By creating a whole new workspace</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>By rebranding the client</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>By archiving the client first</span></button></div>
+              <p class="lx-why" data-why="Entitlements are set per client. A capability off by default is switched on for a paying client, making service tiers real product differences, recorded as the change they are." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What is the benefit of onboarding a client to a default package rather than setting each option by hand?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It removes the need for branding</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It makes every client unique</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Every client on a tier gets the same thing and the provider does not reinvent the setup each time</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It disables entitlements</span></button></div>
+              <p class="lx-why" data-why="A package bundles entitlements and settings into a named tier, so onboarding is choosing a package, giving consistency and speed across clients." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why give a provider's own staff distinct roles like Billing, Support and Operations?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To slow the team down</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because roles do not apply to provider staff</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To give everyone full access</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>So each person has access matching their job; billing need not change security config, support need not see commercial terms</span></button></div>
+              <p class="lx-why" data-why="Role separation applied to provider staff keeps the operation tidy and safe and scales as the team grows, giving each person exactly the access their job needs." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../provisioning-and-environments/"><small>← Previous</small><b>Provisioning and the central console</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"control-panel","lesson":"provider-operations","title":"Running the Provider Console","checks":[{"answer":1},{"answer":0},{"answer":2},{"answer":3}],"tldr":[{"section":"lifecycle","text":"A provider's clients are in different states at once: a prospect in a demo, one onboarding, several active, one suspended over billing, an old one archived. The Provider Console models this as a client lifecycle, so a provider always knows where each client stands. Explicit states let a provider manage a book as a portfolio rather than a pile, giving each the right attention."},{"section":"entitlements","text":"Not every client gets every capability; a provider controls that through entitlements, set per client. A capability like risk operations can be off by default and switched on for clients paying for it, so service tiers are real product differences, not just price. Entitlements are how a provider packages the platform into the service it sells, and an upgrade is switching one on."},{"section":"branding-packages","text":"Branding profiles carry the provider's identity, set once and applied across clients, so the white-label experience is consistent. Default packages bundle entitlements and settings into named tiers, standard monitoring, managed compliance, mission-critical, so onboarding a client is choosing a package, not setting a dozen switches, and every client on a tier gets the same thing."},{"section":"staff-roles","text":"A provider's team is not undifferentiated. The Provider Console gives staff roles: Provider Admin runs the console, Operations delivers, Support handles clients, Billing handles the commercial side, Read-only has visibility only. The person who handles billing need not change security config; the support agent need not see commercial terms. The roles keep the operation tidy and scale with the team."},{"section":"check","text":"Next, sort the lifecycle states and choose the right provider actions, then take the knowledge check, and with it this course. The frame: run clients through an explicit lifecycle, sell real tiers through entitlements and packages, brand once, and give provider staff roles that match their jobs."}],"activities":[{"type":"sort","after":"lifecycle","title":"What state is the client in?","prompt":"Sort each client into its lifecycle state.","buckets":[{"id":"prospect","label":"Prospect"},{"id":"onboarding","label":"Onboarding"},{"id":"active","label":"Active"},{"id":"suspended","label":"Suspended"}],"items":[{"text":"In a sales demo, not yet signed","bucket":"prospect","why":"A potential client not yet onboarded is a prospect."},{"text":"Workspace created, sources being connected","bucket":"onboarding","why":"Being set up is onboarding."},{"text":"Live and being served normally","bucket":"active","why":"The normal running state is active."},{"text":"Paused over a billing dispute, not removed","bucket":"suspended","why":"Paused without removal is suspended."},{"text":"People being invited during setup","bucket":"onboarding","why":"Inviting people during setup is part of onboarding."}]},{"type":"choose","after":"entitlements","title":"Run the book well","prompt":"For each case, choose the sounder provider action.","pairs":[{"a":"Offer a basic and a full tier as the same platform configured by entitlements","b":"Offer two tiers as two separate products to maintain","better":"a","why":"Entitlements make tiers one platform configured two ways, which is far less to maintain than two separate things."},{"a":"Onboard a client to a named package of entitlements and settings","b":"Set a dozen switches by hand for each new client","better":"a","why":"A package gives consistency and speed; hand-setting each client is slow and error-prone."},{"a":"Give the billing person a Billing role, not security-config access","b":"Give every staff member full access for convenience","better":"a","why":"Role separation keeps the provider's operation safe and tidy; full access for all is unnecessary risk."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Platform Administration: Control Panel","item":"https://academy.aivric.com/platform/control-panel/"},{"@type":"ListItem","position":4,"name":"Running the Provider Console","item":"https://academy.aivric.com/platform/control-panel/provider-operations/"}]},{"@type":"LearningResource","name":"Running the Provider Console","description":"The client lifecycle from prospect to archived, entitlements that switch capabilities on per client, branding profiles, default packages, and provider staff roles.","url":"https://academy.aivric.com/platform/control-panel/provider-operations/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Platform Administration: Control Panel","url":"https://academy.aivric.com/platform/control-panel/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

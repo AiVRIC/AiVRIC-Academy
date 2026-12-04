@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why the platform separates deciding from sensing and reporting",
+    "Tell a Finding from an Issue and describe the journey between them",
+    "Describe where the RiskOps capability runs today and what gates it",
+    "Name the risk roles and who may accept risk"
+  ],
+  "checks": [
+    {
+      "q": "CloudSignals reports that a database is publicly accessible. In platform terms, what is that, before anyone acts?",
+      "options": [
+        "An Issue, because it is clearly serious",
+        "A Finding: a machine observation that is not yet a decision",
+        "An acceptance, because nothing has been done",
+        "A treatment, because a fix is implied"
+      ],
+      "answer": 1,
+      "why": "A finding is a machine observation, true or false, that nobody has yet decided matters. It becomes an issue only when a person judges it a risk worth tracking."
+    },
+    {
+      "q": "Why does the platform give deciding its own stage rather than letting the scanner decide what matters?",
+      "options": [
+        "So judgement is visible and owned; a scanner that decided could quietly bury inconvenient findings",
+        "To add steps and slow teams down",
+        "Because scanners cannot detect serious issues",
+        "To avoid keeping any record of decisions"
+      ],
+      "answer": 0,
+      "why": "Separating deciding from sensing keeps either from corrupting the other and makes the judgement visible: who decided, what, and why, in an owned record."
+    },
+    {
+      "q": "A workspace on a provider deployment shows no RiskOps pages. What is the most likely reason?",
+      "options": [
+        "RiskOps has been removed from the product",
+        "The RiskOps capability is an entitlement, often off by default and switched on per client",
+        "The scans have not run yet",
+        "The user is an auditor and auditors never see RiskOps"
+      ],
+      "answer": 1,
+      "why": "On white-label provider deployments the RiskOps capability is commonly off by default and enabled per client. Missing pages are usually an entitlement, not a bug."
+    },
+    {
+      "q": "An analyst has assessed a risk that exceeds appetite and wants to accept it. What does the role model require?",
+      "options": [
+        "Nothing; any analyst can accept risk",
+        "The auditor must accept it",
+        "The scanner must re-confirm the finding first",
+        "An approver with the authority to accept risk must make that call; the analyst proposes"
+      ],
+      "answer": 3,
+      "why": "The platform separates doing the work from the authority to commit the organization. Accepting a risk is an approver's decision; the analyst identifies and proposes."
+    },
+    {
+      "q": "Forty findings turn out to be symptoms of one misconfiguration pattern. How should they be handled in RiskOps?",
+      "options": [
+        "As forty separate issues to project-manage",
+        "As one issue representing the underlying problem, so the decision is about the real risk",
+        "Deleted, because duplicates are noise",
+        "Left as findings forever, since they are not issues"
+      ],
+      "answer": 1,
+      "why": "Many findings often collapse into one issue. Tracking the underlying problem as a single owned decision avoids both drowning in duplicates and losing the real risk."
+    }
+  ]
+}

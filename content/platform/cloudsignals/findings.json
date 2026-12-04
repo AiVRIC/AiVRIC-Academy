@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Read a finding and order findings by severity",
+    "Filter findings to the ones that matter for a situation",
+    "Use Assets and Attack Surface to judge real urgency",
+    "Use the mutelist honestly and tell muting from risk acceptance"
+  ],
+  "checks": [
+    {
+      "q": "A first scan returns thousands of results, most of them passing. What is the right way to start?",
+      "options": [
+        "Read every line in order from the top",
+        "Start from the Critical and High views to triage the sharpest risk first",
+        "Mute everything and unmute items as time allows",
+        "Delete the passing results so only failures remain"
+      ],
+      "answer": 1,
+      "why": "The work is to find the few findings that matter, not to read every line. Severity views get you to Critical and High in one click."
+    },
+    {
+      "q": "The same high-severity finding appears on two resources: one internet-facing, one isolated and unused. How should you treat them?",
+      "options": [
+        "Identically, because the finding and its severity are the same",
+        "Differently: exposure changes urgency, so the internet-facing one is the more pressing problem",
+        "Mute both, since one is unused",
+        "Only the isolated one matters, because it is forgotten"
+      ],
+      "answer": 1,
+      "why": "Reading a finding alongside its asset and its exposure separates urgent from merely bad. The reachable resource is the more pressing problem."
+    },
+    {
+      "q": "An analyst mutes a batch of findings because the team has decided to live with them for now. What is wrong with stopping there?",
+      "options": [
+        "Nothing; muting is the correct way to accept risk",
+        "Muting is not deciding; a chosen-to-carry risk belongs in an acceptance with an owner and an expiry, not a silent mute",
+        "Muting in bulk is never allowed",
+        "The findings should have been deleted instead"
+      ],
+      "answer": 1,
+      "why": "A mute removes a finding from the active view but records no decision. Choosing to carry a risk is an acceptance that needs an owner and usually an expiry."
+    },
+    {
+      "q": "Which view answers \"what of our estate would an attacker reach first\"?",
+      "options": [
+        "The Assets inventory",
+        "The Critical findings view",
+        "Attack Surface, the outside-in view of what is reachable",
+        "The mutelist"
+      ],
+      "answer": 2,
+      "why": "Attack Surface is the view from outside: what of the estate is reachable, and therefore what an attacker meets first."
+    },
+    {
+      "q": "You are preparing evidence for a specific audit. Which tool narrows findings to that framework?",
+      "options": [
+        "Advanced Filters, by framework",
+        "The ThreatScore",
+        "The mutelist",
+        "The single-run scan"
+      ],
+      "answer": 0,
+      "why": "Advanced Filters narrows by provider, account, resource, status and framework, so you can show just the findings that bear on one audit."
+    }
+  ]
+}

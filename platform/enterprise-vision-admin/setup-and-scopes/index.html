@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setting up a workspace and its scopes — Enterprise Vision Admin | AiVRIC Learning</title>
+    <meta name="description" content="The plans a workspace runs on, self-registration versus an AiVRIC-created workspace, and building the scope tree that every read-model filters through." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/enterprise-vision-admin/setup-and-scopes/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Setting up a workspace and its scopes — Enterprise Vision Admin | AiVRIC Learning" />
+    <meta property="og:description" content="The plans a workspace runs on, self-registration versus an AiVRIC-created workspace, and building the scope tree that every read-model filters through." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/enterprise-vision-admin/setup-and-scopes/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Enterprise Vision Admin</small><b>Enterprise Vision Administration</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="enterprise-vision-admin" data-total="4"><span></span></div></a>
+          <ol><li><a href="../setup-and-scopes/" data-course="enterprise-vision-admin" data-lesson="setup-and-scopes" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>Setting up a workspace and its scopes</span></a></li><li><a href="../people-and-identity/" data-course="enterprise-vision-admin" data-lesson="people-and-identity"><span class="lx-rail-n"><span>2</span></span><span>People, roles and identity</span></a></li><li><a href="../sources-and-connectors/" data-course="enterprise-vision-admin" data-lesson="sources-and-connectors"><span class="lx-rail-n"><span>3</span></span><span>Signal sources and connectors</span></a></li><li><a href="../launch-plans-audit/" data-course="enterprise-vision-admin" data-lesson="launch-plans-audit"><span class="lx-rail-n"><span>4</span></span><span>Launch, plans and the audit trail</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#start">Starting a workspace</a><a href="#plans">Plans</a><a href="#scopes">Building the scope tree</a><a href="#get-it-right">Why getting it right early pays off</a><a href="#practice">In practice: set up the foundation</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Enterprise Vision Admin</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 4 · 40 min</p>
+            <h1>Setting up a workspace and its scopes</h1>
+            <p class="sx-lede">The plans a workspace runs on, self-registration versus an AiVRIC-created workspace, and building the scope tree that every read-model filters through.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Describe the two ways a workspace is created and what a domain claim does</li><li>Read a plan's limits and design within them</li><li>Build a scope tree that mirrors the organization</li><li>Bind cloud accounts to scopes and explain the default for unbound accounts</li></ul></div>
+          </header>
+<section class="lx-sec" id="start">
+  <h2><span class="lx-n">1</span>Starting a workspace</h2>
+  <p>Every Enterprise Vision program begins with a workspace, and there are two ways one comes into being. An organization can be created by AiVRIC as a <strong>standard</strong> workspace, the usual path for a customer, or, where it is enabled, a person can start one themselves through <strong>self-registration</strong>, signing up with a verified company email that creates the organization, makes them its first administrator, and claims their email domain. Self-registration sits behind a switch, so not every deployment offers it; as an administrator, knowing which path your workspace came through tells you where its first account and its domain claim came from.</p>
+  <p>The domain claim matters more than it first appears. When an organization claims a verified email domain, it establishes that people with that company email belong to this organization, which is what later allows people to be brought in automatically rather than invited one by one. A workspace's identity, in other words, starts at creation, and this lesson is about the setup decisions, the plan and the scope tree, that shape everything built on top of it. These are the decisions an administrator makes once and lives with for a long time, which is why they repay a little thought before the first user ever signs in. A program whose foundation matches the organization runs smoothly for years; one built on a hasty setup generates friction that no amount of later configuration fully removes.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>workspace</strong> is one organization's Enterprise Vision environment, created by AiVRIC or through self-registration, and identified by its claimed email domain.</p></aside>
+</section>
+
+<section class="lx-sec" id="plans">
+  <h2><span class="lx-n">2</span>Plans</h2>
+  <p>A workspace runs on a plan, and the plan sets the limits an administrator works within.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Free</p><p>The self-serve starting point: a single connected account, a shorter history, one framework in full, on-demand or weekly sync, and a modest monthly AI token allowance. Members are never limited, so a team can all use it.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Standard</p><p>The plan for an organization AiVRIC creates, with a larger AI allowance and the room a real program needs. The upgrade path from Free is a conversation rather than a button.</p></div>
+  </div>
+  <p>The practical point for an administrator is that the plan is a real constraint to design around, not a detail. If a workspace is on Free with one connected account, standing up a program across five cloud accounts will not work as hoped, and the fix is a plan change, not a configuration tweak. Knowing the plan's limits up front saves building a structure the plan cannot carry. The allowance for AI use is part of this too: a program that leans heavily on AI-written narratives will feel the Free plan's modest token budget quickly, and planning for that avoids the surprise of narratives that stop generating partway through a busy month.</p>
+</section>
+
+<section class="lx-sec" id="scopes">
+  <h2><span class="lx-n">3</span>Building the scope tree</h2>
+  <p>The most consequential setup decision is the <strong>scope tree</strong>: the model of the organization's internal structure that every report and read-model filters through. Enterprise Vision gives each workspace one root and lets an administrator build a tree of scopes beneath it, of defined kinds.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">A scope tree</title>
+      <desc id="fig1-d">A tree rooted at the organization, branching to business units, then to regions and environments, with cloud accounts bound to the environment scopes at the leaves.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="30" rx="8" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="380" y="32">Organization</text>
+        <rect x="150" y="66" width="150" height="28" rx="7" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="225" y="85">Business unit A</text>
+        <rect x="460" y="66" width="150" height="28" rx="7" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="535" y="85">Business unit B</text>
+        <rect x="90" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="155" y="135">EU region</text>
+        <rect x="240" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="305" y="135">Production</text>
+        <rect x="470" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="535" y="135">Production</text>
+        <text x="305" y="166" font-size="10" fill="#b6bfce">cloud accounts bind here</text>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none" opacity=".65">
+          <path d="M340 42 C 300 54, 260 58, 225 64"/>
+          <path d="M420 42 C 460 54, 500 58, 535 64"/>
+          <path d="M200 94 L 160 116"/>
+          <path d="M250 94 L 300 116"/>
+          <path d="M535 94 L 535 116"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>The scope tree nests organization, business units, regions and environments, with cloud accounts bound at the leaves.</figcaption>
+  </figure>
+  <p>The kinds, organization, business unit, subsidiary, region and environment, exist so the tree can mirror how the business is actually shaped and governed. A cloud account is bound to the scope it belongs to, usually an environment, and an account left unbound counts at the root. Snapshots and reports carry the scope they were produced for, so once the tree is right, the same control or risk reads for one business unit or for the whole organization without any rework. This is why the scope kinds are worth matching to reality rather than inventing: a business unit should be a real business unit, a region a real region, so that when a unit lead or a regional lead reads their view, it corresponds to the part of the business they actually answer for. A tree of abstract or arbitrary scopes gives technically-correct rollups that no human recognizes, which defeats the purpose of having a tree at all.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Set up well: this activity needs JavaScript.</p></noscript></div>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Which scope kind?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="get-it-right">
+  <h2><span class="lx-n">4</span>Why getting it right early pays off</h2>
+  <p>The scope tree is the one setup decision that is painful to change later, because so much hangs off it: who sees what, how reports roll up, where accounts attach. An administrator who sketches the tree to match how leadership actually wants to see the program, by business unit for the unit leads, by region where law and residency differ, rolled up at the root for the board, saves everyone downstream from fighting the structure. A tree that mirrors the real organization is invisible; one that does not shows up as a constant friction of reports that do not match how people think about the business. It is worth sketching the tree on paper with a leader before building it, precisely because it is cheap to redraw on paper and expensive to restructure once a program is running on it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Do not model the scope tree on your cloud accounts; model it on the organization. Accounts bind to the tree, not the other way round. A tree shaped like your business keeps making sense as accounts come and go. Accounts are migrated, renamed and retired all the time; a business unit changes far less often, so anchoring the tree to the organization gives it a stability the cloud estate never has.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: set up the foundation</h2>
+  <p>Spend about forty minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the origin.</strong> Determine whether the workspace was AiVRIC-created or self-registered, and what domain it claimed.</li>
+    <li><strong>Read the plan.</strong> Note the plan and its limits on accounts, history and AI allowance, and whether they fit your program.</li>
+    <li><strong>Sketch the tree.</strong> Draw the scope tree you would build to match how leadership wants to see the program.</li>
+    <li><strong>Bind an account.</strong> Say which scope a given cloud account should bind to, and what happens if it is left unbound.</li>
+    <li><strong>Test a rollup.</strong> Confirm that a report for one business unit and for the whole organization come from the same data through the tree.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Workspace</dt><dd>One organization's Enterprise Vision environment.</dd></div>
+    <div><dt>Self-registration</dt><dd>Starting a workspace from a verified company email, behind a switch.</dd></div>
+    <div><dt>Domain claim</dt><dd>Establishing that a company email domain belongs to an organization.</dd></div>
+    <div><dt>Plan</dt><dd>Free or standard, setting limits on accounts, history and AI allowance.</dd></div>
+    <div><dt>Scope tree</dt><dd>The model of the organization that every read-model filters through.</dd></div>
+    <div><dt>Scope kind</dt><dd>Organization, business unit, subsidiary, region or environment.</dd></div>
+    <div><dt>Account binding</dt><dd>Attaching a cloud account to the scope it belongs to.</dd></div>
+    <div><dt>Root scope</dt><dd>The top of the tree, where unbound accounts and whole-organization views sit.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What does claiming a verified email domain establish for a workspace?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing; it is cosmetic</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>That people with that company email belong to this organization, enabling later automatic onboarding</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>That the workspace is on the standard plan</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>That the cloud accounts are connected</span></button></div>
+              <p class="lx-why" data-why="A domain claim ties a company email domain to the organization, which is what later allows people to be provisioned automatically rather than invited one by one." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A workspace is on the Free plan with one connected account, but the program needs five cloud accounts. What is the right fix?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A plan change, since the account limit is a plan constraint, not a configuration tweak</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Reconfiguring the scope tree</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Deleting the audit trail</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Adding more members</span></button></div>
+              <p class="lx-why" data-why="The number of connected accounts is a plan limit. Five accounts needs a plan change, not a configuration change, which is why knowing the plan up front matters." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What should the scope tree be modeled on?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The cloud accounts, which the tree should mirror</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The alphabetical order of resources</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The organization and how leadership wants to see the program</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The number of findings</span></button></div>
+              <p class="lx-why" data-why="Model the tree on the organization, by business unit, region and environment. Accounts bind to the tree, not the other way round, so it keeps making sense as accounts change." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A cloud account is connected but not bound to any scope. Where does it count?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It is ignored entirely</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>At the root scope, until it is bound to a more specific scope</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>In every scope at once</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It cannot be connected unbound</span></button></div>
+              <p class="lx-why" data-why="An account left unbound counts at the root. Binding it to the environment or scope it belongs to places it correctly in the rollups." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why is the scope tree the setup decision worth getting right early?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because it can never be changed at all</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because it only affects branding</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because it is irrelevant to reporting</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because so much hangs off it, who sees what and how reports roll up, that changing it later is painful</span></button></div>
+              <p class="lx-why" data-why="Access, rollups and account attachment all depend on the tree, so a tree that mirrors the real organization avoids constant downstream friction." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>Enterprise Vision Administration</b></a>
+            <a class="is-next" href="../people-and-identity/"><small>Next lesson →</small><b>People, roles and identity</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"enterprise-vision-admin","lesson":"setup-and-scopes","title":"Setting up a workspace and its scopes","checks":[{"answer":1},{"answer":0},{"answer":2},{"answer":1},{"answer":3}],"tldr":[{"section":"start","text":"Every program begins with a workspace, created two ways: by AiVRIC as a standard workspace, the usual customer path, or through self-registration where enabled, where a verified company email creates the organization, makes the person its first administrator and claims the domain. The domain claim establishes who belongs, which later enables automatic onboarding. A workspace's identity starts at creation."},{"section":"plans","text":"A workspace runs on a plan. Free is the self-serve start: one connected account, shorter history, one framework, weekly sync and a modest AI allowance, with members never limited. Standard is for an organization AiVRIC creates, with a larger allowance and room for a real program. The plan is a real constraint to design around, not a detail; an account limit is fixed by a plan change."},{"section":"scopes","text":"The most consequential setup decision is the scope tree, the model of the organization every report filters through. Each workspace has one root and a tree of scopes beneath it: organization, business unit, subsidiary, region, environment. A cloud account binds to the scope it belongs to, and an unbound account counts at the root. Reports carry their scope, so one control reads for a unit or the whole."},{"section":"get-it-right","text":"The scope tree is painful to change later, because access, rollups and account attachment all hang off it. Sketch it to match how leadership wants to see the program: by business unit, by region where law differs, rolled up for the board. Model it on the organization, not the cloud accounts; accounts bind to the tree, so a tree shaped like the business keeps making sense as accounts come and go."},{"section":"check","text":"Next, choose the right setup decisions and sort scope kinds, then take the knowledge check. The foundation to carry: a workspace's identity starts at its domain claim, the plan is a real constraint, and the scope tree, modeled on the organization, is the decision everything else reads through."}],"activities":[{"type":"choose","after":"scopes","title":"Set up well","prompt":"For each decision, choose the sounder administrator choice.","pairs":[{"a":"Model the scope tree on the organization's structure","b":"Model the scope tree on the list of cloud accounts","better":"a","why":"Accounts bind to the tree; a tree shaped like the business keeps making sense as accounts change, while one shaped like accounts constantly churns."},{"a":"Check the plan's account limit before designing a five-account program","b":"Build for five accounts on a one-account Free plan and hope","better":"a","why":"The account count is a plan limit, so designing within it, or planning the upgrade, avoids building a structure the plan cannot carry."},{"a":"Bind each cloud account to the environment scope it belongs to","b":"Leave every account unbound at the root","better":"a","why":"Binding places accounts correctly in the rollups; unbound accounts all pile up at the root and blur the per-scope views."}]},{"type":"sort","after":"scopes","title":"Which scope kind?","prompt":"Sort each example into the scope kind it fits.","buckets":[{"id":"org","label":"Organization"},{"id":"bu","label":"Business unit"},{"id":"region","label":"Region"},{"id":"env","label":"Environment"}],"items":[{"text":"The whole company, the root everything rolls up to","bucket":"org","why":"The organization is the root scope."},{"text":"The Logistics Services division","bucket":"bu","why":"A division is a business unit."},{"text":"The EU, where data residency differs","bucket":"region","why":"A geography with its own law is a region."},{"text":"Production, where a cloud account is bound","bucket":"env","why":"Production is an environment, where accounts attach."},{"text":"Staging","bucket":"env","why":"Staging is another environment scope."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Enterprise Vision Administration","item":"https://academy.aivric.com/platform/enterprise-vision-admin/"},{"@type":"ListItem","position":4,"name":"Setting up a workspace and its scopes","item":"https://academy.aivric.com/platform/enterprise-vision-admin/setup-and-scopes/"}]},{"@type":"LearningResource","name":"Setting up a workspace and its scopes","description":"The plans a workspace runs on, self-registration versus an AiVRIC-created workspace, and building the scope tree that every read-model filters through.","url":"https://academy.aivric.com/platform/enterprise-vision-admin/setup-and-scopes/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Enterprise Vision Administration","url":"https://academy.aivric.com/platform/enterprise-vision-admin/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People, roles and identity — Enterprise Vision Admin | AiVRIC Learning</title>
+    <meta name="description" content="Users, roles and the permission model, scoped and time-boxed assignments, sign-in through the shared identity provider with Google and Microsoft, and just-in-time provisioning." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/enterprise-vision-admin/people-and-identity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="People, roles and identity — Enterprise Vision Admin | AiVRIC Learning" />
+    <meta property="og:description" content="Users, roles and the permission model, scoped and time-boxed assignments, sign-in through the shared identity provider with Google and Microsoft, and just-in-time provisioning." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/enterprise-vision-admin/people-and-identity/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Enterprise Vision Admin</small><b>Enterprise Vision Administration</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="enterprise-vision-admin" data-total="4"><span></span></div></a>
+          <ol><li><a href="../setup-and-scopes/" data-course="enterprise-vision-admin" data-lesson="setup-and-scopes"><span class="lx-rail-n"><span>1</span></span><span>Setting up a workspace and its scopes</span></a></li><li><a href="../people-and-identity/" data-course="enterprise-vision-admin" data-lesson="people-and-identity" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>People, roles and identity</span></a></li><li><a href="../sources-and-connectors/" data-course="enterprise-vision-admin" data-lesson="sources-and-connectors"><span class="lx-rail-n"><span>3</span></span><span>Signal sources and connectors</span></a></li><li><a href="../launch-plans-audit/" data-course="enterprise-vision-admin" data-lesson="launch-plans-audit"><span class="lx-rail-n"><span>4</span></span><span>Launch, plans and the audit trail</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#roles">Users and roles</a><a href="#permissions">The permission model</a><a href="#scoped">Scoped and time-boxed access</a><a href="#identity">Identity and sign-in</a><a href="#practice">In practice: run access</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Enterprise Vision Admin</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 4 · 45 min</p>
+            <h1>People, roles and identity</h1>
+            <p class="sx-lede">Users, roles and the permission model, scoped and time-boxed assignments, sign-in through the shared identity provider with Google and Microsoft, and just-in-time provisioning.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Use the built-in roles and reason about access in permissions</li><li>Explain working authority and why those permissions are granted carefully</li><li>Scope and time-box assignments</li><li>Describe sign-in, just-in-time provisioning and the break-glass credential</li></ul></div>
+          </header>
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">1</span>Users and roles</h2>
+  <p>A program is run by people, and an administrator's job is to give each the right access, no more and no less. Enterprise Vision ships a set of built-in <strong>roles</strong> that cover the common shapes: an <strong>Administrator</strong> who runs the workspace, a <strong>Security Analyst</strong> who works the findings and risk, a <strong>Compliance Officer</strong> who owns the control and framework work, and a <strong>Read-Only</strong> role for people who need to see but not touch. Each role also has a sensible home, the page a person of that role lands on, so an executive opens to a briefing and an analyst to their queue.</p>
+  <p>Roles are a starting point, not a straitjacket. They are built from individual permissions, which means an administrator can reason about access at the level of what someone can actually do, and grant exactly the combination a person needs. This lesson covers that permission model, how assignments can be scoped and time-boxed, and how people sign in at all. Access is one of the places where an administrator's care is most visible to a security auditor, because it answers the question every audit asks: who can do what, and why. A workspace where every answer is deliberate, this person has exactly these permissions, scoped to their area, for as long as they need them, is a workspace that passes that scrutiny without a scramble.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>role</strong> is a named bundle of permissions; a person's access is the sum of the permissions in the roles they hold.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Which role fits?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="permissions">
+  <h2><span class="lx-n">2</span>The permission model</h2>
+  <p>Underneath the roles is a set of <strong>permission flags</strong>, each a specific capability: manage users, manage integrations, run scans, see everything, and the authority permissions such as assign an owner, set a treatment, approve an acceptance, declare an incident or manage controls. A person's effective access is the <strong>union</strong> of the permissions across all their roles, so giving someone a second role only ever adds capability.</p>
+  <p>A useful idea to hold is <strong>working authority</strong>: the cluster of permissions that let someone actually change the program, set treatments, approve acceptances, assign owners, manage entities, declare and respond to incidents, manage controls. These are the permissions that commit the organization, and they are the ones to grant most carefully. An analyst can do a great deal of useful work without any of them; reserving them for the people who are meant to carry that weight is the heart of running access well. A good test when granting a role is to ask what the worst thing is that this person could now do, and whether that matches their responsibility. An analyst who can read everything and propose changes is low-risk even with broad visibility; the same person with the authority to accept risks on the organization's behalf is a different proposition, and the role model exists precisely so those two can be separated.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 160" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Access is the union of roles</title>
+      <desc id="fig1-d">A person holds two roles; their effective permissions are the combined set. A separate note shows an assignment bound to a scope reaches that scope and everything below it.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="40" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="115" y="61">Analyst role</text>
+        <rect x="40" y="86" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="115" y="107">Compliance role</text>
+        <rect x="260" y="63" width="170" height="34" rx="9" fill="rgba(46,229,157,.1)" stroke="#2ee59d"/><text x="345" y="84">Union of permissions</text>
+        <rect x="500" y="50" width="240" height="60" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="620" y="74">A scoped assignment reaches</text><text x="620" y="92" font-size="10.5" fill="#b6bfce">its scope and everything below it</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M190 57 C 225 57, 225 78, 258 80" marker-end="url(#fig1-a)"/>
+          <path d="M190 103 C 225 103, 225 82, 258 82" marker-end="url(#fig1-a)"/>
+          <path d="M430 80 L 498 80" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A person's access is the union of their roles, and a scope-bound assignment reaches that scope and everything beneath it.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="scoped">
+  <h2><span class="lx-n">3</span>Scoped and time-boxed access</h2>
+  <p>Two refinements make access precise. An assignment can be <strong>bound to a scope</strong>, so a regional lead has analyst authority over their region and everything beneath it, but not over the rest of the organization. This is how a large program delegates without handing everyone the keys to the whole estate. And an assignment can be <strong>time-boxed</strong>, active only for a period, which is exactly what you want for a contractor, an auditor who needs access for a review, or anyone whose need is temporary.</p>
+  <p>Time-boxing is quietly important for hygiene. The access that causes trouble is usually access that outlived its reason, the contractor who left, the elevated role granted for one incident and never removed. An assignment that expires on its own closes that gap without anyone having to remember, which is the kind of control that holds up precisely because it does not depend on vigilance.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Grant access well: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="identity">
+  <h2><span class="lx-n">4</span>Identity and sign-in</h2>
+  <p>People reach the workspace through the platform's shared <strong>identity provider</strong>, which brokers an organization's own sign-in behind it. In practice that means a workspace can offer sign-in with Google or Microsoft, and an organization's existing identity provider can sit behind the shared one, so people use the login they already have. When a verified email domain is claimed, <strong>just-in-time provisioning</strong> can bring a matching person in on first sign-in, mapped to a role, rather than waiting for an invitation, though inviting people individually still works too. For a small team, invitations are simple and fine; for a large organization, just-in-time provisioning on a claimed domain is what makes onboarding scale, so the right choice depends on how many people will come through and how often.</p>
+  <p>Two guardrails are worth an administrator's attention. Local password sign-in is not the path; access runs through real organizational identity, which keeps it tied to joiners and leavers. And a tightly limited <strong>break-glass</strong> credential exists for emergencies, available only to the highest level and behind a switch, for the rare case where normal sign-in is unavailable. One thing to plan around: automated user provisioning through the common directory-sync standard is not built, so growth in people is managed through just-in-time provisioning and invitations rather than a directory sync.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Just-in-time provisioning only brings in people whose email domain is verified and claimed. If people are not appearing on sign-in as expected, check the domain claim first; it is the usual cause.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: run access</h2>
+  <p>Spend about forty-five minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Map the roles.</strong> List the built-in roles and say which person on a team each fits.</li>
+    <li><strong>Reason in permissions.</strong> For one person, name the exact permissions they need and one you would withhold.</li>
+    <li><strong>Scope an assignment.</strong> Give a regional lead authority over one region and confirm it does not reach the rest.</li>
+    <li><strong>Time-box access.</strong> Grant an auditor time-boxed access for a review and note when it expires.</li>
+    <li><strong>Check sign-in.</strong> Confirm how people sign in, that the domain is claimed, and that break-glass is reserved and limited.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Role</dt><dd>A named bundle of permissions, such as Administrator or Security Analyst.</dd></div>
+    <div><dt>Permission flag</dt><dd>A specific capability, such as run scans or approve an acceptance.</dd></div>
+    <div><dt>Union of permissions</dt><dd>A person's access, summed across all their roles.</dd></div>
+    <div><dt>Working authority</dt><dd>The permissions that let someone change the program and commit the organization.</dd></div>
+    <div><dt>Scoped assignment</dt><dd>A role bound to a scope, reaching that scope and everything below it.</dd></div>
+    <div><dt>Time-boxed assignment</dt><dd>Access active only for a period, then expiring on its own.</dd></div>
+    <div><dt>Just-in-time provisioning</dt><dd>Bringing a verified-domain person in on first sign-in, mapped to a role.</dd></div>
+    <div><dt>Break-glass</dt><dd>A tightly limited emergency credential for the highest level only.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>How is a person's effective access determined when they hold two roles?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The lower-privilege role wins</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It is the union of the permissions across all their roles, so a second role only adds capability</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Only the first role assigned counts</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Roles cannot be combined</span></button></div>
+              <p class="lx-why" data-why="Access is the union of permissions across a person's roles, so adding a role only ever adds capability; roles are built from individual permission flags." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why are working-authority permissions granted most carefully?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>They are purely cosmetic</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>They only affect reporting</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>They are needed by everyone equally</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>They let someone change the program and commit the organization, so they belong to people meant to carry that weight</span></button></div>
+              <p class="lx-why" data-why="Working authority, setting treatments, approving acceptances, declaring incidents, managing controls, commits the organization, so it is reserved rather than handed out broadly." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A regional lead should have analyst authority over the EU region but not the rest of the organization. How is that done?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A scope-bound assignment that reaches the EU region and everything below it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A global analyst role with a note</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A time-boxed role with no scope</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A read-only role for the whole organization</span></button></div>
+              <p class="lx-why" data-why="A scoped assignment gives authority over a scope and everything beneath it, which is how a large program delegates without handing over the whole estate." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why is time-boxing an assignment good access hygiene?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It makes access permanent</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>An assignment that expires on its own closes the gap of access that outlived its reason, without relying on anyone remembering</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It removes the need for roles</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It only applies to administrators</span></button></div>
+              <p class="lx-why" data-why="The access that causes trouble is usually access left behind. A time-boxed assignment expires automatically, so it does not depend on someone remembering to revoke it." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>People with a claimed company domain are not appearing on sign-in. What should an administrator check first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Whether the audit trail is enabled</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Whether the cloud accounts are connected</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Whether the domain is actually verified and claimed, since just-in-time provisioning depends on it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Whether the plan is Free</span></button></div>
+              <p class="lx-why" data-why="Just-in-time provisioning only brings in people whose email domain is verified and claimed, so a missing or unverified domain claim is the usual cause." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../setup-and-scopes/"><small>← Previous</small><b>Setting up a workspace and its scopes</b></a>
+            <a class="is-next" href="../sources-and-connectors/"><small>Next lesson →</small><b>Signal sources and connectors</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"enterprise-vision-admin","lesson":"people-and-identity","title":"People, roles and identity","checks":[{"answer":1},{"answer":3},{"answer":0},{"answer":1},{"answer":2}],"tldr":[{"section":"roles","text":"A program is run by people, and an administrator gives each the right access, no more. Enterprise Vision ships built-in roles: Administrator runs the workspace, Security Analyst works findings and risk, Compliance Officer owns control and framework work, Read-Only sees but does not touch. Each has a sensible home page. Roles are built from individual permissions, so you can reason about what someone can actually do."},{"section":"permissions","text":"Underneath are permission flags, each a specific capability: manage users, run scans, see everything, and the authority permissions like set a treatment or approve an acceptance. Access is the union across a person's roles, so a second role only adds capability. Working authority is the cluster that lets someone change the program and commit the organization, granted most carefully."},{"section":"scoped","text":"Two refinements make access precise. A scope-bound assignment gives authority over a scope and everything below it, so a regional lead covers their region but not the rest, which is how a large program delegates. And a time-boxed assignment is active only for a period, perfect for a contractor or an auditor, closing the gap of access that outlived its reason without anyone remembering."},{"section":"identity","text":"People sign in through the platform's shared identity provider, which brokers the organization's own login behind it, so Google, Microsoft or an existing provider all work. With a claimed domain, just-in-time provisioning brings a matching person in on first sign-in, mapped to a role. Local passwords are not the path, a limited break-glass exists for emergencies, and directory-sync provisioning is not built."},{"section":"check","text":"Next, choose the right access decisions and sort the roles, then take the knowledge check. The spine: reason in permissions, reserve working authority, scope and time-box access, and tie sign-in to real organizational identity rather than local accounts."}],"activities":[{"type":"choose","after":"scoped","title":"Grant access well","prompt":"For each case, choose the sounder administrator choice.","pairs":[{"a":"An auditor needing access for a two-week review: a time-boxed assignment","b":"An auditor: a permanent role nobody remembers to remove","better":"a","why":"Time-boxing expires on its own, closing the gap of access that outlives its reason."},{"a":"A regional lead: analyst authority scoped to their region","b":"A regional lead: analyst authority over the whole organization","better":"a","why":"A scoped assignment delegates precisely; a global role over-grants beyond the lead's remit."},{"a":"Sign-in tied to the organization's identity provider","b":"Sign-in via shared local passwords","better":"a","why":"Organizational identity ties access to joiners and leavers; shared local passwords do not."}]},{"type":"sort","after":"roles","title":"Which role fits?","prompt":"Sort each person into the built-in role that fits best.","buckets":[{"id":"admin","label":"Administrator"},{"id":"analyst","label":"Security Analyst"},{"id":"compliance","label":"Compliance Officer"},{"id":"readonly","label":"Read-Only"}],"items":[{"text":"Sets up connectors, manages users and the scope tree","bucket":"admin","why":"Workspace setup and user management is the Administrator."},{"text":"Works findings and the risk register day to day","bucket":"analyst","why":"Findings and risk work is the Security Analyst."},{"text":"Owns the control baseline and framework mappings","bucket":"compliance","why":"Control and framework work is the Compliance Officer."},{"text":"A board member who only needs to read reports","bucket":"readonly","why":"See but not touch is Read-Only."},{"text":"Connects a new signal source and sets the sync schedule","bucket":"admin","why":"Connecting sources is an administrator task."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Enterprise Vision Administration","item":"https://academy.aivric.com/platform/enterprise-vision-admin/"},{"@type":"ListItem","position":4,"name":"People, roles and identity","item":"https://academy.aivric.com/platform/enterprise-vision-admin/people-and-identity/"}]},{"@type":"LearningResource","name":"People, roles and identity","description":"Users, roles and the permission model, scoped and time-boxed assignments, sign-in through the shared identity provider with Google and Microsoft, and just-in-time provisioning.","url":"https://academy.aivric.com/platform/enterprise-vision-admin/people-and-identity/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Enterprise Vision Administration","url":"https://academy.aivric.com/platform/enterprise-vision-admin/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

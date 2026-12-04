@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The control baseline and the crosswalk — Enterprise Vision | AiVRIC Learning</title>
+    <meta name="description" content="Import an SCF-based catalog or use the 23-question starter baseline, crosswalk one control to many frameworks, record implementation status, assign owners, attach evidence, and publish controls to RiskOps." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/enterprise-vision/control-baseline/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The control baseline and the crosswalk — Enterprise Vision | AiVRIC Learning" />
+    <meta property="og:description" content="Import an SCF-based catalog or use the 23-question starter baseline, crosswalk one control to many frameworks, record implementation status, assign owners, attach evidence, and publish controls to RiskOps." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/enterprise-vision/control-baseline/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · Enterprise Vision</small><b>AiVRIC Enterprise Vision</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="enterprise-vision" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-enterprise-vision-is/" data-course="enterprise-vision" data-lesson="what-enterprise-vision-is"><span class="lx-rail-n"><span>1</span></span><span>What Enterprise Vision is, and how it fits the platform</span></a></li><li><a href="../the-estate/" data-course="enterprise-vision" data-lesson="the-estate"><span class="lx-rail-n"><span>2</span></span><span>The estate: posture, assets, landscape and threats</span></a></li><li><a href="../control-baseline/" data-course="enterprise-vision" data-lesson="control-baseline" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>The control baseline and the crosswalk</span></a></li><li><a href="../decisions-and-poam/" data-course="enterprise-vision" data-lesson="decisions-and-poam"><span class="lx-rail-n"><span>4</span></span><span>Decisions, risk appetite and the POA&amp;M</span></a></li><li><a href="../respond-and-govern/" data-course="enterprise-vision" data-lesson="respond-and-govern"><span class="lx-rail-n"><span>5</span></span><span>Incident response and governance documents</span></a></li><li><a href="../reporting/" data-course="enterprise-vision" data-lesson="reporting"><span class="lx-rail-n"><span>6</span></span><span>Reporting: ROAR, GROC and TrustSignals</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#one-set">One control set, not one per framework</a><a href="#getting-in">Getting a baseline in</a><a href="#crosswalk">The crosswalk</a><a href="#assess">Status, ownership and evidence</a><a href="#publish">Publishing controls to RiskOps</a><a href="#practice">In practice: stand up a baseline</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Enterprise Vision</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 6 · 50 min</p>
+            <h1>The control baseline and the crosswalk</h1>
+            <p class="sx-lede">Import an SCF-based catalog or use the 23-question starter baseline, crosswalk one control to many frameworks, record implementation status, assign owners, attach evidence, and publish controls to RiskOps.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why the baseline is one control set crosswalked to many frameworks</li><li>Choose between importing a catalog and the starter baseline</li><li>Record an honest implementation status, owner and evidence for a control</li><li>Describe what publishing the baseline to RiskOps changes</li></ul></div>
+          </header>
+<section class="lx-sec" id="one-set">
+  <h2><span class="lx-n">1</span>One control set, not one per framework</h2>
+  <p>The GRC Management course made the case that an organization should run one set of controls and answer many frameworks from it. The <strong>Control Baseline</strong> is where Enterprise Vision makes that real. It is a single catalog of the controls the organization relies on, each one owned, assessed and evidenced once, and crosswalked to every framework it helps satisfy. A requirement in SOC 2, ISO 27001 or HIPAA points at the same control and the same evidence, so one piece of work answers all three.</p>
+  <p>The catalog is based on a <strong>Secure Controls Framework</strong> structure, a superset that other frameworks map onto, with overlays for the baseline, insurance and regulatory views. This lesson follows Harbor Group standing up its baseline for the first time.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>control baseline</strong> is the organization's single, owned set of controls, assessed once and crosswalked to the frameworks it answers.</p></aside>
+</section>
+
+<section class="lx-sec" id="getting-in">
+  <h2><span class="lx-n">2</span>Getting a baseline in</h2>
+  <p>There are two ways to start, and which you choose depends on how much you already have.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Import a catalog</p><p>If you already run a control set, import it as a workbook. The catalog, its mappings and the overlays come in as a spreadsheet, and the same route exports the baseline back out for an auditor or a spreadsheet-bound colleague.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">The starter baseline</p><p>If you are starting from nothing, the guided starter baseline asks a short sequence of questions, coded SB-01 through SB-23, and produces a sensible first control set you then refine. It is the fast way to go from empty to a working baseline.</p></div>
+  </div>
+  <p>Either way you end with a catalog of controls, each with a code, an objective and a function. Controls carry a lifecycle of Active, Draft or Retired, and a function drawn from Govern, Identify, Protect, Detect, Respond and Recover, so the baseline sorts the way a NIST-shaped reader expects. Most teams start from the imported or starter set and then prune: a control that does not apply to how the organization actually runs is marked out of scope with a reason rather than left to clutter the baseline, so the catalog stays a true picture of what the organization relies on rather than a generic checklist.</p>
+</section>
+
+<section class="lx-sec" id="crosswalk">
+  <h2><span class="lx-n">3</span>The crosswalk</h2>
+  <p>A <strong>crosswalk</strong> is the mapping from one control to the framework requirements it satisfies. It is the mechanism that lets one baseline answer many frameworks: map a control once, and every framework that requirement belongs to lights up against it. When an auditor asks how you meet a specific SOC 2 criterion, the crosswalk points straight at the control and its evidence.</p>
+  <p>The payoff grows with every framework you add. The first framework costs a full assessment; the second mostly reuses the controls already mapped, and you assess only what is genuinely new. A company that runs SOC 2 and is then asked for ISO 27001 by a large customer does not start over: most of the work is already mapped, and the crosswalk shows exactly which requirements still need a control. This is why adding a framework in a crosswalked baseline is a matter of mapping gaps rather than rebuilding a programme, and why one honest baseline is cheaper to keep than several parallel lists that drift apart over time.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 240" role="img" aria-labelledby="fig3-t fig3-d">
+      <title id="fig3-t">One control crosswalked to several frameworks</title>
+      <desc id="fig3-d">A single control, Access reviews, sits on the left. Lines fan out to five framework requirements on the right: SOC 2 CC6, ISO 27001 A.5.18, HIPAA access management, PCI DSS 7, and NIST 800-53 AC-2. One control answers all five.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="24" font-size="11" letter-spacing="2" fill="#7f8a9d">MAP ONCE, ANSWER MANY</text>
+        <rect x="12" y="92" width="170" height="60" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/>
+        <text x="97" y="118" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Access reviews</text>
+        <text x="97" y="137" text-anchor="middle">one control</text>
+        <g font-size="12.5" fill="#eef2f8">
+          <rect x="470" y="16" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="38">SOC 2 · CC6 logical access</text>
+          <rect x="470" y="60" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="82">ISO 27001 · A.5.18 access rights</text>
+          <rect x="470" y="104" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="126">HIPAA · access management</text>
+          <rect x="470" y="148" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="170">PCI DSS · Requirement 7</text>
+          <rect x="470" y="192" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="214">NIST 800-53 · AC-2 accounts</text>
+        </g>
+        <g stroke="#a78bfa" stroke-width="1.4" fill="none" opacity=".7">
+          <path d="M182 122 C 330 122, 330 33, 468 33"/>
+          <path d="M182 122 C 330 122, 330 77, 468 77"/>
+          <path d="M182 122 L 468 121"/>
+          <path d="M182 122 C 330 122, 330 165, 468 165"/>
+          <path d="M182 122 C 330 122, 330 209, 468 209"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>One well-run control answers a requirement in five frameworks at once through the crosswalk.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="assess">
+  <h2><span class="lx-n">4</span>Status, ownership and evidence</h2>
+  <p>A baseline is only worth as much as it is honest about where the organization actually stands. Each control carries an <strong>implementation status</strong>, and the range is deliberately finer than a pass or fail, so partial work is not rounded up or down.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Status</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Fully Implemented</td><td>In place and operating as described</td></tr>
+        <tr><td>Largely Implemented</td><td>Mostly in place, with a known gap</td></tr>
+        <tr><td>Partially Implemented</td><td>Started, with substantial work left</td></tr>
+        <tr><td>In-Review</td><td>Being assessed now</td></tr>
+        <tr><td>Not Implemented</td><td>Not in place</td></tr>
+        <tr><td>Not Reviewed</td><td>No assessment has been made yet</td></tr>
+        <tr><td>Not Applicable</td><td>Out of scope, with a reason</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each control is <strong>assigned</strong> to a business entity and an owner, so there is a name against it, and it carries <strong>evidence links</strong> to the storage where the proof lives, plus comments and links to any POA&amp;M items raised against it. A control with a status but no owner and no evidence is a claim, not an assessment.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Not Reviewed and Not Implemented are different answers. Not Reviewed means nobody has looked; Not Implemented means someone looked and it is not there. Collapsing the two hides how much of the baseline is still unknown.</p></aside>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>What does each status mean?: this activity needs JavaScript.</p></noscript></div>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Which control can you rely on?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="publish">
+  <h2><span class="lx-n">5</span>Publishing controls to RiskOps</h2>
+  <p>Remember that Enterprise Vision reports and does not own the system of record. When the workspace is linked to RiskOps, the baseline is <strong>published</strong> to it: the controls, their evidence links and the active control set are sent across so the decide stage governs them. From that point RiskOps carries the authoritative control status, and Enterprise Vision presents it. In a self-managed workspace the baseline lives locally until that link is made.</p>
+  <ul class="lx-list">
+    <li>Build and assess the baseline in Enterprise Vision.</li>
+    <li>Publish controls, evidence links and the control set to RiskOps when governed.</li>
+    <li>From then on, RiskOps holds the authoritative status and Enterprise Vision shows it.</li>
+  </ul>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: stand up a baseline</h2>
+  <p>Work in the demo workspace, giving yourself about forty-five minutes.</p>
+  <ol class="lx-steps">
+    <li><strong>Choose a start.</strong> Open the Control Baseline and decide whether you would import a catalog or run the starter baseline, and say why for your organization.</li>
+    <li><strong>Follow one crosswalk.</strong> Pick one control and list the frameworks it maps to. Confirm that one assessment of it answers all of them.</li>
+    <li><strong>Set three statuses.</strong> For three controls, choose a status from the full range, and make sure at least one is Not Reviewed rather than Not Implemented where that is the honest answer.</li>
+    <li><strong>Assign and evidence one.</strong> Give one control an owner and attach or point to a piece of evidence. Note what is missing to make it audit-ready.</li>
+    <li><strong>Check the mode.</strong> Decide whether this workspace would publish the baseline to RiskOps or keep it local, and say which it is.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Control Baseline</dt><dd>The organization's single catalog of controls, assessed once and crosswalked to frameworks.</dd></div>
+    <div><dt>Secure Controls Framework</dt><dd>The superset control structure the baseline is built on, that other frameworks map onto.</dd></div>
+    <div><dt>Starter baseline</dt><dd>A guided set of questions, coded SB-01 to SB-23, that produces a first control set from nothing.</dd></div>
+    <div><dt>Crosswalk</dt><dd>The mapping from one control to the framework requirements it satisfies.</dd></div>
+    <div><dt>Implementation status</dt><dd>How far a control is in place, from Fully Implemented to Not Reviewed and Not Applicable.</dd></div>
+    <div><dt>Assignment</dt><dd>The business entity and owner a control is given, so a name answers for it.</dd></div>
+    <div><dt>Evidence link</dt><dd>A pointer from a control to the stored proof that it operates.</dd></div>
+    <div><dt>Publish to RiskOps</dt><dd>Sending the baseline to the system of record once the workspace is governed.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>An auditor asks Harbor Group how it meets a specific SOC 2 access-control criterion. Using the baseline, what is the fastest honest answer?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Point to a separate SOC 2 control list maintained apart from the main baseline</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Follow the crosswalk from the SOC 2 criterion to the one access control and its evidence</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Run a new scan to generate SOC 2 evidence on the spot</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Explain that SOC 2 is handled by a different team and route the auditor there</span></button></div>
+              <p class="lx-why" data-why="The crosswalk maps the SOC 2 criterion to the single access control that satisfies it, so the same control and evidence answer the question without a separate list." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Harbor Group has no formal control set yet. Which path gets them to a working baseline fastest?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Wait until an auditor provides a control list</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Import a catalog they do not have</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Run the guided starter baseline (SB-01 to SB-23) and refine the result</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Create each control by hand from the framework PDFs</span></button></div>
+              <p class="lx-why" data-why="The starter baseline asks a short sequence of questions and produces a sensible first control set from nothing, which the team then refines." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A control has been looked at and is genuinely not in place. Which status is correct, and why does it matter?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Not Reviewed, because any gap means the review is incomplete</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Not Implemented, because someone assessed it and it is not there; Not Reviewed would hide that it was checked</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Partially Implemented, because every control has some coverage</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Not Applicable, because missing controls are out of scope</span></button></div>
+              <p class="lx-why" data-why="Not Implemented means it was assessed and is absent. Not Reviewed means nobody looked. Using the wrong one hides how much of the baseline is actually known." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A control shows a status of Fully Implemented but has no owner and no evidence link. How should it be treated?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>As complete, since the status is the authoritative record</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>As a claim rather than an assessment, because without an owner and evidence it cannot be relied on in an audit</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>As Not Applicable, since evidence is optional</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>As automatically failing, so the status should be set to Not Implemented</span></button></div>
+              <p class="lx-why" data-why="A status with no owner and no evidence is a claim, not an assessment. The owner answers for it and the evidence proves it operates; without both it is not audit-ready." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A workspace is linked to RiskOps and publishes its baseline. Where does the authoritative control status live afterward?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>In Enterprise Vision, which keeps the master copy</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>In RiskOps, which now governs the controls; Enterprise Vision presents them</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>In the imported spreadsheet, which stays the source of truth</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>In CloudSignals, because controls derive from scan findings</span></button></div>
+              <p class="lx-why" data-why="Publishing sends controls, evidence links and the control set to RiskOps. As the system of record, RiskOps then holds the authoritative status and Enterprise Vision shows it." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../the-estate/"><small>← Previous</small><b>The estate: posture, assets, landscape and threats</b></a>
+            <a class="is-next" href="../decisions-and-poam/"><small>Next lesson →</small><b>Decisions, risk appetite and the POA&amp;M</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"enterprise-vision","lesson":"control-baseline","title":"The control baseline and the crosswalk","checks":[{"answer":1},{"answer":2},{"answer":1},{"answer":1},{"answer":1}],"tldr":[{"section":"one-set","text":"The Control Baseline makes one idea real: run one set of controls and answer many frameworks from it. It is a single catalog, each control owned, assessed and evidenced once, built on a Secure Controls Framework structure, and crosswalked so a SOC 2, ISO 27001 or HIPAA requirement points at the same control and the same evidence."},{"section":"getting-in","text":"There are two ways to start. Import a catalog as a workbook if you already run a control set; the same route exports it back out. Or run the guided starter baseline, twenty-three questions coded SB-01 to SB-23, if you are starting from nothing. Either way controls carry a code, an objective, a lifecycle and a function from Govern through Recover."},{"section":"crosswalk","text":"A crosswalk maps one control to the framework requirements it satisfies. Map a control once and every framework that requirement belongs to lights up against it. When an auditor asks how you meet a criterion, the crosswalk points straight at the control and its evidence, so one assessment answers many frameworks."},{"section":"assess","text":"Each control carries an implementation status finer than pass or fail: Fully, Largely or Partially Implemented, In-Review, Not Implemented, Not Reviewed, Not Applicable. Each is assigned to an owner and carries evidence links. Not Reviewed and Not Implemented are different answers, and a status with no owner or evidence is a claim, not an assessment."},{"section":"publish","text":"Enterprise Vision reports and does not own the record. In a governed workspace the baseline is published to RiskOps: the controls, evidence links and active set go across, and from then on RiskOps holds the authoritative status while Vision presents it. In a self-managed workspace the baseline stays local until that link is made."},{"section":"check","text":"Next, sort the implementation statuses by what they really mean and choose the better-run control, then take the knowledge check. The throughline: one control, crosswalked, assessed honestly, owned by a name and backed by evidence, is worth more than a long list nobody stands behind."}],"activities":[{"type":"sort","after":"assess","title":"What does each status mean?","prompt":"Sort each description into the implementation status it matches.","buckets":[{"id":"full","label":"Fully Implemented"},{"id":"notrev","label":"Not Reviewed"},{"id":"notimpl","label":"Not Implemented"},{"id":"na","label":"Not Applicable"}],"items":[{"text":"In place and operating exactly as the control describes","bucket":"full","why":"That is the definition of Fully Implemented."},{"text":"Nobody has assessed it yet, so its state is unknown","bucket":"notrev","why":"Not Reviewed means no assessment has been made."},{"text":"Someone assessed it and the control is simply not there","bucket":"notimpl","why":"Not Implemented is an assessed absence, not an unknown."},{"text":"Out of scope for this organization, with a recorded reason","bucket":"na","why":"Not Applicable marks a control that does not apply, with its reason."},{"text":"The honest answer before an assessor has looked at a brand-new control","bucket":"notrev","why":"A control nobody has reached yet is Not Reviewed, not Not Implemented."}]},{"type":"choose","after":"assess","title":"Which control can you rely on?","prompt":"For each pair, choose the control an auditor could actually rely on.","pairs":[{"a":"Fully Implemented, with an owner and an evidence link to the access-review export","b":"Fully Implemented, with no owner and no evidence attached","better":"a","why":"A status is only an assessment when a named owner answers for it and evidence proves it operates; without them it is a claim."},{"a":"One control crosswalked to SOC 2, ISO 27001 and HIPAA, assessed once","b":"Three separate controls, one per framework, assessed three times with three evidence sets","better":"a","why":"The whole point of the baseline is one crosswalked control answering many frameworks, so the work and the evidence are not duplicated or left to drift apart."},{"a":"A control marked Not Implemented because someone looked and it is absent","b":"The same control marked Not Reviewed so the dashboard looks less red","better":"a","why":"Honesty about status is the point. Hiding an assessed absence as Not Reviewed misleads everyone who reads the baseline."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AiVRIC Enterprise Vision","item":"https://academy.aivric.com/platform/enterprise-vision/"},{"@type":"ListItem","position":4,"name":"The control baseline and the crosswalk","item":"https://academy.aivric.com/platform/enterprise-vision/control-baseline/"}]},{"@type":"LearningResource","name":"The control baseline and the crosswalk","description":"Import an SCF-based catalog or use the 23-question starter baseline, crosswalk one control to many frameworks, record implementation status, assign owners, attach evidence, and publish controls to RiskOps.","url":"https://academy.aivric.com/platform/enterprise-vision/control-baseline/","isAccessibleForFree":true,"timeRequired":"PT50M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AiVRIC Enterprise Vision","url":"https://academy.aivric.com/platform/enterprise-vision/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "tprm", "text": "Most organizations run more critical work through other companies than their own systems, and a weakness in any of them can hurt you. Third-party risk management is how a program tracks the risk its vendors carry on its behalf. The third-party register is the vendor equivalent of the risk register: your vendors, each assessed, rated and watched." },
+    { "section": "ratings", "text": "You cannot scan a vendor's cloud the way you scan your own, so third-party risk leans on external ratings: a grade and cyber score to compare vendors, specific signals like ransomware susceptibility and probable loss, an elevated-vendors view for the ones above the line, and a record of vendor audits. A rating is an input to a decision, not the decision; role matters as much as score." },
+    { "section": "signals", "text": "RiskOps scans nothing itself; the Signals apps publish into it. CloudSignals publishes cloud findings, AISignals the AI systems and risks it finds. They do not share a database; each sends signed events to RiskOps, authorized by a connection key issued on the Sources page. The same pattern runs through the platform: signed contracts and a gateway, never a shared database.", "say": "each sends signed events to RiskOps, authorized by a connection key issued on the Sources page." },
+    { "section": "decide-stage", "text": "Putting it together: RiskOps sits at the center as the place decisions are made and kept. Signals feed it findings and assets; it turns those into owned risks, treatments, exceptions and remediation; and Vision reads from it to report. When remediation is applied and independently validated, those outcomes flow back as evidence, so an item can close on proof, not assertion." },
+    { "section": "check", "text": "Next, sort the vendor signals and choose how to weigh a vendor's risk, then take the knowledge check. The close of the course: vendors are risks you track without scanning, findings arrive from the Signals apps as signed events, and RiskOps is where the whole platform turns observation into accountable action." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "ratings",
+      "title": "Reading a vendor",
+      "prompt": "Sort each item into what it tells you about a vendor.",
+      "buckets": [
+        { "id": "rating", "label": "Rating & score" },
+        { "id": "exposure", "label": "Specific exposure" },
+        { "id": "elevated", "label": "Elevated vendor" },
+        { "id": "audit", "label": "Vendor audit" }
+      ],
+      "items": [
+        { "text": "An overall grade used to compare vendors at a glance", "bucket": "rating", "why": "The grade and cyber score let vendors be compared." },
+        { "text": "An estimate of the probable loss a breach could cause", "bucket": "exposure", "why": "Probable loss is a specific exposure signal." },
+        { "text": "Surfaced for attention because its rating or role puts it above the line", "bucket": "elevated", "why": "That is what the elevated-vendors view shows." },
+        { "text": "The record of questionnaires and assessments you have run", "bucket": "audit", "why": "Vendor audits hold a vendor's assessment history." },
+        { "text": "Susceptibility to ransomware", "bucket": "exposure", "why": "A specific exposure signal about the vendor." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "signals",
+      "title": "How the platform fits together",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "CloudSignals publishes findings to RiskOps as signed events, authorized by a connection key",
+          "b": "CloudSignals writes findings directly into the RiskOps database",
+          "better": "a",
+          "why": "Apps integrate through signed events and a gateway, never a shared database; a key on the Sources page authorizes each source."
+        },
+        {
+          "a": "A vendor's risk depends on its rating and on what it does for you",
+          "b": "A vendor's risk is fully determined by its rating alone",
+          "better": "a",
+          "why": "A rating is an input; dependence and role decide how much a vendor's risk actually matters to you."
+        },
+        {
+          "a": "A validated remediation outcome flows back to RiskOps so an item can close on proof",
+          "b": "An item closes as soon as someone believes it is fixed, with no validation",
+          "better": "a",
+          "why": "Independent validation flowing back as evidence lets an item close on proof rather than assertion, which is the whole point of the record."
+        }
+      ]
+    }
+  ]
+}

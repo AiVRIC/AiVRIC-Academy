@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The AI System Register and governance evidence — AISignals | AiVRIC Learning</title>
+    <meta name="description" content="Discover and inventory every AI system with a risk tier, run the AI governance lifecycle, produce evidence mapped to the OWASP LLM Top 10, NIST AI RMF and EU AI Act, and publish assets to RiskOps." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aisignals/ai-governance/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The AI System Register and governance evidence — AISignals | AiVRIC Learning" />
+    <meta property="og:description" content="Discover and inventory every AI system with a risk tier, run the AI governance lifecycle, produce evidence mapped to the OWASP LLM Top 10, NIST AI RMF and EU AI Act, and publish assets to RiskOps." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aisignals/ai-governance/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · AISignals</small><b>AISignals: AI Security &amp; Observability</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aisignals" data-total="5"><span></span></div></a>
+          <ol><li><a href="../what-aisignals-is/" data-course="aisignals" data-lesson="what-aisignals-is"><span class="lx-rail-n"><span>1</span></span><span>What AISignals is, and why AI needs its own signal</span></a></li><li><a href="../observability/" data-course="aisignals" data-lesson="observability"><span class="lx-rail-n"><span>2</span></span><span>Observability: tracing models and agents</span></a></li><li><a href="../prompts-and-evaluation/" data-course="aisignals" data-lesson="prompts-and-evaluation"><span class="lx-rail-n"><span>3</span></span><span>Prompt management and evaluation</span></a></li><li><a href="../ai-security/" data-course="aisignals" data-lesson="ai-security"><span class="lx-rail-n"><span>4</span></span><span>AI security checks and MCP governance</span></a></li><li><a href="../ai-governance/" data-course="aisignals" data-lesson="ai-governance" aria-current="page"><span class="lx-rail-n"><span>5</span></span><span>The AI System Register and governance evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#register">The AI System Register</a><a href="#lifecycle">The AI governance lifecycle</a><a href="#evidence">Evidence and the frameworks</a><a href="#to-riskops">Handing off to RiskOps</a><a href="#practice">In practice: govern your AI</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AISignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 5 of 5 · 40 min</p>
+            <h1>The AI System Register and governance evidence</h1>
+            <p class="sx-lede">Discover and inventory every AI system with a risk tier, run the AI governance lifecycle, produce evidence mapped to the OWASP LLM Top 10, NIST AI RMF and EU AI Act, and publish assets to RiskOps.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain the AI System Register and why discovery and risk tiers matter</li><li>Describe the AI governance lifecycle and its two running practices</li><li>Map AISignals' work to the frameworks that govern AI</li><li>Explain what AISignals publishes to RiskOps and where decisions are made</li></ul></div>
+          </header>
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">1</span>The AI System Register</h2>
+  <p>You cannot govern what you do not know you are running, and in most organizations AI has spread faster than anyone has tracked. A team stood up a chatbot, another wired a model into a workflow, a third gave an agent some tools, and nobody has the full list. The <strong>AI System Register</strong> is AISignals' answer: an inventory of every AI system the organization runs, built partly by discovery so it reflects reality rather than what someone remembered to write down.</p>
+  <p>The register holds more than model names. It distinguishes the kinds of AI asset, an AI system, a model, an agent, a prompt, a dataset, a tool, an MCP server, because they carry different risks and need different handling. Each asset moves through a lifecycle of its own, from <strong>discovered</strong> to triaged, registered, and eventually retired, and each carries a <strong>risk tier</strong>, so the organization can focus its governance on the high-risk AI rather than spreading equal attention across a chatbot that suggests help articles and an agent that can move money. This lesson is about turning that inventory into a governed program and the evidence a program has to produce. The inventory is the foundation, because every other part of governance assumes you have it: you cannot set a policy for AI you do not know exists, cannot review it, and cannot prove to a regulator that it is controlled. Many AI governance efforts stall precisely here, at a register that was built once by hand and was out of date within a month. Discovery is what keeps the foundation honest. An inventory a tool refreshes is one you can actually trust a quarter later, when the audit arrives and three systems have changed since anyone last wrote the register down by hand.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>AI System Register</strong> is the discovered, risk-tiered inventory of every AI system, model, agent, prompt, dataset and tool an organization runs.</p></aside>
+</section>
+
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">2</span>The AI governance lifecycle</h2>
+  <p>Governing AI is not a one-time review; it is a lifecycle that a system travels from the first idea to retirement. AISignals supports that lifecycle, and knowing its stages tells you what good AI governance actually asks for.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The AI governance lifecycle</title>
+      <desc id="fig1-d">Six stages left to right: intake, evaluation and red-teaming, deployment with guardrails, monitoring, periodic review, and retirement, forming an ongoing cycle.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <line x1="40" y1="80" x2="720" y2="80" stroke="#36506e" stroke-width="2"/>
+        <g>
+          <circle cx="60" cy="80" r="7" fill="#00d1ff"/><text x="60" y="60">Intake</text>
+          <circle cx="190" cy="80" r="7" fill="#00d1ff"/><text x="190" y="60">Evaluation</text><text x="190" y="108" font-size="9.5" fill="#b6bfce">red-team</text>
+          <circle cx="330" cy="80" r="7" fill="#ffc46b"/><text x="330" y="60">Deployment</text><text x="330" y="108" font-size="9.5" fill="#b6bfce">guardrails</text>
+          <circle cx="470" cy="80" r="7" fill="#2ee59d"/><text x="470" y="60">Monitoring</text>
+          <circle cx="600" cy="80" r="7" fill="#a78bfa"/><text x="600" y="60">Review</text>
+          <circle cx="710" cy="80" r="7" fill="#7f8a9d"/><text x="705" y="108">Retirement</text>
+        </g>
+        <path d="M600 88 C 600 128, 470 128, 470 88" stroke="#a78bfa" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+      </g>
+    </svg>
+    <figcaption>AI governance is a lifecycle: intake, evaluation, deployment with guardrails, monitoring, periodic review, and retirement.</figcaption>
+  </figure>
+  <p>Two practices run through it. A <strong>two-person rule</strong> for production AI means no single individual puts a model in front of customers alone, the same control serious systems have always used for consequential actions. And a <strong>guardrail library</strong> provides the runtime protections, around safety, privacy, integrity and compliance, that a deployed system runs behind. A new guardrail starts in a monitor mode, so you see what it would catch before it blocks anything, and is only switched to enforce once you trust it, the same understand-before-you-enforce discipline as the MCP policy.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Govern an AI system: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">3</span>Evidence and the frameworks</h2>
+  <p>A governance program has to be able to prove itself, to a regulator, a customer or an auditor, and AISignals turns the observability and testing it already does into <strong>evidence</strong> mapped to the frameworks that matter for AI.</p>
+  <ul class="lx-list">
+    <li>The <strong>OWASP LLM Top 10</strong>, for the security of the AI applications.</li>
+    <li>The <strong>NIST AI Risk Management Framework</strong>, for a structured approach to AI risk.</li>
+    <li>The <strong>EU AI Act</strong>, for the regulatory obligations on higher-risk AI.</li>
+    <li>Controls that support an <strong>ISO 42001</strong> AI management system.</li>
+  </ul>
+  <p>The point of mapping to frameworks is that the work you do to run AI well, the tracing, the evaluation, the red-teaming, the register, is the same work that answers the question "can you show us your AI is governed". Rather than a separate compliance exercise, the evidence falls out of the operation, exported as reports a reviewer can read. For an organization facing the EU AI Act or a customer's AI questionnaire, that is the difference between scrambling and pointing.</p>
+</section>
+
+<section class="lx-sec" id="to-riskops">
+  <h2><span class="lx-n">4</span>Handing off to RiskOps</h2>
+  <p>AISignals senses and publishes; it does not decide. The AI it discovers and the risks it detects are <strong>published to RiskOps</strong>, the platform's decision system of record, as assets and findings. A RiskOps workspace issues a connection key, AISignals is configured with it, and from then on the AI systems AISignals discovers flow into RiskOps to be governed alongside every other kind of risk. The decision about whether an AI system is acceptable, and the record of that decision, lives where all the organization's risk decisions live.</p>
+  <p>This is the platform's design showing through once more. A governance capability that AISignals carries today, such as its AI-management control library, is planned to move to RiskOps over time, so that AISignals stays focused on sensing AI and RiskOps remains the single place decisions are made. For a learner, the lesson is the same one this whole school teaches: each app does one job, the AI signal senses AI, and the judgement about what to do belongs to the decide stage, with the two connected by an authenticated, auditable handoff.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Discovering an AI system is not the same as approving it. AISignals finding and inventorying a model does not mean anyone has decided it is acceptable to run; that decision is made in RiskOps. Keep the observation and the decision distinct, exactly as the Finding-versus-Issue rule taught.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Observation versus decision: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: govern your AI</h2>
+  <p>Spend about forty minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the register.</strong> Find the AI System Register and note the kinds of asset and their risk tiers.</li>
+    <li><strong>Place a system.</strong> Pick one AI system and say which lifecycle stage it is in and what the next stage asks for.</li>
+    <li><strong>Stage a guardrail.</strong> Describe how you would introduce a new guardrail in monitor mode before enforcing it.</li>
+    <li><strong>Map to a framework.</strong> Take one piece of evidence and say which framework obligation it helps answer.</li>
+    <li><strong>Trace the handoff.</strong> Say what AISignals publishes to RiskOps and where the decision about an AI system is made.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI System Register</dt><dd>The discovered, risk-tiered inventory of every AI system an organization runs.</dd></div>
+    <div><dt>AI asset kind</dt><dd>The type of an entry: system, model, agent, prompt, dataset, tool or MCP server.</dd></div>
+    <div><dt>Risk tier</dt><dd>The tag that focuses governance on the higher-risk AI.</dd></div>
+    <div><dt>Governance lifecycle</dt><dd>Intake, evaluation, deployment, monitoring, review and retirement.</dd></div>
+    <div><dt>Two-person rule</dt><dd>No single person puts a production AI in front of customers alone.</dd></div>
+    <div><dt>Guardrail library</dt><dd>Runtime protections, started in monitor mode and switched to enforce once trusted.</dd></div>
+    <div><dt>AI governance evidence</dt><dd>Exports mapped to the OWASP LLM Top 10, NIST AI RMF, the EU AI Act and ISO 42001.</dd></div>
+    <div><dt>Publish to RiskOps</dt><dd>Sending discovered AI assets and findings to the decision system of record.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why does an organization need an AI System Register built partly by discovery?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because AI never spreads without being tracked</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To replace the need for any security testing</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because AI has often spread faster than anyone tracked, so you cannot govern what you do not know you run</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To make a longer list for its own sake</span></button></div>
+              <p class="lx-why" data-why="In most organizations AI has spread without a full list. A discovered inventory reflects reality rather than what someone remembered, which is the basis of governance." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does the register carry a risk tier on each AI asset?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To focus governance on high-risk AI rather than spreading equal attention over everything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To make all AI equally urgent</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because tiers are required by law to be random</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To hide the risky systems</span></button></div>
+              <p class="lx-why" data-why="A risk tier lets the organization concentrate on the agent that can move money rather than the chatbot that suggests help articles, focusing governance where it matters." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A team introduces a new runtime guardrail. What is the safe way to roll it out?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Enforce it immediately on all traffic</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Never deploy it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Apply it only in testing forever</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Start it in monitor mode to see what it would catch, then switch to enforce once trusted</span></button></div>
+              <p class="lx-why" data-why="A new guardrail starts in monitor mode so you see what it would catch before it blocks anything, then is enforced once trusted, the understand-before-enforce discipline." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is the advantage of mapping AISignals' work to frameworks like the EU AI Act and NIST AI RMF?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The evidence falls out of the operation, so proving governance is pointing rather than scrambling</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It removes the need to run AI well</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It only matters for marketing</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It makes the frameworks optional</span></button></div>
+              <p class="lx-why" data-why="The tracing, evaluation, red-teaming and register are the same work that answers can you show your AI is governed, so the evidence is a by-product, not a separate exercise." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>AISignals discovers and inventories a new model. Has the model been approved to run?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Yes; discovery is approval</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>No; discovery is an observation, and the decision to accept an AI system is made in RiskOps</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Yes, once it appears in the register</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only if it has a low risk tier</span></button></div>
+              <p class="lx-why" data-why="Discovering an AI system is not approving it, exactly like Finding versus Issue. AISignals publishes assets and findings to RiskOps, where the decision is made and recorded." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../ai-security/"><small>← Previous</small><b>AI security checks and MCP governance</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aisignals","lesson":"ai-governance","title":"The AI System Register and governance evidence","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":0},{"answer":1}],"tldr":[{"section":"register","text":"You cannot govern what you do not know you run, and AI has spread faster than most organizations have tracked. The AI System Register is an inventory of every AI system, built partly by discovery, so it reflects reality. It distinguishes asset kinds, system, model, agent, prompt, dataset, tool, MCP server, and carries a risk tier, so governance focuses on the high-risk AI."},{"section":"lifecycle","text":"Governing AI is a lifecycle: intake, evaluation and red-teaming, deployment with guardrails, monitoring, periodic review, and retirement. Two practices run through it: a two-person rule, so no one puts production AI in front of customers alone, and a guardrail library of runtime protections, started in monitor mode and switched to enforce once trusted."},{"section":"evidence","text":"A governance program must prove itself. AISignals turns the tracing, evaluation and testing it already does into evidence mapped to the frameworks that matter: the OWASP LLM Top 10, the NIST AI Risk Management Framework, the EU AI Act, and controls for an ISO 42001 AI management system. The evidence falls out of the operation rather than being a separate compliance exercise."},{"section":"to-riskops","text":"AISignals senses and publishes; it does not decide. The AI it discovers and the risks it detects are published to RiskOps, the decision system of record, authorized by a connection key. A governance capability AISignals carries today is planned to move to RiskOps over time, so AISignals stays focused on sensing AI and RiskOps remains the single place decisions are made."},{"section":"check","text":"Next, put the governance lifecycle in order and choose the accurate statements, then take the knowledge check, and with it the course. The close: you cannot govern unknown AI, so inventory it, run it through a lifecycle, let the evidence fall out of the work, and send the decision to RiskOps."}],"activities":[{"type":"sequence","after":"lifecycle","title":"Govern an AI system","prompt":"Put the AI governance lifecycle stages in order.","steps":["Intake: the proposed AI system is brought in for governance","Evaluation: it is assessed and red-teamed","Deployment: it goes live behind guardrails","Monitoring: its behavior is watched in production","Review: it is reassessed periodically","Retirement: it is withdrawn when no longer needed"],"why":"Each stage depends on the last: you evaluate before deploying, guard before going live, monitor what is live, and review on a cadence until the system is retired."},{"type":"choose","after":"to-riskops","title":"Observation versus decision","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"AISignals discovering a model is an observation; approving it is a decision made in RiskOps","b":"A model appearing in the register means it has been approved to run","better":"a","why":"Discovery is not approval, exactly like Finding versus Issue; the decision is made and recorded in RiskOps."},{"a":"A new guardrail starts in monitor mode, then enforces once trusted","b":"A new guardrail enforces on all traffic from day one","better":"a","why":"Understanding before enforcing lets you see what a guardrail would catch before it can break legitimate work."},{"a":"Governance evidence falls out of the tracing, evaluation and testing already done","b":"Governance evidence must be assembled as a separate exercise disconnected from the work","better":"a","why":"Mapping the operational work to frameworks means the evidence is a by-product, so proving governance is pointing rather than scrambling."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AISignals: AI Security & Observability","item":"https://academy.aivric.com/platform/aisignals/"},{"@type":"ListItem","position":4,"name":"The AI System Register and governance evidence","item":"https://academy.aivric.com/platform/aisignals/ai-governance/"}]},{"@type":"LearningResource","name":"The AI System Register and governance evidence","description":"Discover and inventory every AI system with a risk tier, run the AI governance lifecycle, produce evidence mapped to the OWASP LLM Top 10, NIST AI RMF and EU AI Act, and publish assets to RiskOps.","url":"https://academy.aivric.com/platform/aisignals/ai-governance/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AISignals: AI Security & Observability","url":"https://academy.aivric.com/platform/aisignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

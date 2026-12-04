@@ -1,0 +1,51 @@
+{
+  "tldr": [
+    { "section": "create", "text": "Onboarding begins in the Provider Console, where you create the client's workspace: its name, slug, brand and settings. From that moment the client exists as a sealed environment. The goal is that the less the client has to do to get value, the better, and Client Vision lets a provider do nearly all of it on the client's behalf." },
+    { "section": "born-live", "text": "The best onboarding shows real data on first sign-in. A born-live workspace takes a CloudSignals connection key on the create form, so it is connected to its data source the instant it exists. The client never touches a settings page; they log in and their posture is there. Handing the client a key to paste in themselves still works, but born live is the white-glove path." },
+    { "section": "authority", "text": "An earlier version let an operator Join a client workspace as a member. That is retired. Access is now by authority: a super admin reaches every workspace, a provider admin the ones assigned to them, without membership. And every entry is audited on the client's own trail, so a provider can act on a client's behalf but never invisibly." },
+    { "section": "client-users", "text": "A client's own people get accounts with narrower roles: Client Admin manages the client's users and the data connection, Executive reads reports, Ops Team works findings, Auditor reads the record. Inviting follows invite, token link, then an atomic accept that adds membership, role and an audit entry. Distinct client roles let a client have logins without seeing the console or other clients." },
+    { "section": "check", "text": "Next, put the born-live onboarding in order and choose the current access model, then take the knowledge check. The arc to carry: create a sealed workspace, connect it at creation so the client is born live, reach it by audited authority, and give the client scoped roles of its own." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "born-live",
+      "title": "Onboard born live",
+      "prompt": "Put the born-live onboarding steps in order.",
+      "steps": [
+        "Collect the client's read-only CloudSignals key during onboarding",
+        "Create the client workspace with the key on the form",
+        "The workspace syncs its first snapshot on creation",
+        "Invite the client's users with scoped roles",
+        "The client signs in to live posture, not an empty shell"
+      ],
+      "why": "Each step sets up the next: the key enables the create-time sync, the sync makes the first view live, and scoped invitations let the client's own people in safely."
+    },
+    {
+      "type": "choose",
+      "after": "authority",
+      "title": "Access and roles done right",
+      "prompt": "For each case, choose the current, correct practice.",
+      "pairs": [
+        {
+          "a": "A provider admin opens a client workspace by authority, recorded on the client's audit trail",
+          "b": "A provider admin Joins the client workspace as a member",
+          "better": "a",
+          "why": "Join is retired; access is by audited authority, so the provider acts accountably without membership."
+        },
+        {
+          "a": "Provisioning fifty clients, then reaching into one to work as a separate, audited act",
+          "b": "Provisioning fifty clients and thereby gaining data access to all of them",
+          "better": "a",
+          "why": "Provisioning and data access are deliberately separate, so setting up clients does not silently grant access to their data."
+        },
+        {
+          "a": "A client Executive reads reports; a Client Admin manages the client's users",
+          "b": "Every client user can manage users and settings",
+          "better": "a",
+          "why": "Client roles are scoped, so leadership reads while administration is a distinct role, keeping client access tidy and safe."
+        }
+      ]
+    }
+  ]
+}

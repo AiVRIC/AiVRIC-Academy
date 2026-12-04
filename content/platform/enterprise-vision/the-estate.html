@@ -1,0 +1,99 @@
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">1</span>Connecting a signal source</h2>
+  <p>Enterprise Vision shows posture, but it does not gather it. Before the estate means anything, you connect a <strong>signal source</strong>. The live source today is CloudSignals, which Enterprise Vision reads over its MCP server on a schedule you set, pulling in findings, resources and compliance results. Other sources, such as Microsoft Security for device and vulnerability data, connect the same way; AISignals and the other Signals apps arrive as the platform data layer extends.</p>
+  <p>You connect a source on the Connectors page. Each connector has a level that tells you how much it brings: a posture source like CloudSignals pulls the full estate, while a narrower feed adds one domain. Until a source is connected, the workspace runs on a <strong>sample estate</strong>, fictional devices stood up so the screens are not empty, clearly chipped so no one mistakes them for real posture. This lesson follows Harbor Group just after it connects its first CloudSignals account.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A connected source that has never synced shows a No scan yet state, not a zero. An empty posture score after connecting usually means the first sync has not run, not that posture is perfect.</p></aside>
+</section>
+
+<section class="lx-sec" id="posture">
+  <h2><span class="lx-n">2</span>Posture, and what moved the score</h2>
+  <p>The <strong>posture score</strong> is the organization's headline number, a severity-weighted pass ratio across every check, read for the scope you are standing in. One formula computes it everywhere, so the number on the home page, on Posture and in the ROAR always agree. The score is useful less as a grade than as a trend: the Posture page shows how it has moved and, more usefully, <strong>what moved it</strong>, so a drop is traced to the findings or accounts behind it rather than left as a mystery.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">The number</p><p>A single score for the scope, with its as-of time. It rolls up from every scanned account beneath the scope you are reading.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">The movement</p><p>The trend over time, and the specific new findings, resolved findings or newly connected accounts that explain the change since the last read.</p></div>
+  </div>
+  <p>Because the score is scope-aware, a business unit lead reads their own posture and the board reads the whole. A drop in one region does not hide inside a healthy company-wide average when you stand in that region.</p>
+</section>
+
+<section class="lx-sec" id="assets">
+  <h2><span class="lx-n">3</span>Assets and the landscape</h2>
+  <p>Two pages answer the question "what do we actually run". <strong>Assets</strong> is the inventory of scanned resources: every cloud resource the source found, with its findings. <strong>Landscape</strong> is the estate drawn as a map of accounts, services and regions, each with its pass rate and open findings, so you can see where the weight of the estate and the weight of the risk sit.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Assets</p><p>The resource-level inventory. Find a specific bucket, cluster or database and the findings attached to it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Landscape</p><p>The rollup view: clouds and accounts, services and regions, each with pass rate and open findings. Exact at the account level; service and region footprints are drawn from what has synced, never invented.</p></div>
+  </div>
+  <p>The landscape is honest about its own limits. Cloud and account rollups are exact, but a topology link between workloads appears only when a feed actually carries it. The map never draws a connection it cannot see.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">From signal source to the estate views</title>
+      <desc id="fig2-d">CloudSignals on the left feeds a sync into Enterprise Vision. From the synced store, four estate views branch out: Posture score, Assets inventory, Landscape map, and Threats, each labelled with what it answers.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="24" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE SYNC, FOUR WAYS TO READ IT</text>
+        <rect x="12" y="92" width="130" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="77" y="114" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">CloudSignals</text>
+        <text x="77" y="131" text-anchor="middle">signal source</text>
+        <rect x="196" y="92" width="120" height="50" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/>
+        <text x="256" y="114" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Synced store</text>
+        <text x="256" y="131" text-anchor="middle">with as-of time</text>
+        <g font-size="13" font-weight="600">
+          <rect x="396" y="24" width="150" height="40" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="471" y="49" text-anchor="middle" fill="#eef2f8">Posture · the score</text>
+          <rect x="396" y="78" width="150" height="40" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="471" y="103" text-anchor="middle" fill="#eef2f8">Assets · resources</text>
+          <rect x="396" y="132" width="150" height="40" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="471" y="157" text-anchor="middle" fill="#eef2f8">Landscape · the map</text>
+          <rect x="396" y="186" width="150" height="40" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="471" y="211" text-anchor="middle" fill="#eef2f8">Threats · what is hot</text>
+        </g>
+        <defs><marker id="fig2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M142 117 L194 117" marker-end="url(#fig2-a)"/>
+          <path d="M316 117 C 356 117, 356 44, 394 44" marker-end="url(#fig2-a)"/>
+          <path d="M316 117 C 356 117, 356 98, 394 98" marker-end="url(#fig2-a)"/>
+          <path d="M316 117 C 356 117, 356 152, 394 152" marker-end="url(#fig2-a)"/>
+          <path d="M316 117 C 356 117, 356 206, 394 206" marker-end="url(#fig2-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>One synced store feeds the posture score, the inventory, the landscape map and the threat view.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">4</span>Threats, triaged against what you run</h2>
+  <p>The <strong>Threats</strong> page brings in external intelligence so the team works what deserves attention first. It pulls known-exploited-vulnerability data and security news feeds, and the point is not the feed itself but the triage: each item is marked relevant or dismissed, and a relevant threat can be linked to a risk in the register so it stops being news and becomes tracked work.</p>
+  <ul class="lx-list">
+    <li>Sources include the CISA Known Exploited Vulnerabilities catalog and security news feeds.</li>
+    <li>Triage is a decision: relevant, and why, or dismissed, and why.</li>
+    <li>A relevant item links to a register risk, so the threat carries through to a decision.</li>
+  </ul>
+  <p>Intelligence that is never triaged is just a feed. The value is in the small, recorded judgement that says "this one matters to us", made against the inventory you just read on Assets and Landscape. A threat that names a service you do not run is noise for you, however loud it is elsewhere, and triage is where that call gets made and written down. The same item can be urgent for one organization and irrelevant to the next, and the only way to know which you are is to read it against your own estate rather than against the headline.</p>
+</section>
+
+<section class="lx-sec" id="exposure">
+  <h2><span class="lx-n">5</span>Exposure, where it is switched on</h2>
+  <p>Some workspaces also run an <strong>Exposure</strong> view, an attack graph that joins assets into paths and raises a Critical Exposure alert when a known-exploited issue lines up with a reachable asset. It is a newer capability, switched on by a feature flag, and it keeps a firm rule: an asset identity match that feeds the graph is confirmed by a person, never by the model alone. Treat exposure as a sharper lens on the same estate, not a separate source of truth.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>estate</strong> is everything the connected signals observe: the resources, their findings, the posture that rolls up from them, and the external threats that bear on them.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: read the estate</h2>
+  <p>Work in the demo workspace, or your own if a source is connected.</p>
+  <ol class="lx-steps">
+    <li><strong>Check the source.</strong> Open Connectors and note which sources are connected and when each last synced. Find one chip that says Sample estate or No scan yet.</li>
+    <li><strong>Read the score, then its cause.</strong> Note the posture score and its as-of time, then open what moved it and name one finding or account behind the latest change.</li>
+    <li><strong>Walk assets to landscape.</strong> Pick one account on Landscape, read its pass rate and open findings, then drop into Assets to see the resources behind it.</li>
+    <li><strong>Triage one threat.</strong> On Threats, mark one item relevant or dismissed with a reason, and, if relevant, note which register risk you would link it to.</li>
+    <li><strong>Change scope.</strong> Switch from the organization to one business unit or region and watch the score and the estate change to that scope.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Signal source</dt><dd>A connected app, such as CloudSignals, that Enterprise Vision reads posture and findings from.</dd></div>
+    <div><dt>Sync</dt><dd>A scheduled pull from a source into the workspace's store, each one stamped with an as-of time.</dd></div>
+    <div><dt>Posture score</dt><dd>The severity-weighted pass ratio for a scope, computed by one formula everywhere.</dd></div>
+    <div><dt>What moved the score</dt><dd>The findings, resolutions and new accounts that explain a change in posture since the last read.</dd></div>
+    <div><dt>Assets</dt><dd>The resource-level inventory of everything a source scanned.</dd></div>
+    <div><dt>Landscape</dt><dd>The estate as a map of clouds, accounts, services and regions, with pass rates and open findings.</dd></div>
+    <div><dt>Threats</dt><dd>External intelligence, such as the CISA KEV catalog and news feeds, triaged against the estate.</dd></div>
+    <div><dt>Exposure</dt><dd>An attack-graph view, switched on by a flag, with human-confirmed asset matches.</dd></div>
+  </dl>
+</section>

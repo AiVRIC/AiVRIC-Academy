@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "assistant", "text": "CloudSignals carries an in-app AI assistant, the Vision workspace or AI CISO. You ask about posture, findings and compliance in plain language and it answers from your workspace data. Two guardrails make it safe: answers are permission-scoped, so it draws only on what you may see, and personal data is scrubbed before anything leaves for the model." },
+    { "section": "workspace", "text": "The Vision workspace is more than chat. Chat is the conversation with your data. The Prompt Vault saves reusable prompts for the questions a team asks often. Model Insights shows how the assistant is used and how the model performs. AI Signals Config is where its behavior and connections are set up." },
+    { "section": "model", "text": "The assistant is not tied to one provider; you choose the provider and model under its configuration, to match your agreements and data preferences. Personal data scrubbing happens regardless of the provider, so the choice is about capability and contracts. And a model can be confidently wrong, so treat an answer as a lead to confirm." },
+    { "section": "briefs", "text": "The same AI writes the briefs you read rather than ask for. The AI Security Brief covers executive insight, a driver map, the risk landscape, compliance posture and a work queue. There is an AI Privacy Brief and RiskOps Insights, and the AI helps draft a POA&M and groups findings by root cause. As ever, these are drafts to stand behind, not output to publish unseen.", "say": "the AI helps draft a poe-am and groups findings by root cause." },
+    { "section": "check", "text": "Next, sort the parts of the Vision workspace and choose the responsible way to use an answer, then take the knowledge check. The habit to build: ask to get oriented fast, then confirm in the findings, and never let a model's confidence stand in for checking." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "workspace",
+      "title": "Which part does the job?",
+      "prompt": "Sort each need into the part of the Vision workspace that serves it.",
+      "buckets": [
+        { "id": "chat", "label": "Chat" },
+        { "id": "vault", "label": "Prompt Vault" },
+        { "id": "insights", "label": "Model Insights" },
+        { "id": "brief", "label": "AI Security Brief" }
+      ],
+      "items": [
+        { "text": "Ask a one-off question about the EU account's worst findings", "bucket": "chat", "why": "A plain-language question about your data is Chat." },
+        { "text": "Reuse the weekly posture question without retyping it", "bucket": "vault", "why": "Saved reusable prompts live in the Prompt Vault." },
+        { "text": "See how much the assistant is being used and how it performs", "bucket": "insights", "why": "Usage and performance are Model Insights." },
+        { "text": "Read a structured posture narrative with a work queue", "bucket": "brief", "why": "The structured narrative with a work queue is the AI Security Brief." },
+        { "text": "Hand an executive a driver map and risk landscape to read", "bucket": "brief", "why": "Those are views within the AI Security Brief." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "model",
+      "title": "Use the assistant responsibly",
+      "prompt": "For each case, choose the better practice.",
+      "pairs": [
+        {
+          "a": "The assistant names your worst finding: confirm it in the Findings view before quoting it",
+          "b": "The assistant names your worst finding: paste it straight into the board report",
+          "better": "a",
+          "why": "A model can be confidently wrong, so its answer is a lead to confirm, not a fact to quote unseen."
+        },
+        {
+          "a": "Choosing a model provider: pick one that fits your contracts, knowing scrubbing applies either way",
+          "b": "Avoiding the assistant entirely because it must leak personal data",
+          "better": "a",
+          "why": "Personal data is scrubbed regardless of provider, so the choice is about capability and contracts, not whether basic protection applies."
+        },
+        {
+          "a": "An AI-drafted POA&M: read, edit and approve it",
+          "b": "An AI-drafted POA&M: publish it exactly as generated",
+          "better": "a",
+          "why": "AI narratives on the platform are drafts to stand behind; a person reads, edits and approves before it goes out."
+        }
+      ]
+    }
+  ]
+}

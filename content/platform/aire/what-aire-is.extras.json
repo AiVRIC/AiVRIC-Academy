@@ -1,0 +1,54 @@
+{
+  "tldr": [
+    { "section": "act", "text": "The school has covered sensing, deciding and reporting. The stage that remained is the one that acts: AIRE Agentic Mesh, the platform's Act stage. When a decision has been made to fix a problem, AIRE can carry out the fix, and crucially in a way the organization can defend afterward. The word that matters most is governed; this course teaches that governance model, the durable part." },
+    { "section": "why-governed", "text": "Letting software change production on its own is one of the most consequential things an organization can allow, and automation makes mistakes at machine speed and scale. AIRE is built the other way round from a naive tool: not here is a powerful engine, be careful, but here are the controls, and the power is granted within them. In AIRE the governance is the point, not a wrapper." },
+    { "section": "where-it-fits", "text": "AIRE sits downstream of RiskOps: a decision to remediate is made in the system of record, and AIRE acts on it. After it acts, the loop closes, the remediation, ideally independently validated, flows back so the item resolves on proof. Keeping deciding in RiskOps and acting in AIRE means no single part holds both the judgement and the power to act on it alone." },
+    { "section": "status", "text": "An honest note: the governance model you will learn is the designed, right approach, and it is stable. The depth of what AIRE can do on its own is rolling out over time, carefully and in stages, as such a capability must. Treat this course as teaching the model and controls, which are worth knowing now, rather than a click-by-click guide to a finished product." },
+    { "section": "check", "text": "Next, choose the accurate framings of governed remediation, then take the knowledge check. The frame to carry: AIRE acts on decisions made elsewhere, it is built controls-first because acting on production is dangerous, and the governance is the part worth learning now." }
+  ],
+  "activities": [
+    {
+      "type": "choose",
+      "after": "why-governed",
+      "title": "How to think about automated remediation",
+      "prompt": "For each pair, choose the framing AIRE is built on.",
+      "pairs": [
+        {
+          "a": "Controls first, with power granted within them",
+          "b": "A powerful engine, with a warning to be careful",
+          "better": "a",
+          "why": "AIRE starts from the controls because acting on production is dangerous; safety is the design, not an afterthought."
+        },
+        {
+          "a": "Deciding stays in RiskOps; acting stays in AIRE",
+          "b": "The component that acts also decides what to change",
+          "better": "a",
+          "why": "Separating judgement from the power to act means no single mistake or compromise can both choose and carry out harm."
+        },
+        {
+          "a": "Adopt automation gradually from the safest rungs",
+          "b": "Hand automation broad power over production from day one",
+          "better": "a",
+          "why": "The whole design argues for gradual, bounded adoption; broad power from day one is exactly what the trust ladder exists to prevent."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "after": "where-it-fits",
+      "title": "Which stage owns it?",
+      "prompt": "Sort each job into the stage that owns it.",
+      "buckets": [
+        { "id": "decide", "label": "Decide (RiskOps)" },
+        { "id": "act", "label": "Act (AIRE)" }
+      ],
+      "items": [
+        { "text": "Choosing that a finding should be remediated", "bucket": "decide", "why": "Deciding what to fix is RiskOps's job." },
+        { "text": "Carrying out the fix on the system", "bucket": "act", "why": "Acting on the decision is AIRE's job." },
+        { "text": "Recording the owned decision to remediate", "bucket": "decide", "why": "The decision record lives in RiskOps." },
+        { "text": "Rolling out a change and rolling it back if it fails", "bucket": "act", "why": "Executing and controlling the change is AIRE." },
+        { "text": "Reporting the outcome back so the item resolves on proof", "bucket": "act", "why": "AIRE closes the loop by reporting the remediation outcome." }
+      ]
+    }
+  ]
+}

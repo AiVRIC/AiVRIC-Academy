@@ -29,6 +29,7 @@ function course(slug) {
 }
 const COURSES = Object.keys(catalog.courses).map(course);
 const bySlug = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
+const schoolOf = (c) => catalog.schools.find((s) => s.key === c.school) || { key: c.school, name: c.school };
 
 function page({ path, title, desc, body, data, ld, crumbs }) {
   const depth = path.split('/').length - 1;
@@ -134,7 +135,7 @@ const orgLd = { '@type': 'EducationalOrganization', name: 'AiVRIC Learning', url
           </div>
           <div class="lx-schools">
             ${[[fnd, 'foundations/', ['GRC Management Fundamentals', 'Information Management Fundamentals', 'AI Auditing & Security Architecture']],
-               [plat, 'platform/', ['Enterprise Vision Practitioner', 'Enterprise Vision Administrator', 'Client Vision Partner']],
+               [plat, 'platform/', ['AiVRIC Enterprise Vision', 'CloudSignals', 'RiskOps', 'Client Vision']],
                [paths, 'paths/', catalog.paths.map((p) => p.role).slice(0, 4)]].map(([s, href, items], i) => `<a class="lx-school" href="${href}" style="--tone:${s.tone};--glow:${s.glow};--d:${(i * 0.08).toFixed(2)}s" data-reveal>
               <p class="lx-school-k">${esc(s.name)}</p>
               <h3>${esc(s.tagline)}</h3>
@@ -212,12 +213,8 @@ for (const s of catalog.schools) {
   const list = s.courses.map((k) => bySlug[k]);
   let inner = '';
   if (s.key === 'foundations') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>`;
-  if (s.key === 'platform') inner = `<div class="lx-courses">
-            ${[['Enterprise Vision Practitioner', 'Work the control baseline, risk registers, decisions and POA&M in an Enterprise Vision workspace, and produce the reports leadership reads.'],
-               ['Enterprise Vision Administrator', 'Set up a workspace: people and roles, feeds and connectors, frameworks in scope, and the audit trail.'],
-               ['Client Vision Partner', 'For service providers: onboard clients, run each one in its own workspace, and deliver the program under your brand.']].map(([t, d]) => `<div class="lx-course" data-reveal><p class="sx-eyebrow">AiVRIC Platform</p><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="lx-meta"><span class="lx-chip"><b>Certification</b></span><span class="lx-chip is-soon"><span class="lx-dot"></span>In development</span></div></div>`).join('\n            ')}
-          </div>
-          <div class="lx-soon" data-reveal><h2>Until the platform courses open</h2><p>The <a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a> covers setup and connectors, and the <a href="https://aivric.com/compliance/">compliance pages</a> walk through Enterprise Vision screen by screen. Want a guided tour now? <a href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=academy&utm_medium=web&utm_campaign=learning&utm_content=platform_school">Book a walkthrough</a>.</p></div>`;
+  if (s.key === 'platform') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>
+          <div class="lx-soon" data-reveal><h2>Need the app in front of you?</h2><p>The <a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a> covers setup and connectors, and the <a href="https://aivric.com/compliance/">compliance pages</a> walk through Enterprise Vision screen by screen. Want a guided tour? <a href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=academy&utm_medium=web&utm_campaign=learning&utm_content=platform_school">Book a walkthrough</a>.</p></div>`;
   if (s.key === 'paths') inner = `<div class="lx-paths">
             ${catalog.paths.map((p) => `<div class="lx-path" data-reveal><h3>${esc(p.role)}</h3><ol>${p.steps.map(([t, k]) => `<li${!k || bySlug[k]?.status !== 'live' ? ' class="is-soon"' : ''}>${k && bySlug[k]?.status === 'live' ? `<a href="../${bySlug[k].url}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol></div>`).join('\n            ')}
           </div>`;
@@ -249,6 +246,7 @@ for (const s of catalog.schools) {
 /* ============================== course pages ============================== */
 for (const c of COURSES) {
   const root = '../../';
+  const sch = schoolOf(c);
   const order = c.lessons.filter((l) => l.ready).map((l) => l.slug);
   const first = order[0];
   const syllabus = (c.lessons || []).map((l, i) => {
@@ -260,14 +258,14 @@ for (const c of COURSES) {
     path: `${c.url}index.html`,
     title: `${c.title} — AiVRIC Learning`,
     desc: c.summary, data: catalogData(),
-    crumbs: [['AiVRIC Learning', ''], ['Foundations', 'foundations/'], [c.title, c.url]],
+    crumbs: [['AiVRIC Learning', ''], [sch.name, `${c.school}/`], [c.title, c.url]],
     ld: [{ '@type': 'Course', name: c.title, description: c.summary, url: SITE + c.url, isAccessibleForFree: true, inLanguage: 'en', educationalLevel: c.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
     body: `
       <section class="sx-hero" aria-labelledby="lx-h1">
-        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="${root}">AiVRIC Learning</a></li><li><a href="${root}foundations/">Foundations</a></li><li><span aria-current="page">${esc(c.short || c.title)}</span></li></ol></nav>
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="${root}">AiVRIC Learning</a></li><li><a href="${root}${c.school}/">${esc(sch.name)}</a></li><li><span aria-current="page">${esc(c.short || c.title)}</span></li></ol></nav>
         <div class="sx-wrap">
           <div class="sx-hero-inner">
-            <p class="sx-eyebrow" data-reveal>Foundations course</p>
+            <p class="sx-eyebrow" data-reveal>${esc(sch.name)} course</p>
             <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">${esc(c.title)}</h1>
             <p class="sx-lede" data-reveal style="--d:.16s">${esc(c.lede || c.summary)}</p>
             <div class="lx-meta" data-reveal style="--d:.2s">${chips(c)}</div>
@@ -283,7 +281,7 @@ for (const c of COURSES) {
               <p class="sx-eyebrow">The course</p>
               ${c.lessons?.length ? `<div class="lx-syllabus">
             ${syllabus}${assess}
-              </div>` : `<div class="lx-soon"><h2>Lessons in writing</h2><p>${esc(c.summary)} The outline and first lessons are next after GRC Management Fundamentals.</p></div>`}
+              </div>` : `<div class="lx-soon"><h2>Lessons in writing</h2><p>${esc(c.summary)} The outline is set and the lessons are being written.</p></div>`}
             </div>
             ${c.frameworks ? `<div style="margin-top:48px" data-reveal><p class="sx-eyebrow">Frameworks and sources referenced</p><div class="lx-frameworks">${c.frameworks.map((f) => `<span class="lx-chip">${esc(f)}</span>`).join('')}</div></div>` : ''}
           </div>
@@ -360,7 +358,7 @@ for (const c of COURSES) {
         </nav>
         <article class="lx-article">
           <header class="lx-article-head">
-            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="${root}">Learning</a></li><li><a href="${root}foundations/">Foundations</a></li><li><a href="../">${esc(c.short || c.title)}</a></li></ol></nav>
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="${root}">Learning</a></li><li><a href="${root}${c.school}/">${esc(sch.name)}</a></li><li><a href="../">${esc(c.short || c.title)}</a></li></ol></nav>
             <p class="sx-eyebrow" style="margin-top:22px">Lesson ${i + 1} of ${c.lessons.length} · ${l.minutes} min</p>
             <h1>${esc(l.title)}</h1>
             <p class="sx-lede">${esc(l.summary)}</p>
@@ -384,14 +382,14 @@ ${lessonBody}
               </span>
             </div>
           </section>` : ''}
-          ${b ? `<aside class="lx-bridge" aria-label="See it in AiVRIC Enterprise Vision">
+          ${b ? `<aside class="lx-bridge" aria-label="${esc(b.eyebrow || 'See it in AiVRIC Enterprise Vision')}">
             <div class="lx-bridge-copy">
-              <p class="sx-eyebrow">See it in AiVRIC Enterprise Vision</p>
+              <p class="sx-eyebrow">${esc(b.eyebrow || 'See it in AiVRIC Enterprise Vision')}</p>
               <h3>${esc(b.title)}</h3>
               <p>${esc(b.text)}</p>
               <a class="sx-btn sx-btn-ghost" href="${b.link}${b.link.includes('?') ? '&' : '?'}utm_source=academy&utm_medium=web&utm_campaign=learning&utm_content=${c.slug}_${l.slug}">${esc(b.cta)} <span class="sx-arrow" aria-hidden="true">→</span></a>
             </div>
-            <figure><img src="${root}assets/learn/stills/${b.still}.jpg" alt="${esc(b.alt)}" loading="lazy" decoding="async" width="1280" height="800" /><figcaption>Demo workspace · sample data</figcaption></figure>
+            ${b.still ? `<figure><img src="${root}assets/learn/stills/${b.still}.jpg" alt="${esc(b.alt)}" loading="lazy" decoding="async" width="1280" height="800" /><figcaption>Demo workspace · sample data</figcaption></figure>` : ''}
           </aside>` : ''}
           <nav class="lx-pager" aria-label="Lessons">
             ${prev ? `<a href="../${prev.slug}/"><small>← Previous</small><b>${esc(prev.title)}</b></a>` : `<a href="../"><small>← Course</small><b>${esc(c.title)}</b></a>`}

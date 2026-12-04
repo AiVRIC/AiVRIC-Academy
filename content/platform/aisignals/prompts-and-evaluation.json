@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why a prompt is production code and what versioning gives you",
+    "Use approval gates, rollback and the playground for safe change control",
+    "Measure quality with a model judge and human annotation",
+    "Catch regressions and compare models with dataset runs"
+  ],
+  "checks": [
+    {
+      "q": "Why does AISignals treat a prompt as production code with versioning?",
+      "options": [
+        "Because prompts never change",
+        "To make editing harder",
+        "Because a small wording change can fix or quietly break the system, so history and comparison matter",
+        "Only to save storage"
+      ],
+      "answer": 2,
+      "why": "A prompt is a powerful lever over behavior. Versioning records who changed what, so the vague worry did someone change the prompt becomes an answerable question."
+    },
+    {
+      "q": "What does rollback let a team do that makes prompt changes safer to attempt?",
+      "options": [
+        "Return to the last good version in moments if a change misbehaves, so mistakes are recoverable",
+        "Prevent any change from ever being made",
+        "Skip the approval gate",
+        "Delete the prompt history"
+      ],
+      "answer": 0,
+      "why": "A prompt that can be rolled back can be changed boldly, because a mistake is recoverable rather than a scramble to reconstruct the previous version."
+    },
+    {
+      "q": "Why pair a model judge with human annotation rather than using either alone?",
+      "options": [
+        "Because humans cannot label anything",
+        "Because the model judge is always right",
+        "To double the cost on purpose",
+        "The judge scores everything at scale while humans calibrate it and handle the cases needing real judgement"
+      ],
+      "answer": 3,
+      "why": "Human judgement does not scale and a model judge can be wrong. Together, the judge scores volume and humans provide ground truth and the hardest calls."
+    },
+    {
+      "q": "A prompt change fixes one problem but quietly breaks another. What catches that before customers do?",
+      "options": [
+        "A dataset regression run that scores the change against a fixed set of representative examples",
+        "Hoping a customer reports it",
+        "Rolling back every change by default",
+        "Turning off evaluation"
+      ],
+      "answer": 0,
+      "why": "A regression run scores a change against representative examples, so the case where fixing one thing broke another is caught in testing, not in production."
+    },
+    {
+      "q": "How should an evaluation score from a model judge be treated?",
+      "options": [
+        "As an infallible verdict needing no check",
+        "As strong evidence to confirm, calibrated against human annotation, since the judge is itself a model",
+        "As irrelevant to decisions",
+        "As a reason to never change prompts"
+      ],
+      "answer": 1,
+      "why": "A model judge can be wrong, so its score is strong evidence to confirm, calibrated against humans, the same discipline the platform asks of all AI output."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why put a number on a risk</h2>
+  <p>A five-by-five rating tells you a risk is High. It does not tell you whether High means a bad week or a bankrupt quarter, and it does not help you choose between spending on this High risk or that one. <strong>Risk quantification</strong> closes that gap by expressing a risk in money: how much loss, how often, expressed as a range rather than a single guess. Once two risks are both in money, they can be compared honestly, and a control that costs a known amount can be weighed against the loss it is expected to prevent.</p>
+  <p>Quantification has a reputation for false precision, and that reputation is earned whenever someone reports a single confident number. Done well, it is the opposite: it is explicit about uncertainty, working in ranges and probabilities, and it is honest that the output is only as good as the inputs. The value is not a magic figure; it is a defensible, written line of reasoning from assumptions a reviewer can see to a conclusion they can challenge. This lesson follows Harbor Group quantifying one of its top risks to decide whether a proposed control is worth its price.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Risk quantification</strong> expresses a risk as a range of financial loss and a frequency, so risks and controls can be compared in one currency.</p></aside>
+</section>
+
+<section class="lx-sec" id="studio">
+  <h2><span class="lx-n">2</span>The Quantification Studio</h2>
+  <p>The <strong>Quantification Studio</strong> is where a risk is modeled. The approach follows the established practice of breaking a risk into how often a loss event happens and how much it costs when it does, each entered as a range to reflect genuine uncertainty rather than a single point.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Loss event frequency</p><p>How often you expect the bad thing to happen in a year, entered as a range: perhaps once every few years at best, a few times a year at worst.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Loss magnitude</p><p>What it costs when it does happen, again as a range, covering the direct costs, the response, the downtime and the fallout.</p></div>
+  </div>
+  <p>From those ranges, the studio produces not a single number but a <strong>distribution</strong>: the spread of outcomes you might see, from the common mild case to the rare severe one. That distribution is the honest answer. It says "most years this costs us around here, but in a bad year it could reach there", which is exactly the shape of information a leader needs to decide how much to spend protecting against it.</p>
+  <p>The tail of that distribution is often where the real decision lives. Many risks are cheap in the typical year and ruinous in the rare one, and a program that budgets only for the average is unprepared for exactly the event that would hurt it most. By showing the tail explicitly, quantification lets a leader make a deliberate choice about how much of that rare, severe outcome to insure against or design out, rather than being surprised by it. It also makes the conversation concrete: instead of arguing about whether a risk is High or Critical, two people can look at the same curve and discuss whether they are comfortable with a one-in-twenty chance of a loss of a particular size, which is a question a business leader can actually answer.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">From ranges to a loss distribution</title>
+      <desc id="fig1-d">Two input ranges, loss event frequency and loss magnitude, feed a model that outputs a loss distribution curve, with a common expected loss and a long tail toward a rare severe loss.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8">
+        <rect x="12" y="50" width="180" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="24" y="72">Loss event frequency</text>
+        <rect x="12" y="104" width="180" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="24" y="126">Loss magnitude</text>
+        <rect x="236" y="74" width="120" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="296" y="99" text-anchor="middle">Model</text>
+        <g>
+          <path d="M430 150 Q 500 40 560 90 T 740 148" fill="none" stroke="#2ee59d" stroke-width="2"/>
+          <line x1="430" y1="150" x2="744" y2="150" stroke="#36506e"/>
+          <text x="500" y="168" font-size="11" fill="#b6bfce">expected loss</text>
+          <text x="690" y="168" font-size="11" fill="#b6bfce">rare, severe</text>
+          <text x="430" y="40" font-size="11" fill="#7f8a9d">LOSS DISTRIBUTION</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M192 67 C 215 67, 215 90, 234 90" marker-end="url(#fig1-a)"/>
+          <path d="M192 121 C 215 121, 215 98, 234 98" marker-end="url(#fig1-a)"/>
+          <path d="M356 94 L 424 94" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Ranges for how often and how much produce a distribution of outcomes, not a single false-precise number.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="reading">
+  <h2><span class="lx-n">3</span>Reading the output, and deciding with it</h2>
+  <p>The output is used in two ways. First, to <strong>compare risks</strong>: with several risks quantified, you can rank them by expected loss and by their worst-case tail, which is a far better guide to where to spend than a column of High and Medium labels. Second, to <strong>justify a control</strong>: if a proposed control costs a known amount per year and is expected to cut the loss by more than that, the case makes itself; if not, you have just avoided spending money to save less.</p>
+  <p>The honest discipline is to treat the number as an argument, not a verdict. Write down the assumptions, show the ranges, and invite challenge. A quantification that a skeptical colleague can poke at and either break or come to trust is doing its job; one presented as a precise, unquestionable figure is pretending to a certainty it does not have.</p>
+</section>
+
+<section class="lx-sec" id="portfolio">
+  <h2><span class="lx-n">4</span>Portfolio analytics</h2>
+  <p>Quantifying one risk is useful; seeing the whole register at once is where prioritization happens. <strong>Portfolio Analytics</strong> reads across all your risks to show where exposure concentrates, how it is trending, and which few risks dominate the total. It is the view that answers a leader's real question, not "is this risk bad" but "of everything we face, where should the next pound and the next hour go". A register of a hundred risks almost always has a handful that carry most of the exposure, and portfolio analytics is how you find them rather than treating every entry as equally deserving of attention.</p>
+  <p>The trend line matters as much as the snapshot. A total exposure that is falling tells a different story from the same number rising, even though the figure today is identical, and it is the direction that tells a board whether the program is winning or losing ground. Portfolio analytics makes that trajectory visible, so a security leader can walk into a review and show not just where the organization stands but which way it is moving and why, which is a far more convincing account than a static list of risks that looks the same every quarter.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Portfolio analytics is only as honest as the assessments beneath it. A beautiful chart built on guessed inputs is still built on guesses. Quantify the risks that matter most carefully, and label the rough ones as rough.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: quantify and prioritize</h2>
+  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Model one risk.</strong> In the Quantification Studio, enter a frequency range and a magnitude range for one of your top risks, as ranges, not points.</li>
+    <li><strong>Read the distribution.</strong> Note the common expected loss and the worst-case tail, and say what each means in plain words.</li>
+    <li><strong>Test a control.</strong> Estimate a control's annual cost and expected loss reduction, and decide whether it is worth it.</li>
+    <li><strong>Rank the register.</strong> In Portfolio Analytics, find the handful of risks that carry most of the exposure.</li>
+    <li><strong>Mark your confidence.</strong> For your quantified risk, write one assumption you are least sure of, so a reviewer knows where to push.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk quantification</dt><dd>Expressing a risk as a range of financial loss and a frequency.</dd></div>
+    <div><dt>Quantification Studio</dt><dd>Where a risk is modeled from frequency and magnitude ranges.</dd></div>
+    <div><dt>Loss event frequency</dt><dd>How often a loss event is expected, entered as a range.</dd></div>
+    <div><dt>Loss magnitude</dt><dd>What a loss event costs when it happens, entered as a range.</dd></div>
+    <div><dt>Loss distribution</dt><dd>The spread of possible outcomes, from common mild to rare severe.</dd></div>
+    <div><dt>Expected loss</dt><dd>The typical annual loss the distribution centers on.</dd></div>
+    <div><dt>Portfolio Analytics</dt><dd>The view across the whole register showing where exposure concentrates.</dd></div>
+    <div><dt>False precision</dt><dd>A single confident number that hides real uncertainty; the thing to avoid.</dd></div>
+  </dl>
+</section>

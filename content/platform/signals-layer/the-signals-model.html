@@ -1,0 +1,73 @@
+<section class="lx-sec" id="what-signal">
+  <h2><span class="lx-n">1</span>What makes an app a Signal</h2>
+  <p>Across this school you have met two <strong>Signal</strong> apps, CloudSignals and AISignals, and seen them described the same way: they sense, normalize and publish. That shared description is not a coincidence; it is a pattern the platform is built around. A Signal app is any app whose job is to watch one domain of risk, turn what it sees into a consistent shape, and publish it for the rest of the platform to act on. It senses, and it stops at sensing: it does not decide what the findings mean or what to do about them. The word normalize in that description carries more weight than it first appears. A cloud misconfiguration and a risky AI behavior are wildly different things in their raw form, one is a setting on a server, the other a pattern in a model's output, and if each arrived in its own idiosyncratic shape, the stages downstream would need special handling for every kind of signal. Normalization means each Signal app translates its findings into a common language before publishing, so that RiskOps can treat a cloud finding and an AI finding as the same kind of object, a finding, and reason about them together. That shared shape is the quiet piece of engineering that makes the whole layered model possible.</p>
+  <p>Defining a clear role this narrowly is what lets the platform grow. Because every Signal app does the same job in the same way, a new one can be added to cover a new domain without changing anything downstream: RiskOps already knows how to receive published findings, and the Vision apps already know how to report on them. This short course is about that extensibility, and about two new signals it is bringing, so you can see where the platform is heading. It is worth saying why this design is unusual and valuable. The normal history of security tooling is a sprawl: a tool for cloud, a different tool for endpoints, another for applications, each with its own console, its own data format and its own idea of what a finding is, and a security team that spends much of its life stitching those together by hand. The Signals model is a deliberate rejection of that sprawl. By insisting that every source of risk speaks the same language and feeds the same decision and reporting stages, it replaces a pile of disconnected tools with one program that happens to have many eyes, which is a fundamentally calmer way to run security.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>Signal app</strong> watches one domain of risk, normalizes what it sees into a consistent shape, and publishes it for the platform to act on, without deciding.</p></aside>
+</section>
+
+<section class="lx-sec" id="two-live">
+  <h2><span class="lx-n">2</span>The two live today</h2>
+  <p>Two Signal apps are live and in use, and they cover the two domains most organizations most need watched.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">CloudSignals</p><p>Watches the clouds an organization runs, checking configuration against hundreds of controls and publishing cloud posture and compliance findings. The backbone of most programs.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AISignals</p><p>Watches the AI an organization runs, observing models and agents and testing them against the ways AI goes wrong, publishing AI findings and an inventory of AI systems.</p></div>
+  </div>
+  <p>These are different domains, cloud configuration and AI behavior, that would once have needed entirely separate, unrelated tools. In the Signals model they are two instances of the same pattern, which is why a program can read cloud posture and AI risk side by side, in one place, decided in one RiskOps and reported in one Vision. The sameness of the model is the thing that makes the variety of the domains manageable. It is also what makes the program greater than the sum of its signals. When cloud posture and AI risk sit in one register, a leader can prioritize across them, deciding that a critical cloud exposure outranks a medium AI concern this week, which is impossible when the two live in separate tools that never compare notes. The value is not just tidiness; it is the ability to see the whole of an organization's risk at once and spend attention where it matters most, across domains rather than within each.</p>
+</section>
+
+<section class="lx-sec" id="plug-in">
+  <h2><span class="lx-n">3</span>How a new signal plugs in</h2>
+  <p>When a new Signal app is added, it joins the platform the same way the existing ones do, through the same <strong>contract</strong>. It publishes its findings and the assets it discovers as signed events to RiskOps, authorized by a connection key, exactly as CloudSignals and AISignals do. It does not reach into anyone else's database, and nothing reaches into its. It simply becomes another source feeding the decision stage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The Signals layer feeding one program</title>
+      <desc id="fig1-d">Several Signal apps, CloudSignals and AISignals live, OTSignals and WorldSignals coming, all publish through the same contract into RiskOps, which feeds the Vision apps.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <text x="110" y="20" font-size="10" letter-spacing="1.5" fill="#7f8a9d">SIGNALS LAYER</text>
+        <rect x="20" y="30" width="180" height="24" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="110" y="47">CloudSignals · live</text>
+        <rect x="20" y="60" width="180" height="24" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="110" y="77">AISignals · live</text>
+        <rect x="20" y="90" width="180" height="24" rx="6" fill="rgba(127,138,157,.12)" stroke="#7f8a9d"/><text x="110" y="107">OTSignals · coming</text>
+        <rect x="20" y="120" width="180" height="24" rx="6" fill="rgba(127,138,157,.12)" stroke="#7f8a9d"/><text x="110" y="137">WorldSignals · coming</text>
+        <rect x="320" y="66" width="150" height="42" rx="9" fill="rgba(46,229,157,.1)" stroke="#2ee59d"/><text x="395" y="84">RiskOps</text><text x="395" y="100" font-size="9.5" fill="#b6bfce">one decision record</text>
+        <rect x="560" y="66" width="170" height="42" rx="9" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="645" y="84">Vision apps</text><text x="645" y="100" font-size="9.5" fill="#b6bfce">one program, reported</text>
+        <text x="260" y="40" font-size="9" fill="#7f8a9d">same contract</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none" opacity=".7">
+          <path d="M200 42 C 270 42, 270 80, 318 82" marker-end="url(#fig1-a)"/>
+          <path d="M200 72 L 318 85" marker-end="url(#fig1-a)"/>
+          <path d="M200 102 C 270 102, 270 92, 318 90" marker-end="url(#fig1-a)"/>
+          <path d="M200 132 C 270 132, 270 100, 318 96" marker-end="url(#fig1-a)"/>
+          <path d="M470 87 L 558 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every Signal app, live or coming, publishes through the same contract into RiskOps, which feeds one reported program.</figcaption>
+  </figure>
+  <p>This is why the Signals layer can grow without the rest of the platform being rebuilt each time. The hard, stable work, deciding and reporting, is done once; adding coverage is a matter of adding a new sensor that speaks the same language, not of re-architecting the program around it. This is why the two coming signals in the next lesson are an extension of what you already understand rather than something new to learn: they are more eyes for the same program, speaking the same language into the same decision and reporting stages. That is the single most important thing to carry out of this lesson, because it means every future expansion of the platform is, for you, a small addition to something you already know rather than a new product to master.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: see the pattern</h2>
+  <p>Spend about twenty minutes thinking this through.</p>
+  <ol class="lx-steps">
+    <li><strong>State the job.</strong> In one sentence, say what every Signal app does and where it stops.</li>
+    <li><strong>Name the two.</strong> Say what domain CloudSignals and AISignals each watch.</li>
+    <li><strong>Trace the contract.</strong> Describe how a new signal publishes into the platform.</li>
+    <li><strong>Explain the growth.</strong> Say why a new signal can be added without rebuilding RiskOps or the Vision apps.</li>
+    <li><strong>Imagine a third.</strong> Name a domain of risk a future Signal app could cover.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Signal app</dt><dd>An app that watches one domain of risk, normalizes it and publishes, without deciding.</dd></div>
+    <div><dt>Signals layer</dt><dd>The set of Signal apps feeding the platform, designed to grow.</dd></div>
+    <div><dt>Sense, normalize, publish</dt><dd>The three things every Signal app does.</dd></div>
+    <div><dt>CloudSignals</dt><dd>The live Signal app for cloud posture and compliance.</dd></div>
+    <div><dt>AISignals</dt><dd>The live Signal app for AI security and observability.</dd></div>
+    <div><dt>The contract</dt><dd>The signed-event interface every Signal app publishes through.</dd></div>
+    <div><dt>Connection key</dt><dd>What authorizes a Signal app to publish into RiskOps.</dd></div>
+    <div><dt>Extensibility</dt><dd>The property that new signals can be added without rebuilding the platform.</dd></div>
+  </dl>
+</section>

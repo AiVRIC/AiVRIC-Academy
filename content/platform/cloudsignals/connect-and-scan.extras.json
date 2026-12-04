@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "connect", "text": "Nothing happens until a cloud account is connected. Connecting is a short wizard: choose the provider, add credentials, test the connection, then scan. The principle throughout is read-only access: CloudSignals assesses a cloud, it does not change it, so grant the least access it needs to look, never to act. If asked for write or admin, stop." },
+    { "section": "providers", "text": "CloudSignals connects to many clouds, and the credential differs by provider but the shape is always a scoped read-only identity: an assumed IAM role with an external ID for AWS, a reader service principal for Azure, a security-reviewer service account for GCP, a read-only kubeconfig for Kubernetes, and so on. One attack-surface connector needs only a domain.", "say": "a scoped read-only identity: an assumed I-A-M role with an external I-D for AWS, a reader service principal for Azure." },
+    { "section": "scans", "text": "A scan runs the checks against a connected account. It starts three ways: a single-run scan fires when you connect, so posture lands the same day; an on-demand scan runs when you need fresh results; and a scheduled scan, commonly daily, keeps posture current. Each scan runs as its own isolated job, sized for the account." },
+    { "section": "overview", "text": "After a scan, Overview reads the result at a glance. Its headline is the ThreatScore, a severity-weighted posture score, so a few critical issues are not hidden behind thousands of passing checks. Read it as a trend: a drop after a deployment is a prompt to open the findings and see what changed." },
+    { "section": "check", "text": "Next, put the connect-and-scan steps in order and choose the right scan type for a situation, then take the knowledge check. The one rule to carry: read-only in, findings out, and the score is a trend to investigate, not a grade." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "scans",
+      "title": "From cloud to findings",
+      "prompt": "Put the steps in order, from an unconnected cloud to a readable score.",
+      "steps": [
+        "Create a read-only identity in the cloud provider",
+        "Choose the provider in the Cloud Providers wizard",
+        "Add the read-only credential and test the connection",
+        "The single-run scan fires as an isolated job",
+        "Findings and a ThreatScore appear on Overview",
+        "Add a daily schedule so posture stays current"
+      ],
+      "why": "Each step depends on the last: no identity, nothing to add; no tested connection, no trustworthy scan; and the schedule is what keeps the first result from going stale."
+    },
+    {
+      "type": "choose",
+      "after": "scans",
+      "title": "Which scan, which access?",
+      "prompt": "For each need, choose the better option.",
+      "pairs": [
+        {
+          "a": "Keeping posture current without anyone remembering: a daily scheduled scan",
+          "b": "Keeping posture current: ask the team to run a manual scan each morning",
+          "better": "a",
+          "why": "A scheduled scan keeps posture current on its own; relying on people to remember is exactly what the schedule removes."
+        },
+        {
+          "a": "Checking a fix worked right now: an on-demand scan",
+          "b": "Checking a fix worked: wait until tomorrow's scheduled scan",
+          "better": "a",
+          "why": "On-demand scans exist for exactly this: fresh results when you need them, such as right after a fix."
+        },
+        {
+          "a": "Connecting AWS: assume a read-only role with an external ID",
+          "b": "Connecting AWS: store long-lived administrator keys",
+          "better": "a",
+          "why": "A read-only assumed role with an external ID is least-privilege and the intended pattern; admin keys over-grant and widen risk."
+        }
+      ]
+    }
+  ]
+}

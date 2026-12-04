@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "register", "text": "You cannot govern what you do not know you run, and AI has spread faster than most organizations have tracked. The AI System Register is an inventory of every AI system, built partly by discovery, so it reflects reality. It distinguishes asset kinds, system, model, agent, prompt, dataset, tool, MCP server, and carries a risk tier, so governance focuses on the high-risk AI." },
+    { "section": "lifecycle", "text": "Governing AI is a lifecycle: intake, evaluation and red-teaming, deployment with guardrails, monitoring, periodic review, and retirement. Two practices run through it: a two-person rule, so no one puts production AI in front of customers alone, and a guardrail library of runtime protections, started in monitor mode and switched to enforce once trusted." },
+    { "section": "evidence", "text": "A governance program must prove itself. AISignals turns the tracing, evaluation and testing it already does into evidence mapped to the frameworks that matter: the OWASP LLM Top 10, the NIST AI Risk Management Framework, the EU AI Act, and controls for an ISO 42001 AI management system. The evidence falls out of the operation rather than being a separate compliance exercise." },
+    { "section": "to-riskops", "text": "AISignals senses and publishes; it does not decide. The AI it discovers and the risks it detects are published to RiskOps, the decision system of record, authorized by a connection key. A governance capability AISignals carries today is planned to move to RiskOps over time, so AISignals stays focused on sensing AI and RiskOps remains the single place decisions are made." },
+    { "section": "check", "text": "Next, put the governance lifecycle in order and choose the accurate statements, then take the knowledge check, and with it the course. The close: you cannot govern unknown AI, so inventory it, run it through a lifecycle, let the evidence fall out of the work, and send the decision to RiskOps." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "lifecycle",
+      "title": "Govern an AI system",
+      "prompt": "Put the AI governance lifecycle stages in order.",
+      "steps": [
+        "Intake: the proposed AI system is brought in for governance",
+        "Evaluation: it is assessed and red-teamed",
+        "Deployment: it goes live behind guardrails",
+        "Monitoring: its behavior is watched in production",
+        "Review: it is reassessed periodically",
+        "Retirement: it is withdrawn when no longer needed"
+      ],
+      "why": "Each stage depends on the last: you evaluate before deploying, guard before going live, monitor what is live, and review on a cadence until the system is retired."
+    },
+    {
+      "type": "choose",
+      "after": "to-riskops",
+      "title": "Observation versus decision",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "AISignals discovering a model is an observation; approving it is a decision made in RiskOps",
+          "b": "A model appearing in the register means it has been approved to run",
+          "better": "a",
+          "why": "Discovery is not approval, exactly like Finding versus Issue; the decision is made and recorded in RiskOps."
+        },
+        {
+          "a": "A new guardrail starts in monitor mode, then enforces once trusted",
+          "b": "A new guardrail enforces on all traffic from day one",
+          "better": "a",
+          "why": "Understanding before enforcing lets you see what a guardrail would catch before it can break legitimate work."
+        },
+        {
+          "a": "Governance evidence falls out of the tracing, evaluation and testing already done",
+          "b": "Governance evidence must be assembled as a separate exercise disconnected from the work",
+          "better": "a",
+          "why": "Mapping the operational work to frameworks means the evidence is a by-product, so proving governance is pointing rather than scrambling."
+        }
+      ]
+    }
+  ]
+}

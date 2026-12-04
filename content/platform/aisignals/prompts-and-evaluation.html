@@ -1,0 +1,75 @@
+<section class="lx-sec" id="prompts-are-code">
+  <h2><span class="lx-n">1</span>A prompt is production code</h2>
+  <p>In many teams the prompt that drives an AI feature lives in a string somewhere, edited in place, with no history of who changed it or why. That is a problem, because a prompt is one of the most powerful levers over how the system behaves: a small wording change can fix a bug or quietly break a hundred things. AISignals treats a prompt as what it is, <strong>production code</strong>, and gives it <strong>versioning</strong>: every change is a new version, with a record of what changed, so you can see the history and compare versions.</p>
+  <p>Once prompts are versioned, the vague worry "did someone change the prompt" becomes a question you can answer. When Harbor Group's assistant starts giving odd answers, the first thing the team checks is the prompt history, and they can see exactly which version is live and what changed in it. This lesson is about managing prompts safely and then measuring whether a change actually made things better. Both halves matter, and teams tend to be weak at the second. It is tempting to change a prompt, see one good answer, and declare victory, but a single example proves almost nothing about a system that handles thousands of varied inputs. The habit this lesson builds is to treat a prompt change like any other change to production: controlled on the way in, and measured on the way out.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Prompt management</strong> treats prompts as versioned production code, with history, approval before release, and the ability to roll back.</p></aside>
+</section>
+
+<section class="lx-sec" id="change-control">
+  <h2><span class="lx-n">2</span>Approval, rollback and the playground</h2>
+  <p>Versioning is the record; change control is what you do with it. AISignals lets a prompt change go through an <strong>approval gate</strong> before it reaches production, so a change is reviewed rather than shipped on a whim, and it supports <strong>rollback</strong>, so if a new version misbehaves you can return to the last good one in moments rather than scrambling to reconstruct it.</p>
+  <p>Before any of that, the <strong>playground</strong> is where you experiment. You can try a prompt change against real examples and see the results, with the runs linked back to traces, so you are testing against what actually happens rather than a hopeful example. The discipline this adds is the same discipline that made software deployments safe: experiment in a safe place, review before release, and keep the ability to undo. A prompt that can be rolled back is a prompt you can change boldly, because a mistake is recoverable. That boldness matters more than it sounds: teams that cannot safely change a prompt tend to stop improving it, leaving a mediocre system in place because touching it feels dangerous. Safe change control is what keeps an AI system getting better instead of freezing in fear of its own prompt. The confidence to improve is itself a feature, and it is one the tooling, not willpower, provides.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The prompt change loop</title>
+      <desc id="fig1-d">A cycle: experiment in the playground, submit for approval, release a new version to production, and if it misbehaves roll back to the last good version.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="66" width="150" height="46" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="95" y="86">Playground</text><text x="95" y="103" font-size="10.5" fill="#b6bfce">experiment</text>
+        <rect x="210" y="66" width="150" height="46" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="86">Approval gate</text><text x="285" y="103" font-size="10.5" fill="#b6bfce">review</text>
+        <rect x="400" y="66" width="150" height="46" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="475" y="86">Release version</text>
+        <rect x="590" y="66" width="150" height="46" rx="10" fill="rgba(255,107,107,.08)" stroke="#ff6b6b"/><text x="665" y="86">Rollback</text><text x="665" y="103" font-size="10.5" fill="#b6bfce">if it misbehaves</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M170 89 L208 89" marker-end="url(#fig1-a)"/>
+          <path d="M360 89 L398 89" marker-end="url(#fig1-a)"/>
+          <path d="M550 89 L588 89" marker-end="url(#fig1-a)"/>
+          <path d="M665 112 C 665 146, 475 146, 475 114" stroke="#ff6b6b" stroke-dasharray="4 4" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Experiment, review, release, and roll back if needed: the change control that makes a prompt safe to improve.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="evaluate">
+  <h2><span class="lx-n">3</span>Measuring quality</h2>
+  <p>The hard part of AI is not changing a prompt; it is knowing whether the change helped. Human judgement of "is this answer good" does not scale to the thousands of interactions a real system handles, so AISignals offers <strong>evaluation</strong> to measure quality systematically.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Model as judge</p><p>A separate model scores outputs against criteria you set, such as whether an answer is grounded, relevant or free of a particular failure. It scales to volumes a human cannot, and it is consistent.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Human annotation</p><p>People review a queue of outputs and label them, which is the ground truth a model judge is checked against and the source of the hardest, most valuable judgements.</p></div>
+  </div>
+  <p>Used together, the two cover each other's weaknesses: the model judge scores everything quickly, humans calibrate it and handle the cases that need real judgement, and over time you build a trustworthy, scalable measure of quality rather than a gut feeling.</p>
+</section>
+
+<section class="lx-sec" id="regression">
+  <h2><span class="lx-n">4</span>Regression and comparison</h2>
+  <p>With a way to measure quality, two powerful workflows open up. A <strong>dataset regression run</strong> takes a fixed set of representative examples and scores a change against all of them, so you catch the case where fixing one thing quietly broke another, the regression that is otherwise found only by a complaining customer. And <strong>model comparison</strong> runs the same examples through different models, so a decision to switch models is made on evidence, your examples, your criteria, rather than on a benchmark that may have nothing to do with your use case.</p>
+  <p>This is what turns AI development from guesswork into engineering. "The new prompt feels better" becomes "the new prompt scores higher on our regression set and costs less", which is a claim a team can act on and defend. For Harbor Group, every change to the assistant now runs against a regression set before release, so improvements are confirmed and regressions are caught before customers meet them. The regression set grows over time, too: every real failure the team finds becomes a new example in it, so the same mistake can never ship twice. That is how an AI system gets steadily more reliable rather than drifting, with each fix permanently encoded as a test the next change has to pass.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A model judge is itself a model and can be wrong. Calibrate it against human annotation, and treat an evaluation score as strong evidence to confirm, not an infallible verdict, the same discipline the whole platform asks of AI output.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: change and measure</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the history.</strong> Open a prompt's version history and say what changed between two versions.</li>
+    <li><strong>Experiment safely.</strong> Try a change in the playground against real examples before considering release.</li>
+    <li><strong>Set a judge.</strong> Define one evaluation criterion a model judge could score, such as groundedness.</li>
+    <li><strong>Run a regression.</strong> Score a change against a dataset and find one example where it did worse.</li>
+    <li><strong>Compare models.</strong> Run the same examples through two models and say which you would choose and why.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Prompt management</dt><dd>Treating prompts as versioned production code with history and control.</dd></div>
+    <div><dt>Version</dt><dd>One recorded state of a prompt, comparable with others.</dd></div>
+    <div><dt>Approval gate</dt><dd>A review a prompt change passes before reaching production.</dd></div>
+    <div><dt>Rollback</dt><dd>Returning to a previous prompt version quickly.</dd></div>
+    <div><dt>Playground</dt><dd>Where a prompt change is tried against real examples before release.</dd></div>
+    <div><dt>Model as judge</dt><dd>A model that scores outputs against set criteria at scale.</dd></div>
+    <div><dt>Human annotation</dt><dd>People labeling outputs, the ground truth a judge is calibrated against.</dd></div>
+    <div><dt>Dataset regression run</dt><dd>Scoring a change against a fixed example set to catch regressions.</dd></div>
+  </dl>
+</section>

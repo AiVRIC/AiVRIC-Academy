@@ -1,0 +1,72 @@
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>One console, every client, your brand</h2>
+  <p>Enterprise Vision is the workspace a company runs for itself. <strong>Client Vision</strong> is the same kind of workspace, built for a service provider that runs security and compliance for many organizations at once. If you are a managed security provider, a managed service provider or a vCISO practice, Client Vision is the product that lets you deliver a real program to each of your clients, each sealed in its own space, from one console and under your own brand.</p>
+  <p>The white-label part is not cosmetic. Your clients sign in to your domain, see your logo and colors, and read reports with your name on the cover. The AiVRIC platform powers it, and says so quietly in a "Powered by the AiVRIC Platform" credit, but the relationship your client sees is with you. This course follows Keystone Security, a fictional managed security provider, as it onboards and runs clients in Client Vision.</p>
+  <p>It is worth being clear about why a product like this exists at all. A security services firm has a hard problem: it must deliver a real, defensible program to each of a dozen or fifty clients, keep each client's data rigorously apart, present everything under its own brand, and do all of it without hiring a person per client. Before a platform built for the job, providers stitched this together from general-purpose tools, spreadsheets and heroics, and the quality thinned as the book grew. Client Vision is the attempt to make the many-client case first-class: one place to run every client, with the separation, branding and scale built in rather than bolted on. Everything in this course is, at bottom, about doing that one hard thing well.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Client Vision</strong> is the white-label, multi-client edition of the AiVRIC workspace, run by a service provider to deliver security and compliance programs to its clients under its own brand.</p></aside>
+</section>
+
+<section class="lx-sec" id="hierarchy">
+  <h2><span class="lx-n">2</span>The three-level hierarchy</h2>
+  <p>The single most important idea to hold is that Client Vision has three levels, not two, and knowing which level you are standing at explains almost everything about who can see and do what.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Platform</p><p>AiVRIC itself, which runs the platform the providers build on. Its super administrators operate the central console. Most providers rarely think about this level; it is simply the ground everything stands on.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Provider</p><p>Your practice: Keystone Security. The provider administrators run the Provider Console, set the brand, and manage the clients. This is the level a provider's staff live at.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client</p><p>Each organization you serve, sealed in its own workspace. A client's own people, where they have accounts, see only their workspace and only what their role allows.</p></div>
+  </div>
+  <p>The levels nest: the platform contains providers, and a provider contains its clients. Authority flows downward, a provider administrator can reach the clients assigned to them, but never sideways, one client can never see another. Getting this picture right is the foundation for the onboarding, isolation and console lessons that follow.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 210" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The three-level hierarchy</title>
+      <desc id="fig1-d">Three nested levels: the AiVRIC Platform at the top, a Provider in the middle running the Provider Console, and several sealed Client workspaces at the bottom. Authority flows down; clients cannot see each other.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="250" y="12" width="260" height="40" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="380" y="37">AiVRIC Platform</text>
+        <rect x="250" y="80" width="260" height="40" rx="10" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="380" y="105">Provider · Keystone Security</text>
+        <rect x="60" y="150" width="180" height="44" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="150" y="170">Client A</text><text x="150" y="187" font-size="10.5" fill="#b6bfce">sealed workspace</text>
+        <rect x="290" y="150" width="180" height="44" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="380" y="170">Client B</text><text x="380" y="187" font-size="10.5" fill="#b6bfce">sealed workspace</text>
+        <rect x="520" y="150" width="180" height="44" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="610" y="170">Client C</text><text x="610" y="187" font-size="10.5" fill="#b6bfce">sealed workspace</text>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".7">
+          <path d="M380 52 L380 78"/>
+          <path d="M380 120 C 380 135, 150 135, 150 148"/>
+          <path d="M380 120 L380 148"/>
+          <path d="M380 120 C 380 135, 610 135, 610 148"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Platform contains providers; a provider contains its sealed clients. Authority flows down, never sideways.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="relationship">
+  <h2><span class="lx-n">3</span>How it relates to Enterprise Vision</h2>
+  <p>Client Vision and Enterprise Vision are siblings, built from the same core. They share the same scoring, the same report model, the same data seam to CloudSignals and the same look. If you have taken the Enterprise Vision course, most of what you learned about the estate, the control baseline, decisions, the ROAR and the GROC carries straight over, because under the brand it is the same machinery.</p>
+  <p>The difference is who runs it and for whom. Enterprise Vision is one organization running its own program. Client Vision is one provider running many organizations' programs, so it adds everything multi-client work needs and that a single company does not: the Provider Console, the branding engine, client onboarding, and a delivery view for the services work itself. Where the two overlap, trust the Enterprise Vision knowledge; this course concentrates on what is distinct to running a book of clients.</p>
+  <p>That shared heritage is a practical gift, not just a tidy fact. It means a provider's own staff learn one set of concepts, the estate, the control baseline, decisions, the ROAR, and apply them across every client, instead of learning a different tool for each engagement. It means an improvement to the underlying product reaches both the companies running their own programs and the providers running programs for others. And it means that when a client of a provider eventually grows large enough to run its own program in Enterprise Vision, the move is familiar rather than a migration to something alien. The two editions are two front doors onto the same well-worn machinery, which is exactly what lets a provider promise a serious program without reinventing one per client. For a provider evaluating the platform, that maturity is part of the value: you are not betting your practice on a tool built only for your edge case, but on one proven by companies running their own programs on the same foundation.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Do not confuse the provider's view with a client's. A provider administrator sees across clients from the console; a client's own user sees only their single workspace. Many "why can't I see this" questions come down to which level the person is at. When you are stuck on who can see what, name the level first, platform, provider or client, and the answer usually follows without any further digging.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: place the levels</h2>
+  <p>Spend about thirty minutes in a Client Vision demo or provider workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Find your level.</strong> Decide whether you are signed in as platform, provider or client, and say how you can tell.</li>
+    <li><strong>See the brand.</strong> Note where the provider's brand appears: the sign-in page, the chrome, a report cover.</li>
+    <li><strong>Trace authority.</strong> Say which clients a provider administrator could reach, and confirm a client cannot see another.</li>
+    <li><strong>Map the overlap.</strong> List three things you learned in the Enterprise Vision course that carry straight over.</li>
+    <li><strong>Spot the difference.</strong> Name two features Client Vision has that a single-company workspace would not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Client Vision</dt><dd>The white-label, multi-client edition of the AiVRIC workspace, run by a service provider.</dd></div>
+    <div><dt>Provider</dt><dd>The service provider that runs Client Vision and its clients: the MSP, MSSP or vCISO.</dd></div>
+    <div><dt>Client workspace</dt><dd>One client's sealed environment within a provider.</dd></div>
+    <div><dt>Three-level hierarchy</dt><dd>Platform, provider and client, nested, with authority flowing downward.</dd></div>
+    <div><dt>White-label</dt><dd>The provider's own brand, domain and report covers over the AiVRIC platform.</dd></div>
+    <div><dt>Provider Console</dt><dd>Where provider staff run the brand and manage the clients.</dd></div>
+    <div><dt>Super administrator</dt><dd>A platform-level operator at AiVRIC, above any provider.</dd></div>
+    <div><dt>Powered by the AiVRIC Platform</dt><dd>The quiet credit shown under the provider's brand.</dd></div>
+  </dl>
+</section>

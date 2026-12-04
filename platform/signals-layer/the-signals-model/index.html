@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Signals model and how it grows — Signals Layer | AiVRIC Learning</title>
+    <meta name="description" content="What makes an app a Signal app, the two live today, how a new signal plugs into the same contract, and why a layered model lets the platform add domains without rebuilding." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/signals-layer/the-signals-model/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Signals model and how it grows — Signals Layer | AiVRIC Learning" />
+    <meta property="og:description" content="What makes an app a Signal app, the two live today, how a new signal plugs into the same contract, and why a layered model lets the platform add domains without rebuilding." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/signals-layer/the-signals-model/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · Signals Layer</small><b>The Signals Layer: OT and World</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="signals-layer" data-total="2"><span></span></div></a>
+          <ol><li><a href="../the-signals-model/" data-course="signals-layer" data-lesson="the-signals-model" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>The Signals model and how it grows</span></a></li><li><a href="../ot-and-world/" data-course="signals-layer" data-lesson="ot-and-world"><span class="lx-rail-n"><span>2</span></span><span>OTSignals and WorldSignals</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#what-signal">What makes an app a Signal</a><a href="#two-live">The two live today</a><a href="#plug-in">How a new signal plugs in</a><a href="#practice">In practice: see the pattern</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Signals Layer</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 2 · 30 min</p>
+            <h1>The Signals model and how it grows</h1>
+            <p class="sx-lede">What makes an app a Signal app, the two live today, how a new signal plugs into the same contract, and why a layered model lets the platform add domains without rebuilding.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Define a Signal app and where it stops</li><li>Name the two live Signal apps and their domains</li><li>Describe how a new signal publishes through the same contract</li><li>Explain why the Signals layer grows without rebuilding the platform</li></ul></div>
+          </header>
+<section class="lx-sec" id="what-signal">
+  <h2><span class="lx-n">1</span>What makes an app a Signal</h2>
+  <p>Across this school you have met two <strong>Signal</strong> apps, CloudSignals and AISignals, and seen them described the same way: they sense, normalize and publish. That shared description is not a coincidence; it is a pattern the platform is built around. A Signal app is any app whose job is to watch one domain of risk, turn what it sees into a consistent shape, and publish it for the rest of the platform to act on. It senses, and it stops at sensing: it does not decide what the findings mean or what to do about them. The word normalize in that description carries more weight than it first appears. A cloud misconfiguration and a risky AI behavior are wildly different things in their raw form, one is a setting on a server, the other a pattern in a model's output, and if each arrived in its own idiosyncratic shape, the stages downstream would need special handling for every kind of signal. Normalization means each Signal app translates its findings into a common language before publishing, so that RiskOps can treat a cloud finding and an AI finding as the same kind of object, a finding, and reason about them together. That shared shape is the quiet piece of engineering that makes the whole layered model possible.</p>
+  <p>Defining a clear role this narrowly is what lets the platform grow. Because every Signal app does the same job in the same way, a new one can be added to cover a new domain without changing anything downstream: RiskOps already knows how to receive published findings, and the Vision apps already know how to report on them. This short course is about that extensibility, and about two new signals it is bringing, so you can see where the platform is heading. It is worth saying why this design is unusual and valuable. The normal history of security tooling is a sprawl: a tool for cloud, a different tool for endpoints, another for applications, each with its own console, its own data format and its own idea of what a finding is, and a security team that spends much of its life stitching those together by hand. The Signals model is a deliberate rejection of that sprawl. By insisting that every source of risk speaks the same language and feeds the same decision and reporting stages, it replaces a pile of disconnected tools with one program that happens to have many eyes, which is a fundamentally calmer way to run security.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>Signal app</strong> watches one domain of risk, normalizes what it sees into a consistent shape, and publishes it for the platform to act on, without deciding.</p></aside>
+</section>
+
+<section class="lx-sec" id="two-live">
+  <h2><span class="lx-n">2</span>The two live today</h2>
+  <p>Two Signal apps are live and in use, and they cover the two domains most organizations most need watched.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">CloudSignals</p><p>Watches the clouds an organization runs, checking configuration against hundreds of controls and publishing cloud posture and compliance findings. The backbone of most programs.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AISignals</p><p>Watches the AI an organization runs, observing models and agents and testing them against the ways AI goes wrong, publishing AI findings and an inventory of AI systems.</p></div>
+  </div>
+  <p>These are different domains, cloud configuration and AI behavior, that would once have needed entirely separate, unrelated tools. In the Signals model they are two instances of the same pattern, which is why a program can read cloud posture and AI risk side by side, in one place, decided in one RiskOps and reported in one Vision. The sameness of the model is the thing that makes the variety of the domains manageable. It is also what makes the program greater than the sum of its signals. When cloud posture and AI risk sit in one register, a leader can prioritize across them, deciding that a critical cloud exposure outranks a medium AI concern this week, which is impossible when the two live in separate tools that never compare notes. The value is not just tidiness; it is the ability to see the whole of an organization's risk at once and spend attention where it matters most, across domains rather than within each.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Signal, or another stage?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="plug-in">
+  <h2><span class="lx-n">3</span>How a new signal plugs in</h2>
+  <p>When a new Signal app is added, it joins the platform the same way the existing ones do, through the same <strong>contract</strong>. It publishes its findings and the assets it discovers as signed events to RiskOps, authorized by a connection key, exactly as CloudSignals and AISignals do. It does not reach into anyone else's database, and nothing reaches into its. It simply becomes another source feeding the decision stage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The Signals layer feeding one program</title>
+      <desc id="fig1-d">Several Signal apps, CloudSignals and AISignals live, OTSignals and WorldSignals coming, all publish through the same contract into RiskOps, which feeds the Vision apps.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <text x="110" y="20" font-size="10" letter-spacing="1.5" fill="#7f8a9d">SIGNALS LAYER</text>
+        <rect x="20" y="30" width="180" height="24" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="110" y="47">CloudSignals · live</text>
+        <rect x="20" y="60" width="180" height="24" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="110" y="77">AISignals · live</text>
+        <rect x="20" y="90" width="180" height="24" rx="6" fill="rgba(127,138,157,.12)" stroke="#7f8a9d"/><text x="110" y="107">OTSignals · coming</text>
+        <rect x="20" y="120" width="180" height="24" rx="6" fill="rgba(127,138,157,.12)" stroke="#7f8a9d"/><text x="110" y="137">WorldSignals · coming</text>
+        <rect x="320" y="66" width="150" height="42" rx="9" fill="rgba(46,229,157,.1)" stroke="#2ee59d"/><text x="395" y="84">RiskOps</text><text x="395" y="100" font-size="9.5" fill="#b6bfce">one decision record</text>
+        <rect x="560" y="66" width="170" height="42" rx="9" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="645" y="84">Vision apps</text><text x="645" y="100" font-size="9.5" fill="#b6bfce">one program, reported</text>
+        <text x="260" y="40" font-size="9" fill="#7f8a9d">same contract</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none" opacity=".7">
+          <path d="M200 42 C 270 42, 270 80, 318 82" marker-end="url(#fig1-a)"/>
+          <path d="M200 72 L 318 85" marker-end="url(#fig1-a)"/>
+          <path d="M200 102 C 270 102, 270 92, 318 90" marker-end="url(#fig1-a)"/>
+          <path d="M200 132 C 270 132, 270 100, 318 96" marker-end="url(#fig1-a)"/>
+          <path d="M470 87 L 558 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every Signal app, live or coming, publishes through the same contract into RiskOps, which feeds one reported program.</figcaption>
+  </figure>
+  <p>This is why the Signals layer can grow without the rest of the platform being rebuilt each time. The hard, stable work, deciding and reporting, is done once; adding coverage is a matter of adding a new sensor that speaks the same language, not of re-architecting the program around it. This is why the two coming signals in the next lesson are an extension of what you already understand rather than something new to learn: they are more eyes for the same program, speaking the same language into the same decision and reporting stages. That is the single most important thing to carry out of this lesson, because it means every future expansion of the platform is, for you, a small addition to something you already know rather than a new product to master.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>How the layer grows: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: see the pattern</h2>
+  <p>Spend about twenty minutes thinking this through.</p>
+  <ol class="lx-steps">
+    <li><strong>State the job.</strong> In one sentence, say what every Signal app does and where it stops.</li>
+    <li><strong>Name the two.</strong> Say what domain CloudSignals and AISignals each watch.</li>
+    <li><strong>Trace the contract.</strong> Describe how a new signal publishes into the platform.</li>
+    <li><strong>Explain the growth.</strong> Say why a new signal can be added without rebuilding RiskOps or the Vision apps.</li>
+    <li><strong>Imagine a third.</strong> Name a domain of risk a future Signal app could cover.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Signal app</dt><dd>An app that watches one domain of risk, normalizes it and publishes, without deciding.</dd></div>
+    <div><dt>Signals layer</dt><dd>The set of Signal apps feeding the platform, designed to grow.</dd></div>
+    <div><dt>Sense, normalize, publish</dt><dd>The three things every Signal app does.</dd></div>
+    <div><dt>CloudSignals</dt><dd>The live Signal app for cloud posture and compliance.</dd></div>
+    <div><dt>AISignals</dt><dd>The live Signal app for AI security and observability.</dd></div>
+    <div><dt>The contract</dt><dd>The signed-event interface every Signal app publishes through.</dd></div>
+    <div><dt>Connection key</dt><dd>What authorizes a Signal app to publish into RiskOps.</dd></div>
+    <div><dt>Extensibility</dt><dd>The property that new signals can be added without rebuilding the platform.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>4 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What does a Signal app do, and where does it stop?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It decides what findings mean and remediates them</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It watches one domain of risk, normalizes and publishes, and stops at sensing</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It reports the program to the board</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It owns the risk register</span></button></div>
+              <p class="lx-why" data-why="A Signal app senses one domain, normalizes it and publishes for the platform to act on. Deciding is RiskOps, acting is AIRE, reporting is the Vision apps." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>How does a new Signal app join the platform?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>By reaching into RiskOps's database directly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>By replacing CloudSignals</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Through the same contract: publishing signed events to RiskOps, authorized by a connection key</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>By becoming a Vision app</span></button></div>
+              <p class="lx-why" data-why="A new signal publishes findings and assets as signed events to RiskOps through the same contract, authorized by a connection key, without sharing databases." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Why can the Signals layer grow without rebuilding the rest of the platform?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because the hard, stable work of deciding and reporting is done once, so adding coverage is adding a sensor that speaks the same language</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because new signals are never added</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because each signal rebuilds RiskOps</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because the Vision apps change every time</span></button></div>
+              <p class="lx-why" data-why="RiskOps already knows how to receive published findings and the Vision apps how to report them, so a new signal just feeds the same stages rather than re-architecting them." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why can a program read cloud posture and AI risk side by side in one place?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because they are the same domain</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because AI risk is ignored</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because they use unrelated separate tools</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because CloudSignals and AISignals are two instances of the same Signals pattern, decided in one RiskOps and reported in one Vision</span></button></div>
+              <p class="lx-why" data-why="Different domains handled by the same pattern feed one decision stage and one reporting stage, so very different risks appear together in one program." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>The Signals Layer: OT and World</b></a>
+            <a class="is-next" href="../ot-and-world/"><small>Next lesson →</small><b>OTSignals and WorldSignals</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"signals-layer","lesson":"the-signals-model","title":"The Signals model and how it grows","checks":[{"answer":1},{"answer":2},{"answer":0},{"answer":3}],"tldr":[{"section":"what-signal","text":"You have met two Signal apps, CloudSignals and AISignals, both described the same way: sense, normalize, publish. That is a pattern the platform is built around. A Signal app watches one domain of risk, turns what it sees into a consistent shape, and publishes it for the rest of the platform to act on, stopping at sensing. Defining the role this narrowly is what lets the platform grow."},{"section":"two-live","text":"Two Signal apps are live. CloudSignals watches the clouds, publishing posture and compliance findings, the backbone of most programs. AISignals watches the AI, publishing AI findings and an inventory of AI systems. These are different domains that once needed separate tools; in the Signals model they are two instances of one pattern, so they read side by side in one program."},{"section":"plug-in","text":"A new Signal app joins through the same contract: it publishes findings and discovered assets as signed events to RiskOps, authorized by a connection key, just as the live ones do, without sharing databases. This is why the layer grows without rebuilding the platform: the hard, stable work of deciding and reporting is done once, and adding coverage is adding a sensor that speaks the same language."},{"section":"check","text":"Next, choose the accurate statements about the Signals model, then take the knowledge check. The frame: a Signal app senses one domain and publishes, two are live today, and a new one plugs into the same contract, which is what lets the platform add coverage without being rebuilt."}],"activities":[{"type":"sort","after":"two-live","title":"Signal, or another stage?","prompt":"Sort each job into whether it is a Signal-app job or belongs to another stage.","buckets":[{"id":"signal","label":"Signal app"},{"id":"other","label":"Another stage"}],"items":[{"text":"Watch the clouds and publish posture findings","bucket":"signal","why":"Sensing cloud posture is CloudSignals, a Signal app."},{"text":"Decide and record what to do about a finding","bucket":"other","why":"Deciding is RiskOps, the Decide stage."},{"text":"Observe models and publish AI findings","bucket":"signal","why":"Sensing AI is AISignals, a Signal app."},{"text":"Report the whole program to the board","bucket":"other","why":"Reporting is the Vision apps, the Show stage."},{"text":"Carry out a remediation on a decision","bucket":"other","why":"Acting is AIRE, the Act stage."}]},{"type":"choose","after":"plug-in","title":"How the layer grows","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"A new signal publishes through the same contract into RiskOps","b":"A new signal reaches directly into other apps' databases","better":"a","why":"Signals integrate only through signed events and a connection key, never by sharing databases."},{"a":"Adding coverage is adding a sensor that speaks the same language","b":"Adding coverage means re-architecting RiskOps and the Vision apps","better":"a","why":"The deciding and reporting work is done once, so a new signal just feeds the same stages."},{"a":"Cloud posture and AI risk read side by side in one program","b":"Cloud and AI risk need two separate, unrelated programs","better":"a","why":"Both are instances of the Signals pattern feeding one RiskOps and one Vision, so they appear together."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"The Signals Layer: OT and World","item":"https://academy.aivric.com/platform/signals-layer/"},{"@type":"ListItem","position":4,"name":"The Signals model and how it grows","item":"https://academy.aivric.com/platform/signals-layer/the-signals-model/"}]},{"@type":"LearningResource","name":"The Signals model and how it grows","description":"What makes an app a Signal app, the two live today, how a new signal plugs into the same contract, and why a layered model lets the platform add domains without rebuilding.","url":"https://academy.aivric.com/platform/signals-layer/the-signals-model/","isAccessibleForFree":true,"timeRequired":"PT30M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"The Signals Layer: OT and World","url":"https://academy.aivric.com/platform/signals-layer/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Declare an incident and explain the permissions that gate it",
+    "Order the incident phases and explain why the timeline is append-only",
+    "Describe evidence custody and the shipped starter response set",
+    "Move a governance document through its lifecycle and explain the frozen published version"
+  ],
+  "checks": [
+    {
+      "q": "Why is the incident timeline append-only?",
+      "options": [
+        "So the record of what happened and when cannot be quietly rewritten after the fact",
+        "To save storage by preventing large edits",
+        "Because the database does not support updates",
+        "To stop responders from adding notes during an incident"
+      ],
+      "answer": 0,
+      "why": "An append-only timeline means entries are added, never edited or deleted. That is what makes the incident record trustworthy to an auditor or investigator afterward."
+    },
+    {
+      "q": "During a real incident, an operator with only the respond-incident permission tries to declare a new, separate incident and cannot. Is this correct?",
+      "options": [
+        "No; anyone should be able to declare an incident",
+        "Yes; declaring takes the declare-incident permission, while responding takes respond-incident",
+        "No; permissions do not apply during an active incident",
+        "Yes, but only because the first incident is still open"
+      ],
+      "answer": 1,
+      "why": "Declaring and responding are separately gated. The respond-incident permission lets someone work an incident; declaring one needs the declare-incident permission."
+    },
+    {
+      "q": "What does an evidence custody log let Harbor Group show that merely storing the evidence does not?",
+      "options": [
+        "That the evidence is encrypted at rest",
+        "Who handled the evidence and when, through registered, accessed, verified, exported and transferred",
+        "That the evidence was collected by an external firm",
+        "The total size of the evidence files"
+      ],
+      "answer": 1,
+      "why": "The custody log records the handling history. Being able to prove the evidence was handled cleanly, not just that it exists, is what makes a response hold up afterward."
+    },
+    {
+      "q": "A new program worries it has no incident playbooks. What does Enterprise Vision provide out of the box?",
+      "options": [
+        "Nothing; every plan must be written from scratch",
+        "A single generic checklist that cannot be edited",
+        "Only links to external templates on the web",
+        "A starter set in the resource catalog: one response plan, five playbooks and three runbooks"
+      ],
+      "answer": 3,
+      "why": "The resource catalog ships a starter set of one response plan, five playbooks and three runbooks, so a new program is not starting from a blank page."
+    },
+    {
+      "q": "An analyst edits a published policy to fix a typo. What happens to the version that was in force?",
+      "options": [
+        "It is overwritten with the corrected text",
+        "It stays frozen; the edit starts a new draft, so the in-force version can still be shown unchanged",
+        "It is deleted once the new version is approved",
+        "Both versions become editable at once"
+      ],
+      "answer": 1,
+      "why": "Publishing freezes a version. Editing starts a new draft rather than changing the published text, so an auditor can always see exactly what was in force."
+    }
+  ]
+}

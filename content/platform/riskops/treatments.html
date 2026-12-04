@@ -1,0 +1,79 @@
+<section class="lx-sec" id="four">
+  <h2><span class="lx-n">1</span>The four ways to treat a risk</h2>
+  <p>Once a risk is assessed, someone has to decide what to do about it, and there are only four honest answers. RiskOps records each as a <strong>treatment</strong> decision against the risk, with an owner and a reason, so the choice is on the record rather than in someone's head.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Mitigate</p><p>Reduce the risk by adding or strengthening a control. This is the default for most risks, and in RiskOps a mitigate decision leads to tracked remediation work: a project or a Plan of Action and Milestones item with an owner and a date.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Accept</p><p>Decide to carry the risk as it is, because treating it would cost more than the risk is worth. Acceptance is a real decision with a justification, an approver and usually an expiry, not a shrug.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Transfer</p><p>Move the financial consequence elsewhere, through insurance or a contractual term. The risk is still yours to watch; only the loss is shared.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Avoid</p><p>Stop doing the activity that creates the risk. The cleanest option when the activity has little value.</p></div>
+  </div>
+  <p>The discipline is that every assessed risk ends in one of these, chosen deliberately and recorded. A risk with no treatment decision is an open question the organization is carrying without having decided to, which is the worst of both worlds: the exposure of acceptance without the accountability. This lesson follows Harbor Group making and recording these calls.</p>
+  <p>It is worth noticing how often the right answer is not the heroic one. Teams reach for mitigate by reflex, because doing something feels responsible, but mitigating a trivial risk at great cost is a worse decision than accepting it with eyes open, and the budget spent on it is budget not spent on the risk that actually matters. The four options exist precisely so that "we will fix everything" is not the only language available. A mature program uses all four, and can explain for any given risk why this one is being carried, that one transferred, and another one simply stopped. Recording the choice, with its reason, is what turns a scattered set of reactions into a coherent strategy that a leader can read and stand behind.</p>
+</section>
+
+<section class="lx-sec" id="acceptance">
+  <h2><span class="lx-n">2</span>The acceptance workflow</h2>
+  <p>Acceptance is the treatment that most needs a workflow, because it is the one where the organization chooses to live with exposure. Done casually, it becomes a way to make risks disappear from a dashboard; done properly, it is a defensible, bounded decision. RiskOps supports the proper version.</p>
+  <ul class="lx-list">
+    <li>An acceptance records a <strong>justification</strong>: why carrying the risk is the right call.</li>
+    <li>It is approved by someone with the <strong>authority</strong> to accept risk at that level, not by whoever found it.</li>
+    <li>It can require <strong>compensating controls</strong>: the things you will do to keep the accepted risk from getting worse.</li>
+    <li>It carries an <strong>expiry</strong>, so the acceptance is revisited rather than becoming permanent by neglect.</li>
+  </ul>
+  <p>The expiry is the quiet hero of the workflow. A risk accepted forever is a risk nobody looks at again, and the world changes: the compensating control lapses, the business grows into the exposure, the threat gets easier. An expiry forces the question "is this still the right call" back onto the table on a date, which is how an accepted risk stays a decision rather than becoming an accident.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Choosing a treatment</title>
+      <desc id="fig1-d">A decision flow: from an assessed risk, can you reduce it cost-effectively leads to Mitigate; can you stop the activity leads to Avoid; can you shift the loss leads to Transfer; otherwise Accept with a justification and expiry.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="40" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="380" y="37">Assessed risk</text>
+        <rect x="20" y="120" width="150" height="46" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="95" y="140">Mitigate</text><text x="95" y="157" font-size="10.5" fill="#b6bfce">reduce it</text>
+        <rect x="200" y="120" width="150" height="46" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="275" y="140">Avoid</text><text x="275" y="157" font-size="10.5" fill="#b6bfce">stop the activity</text>
+        <rect x="400" y="120" width="150" height="46" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="475" y="140">Transfer</text><text x="475" y="157" font-size="10.5" fill="#b6bfce">share the loss</text>
+        <rect x="585" y="120" width="160" height="46" rx="9" fill="rgba(255,107,107,.1)" stroke="#ff6b6b"/><text x="665" y="140">Accept</text><text x="665" y="157" font-size="10.5" fill="#b6bfce">justify &amp; set expiry</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".75">
+          <path d="M340 52 C 200 70, 120 90, 95 118" marker-end="url(#fig1-a)"/>
+          <path d="M360 52 C 320 80, 290 95, 278 118" marker-end="url(#fig1-a)"/>
+          <path d="M400 52 C 440 80, 470 95, 478 118" marker-end="url(#fig1-a)"/>
+          <path d="M420 52 C 560 70, 640 90, 665 118" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every assessed risk ends in a recorded treatment: mitigate, avoid, transfer, or a justified, expiring acceptance.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="exceptions">
+  <h2><span class="lx-n">3</span>Security exceptions</h2>
+  <p>Close to acceptance, but not the same, is the <strong>security exception</strong>. Where an acceptance says "we will carry this risk", an exception says "we cannot meet this standard right now, and here is our approved, time-limited plan to deviate from it". A team migrating a system might not be able to meet an encryption standard for a quarter; rather than quietly breaching the standard or weakening it for everyone, they request an exception.</p>
+  <p>An exception, like an acceptance, carries compensating controls and an expiry, and needs approval. The difference is what it is about: an acceptance is against a <strong>risk</strong>, an exception is against a <strong>standard or control</strong>. Keeping them distinct matters because they answer to different owners and show up in different places: a growing pile of exceptions against one standard is a signal that the standard may be wrong or the organization is not ready for it, which is a different conversation from a list of accepted risks.</p>
+  <p>The compensating control is what keeps an exception honest. Saying "we cannot encrypt this data store this quarter" is not the end of the sentence; the exception has to say what you will do instead to keep the risk from growing while the standard is unmet, perhaps restricting network access, adding monitoring, or shortening retention. Without that, an exception is just a permission slip to be insecure. With it, the organization has made a bounded, defensible trade: a temporary gap in one control, held in check by others, with a date to close it. That is a decision an auditor can accept, where a bare "we will get to it" is not.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Neither an acceptance nor an exception should ever be the quiet default for work you simply have not done. They are deliberate, approved, expiring decisions. If something is being accepted or excepted only to clear a dashboard, the dashboard is now lying.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: treat three risks</h2>
+  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Choose treatments.</strong> For three assessed risks, pick mitigate, accept, transfer or avoid, and record a one-line reason for each.</li>
+    <li><strong>Run an acceptance.</strong> Take one risk through the acceptance workflow: justification, approver, a compensating control and an expiry date.</li>
+    <li><strong>Request an exception.</strong> Write one security exception against a standard you cannot meet this quarter, with its compensating control and expiry.</li>
+    <li><strong>Tell them apart.</strong> State, for your acceptance and your exception, which is against a risk and which is against a standard.</li>
+    <li><strong>Find the signal.</strong> Imagine five exceptions against one standard, and say what that pattern would tell you.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Treatment</dt><dd>The recorded decision on a risk: mitigate, accept, transfer or avoid.</dd></div>
+    <div><dt>Mitigate</dt><dd>Reduce a risk with a control; in RiskOps it leads to tracked remediation.</dd></div>
+    <div><dt>Accept</dt><dd>Decide to carry a risk, with a justification, an approver and an expiry.</dd></div>
+    <div><dt>Transfer</dt><dd>Move the financial loss elsewhere, keeping ownership of the risk.</dd></div>
+    <div><dt>Avoid</dt><dd>Stop the activity that creates the risk.</dd></div>
+    <div><dt>Compensating control</dt><dd>What you do to keep an accepted risk or exception from getting worse.</dd></div>
+    <div><dt>Expiry</dt><dd>The date an acceptance or exception is revisited, so it stays a decision.</dd></div>
+    <div><dt>Security exception</dt><dd>An approved, time-limited deviation from a standard or control.</dd></div>
+  </dl>
+</section>

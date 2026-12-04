@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal sources and connectors — Enterprise Vision Admin | AiVRIC Learning</title>
+    <meta name="description" content="Connecting CloudSignals and other sources, the connector registry and what each brings, setting a sync schedule, and reading coverage honestly." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/enterprise-vision-admin/sources-and-connectors/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Signal sources and connectors — Enterprise Vision Admin | AiVRIC Learning" />
+    <meta property="og:description" content="Connecting CloudSignals and other sources, the connector registry and what each brings, setting a sync schedule, and reading coverage honestly." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/enterprise-vision-admin/sources-and-connectors/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Enterprise Vision Admin</small><b>Enterprise Vision Administration</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="enterprise-vision-admin" data-total="4"><span></span></div></a>
+          <ol><li><a href="../setup-and-scopes/" data-course="enterprise-vision-admin" data-lesson="setup-and-scopes"><span class="lx-rail-n"><span>1</span></span><span>Setting up a workspace and its scopes</span></a></li><li><a href="../people-and-identity/" data-course="enterprise-vision-admin" data-lesson="people-and-identity"><span class="lx-rail-n"><span>2</span></span><span>People, roles and identity</span></a></li><li><a href="../sources-and-connectors/" data-course="enterprise-vision-admin" data-lesson="sources-and-connectors" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Signal sources and connectors</span></a></li><li><a href="../launch-plans-audit/" data-course="enterprise-vision-admin" data-lesson="launch-plans-audit"><span class="lx-rail-n"><span>4</span></span><span>Launch, plans and the audit trail</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#connect">The administrator connects the signals</a><a href="#registry">The connector registry</a><a href="#schedule">Setting a sync schedule</a><a href="#coverage">Reading coverage honestly</a><a href="#practice">In practice: connect the signals</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Enterprise Vision Admin</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 4 · 40 min</p>
+            <h1>Signal sources and connectors</h1>
+            <p class="sx-lede">Connecting CloudSignals and other sources, the connector registry and what each brings, setting a sync schedule, and reading coverage honestly.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Connect signal sources with read-only access</li><li>Read the connector registry and tell live from planned</li><li>Set a sync schedule and explain the opt-in rule</li><li>Communicate coverage honestly</li></ul></div>
+          </header>
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">1</span>The administrator connects the signals</h2>
+  <p>Enterprise Vision reports on posture, but the posture has to come from somewhere, and connecting the sources is an administrator's job. Until a source is connected, a workspace runs on a <strong>sample estate</strong>, fictional devices that keep the screens from being empty and are clearly chipped so no one mistakes them for real data. The moment a real source is connected and synced, the sample estate gives way to the organization's actual posture. Getting the right sources connected, with the right access, is therefore the step that turns a set-up workspace into a working program.</p>
+  <p>This lesson covers what an administrator connects, from where, on what schedule, and how to be honest about what is and is not covered. The guiding rule is the one from the practitioner course: sources are granted <strong>read-only</strong> access, because Enterprise Vision reads posture, it never changes your estate. For an administrator, that rule is also a reassurance to offer the teams who own the clouds being connected: granting Enterprise Vision access does not give it the power to change anything, only to look, which usually turns a nervous conversation about access into a short one.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>connector</strong> is a configured, read-only link from Enterprise Vision to a signal source, such as CloudSignals.</p></aside>
+</section>
+
+<section class="lx-sec" id="registry">
+  <h2><span class="lx-n">2</span>The connector registry</h2>
+  <p>The connectors available to a workspace are listed in a registry, each with what it brings and whether it is ready today. Reading the registry honestly is part of planning a program, because a connector that is planned rather than live is a gap to design around, not a feature to assume.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">CloudSignals</p><p>The primary source, live today, bringing the full cloud posture: findings, resources and compliance across the connected clouds.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Microsoft Security</p><p>Device and vulnerability data from the Microsoft security stack, extending coverage beyond cloud posture.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Other cloud-security sources</p><p>Further sources, such as cloud-native security services and dedicated posture tools, are planned as the platform's data layer grows.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Metric sources</p><p>Feeds that supply specific measures, such as training completion or vulnerability counts, for the program's indicators.</p></div>
+  </div>
+  <p>The spread matters because a complete picture of an organization's posture rarely comes from one place. Cloud posture is the backbone, but device security, training and other signals round it out, and the registry is where an administrator sees which of those are flowing and which are still to come. Each connector also reflects the same least-privilege principle in its own credentials: whatever a source needs, it needs only in read-only form, and an administrator who keeps that line clean, granting each connector the minimum it requires and nothing more, keeps the workspace's reach over the organization's systems as small as the job allows. A sensible way to plan is to start from the one source that covers the most, usually CloudSignals, get it connected and syncing cleanly, and add the others in order of how much coverage each brings, rather than wiring everything at once and leaving several half-configured. A program with one source working well is further ahead than one with five sources all nearly connected.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Live or planned?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="schedule">
+  <h2><span class="lx-n">3</span>Setting a sync schedule</h2>
+  <p>A connected source is read on a schedule the administrator sets. The choices run from manual, where a sync happens only when someone asks, through every few hours, to daily or weekly. Crucially, <strong>nothing is synced until a workspace opts in</strong>; connecting a source and choosing to sync it are two steps, so an administrator controls both whether and how often data flows.</p>
+  <p>Choosing a cadence is the same trade-off as in CloudSignals, and the right answer depends on how fast the connected estate actually changes rather than on a general rule. Too infrequent and posture drifts between syncs; too frequent on a large estate and you spend effort for little new information, since cloud configuration does not change by the minute. Daily is a sound default for most workspaces, with a manual sync available whenever a change needs confirming. Each sync is stamped with a time, so every figure the program shows carries an honest answer to the question of how fresh it is. An administrator who sets a sensible cadence and leaves it alone gives the whole program a steady heartbeat, so the people reading reports can trust that the numbers are never more than a day or so behind reality.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Sources into the workspace</title>
+      <desc id="fig1-d">Several sources, CloudSignals live, Microsoft Security, others planned, connect into the workspace on a chosen schedule; until then a sample estate stands in.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="30" width="170" height="26" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="105" y="48">CloudSignals · live</text>
+        <rect x="20" y="62" width="170" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="105" y="80">Microsoft Security</text>
+        <rect x="20" y="94" width="170" height="26" rx="6" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="105" y="112">Others · planned</text>
+        <rect x="320" y="56" width="160" height="40" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="400" y="80">Workspace</text>
+        <rect x="600" y="56" width="140" height="40" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="670" y="80">Real posture</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".75">
+          <path d="M190 43 C 260 43, 260 70, 318 72" marker-end="url(#fig1-a)"/>
+          <path d="M190 75 L 318 76" marker-end="url(#fig1-a)"/>
+          <path d="M480 76 L 598 76" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="400" y="130" text-anchor="middle" font-size="10.5" fill="#b6bfce">on a schedule you set · sample estate until connected</text>
+      </g>
+    </svg>
+    <figcaption>An administrator connects sources and sets the sync cadence; until a source is connected, a clearly-marked sample estate stands in.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Connect it right: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="coverage">
+  <h2><span class="lx-n">4</span>Reading coverage honestly</h2>
+  <p>The last administrator discipline is to be honest about <strong>coverage</strong>, both to yourself and to the people reading the program. A workspace with one cloud connected and the rest still to come has real posture for that cloud and nothing for the others, and a report should make that plain rather than imply a completeness it does not have. The provenance chips and as-of times exist for exactly this, and an administrator's job is to make sure what is connected matches what the program claims to cover. A posture score that looks healthy because half the estate is not yet connected is worse than no score, because it misleads. The honest move is to state coverage alongside the score, so a reader knows a strong number reflects the whole estate and not just the easy half, and to treat closing the coverage gap as a visible item of work rather than a quiet omission.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Before anyone presents the program as complete, confirm which sources are actually connected and synced. A gap in coverage is a real risk to communicate, not a blank to leave unexplained.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: connect the signals</h2>
+  <p>Spend about forty minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the registry.</strong> List the connectors and mark which are live and which are planned.</li>
+    <li><strong>Connect read-only.</strong> Describe the read-only access you would grant for one source.</li>
+    <li><strong>Set a cadence.</strong> Choose a sync schedule and justify it for your estate's rate of change.</li>
+    <li><strong>Confirm the sample estate.</strong> Find where a sample estate is in use and how it is marked.</li>
+    <li><strong>State coverage.</strong> Write one honest sentence about what the program currently covers and what it does not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Connector</dt><dd>A configured, read-only link from the workspace to a signal source.</dd></div>
+    <div><dt>Connector registry</dt><dd>The list of available connectors, with what each brings and whether it is live.</dd></div>
+    <div><dt>CloudSignals</dt><dd>The primary, live source bringing full cloud posture.</dd></div>
+    <div><dt>Metric source</dt><dd>A feed supplying a specific measure for the program's indicators.</dd></div>
+    <div><dt>Sync schedule</dt><dd>How often a source is read: manual, every few hours, daily or weekly.</dd></div>
+    <div><dt>Opt-in sync</dt><dd>The rule that nothing syncs until the workspace chooses to.</dd></div>
+    <div><dt>Sample estate</dt><dd>Clearly-marked fictional data shown before a real source is connected.</dd></div>
+    <div><dt>Coverage</dt><dd>What of the estate a workspace's connected sources actually see.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A workspace shows a sample estate. What does an administrator conclude?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The real posture is perfect</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>No real source is connected yet; the sample estate stands in and is clearly marked</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The audit trail is broken</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The plan has expired</span></button></div>
+              <p class="lx-why" data-why="A sample estate is fictional data shown before a real source is connected, clearly chipped so no one mistakes it for real posture." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>The connector registry lists a source as planned rather than live. How should an administrator treat it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Assume it is already providing data</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Report it as covered</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>As a gap to design around, not a feature to assume</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Disconnect CloudSignals in its place</span></button></div>
+              <p class="lx-why" data-why="A planned connector brings no data yet. Reading the registry honestly means treating it as a coverage gap rather than assuming completeness." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What does the opt-in sync rule mean?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Connecting a source and choosing to sync it are two steps; nothing syncs until the workspace opts in</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Every connected source syncs immediately and constantly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Syncs cannot be scheduled</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only CloudSignals can sync</span></button></div>
+              <p class="lx-why" data-why="Connecting and syncing are separate: an administrator controls both whether and how often data flows, and nothing syncs until the workspace opts in." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is a sound default sync cadence for most workspaces, and why?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Every minute, to be safe</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Never, to save effort</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Only manual, so nothing is automatic</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Daily, because cloud configuration does not change by the minute, with manual syncs to confirm a change</span></button></div>
+              <p class="lx-why" data-why="Daily keeps posture current without wasting effort, since configuration changes slowly; a manual sync confirms a specific change when needed." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Half an estate is unconnected but the posture score looks healthy. Why is that a problem?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It is not a problem; a healthy score is always good</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A score that looks healthy only because half the estate is uncovered misleads, so coverage must be stated honestly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The score should be hidden permanently</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The plan should be downgraded</span></button></div>
+              <p class="lx-why" data-why="A score made healthy by missing coverage is worse than none, because it misleads. An administrator must state what is and is not covered." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../people-and-identity/"><small>← Previous</small><b>People, roles and identity</b></a>
+            <a class="is-next" href="../launch-plans-audit/"><small>Next lesson →</small><b>Launch, plans and the audit trail</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"enterprise-vision-admin","lesson":"sources-and-connectors","title":"Signal sources and connectors","checks":[{"answer":1},{"answer":2},{"answer":0},{"answer":3},{"answer":1}],"tldr":[{"section":"connect","text":"Enterprise Vision reports on posture, but the posture comes from sources an administrator connects. Until one is connected, the workspace runs on a clearly-marked sample estate. The moment a real source is connected and synced, actual posture replaces it. Sources are granted read-only access, because Vision reads posture and never changes your estate."},{"section":"registry","text":"The connector registry lists what is available and whether it is live. CloudSignals is the primary, live source, bringing full cloud posture. Microsoft Security adds device and vulnerability data. Other cloud-security sources are planned as the data layer grows, and metric sources supply specific measures. Reading the registry honestly means treating a planned connector as a gap, not a feature."},{"section":"schedule","text":"A connected source is read on a schedule the administrator sets: manual, every few hours, daily or weekly. Nothing syncs until the workspace opts in, so connecting and syncing are two steps. Daily is a sound default, since configuration does not change by the minute, with a manual sync to confirm a change. Each sync is stamped, so every figure shows how fresh it is."},{"section":"coverage","text":"The last discipline is honesty about coverage. A workspace with one cloud connected has real posture for that cloud and nothing for the others, and a report should say so. Provenance chips and as-of times exist for this. A posture score that looks healthy because half the estate is unconnected is worse than none, because it misleads."},{"section":"check","text":"Next, choose the sound source decisions and sort connectors by status, then take the knowledge check. The spine: connect read-only, read the registry honestly, sync on a sensible opt-in cadence, and never let missing coverage masquerade as a healthy score."}],"activities":[{"type":"choose","after":"schedule","title":"Connect it right","prompt":"For each case, choose the sounder administrator choice.","pairs":[{"a":"Grant read-only access for a new source","b":"Grant write access so the source can be fixed too","better":"a","why":"Vision reads posture and never changes the estate, so read-only is correct; write access over-grants."},{"a":"Daily sync, with a manual sync to confirm a change","b":"Sync every minute on a large estate","better":"a","why":"Configuration changes slowly, so daily keeps posture current without wasting effort, while per-minute syncing spends effort for little new information."},{"a":"State plainly that only one cloud is connected","b":"Present the score as covering the whole estate","better":"a","why":"Honest coverage is essential; a score made healthy by missing sources misleads everyone who reads it."}]},{"type":"sort","after":"registry","title":"Live or planned?","prompt":"Sort each source by its status today.","buckets":[{"id":"live","label":"Live today"},{"id":"planned","label":"Planned / supplementary"}],"items":[{"text":"CloudSignals cloud posture","bucket":"live","why":"CloudSignals is the primary, live source."},{"text":"Microsoft Security device and vulnerability data","bucket":"live","why":"Microsoft Security extends coverage and is available."},{"text":"Further cloud-native posture sources","bucket":"planned","why":"Additional cloud-security sources are planned as the data layer grows."},{"text":"A metric feed for training completion","bucket":"planned","why":"Metric sources supplement the core posture with specific measures."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Enterprise Vision Administration","item":"https://academy.aivric.com/platform/enterprise-vision-admin/"},{"@type":"ListItem","position":4,"name":"Signal sources and connectors","item":"https://academy.aivric.com/platform/enterprise-vision-admin/sources-and-connectors/"}]},{"@type":"LearningResource","name":"Signal sources and connectors","description":"Connecting CloudSignals and other sources, the connector registry and what each brings, setting a sync schedule, and reading coverage honestly.","url":"https://academy.aivric.com/platform/enterprise-vision-admin/sources-and-connectors/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Enterprise Vision Administration","url":"https://academy.aivric.com/platform/enterprise-vision-admin/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "tldr": [
+    { "section": "declare", "text": "When something goes wrong the workspace becomes an incident command surface in one step. An incident beacon sits in the header, so declaring is always one click away. Declaring takes the declare-incident permission and working it takes respond-incident. Each incident gets a reference like INC-YYYY-NNN and a severity.", "say": "Each incident gets a reference like inc dash year dash number and a severity." },
+    { "section": "timeline", "text": "An incident moves through fixed phases: declared, triage, containment, eradication, recovery, post-incident, closed. The whole response is recorded on an append-only timeline, where entries are added but never edited or deleted, so the record of what happened and when cannot be rewritten afterward." },
+    { "section": "custody", "text": "Three things make a response hold up: evidence with a custody log of registered, accessed, verified, exported and transferred; a call list of contacts in one place; and a resource catalog of plans, playbooks and runbooks. The workspace ships a starter set of one response plan, five playbooks and three runbooks." },
+    { "section": "govdocs", "text": "Incidents pass; written governance stays. The Governance Docs studio authors policies, standards and more, by type, through a lifecycle: draft, in review, approved, published, retired. A version freezes when it is published, so you can always show what was in force, and documents print to PDF or Word from the same governed source." },
+    { "section": "check", "text": "Next, put the incident phases in order and sort documents by their lifecycle state, then take the knowledge check. The thread through both halves: keep a record nobody can quietly change, whether it is an incident timeline or the version of a policy that was in force." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "timeline",
+      "title": "Run the incident",
+      "prompt": "Put the incident phases in the order a response moves through them.",
+      "steps": [
+        "Declared: the incident is opened from the beacon",
+        "Triage: scope and severity are assessed",
+        "Containment: the spread is stopped",
+        "Eradication: the cause is removed",
+        "Recovery: service is restored and watched",
+        "Post-incident: lessons are captured",
+        "Closed: the incident is finished with its record intact"
+      ],
+      "why": "The phases run in this order because each depends on the last: you cannot eradicate before you contain, or recover before you eradicate, and the lessons are captured before the record is closed."
+    },
+    {
+      "type": "sort",
+      "after": "govdocs",
+      "title": "What state is the document in?",
+      "prompt": "Sort each document into its lifecycle state.",
+      "buckets": [
+        { "id": "draft", "label": "Draft" },
+        { "id": "review", "label": "In review" },
+        { "id": "published", "label": "Published" },
+        { "id": "retired", "label": "Retired" }
+      ],
+      "items": [
+        { "text": "Being written; not yet binding on anyone", "bucket": "draft", "why": "A draft is in progress and not in force." },
+        { "text": "Out for the approvals it needs before it can publish", "bucket": "review", "why": "In review means it is with its approvers." },
+        { "text": "In force now, with this exact version frozen", "bucket": "published", "why": "Publishing puts a document in force and freezes the version." },
+        { "text": "Replaced by a newer policy, kept only for the record", "bucket": "retired", "why": "Retired documents are withdrawn but kept for history." },
+        { "text": "The version an auditor must be able to see exactly as it stood", "bucket": "published", "why": "The frozen published version is the one that was in force and can be shown unchanged." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Running the book from the Provider Console — Client Vision | AiVRIC Learning</title>
+    <meta name="description" content="Operate many clients at once: the console view, the assessor and QA workflow, publishing to RiskOps, and what a provider watches across the whole book." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/client-vision/running-the-book/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Running the book from the Provider Console — Client Vision | AiVRIC Learning" />
+    <meta property="og:description" content="Operate many clients at once: the console view, the assessor and QA workflow, publishing to RiskOps, and what a provider watches across the whole book." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/client-vision/running-the-book/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · Client Vision</small><b>Client Vision for Providers</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="client-vision" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-client-vision-is/" data-course="client-vision" data-lesson="what-client-vision-is"><span class="lx-rail-n"><span>1</span></span><span>What Client Vision is: one console, every client</span></a></li><li><a href="../onboarding-clients/" data-course="client-vision" data-lesson="onboarding-clients"><span class="lx-rail-n"><span>2</span></span><span>Onboarding a client workspace</span></a></li><li><a href="../the-roar/" data-course="client-vision" data-lesson="the-roar"><span class="lx-rail-n"><span>3</span></span><span>Delivering the ROAR</span></a></li><li><a href="../delivery-and-trust/" data-course="client-vision" data-lesson="delivery-and-trust"><span class="lx-rail-n"><span>4</span></span><span>Delivery and the trust center</span></a></li><li><a href="../branding-and-isolation/" data-course="client-vision" data-lesson="branding-and-isolation"><span class="lx-rail-n"><span>5</span></span><span>Branding and tenant isolation</span></a></li><li><a href="../running-the-book/" data-course="client-vision" data-lesson="running-the-book" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>Running the book from the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#console">The Provider Console, day to day</a><a href="#assessment">The assessment and QA workflow</a><a href="#publish">Publishing to RiskOps</a><a href="#watch">What a provider watches</a><a href="#practice">In practice: run the book</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Client Vision</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 6 · 40 min</p>
+            <h1>Running the book from the Provider Console</h1>
+            <p class="sx-lede">Operate many clients at once: the console view, the assessor and QA workflow, publishing to RiskOps, and what a provider watches across the whole book.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Use the Provider Console to prioritize across the whole book of clients</li><li>Run the assessor-and-QA review workflow</li><li>Explain what Client Vision publishes to RiskOps and why</li><li>Build a daily watch list for running many clients</li></ul></div>
+          </header>
+<section class="lx-sec" id="console">
+  <h2><span class="lx-n">1</span>The Provider Console, day to day</h2>
+  <p>A provider does not run one program; it runs many at once, and the <strong>Provider Console</strong> is the surface built for that. It shows every client side by side, each with its health, its open work and its progress, so a provider can see the whole book in one view and, crucially, see who needs attention first. One click takes you from the console into any client's workspace to do the work. The console is the answer to a question a single-company tool never has to ask: of all my clients, where should I spend the next hour.</p>
+  <p>For Keystone Security, the console is where the day starts. Rather than opening ten workspaces to check on ten clients, Keystone reads the book at a glance, spots the two clients with something slipping or a failed sync, and goes to those first. This final lesson pulls the course together around that operating rhythm: how a provider actually runs a book of clients well.</p>
+  <p>The economics of a services practice live in this view. A provider's margin is the difference between what it charges a client and the time it spends serving them, and time spent checking healthy clients is time that earns nothing. The console's job is to make that checking take seconds instead of hours, so a provider's scarce expert attention is spent where it changes an outcome, on the client with a real problem, rather than spread evenly across a book that is mostly fine. A provider that can tell at a glance which two of its fifty clients need work today can serve fifty clients with the team that used to struggle with fifteen. That is not a convenience; it is the business model, and the console is the instrument that makes it possible.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>Provider Console</strong> is the provider-level view of every client's health, work and progress, with one-click entry into any client's workspace.</p></aside>
+</section>
+
+<section class="lx-sec" id="assessment">
+  <h2><span class="lx-n">2</span>The assessment and QA workflow</h2>
+  <p>Delivering a client's program is work that should be checked before it reaches the client, and Client Vision supports that with engagement roles and a review workflow. Provider staff hold roles for the delivery work itself: an <strong>Assessor</strong> does the assessment, and a <strong>QA Reviewer</strong> checks it. The work moves through review states, so a piece of assessment is marked <strong>ready for QA</strong>, reviewed, and either accepted or <strong>returned</strong> for changes, before it is finished.</p>
+  <p>This is what keeps quality consistent as a practice grows. A single expert checking their own work does not scale, and does not protect a client from an off day. A defined assessor-and-reviewer flow means every client's program gets a second set of eyes, and the review is recorded, so the provider can show its own quality process as readily as it shows the client's posture. A finding an assessor raises carries through the review, keeping the quality stamps intact, so the record of what was checked and by whom survives into the delivered work.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Assessment through QA</title>
+      <desc id="fig1-d">An assessor does the work, marks it ready for QA, a QA reviewer checks it and either returns it for changes or accepts it as finished. Accepted work can be published to RiskOps.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="62" width="150" height="46" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="87" y="82">Assessor works</text><text x="87" y="99" font-size="10.5" fill="#b6bfce">ready for QA</text>
+        <rect x="210" y="62" width="150" height="46" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="82">QA reviews</text><text x="285" y="99" font-size="10.5" fill="#b6bfce">accept or return</text>
+        <rect x="408" y="18" width="150" height="40" rx="9" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="483" y="42">Returned</text>
+        <rect x="408" y="104" width="150" height="40" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="483" y="128">Finished</text>
+        <rect x="600" y="104" width="150" height="40" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="675" y="124">Publish to</text><text x="675" y="139" font-size="10.5" fill="#b6bfce">RiskOps</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M162 85 L208 85" marker-end="url(#fig1-a)"/>
+          <path d="M360 76 C 385 76, 385 40, 406 40" marker-end="url(#fig1-a)"/>
+          <path d="M360 94 C 385 94, 385 122, 406 122" marker-end="url(#fig1-a)"/>
+          <path d="M483 58 C 483 45, 300 45, 285 60" marker-end="url(#fig1-a)"/>
+          <path d="M558 124 L598 124" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Assessment is checked by QA before it is finished, and returned work goes back to the assessor; finished work can publish to RiskOps.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Through QA to finished: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="publish">
+  <h2><span class="lx-n">3</span>Publishing to RiskOps</h2>
+  <p>A client's program does not end at a report. The decisions, controls and remediation a provider works in Client Vision can be <strong>published to RiskOps</strong>, the platform's decision system of record, so the client's governed risk program lives in the same authoritative place as it would for any other organization. This is the two-way connection: Client Vision reads a client's posture from CloudSignals, and publishes the governance work, the control baseline, the POA&amp;M, the risk appetite, out to RiskOps. For a provider, this means the work you do for a client is not trapped in a reporting tool; it feeds the client's real risk record.</p>
+</section>
+
+<section class="lx-sec" id="watch">
+  <h2><span class="lx-n">4</span>What a provider watches</h2>
+  <p>Running a book well is mostly about watching the right handful of signals across every client, and the console is built to surface them. A provider's daily scan comes down to a short list.</p>
+  <ul class="lx-checklist">
+    <li>Clients whose last sync failed, so a report is running on stale or missing data.</li>
+    <li>Overdue remediation, where work has aged past its SLA on any client.</li>
+    <li>Pending trust-page access requests awaiting a decision.</li>
+    <li>Assessment work sitting in QA, so the delivery pipeline is not stalling.</li>
+    <li>Clients whose health or posture has dropped since the last look.</li>
+  </ul>
+  <p>None of these requires opening every workspace. The whole design of the console is that the book tells you where to look, so a provider's attention goes to the client that needs it rather than being spread evenly and thinly across all of them. That, in the end, is what Client Vision is for: letting one practice deliver a real, trustworthy program to many clients without the quality thinning as the book grows. Everything earlier in this course, the hierarchy, onboarding, the ROAR, delivery, branding and isolation, comes together here, in the daily act of reading the book and going to the client who needs you first. Master that rhythm, and the rest of the platform is simply the detail of the work you do once you arrive at the client who needs it. A provider who reads the book well each morning, and spends the day where the book points, is a provider whose clients quietly stay, which is the whole return on learning this product.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>On the daily watch?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: run the book</h2>
+  <p>Spend about forty minutes in a provider demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the console.</strong> Open the Provider Console and name the client you would attend to first, and why.</li>
+    <li><strong>Follow the QA flow.</strong> Take one piece of assessment work from ready-for-QA through a review to finished or returned.</li>
+    <li><strong>Publish the work.</strong> Say what Client Vision publishes to RiskOps and why that matters to the client.</li>
+    <li><strong>Build your scan.</strong> Write your own five-item daily watch list for the book, starting from failed syncs and overdue work.</li>
+    <li><strong>Tie it together.</strong> In two sentences, say how the console lets one practice serve many clients without quality thinning.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Provider Console</dt><dd>The provider-level view of every client's health, work and progress.</dd></div>
+    <div><dt>Assessor</dt><dd>The engagement role that does a client's assessment work.</dd></div>
+    <div><dt>QA Reviewer</dt><dd>The engagement role that checks an assessor's work before it is finished.</dd></div>
+    <div><dt>Ready for QA</dt><dd>The state marking assessment work as done and awaiting review.</dd></div>
+    <div><dt>Returned</dt><dd>Work a reviewer has sent back to the assessor for changes.</dd></div>
+    <div><dt>Publish to RiskOps</dt><dd>Sending a client's controls, POA&amp;M and appetite to the decision system of record.</dd></div>
+    <div><dt>The book</dt><dd>A provider's whole set of clients, seen together in the console.</dd></div>
+    <div><dt>Daily watch</dt><dd>The short list of signals a provider scans across all clients.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What question does the Provider Console answer that a single-company tool never has to?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>How do I brand one workspace?</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>What is one client's posture score?</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Of all my clients, where should I spend the next hour?</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>How do I run a single scan?</span></button></div>
+              <p class="lx-why" data-why="The console shows every client side by side so a provider can see who needs attention first, rather than checking each workspace one by one." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does Client Vision use an assessor-and-QA-reviewer workflow rather than letting one expert deliver unchecked?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>So every client's work gets a second set of eyes and the review is recorded, keeping quality consistent as the practice grows</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To slow delivery down</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because assessors cannot be trusted at all</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To avoid publishing to RiskOps</span></button></div>
+              <p class="lx-why" data-why="A single expert checking their own work does not scale or protect against an off day. A defined review flow gives every client a second review, recorded for evidence." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What does Client Vision publish to RiskOps for a client?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing; Client Vision is report-only</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Only the ROAR PDF</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The client's raw cloud credentials</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The governance work, such as the control baseline, POA&amp;M and risk appetite, so it lives in the decision system of record</span></button></div>
+              <p class="lx-why" data-why="Client Vision reads posture from CloudSignals and publishes the governance work out to RiskOps, so the client's governed risk program lives in the authoritative place." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Which of these belongs on a provider's daily watch across the book?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The exact color of each client's logo</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Clients whose last sync failed, so a report may be running on stale data</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>How many lessons each client has read</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The provider's own vacation schedule</span></button></div>
+              <p class="lx-why" data-why="A failed sync means a report could be on stale or missing data, which is exactly the kind of signal the console surfaces for a provider to act on first." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>What is the overall point of the Provider Console's design?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make providers open every workspace daily</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To hide struggling clients</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>So the book tells you where to look, letting one practice serve many clients without quality thinning as it grows</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To replace the ROAR</span></button></div>
+              <p class="lx-why" data-why="The console surfaces where attention is needed so a provider's effort goes to the client that needs it, which is what lets a practice scale without quality dropping." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../branding-and-isolation/"><small>← Previous</small><b>Branding and tenant isolation</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"client-vision","lesson":"running-the-book","title":"Running the book from the Provider Console","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":1},{"answer":2}],"tldr":[{"section":"console","text":"A provider runs many programs at once, and the Provider Console is built for that. It shows every client side by side with health, open work and progress, so a provider sees the whole book and who needs attention first, with one click into any workspace. It answers the question a single-company tool never asks: of all my clients, where should the next hour go."},{"section":"assessment","text":"Delivery should be checked before it reaches the client. Provider staff hold engagement roles: an Assessor does the work, a QA Reviewer checks it. Work moves through states, marked ready for QA, then accepted or returned for changes. This keeps quality consistent as a practice grows, gives every client a second set of eyes, and records the review as evidence."},{"section":"publish","text":"A client's program does not end at a report. The decisions, controls and remediation a provider works can be published to RiskOps, the decision system of record, so the client's governed program lives in the same authoritative place as any organization's. Client Vision reads posture from CloudSignals and publishes the governance work out to RiskOps: the two-way connection."},{"section":"watch","text":"Running a book well is watching the right few signals across every client: failed syncs, overdue remediation, pending trust-page requests, assessment stuck in QA, and clients whose health has dropped. None needs opening every workspace. The console surfaces where to look, so attention goes to the client that needs it, which is how one practice serves many without quality thinning."},{"section":"check","text":"Next, put the QA flow in order and choose what belongs on a provider's daily watch, then take the knowledge check. The close of the course: the console lets a provider read the whole book at a glance, check delivery through QA, publish the work to RiskOps, and spend attention where it is actually needed."}],"activities":[{"type":"sequence","after":"assessment","title":"Through QA to finished","prompt":"Put the assessment-and-QA flow in order.","steps":["An assessor completes a piece of the client's assessment","The assessor marks it ready for QA","A QA reviewer checks the work","If it needs changes, it is returned to the assessor","Once accepted, the work is finished","The finished governance work can be published to RiskOps"],"why":"The order is the control: work is done, then independently checked, and only accepted work is finished and published, which is what makes the delivered program trustworthy."},{"type":"sort","after":"watch","title":"On the daily watch?","prompt":"Sort each into whether it belongs on a provider's daily watch across the book.","buckets":[{"id":"yes","label":"On the watch"},{"id":"no","label":"Not a book-level signal"}],"items":[{"text":"A client whose last sync failed","bucket":"yes","why":"A failed sync risks a report on stale data; it needs attention first."},{"text":"Remediation overdue past its SLA on a client","bucket":"yes","why":"Overdue work across the book is a core provider signal."},{"text":"The exact shade of a client's accent color","bucket":"no","why":"A cosmetic preference is not a book-level operational signal."},{"text":"Assessment work stuck in QA","bucket":"yes","why":"A stalling delivery pipeline is worth watching across clients."},{"text":"A pending trust-page access request","bucket":"yes","why":"An awaiting-decision request is a signal to act on."},{"text":"How many academy lessons the provider's staff have read","bucket":"no","why":"Useful perhaps, but not a client-health signal for running the book."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Client Vision for Providers","item":"https://academy.aivric.com/platform/client-vision/"},{"@type":"ListItem","position":4,"name":"Running the book from the Provider Console","item":"https://academy.aivric.com/platform/client-vision/running-the-book/"}]},{"@type":"LearningResource","name":"Running the book from the Provider Console","description":"Operate many clients at once: the console view, the assessor and QA workflow, publishing to RiskOps, and what a provider watches across the whole book.","url":"https://academy.aivric.com/platform/client-vision/running-the-book/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Client Vision for Providers","url":"https://academy.aivric.com/platform/client-vision/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

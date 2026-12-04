@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why third-party risk matters and what the third-party register holds",
+    "Use vendor ratings and the elevated-vendor view, weighing rating against role",
+    "Describe how the Signals apps publish findings into RiskOps",
+    "Summarize RiskOps' place as the platform's decide stage"
+  ],
+  "checks": [
+    {
+      "q": "A vendor appears in the news for a breach. What does a well-kept third-party register let you answer without a scramble?",
+      "options": [
+        "Whether you use them, for what, and how exposed you are",
+        "Nothing; vendor risk cannot be tracked in advance",
+        "The vendor's internal scan results",
+        "Which of your own findings are open"
+      ],
+      "answer": 0,
+      "why": "The register lists your vendors, what they do for you and their rating, so the urgent question after a vendor breach is already answered rather than reconstructed under pressure."
+    },
+    {
+      "q": "Why does RiskOps rely on external ratings for vendors rather than scanning them?",
+      "options": [
+        "Because scanning vendors is cheaper",
+        "Because you cannot scan a vendor's cloud the way you scan your own, so a graded external view stands in",
+        "Because ratings are always perfectly accurate",
+        "Because vendors have no security posture to measure"
+      ],
+      "answer": 1,
+      "why": "You have little direct visibility into a vendor's environment, so RiskOps brings in external security ratings to give each vendor a comparable, graded posture."
+    },
+    {
+      "q": "A low-rated vendor you barely use and a well-rated vendor your whole business runs through. Which should worry you more?",
+      "options": [
+        "Always the lower-rated one, because the score is worse",
+        "Neither; ratings decide everything",
+        "It depends on role: a well-rated vendor you depend on can matter more than a low-rated one you barely touch",
+        "Always the well-rated one, because it is used more"
+      ],
+      "answer": 2,
+      "why": "A rating is an input, not the decision. The register tracks what a vendor does for you, so dependence, not score alone, drives how much a vendor's risk matters."
+    },
+    {
+      "q": "How do CloudSignals and AISignals get findings into RiskOps?",
+      "options": [
+        "They write directly into the RiskOps database",
+        "They send signed events, authorized by a connection key, which RiskOps receives and turns into decisions",
+        "An analyst copies findings over by hand each day",
+        "They do not; RiskOps scans for itself"
+      ],
+      "answer": 1,
+      "why": "The apps never share a database. Each sends signed events, authorized by a connection key issued on the Sources page, which RiskOps turns into things to decide."
+    },
+    {
+      "q": "Why does the platform have apps integrate through signed events and a gateway rather than a shared database?",
+      "options": [
+        "To make integration slower",
+        "So each app can be replaced or scaled without breaking the others, and the flow is authenticated and intentional",
+        "Because databases cannot be shared technically",
+        "To hide findings from RiskOps"
+      ],
+      "answer": 1,
+      "why": "Integrating through signed contracts and a gateway keeps the apps independent, so one can change without breaking the rest, and makes every source authenticated and stoppable."
+    }
+  ]
+}

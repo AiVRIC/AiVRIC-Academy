@@ -1,0 +1,44 @@
+{
+  "tldr": [
+    { "section": "console", "text": "A provider runs many programs at once, and the Provider Console is built for that. It shows every client side by side with health, open work and progress, so a provider sees the whole book and who needs attention first, with one click into any workspace. It answers the question a single-company tool never asks: of all my clients, where should the next hour go." },
+    { "section": "assessment", "text": "Delivery should be checked before it reaches the client. Provider staff hold engagement roles: an Assessor does the work, a QA Reviewer checks it. Work moves through states, marked ready for QA, then accepted or returned for changes. This keeps quality consistent as a practice grows, gives every client a second set of eyes, and records the review as evidence." },
+    { "section": "publish", "text": "A client's program does not end at a report. The decisions, controls and remediation a provider works can be published to RiskOps, the decision system of record, so the client's governed program lives in the same authoritative place as any organization's. Client Vision reads posture from CloudSignals and publishes the governance work out to RiskOps: the two-way connection." },
+    { "section": "watch", "text": "Running a book well is watching the right few signals across every client: failed syncs, overdue remediation, pending trust-page requests, assessment stuck in QA, and clients whose health has dropped. None needs opening every workspace. The console surfaces where to look, so attention goes to the client that needs it, which is how one practice serves many without quality thinning." },
+    { "section": "check", "text": "Next, put the QA flow in order and choose what belongs on a provider's daily watch, then take the knowledge check. The close of the course: the console lets a provider read the whole book at a glance, check delivery through QA, publish the work to RiskOps, and spend attention where it is actually needed." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "assessment",
+      "title": "Through QA to finished",
+      "prompt": "Put the assessment-and-QA flow in order.",
+      "steps": [
+        "An assessor completes a piece of the client's assessment",
+        "The assessor marks it ready for QA",
+        "A QA reviewer checks the work",
+        "If it needs changes, it is returned to the assessor",
+        "Once accepted, the work is finished",
+        "The finished governance work can be published to RiskOps"
+      ],
+      "why": "The order is the control: work is done, then independently checked, and only accepted work is finished and published, which is what makes the delivered program trustworthy."
+    },
+    {
+      "type": "sort",
+      "after": "watch",
+      "title": "On the daily watch?",
+      "prompt": "Sort each into whether it belongs on a provider's daily watch across the book.",
+      "buckets": [
+        { "id": "yes", "label": "On the watch" },
+        { "id": "no", "label": "Not a book-level signal" }
+      ],
+      "items": [
+        { "text": "A client whose last sync failed", "bucket": "yes", "why": "A failed sync risks a report on stale data; it needs attention first." },
+        { "text": "Remediation overdue past its SLA on a client", "bucket": "yes", "why": "Overdue work across the book is a core provider signal." },
+        { "text": "The exact shade of a client's accent color", "bucket": "no", "why": "A cosmetic preference is not a book-level operational signal." },
+        { "text": "Assessment work stuck in QA", "bucket": "yes", "why": "A stalling delivery pipeline is worth watching across clients." },
+        { "text": "A pending trust-page access request", "bucket": "yes", "why": "An awaiting-decision request is a signal to act on." },
+        { "text": "How many academy lessons the provider's staff have read", "bucket": "no", "why": "Useful perhaps, but not a client-health signal for running the book." }
+      ]
+    }
+  ]
+}

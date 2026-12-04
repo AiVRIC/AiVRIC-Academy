@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Connect a cloud account through the wizard with least-privilege, read-only access",
+    "Match each provider to the kind of read-only credential it needs",
+    "Choose between single-run, on-demand and scheduled scans",
+    "Read the ThreatScore as a trend and know what a drop should prompt"
+  ],
+  "checks": [
+    {
+      "q": "A connection guide for a new cloud asks you to grant CloudSignals an administrator role. What is the right response?",
+      "options": [
+        "Grant it, since scanners need full access to see everything",
+        "Stop: a posture scanner needs read-only, and admin access widens your blast radius for no benefit",
+        "Grant it temporarily and revoke it after the first scan",
+        "Grant write access only, which is safer than admin"
+      ],
+      "answer": 1,
+      "why": "CloudSignals assesses but does not change a cloud, so it needs read-only access. Granting admin or write access adds risk without adding capability."
+    },
+    {
+      "q": "How does CloudSignals connect to an AWS account?",
+      "options": [
+        "By storing long-lived root credentials",
+        "By assuming a read-only IAM role protected by an external ID",
+        "By installing an agent on every EC2 instance",
+        "By requiring the account's console password"
+      ],
+      "answer": 1,
+      "why": "AWS connects by assuming a read-only IAM role, with an external ID as a shared secret that protects the role from misuse."
+    },
+    {
+      "q": "Harbor Group connects a new account and wants to see posture the same day. What makes that possible?",
+      "options": [
+        "A single-run scan that fires automatically when the account is connected",
+        "A support ticket to request an initial scan",
+        "Nothing; posture appears only after the first scheduled scan days later",
+        "A manual export from the cloud provider"
+      ],
+      "answer": 0,
+      "why": "A single-run scan fires at connection, so posture lands the same day without waiting for the schedule."
+    },
+    {
+      "q": "Why does each scan run as its own isolated job?",
+      "options": [
+        "To make scans slower and cheaper",
+        "So that one large account's scan does not starve another's, and runs stay sandboxed",
+        "Because scans cannot share any infrastructure",
+        "To avoid needing read-only access"
+      ],
+      "answer": 1,
+      "why": "Isolated, per-account jobs keep one big scan from starving others and keep each run sandboxed and sized for its account."
+    },
+    {
+      "q": "The ThreatScore drops sharply right after a deployment. What is the right read?",
+      "options": [
+        "The score is a final grade and the team has failed",
+        "Ignore it; the score does not reflect real change",
+        "It is a prompt to open the findings and see what the deployment changed",
+        "The scanner is broken and should be reconnected"
+      ],
+      "answer": 2,
+      "why": "The ThreatScore is most useful as a trend. A drop after a change is a signal to open the findings and trace what moved, not a grade to dwell on."
+    }
+  ]
+}

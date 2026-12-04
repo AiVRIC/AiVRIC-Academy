@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "branding", "text": "White-labeling is three layers that stack. The provider brand, set in the branding studio, is the logo, wordmark, colors, cover name and the provider's CloudSignals address, inherited by every client. A per-client workspace accent adds a touch of the client's identity within the provider frame. Theme is light or dark on top. The default is a neutral AiVRIC look you replace deliberately." },
+    { "section": "why-isolation", "text": "A provider's business depends on a promise it cannot break: one client's data never reaches another. A cross-client leak is existential, so isolation is not one feature; it is the foundation, enforced at several layers at once. Think of it as defense in depth: any one control could be misconfigured, so stacking independent controls means a failure in one is caught by the next." },
+    { "section": "rls", "text": "The core control is row-level security in the database. Every tenant table ties each row to its tenant, and the app connects as a role that cannot bypass the policies; each request sets the tenant context in a transaction. The protection lives below the application, so it holds even with a bug above. An automated isolation suite proves the boundaries hold, run in the build." },
+    { "section": "deployment", "text": "Above row-level security, each provider runs on its own deployment and database with scoped secrets, isolating one provider entirely from all others. Connection keys are encrypted before storage and shown only as their last characters, so even database access does not reveal them. And every action lands on an append-only, hash-chained audit trail whose chain can be verified." },
+    { "section": "check", "text": "Next, sort the isolation controls by what they protect and choose the accurate statement, then take the knowledge check. The point to carry: branding is what a client sees, isolation is what protects them, and the isolation is layered so no single mistake can expose one client to another." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "deployment",
+      "title": "What protects what?",
+      "prompt": "Sort each control by what it does.",
+      "buckets": [
+        { "id": "rls", "label": "Row-level security" },
+        { "id": "deploy", "label": "Per-deployment separation" },
+        { "id": "keys", "label": "Key encryption" },
+        { "id": "audit", "label": "Hash-chained audit" }
+      ],
+      "items": [
+        { "text": "Keeps a query from returning another client's rows within a provider", "bucket": "rls", "why": "Row-level security isolates clients of the same provider in the database." },
+        { "text": "Puts one provider's whole world on its own deployment and database", "bucket": "deploy", "why": "Per-deployment separation isolates one provider from all others." },
+        { "text": "Stops even an operator with database access from reading a raw key", "bucket": "keys", "why": "Keys are encrypted and shown only as their last characters." },
+        { "text": "Lets a client verify the record of access has not been altered", "bucket": "audit", "why": "The append-only, hash-chained trail can be verified for tampering." },
+        { "text": "Holds even if the application code above has a bug", "bucket": "rls", "why": "Row-level security lives below the app, so it holds when the layer above errs." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "rls",
+      "title": "Brand versus seal",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "A workspace can look entirely like the provider's product and still be rigorously sealed from other clients",
+          "b": "A branded workspace is less isolated because the brand is shared",
+          "better": "a",
+          "why": "Branding and isolation are unrelated: the brand is what the client sees, the isolation is what protects them, and both hold at once."
+        },
+        {
+          "a": "Isolation is proven by an automated suite run in the build",
+          "b": "Isolation is only a promise in the contract",
+          "better": "a",
+          "why": "The isolation suite is evidence, not assurance: it catches a change that would weaken a boundary before it ships."
+        },
+        {
+          "a": "Per-deployment separation plus row-level security is defense in depth",
+          "b": "One control is enough, so only row-level security is needed",
+          "better": "a",
+          "why": "Stacking independent controls means a failure in one is caught by the next, which is the whole point of defense in depth."
+        }
+      ]
+    }
+  ]
+}

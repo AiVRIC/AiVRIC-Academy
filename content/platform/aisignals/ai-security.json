@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why AI needs its own security testing and the role of the OWASP LLM Top 10",
+    "Match run types to targets and explain why runs use your own runners",
+    "Describe the surfaces the check library covers",
+    "Stage MCP governance from monitor to audit to block"
+  ],
+  "checks": [
+    {
+      "q": "Why is active security testing needed on top of observability for AI?",
+      "options": [
+        "Observability alone fixes all AI risk",
+        "Seeing what AI does is necessary but not sufficient; you must probe for how it can be made to misbehave",
+        "AI cannot be made to misbehave",
+        "Testing replaces the need to see anything"
+      ],
+      "answer": 1,
+      "why": "Observability shows what the AI does; security testing actively probes for the ways it can be manipulated, leak or be poisoned, like a penetration test."
+    },
+    {
+      "q": "Why does it matter that AISignals security runs execute on your own runners?",
+      "options": [
+        "It makes tests slower",
+        "It has no security benefit",
+        "It is only for billing",
+        "Your models, prompts and data stay in your environment, which is what lets a security team approve the tool"
+      ],
+      "answer": 3,
+      "why": "Running tests in your environment means sensitive AI does not have to leave it to be tested, which is the difference between a tool security can approve and one it cannot."
+    },
+    {
+      "q": "A model scan inspects a model artifact for malicious content. What is notable about how it does so?",
+      "options": [
+        "It inspects the artifact without executing it",
+        "It runs the model to see what happens",
+        "It only checks the file name",
+        "It requires the model to be in production"
+      ],
+      "answer": 0,
+      "why": "A model scan inspects the artifact for unsafe or malicious content without executing it, so a poisoned model file is caught before it is ever run."
+    },
+    {
+      "q": "What is the benefit of starting from AISignals' curated library of AI security checks?",
+      "options": [
+        "It is the complete, final list of all AI risks forever",
+        "It replaces the need for any human judgement",
+        "It encodes what the field has learned about how AI breaks, so teams do not discover each failure mode the hard way",
+        "It only checks prompts"
+      ],
+      "answer": 2,
+      "why": "A maintained library captures known failure modes across surfaces, so a team starts from accumulated knowledge rather than a blank page, even though new risks keep appearing."
+    },
+    {
+      "q": "Why move an MCP server through monitor, then audit, then block rather than enforcing immediately?",
+      "options": [
+        "To delay security indefinitely",
+        "Because blocking never works",
+        "To avoid keeping any policy",
+        "To understand normal tool use before enforcing, so you stop abuse rather than breaking legitimate work"
+      ],
+      "answer": 3,
+      "why": "Monitor-then-audit-then-block is the safe path: learn what normal looks like and write policy to match before enforcing, so blocking catches abuse, not the business."
+    }
+  ]
+}

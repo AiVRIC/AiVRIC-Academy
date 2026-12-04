@@ -1,0 +1,77 @@
+<section class="lx-sec" id="risk-register">
+  <h2><span class="lx-n">1</span>The risk register: the spine of the operation</h2>
+  <p>The <strong>risk register</strong> is the central record of RiskOps, and everything else in this course hangs off it. It is the list of the risks the organization knows about, each one identified, assessed, assigned an owner and carried toward a decision. A register is not a dumping ground for findings; it is a considered list of the things that could actually hurt the organization, written at the level a leader would recognize. "An internet-facing database holding customer records is unencrypted" is a register entry. "Check 4.1.3 failed" is not; it is a finding that might feed one.</p>
+  <p>Each entry captures the same core: what the risk is, who owns it, how likely it is and how much it would hurt, what is being done about it, and the evidence behind all of that. Keeping the register honest, current and owned is the daily work of a risk analyst, and it is what lets the organization answer, at any moment, "what are our top risks and what are we doing about them" without assembling the answer from scratch. This lesson follows Harbor Group building out its register from the findings its scans produce.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>risk register</strong> is the authoritative list of an organization's known risks, each identified, assessed, owned and tracked to a decision.</p></aside>
+</section>
+
+<section class="lx-sec" id="assess">
+  <h2><span class="lx-n">2</span>Assessing a risk</h2>
+  <p>Identifying a risk is only the start; the register earns its keep by <strong>assessing</strong> each one so they can be compared and ranked. RiskOps uses the likelihood-by-impact approach the GRC course taught: how likely is this to happen, and how bad would it be if it did, combined into a single rating that places the risk on a common scale. That common scale is what lets a leader look at twenty risks and know which three to worry about first, without having to be an expert in each.</p>
+  <p>Two refinements matter in practice. <strong>Inherent risk</strong> is how bad the risk is before any controls; <strong>residual risk</strong> is what remains after the controls you actually have. The gap between them is the value your controls provide, and the residual is what a decision is really made against. A risk with terrifying inherent severity but strong controls may be a lower priority than a dull-sounding one with nothing in place. Recording both, rather than a single number, is what keeps the register from flattering or frightening the reader.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Identify, assess, decide</title>
+      <desc id="fig1-d">A risk register entry flows through three stages: identify the risk, assess it by inherent then residual risk, then carry it to a decision. Threat register, scenarios and business processes feed the assessment.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="66" width="140" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="90" y="88">Identify</text><text x="90" y="105" font-size="11" fill="#b6bfce">a real risk</text>
+        <rect x="200" y="66" width="160" height="50" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="280" y="88">Assess</text><text x="280" y="105" font-size="11" fill="#b6bfce">inherent, then residual</text>
+        <rect x="400" y="66" width="150" height="50" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="475" y="88">Decide</text><text x="475" y="105" font-size="11" fill="#b6bfce">treat or accept</text>
+        <rect x="590" y="40" width="160" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="#a78bfa"/><text x="670" y="59" font-size="11">Threats &amp; scenarios</text>
+        <rect x="590" y="110" width="160" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="#a78bfa"/><text x="670" y="129" font-size="11">Business processes</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M160 91 L198 91" marker-end="url(#fig1-a)"/>
+          <path d="M360 91 L398 91" marker-end="url(#fig1-a)"/>
+          <path d="M590 55 C 420 55, 360 70, 300 70" marker-end="url(#fig1-a)"/>
+          <path d="M590 125 C 420 125, 360 112, 300 112" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A register entry is identified, assessed by inherent then residual risk, and carried to a decision, informed by threats, scenarios and the processes at stake.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">3</span>The threat register</h2>
+  <p>A risk is about what could go wrong for you; a <strong>threat</strong> is about what is active in the world. The <strong>threat register</strong> tracks the threats the organization is watching, especially those that are being actively exploited, drawn from intelligence feeds and triaged against what you run. It connects directly to the threats view in CloudSignals: an item judged relevant there can become a tracked threat here, linked to the risks it bears on. That link is what turns "there is a new exploited vulnerability in the news" into "this threat raises the likelihood of our database-exposure risk, so we are watching it and may need to act."</p>
+  <p>Keeping threats and risks as separate but linked records matters because they move at different speeds. Your risks are relatively stable; the threat landscape changes weekly. Linking them lets a fast-moving threat update the urgency of a standing risk without rewriting the risk itself.</p>
+</section>
+
+<section class="lx-sec" id="scenarios">
+  <h2><span class="lx-n">4</span>The scenario library</h2>
+  <p>Not every risk assessment starts from a blank page. The <strong>scenario library</strong> holds reusable risk scenarios, the recognizable shapes of how things go wrong, such as a ransomware outbreak, a third-party breach or an insider exfiltration. Starting an assessment from a scenario gives you a tested structure: the likely paths, the usual impacts, the controls that matter. It makes assessments more consistent across analysts, because two people assessing the same kind of risk begin from the same shared picture rather than each inventing their own.</p>
+  <p>Scenarios also help a team think about risks it has not suffered yet. It is easy to assess the fire you have already had and miss the one you have not, so a library of scenarios is a prompt to ask "what if this happened to us" about shapes of failure the organization has been lucky enough to avoid so far. Used that way, the library is not just a time-saver but a guard against the blind spots that come from assessing only what is already in front of you.</p>
+</section>
+
+<section class="lx-sec" id="processes">
+  <h2><span class="lx-n">5</span>Business processes: where impact becomes real</h2>
+  <p>A technical risk only matters because of the business it threatens. The <strong>business processes</strong> record maps the processes the organization runs, so a risk can be tied to what it would actually disrupt. The same technical failure is a minor annoyance against a rarely used internal tool and a crisis against the process that bills customers or ships orders. Mapping processes is what lets RiskOps assess impact in business terms rather than technical ones, and it is why a gap in that map inflates risk: an unmapped process is one whose importance nobody has written down, so a risk against it is easy to under-rate until it bites.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>An impressive-looking register that assesses impact purely in technical terms, with no link to business processes, will mis-rank its own risks. The question is never only "how broken is this" but "what does it break".</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: build a register entry</h2>
+  <p>Spend about forty-five minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Write one entry.</strong> Turn a cluster of related findings into a single risk register entry phrased at a level a leader would recognize.</li>
+    <li><strong>Assess it twice.</strong> Record its inherent risk, then its residual risk given the controls you actually have, and note the gap.</li>
+    <li><strong>Link a threat.</strong> From the threat register or the CloudSignals threats view, link one active threat to the risk it affects.</li>
+    <li><strong>Start from a scenario.</strong> Pick a scenario from the library and say how it would shape the assessment of a similar risk.</li>
+    <li><strong>Tie it to a process.</strong> Connect your risk to one business process and say how that changes its impact rating.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk register</dt><dd>The authoritative list of known risks, each assessed, owned and tracked.</dd></div>
+    <div><dt>Inherent risk</dt><dd>How bad a risk is before any controls are applied.</dd></div>
+    <div><dt>Residual risk</dt><dd>What remains after the controls you actually have; what a decision is made against.</dd></div>
+    <div><dt>Threat register</dt><dd>The record of active threats being watched, linked to the risks they affect.</dd></div>
+    <div><dt>Scenario library</dt><dd>Reusable risk scenarios that give an assessment a tested structure.</dd></div>
+    <div><dt>Business processes</dt><dd>The map of what the organization does, so impact is assessed in business terms.</dd></div>
+    <div><dt>Likelihood and impact</dt><dd>The two dimensions combined into a risk rating on a common scale.</dd></div>
+    <div><dt>Risk owner</dt><dd>The named person accountable for a register entry.</dd></div>
+  </dl>
+</section>

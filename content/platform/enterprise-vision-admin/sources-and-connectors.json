@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Connect signal sources with read-only access",
+    "Read the connector registry and tell live from planned",
+    "Set a sync schedule and explain the opt-in rule",
+    "Communicate coverage honestly"
+  ],
+  "checks": [
+    {
+      "q": "A workspace shows a sample estate. What does an administrator conclude?",
+      "options": [
+        "The real posture is perfect",
+        "No real source is connected yet; the sample estate stands in and is clearly marked",
+        "The audit trail is broken",
+        "The plan has expired"
+      ],
+      "answer": 1,
+      "why": "A sample estate is fictional data shown before a real source is connected, clearly chipped so no one mistakes it for real posture."
+    },
+    {
+      "q": "The connector registry lists a source as planned rather than live. How should an administrator treat it?",
+      "options": [
+        "Assume it is already providing data",
+        "Report it as covered",
+        "As a gap to design around, not a feature to assume",
+        "Disconnect CloudSignals in its place"
+      ],
+      "answer": 2,
+      "why": "A planned connector brings no data yet. Reading the registry honestly means treating it as a coverage gap rather than assuming completeness."
+    },
+    {
+      "q": "What does the opt-in sync rule mean?",
+      "options": [
+        "Connecting a source and choosing to sync it are two steps; nothing syncs until the workspace opts in",
+        "Every connected source syncs immediately and constantly",
+        "Syncs cannot be scheduled",
+        "Only CloudSignals can sync"
+      ],
+      "answer": 0,
+      "why": "Connecting and syncing are separate: an administrator controls both whether and how often data flows, and nothing syncs until the workspace opts in."
+    },
+    {
+      "q": "What is a sound default sync cadence for most workspaces, and why?",
+      "options": [
+        "Every minute, to be safe",
+        "Never, to save effort",
+        "Only manual, so nothing is automatic",
+        "Daily, because cloud configuration does not change by the minute, with manual syncs to confirm a change"
+      ],
+      "answer": 3,
+      "why": "Daily keeps posture current without wasting effort, since configuration changes slowly; a manual sync confirms a specific change when needed."
+    },
+    {
+      "q": "Half an estate is unconnected but the posture score looks healthy. Why is that a problem?",
+      "options": [
+        "It is not a problem; a healthy score is always good",
+        "A score that looks healthy only because half the estate is uncovered misleads, so coverage must be stated honestly",
+        "The score should be hidden permanently",
+        "The plan should be downgraded"
+      ],
+      "answer": 1,
+      "why": "A score made healthy by missing coverage is worse than none, because it misleads. An administrator must state what is and is not covered."
+    }
+  ]
+}

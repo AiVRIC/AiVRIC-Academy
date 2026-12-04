@@ -1,0 +1,55 @@
+<section class="lx-sec" id="surfaces">
+  <h2><span class="lx-n">1</span>The surfaces behind the apps</h2>
+  <p>Every app in this school, Enterprise Vision, Client Vision, CloudSignals, has a front that users work in and a back that operators run. The back is a set of <strong>operator surfaces</strong>, and this course is about them. Most people who use the platform never see these; an operator does, and understanding them is what separates someone who can use a workspace from someone who can stand one up, keep it running, and run many of them at once.</p>
+  <p>There are three operator surfaces worth knowing by name. The <strong>central console</strong> is where platform operators, at AiVRIC itself, run the environments, provisioning and operator audit for the whole platform. The <strong>control plane</strong> is the machinery underneath that actually provisions and runs the infrastructure. And the <strong>Provider Console</strong> is the surface a service provider works in to run its own book of clients. Together they are the control panel of the platform, and this lesson places each one before the later lessons go into provisioning and the provider workflow in detail. For most learners, the one that matters in daily work is the Provider Console, because that is where a service provider actually runs its business. The central console and the control plane matter more to platform operators at AiVRIC and to anyone who needs to understand where a workspace comes from, but even a provider administrator benefits from knowing they exist, because they explain why a new client workspace appears ready to use rather than as an empty server someone had to build by hand.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>operator surfaces</strong> are the consoles and control plane that run the apps, as distinct from the apps users work in.</p></aside>
+</section>
+
+<section class="lx-sec" id="levels">
+  <h2><span class="lx-n">2</span>Three surfaces, three levels</h2>
+  <p>The operator surfaces map onto the same three-level hierarchy the Client Vision course introduced, and holding that map in mind is the fastest way to keep them straight.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Platform level</p><p>The central console and the control plane, operated by AiVRIC's platform operators, the super administrators. This level runs the ground everything else stands on: the environments, the provisioning, the platform-wide operator audit.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Provider level</p><p>The Provider Console, operated by a service provider's administrators. This level runs a book of client workspaces under the provider's brand and entitlements.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client level</p><p>No operator surface of its own; a client works in its own workspace. The operator surfaces exist above the client, running the environment the client lives in.</p></div>
+  </div>
+  <p>The reason the surfaces are separated this way is the same reason the apps are separated by stage: each level has a different job and a different blast radius, and keeping them apart means an action at one level cannot accidentally reach beyond it. A provider administrator running their book has real power over their clients and none at all over another provider's, and the surfaces enforce that rather than relying on good behavior.</p>
+</section>
+
+<section class="lx-sec" id="why-separate">
+  <h2><span class="lx-n">3</span>Why operator surfaces are kept apart</h2>
+  <p>It would be simpler, in one sense, to fold the operator functions into the apps, a super-admin button inside Enterprise Vision, a provisioning page inside CloudSignals. The platform deliberately does not, and the reason is worth understanding because it shapes how an operator works. Operator actions, creating an environment, provisioning a workspace, changing what a client is entitled to, are higher-consequence than anything a normal user does, and mixing them into the everyday interface is how a routine click becomes an accident with reach.</p>
+  <p>Keeping the operator surfaces separate does three things. It narrows who ever sees the dangerous controls to the small number of people who operate the platform or a provider. It makes operator actions easy to audit, because they happen in a known place rather than scattered through the apps. And it lets the apps stay simple for the people who use them, uncluttered by controls that would mean nothing to a normal user and would be dangerous in the wrong hands. An operator benefits from this separation too: working in a surface built for operation, you are less likely to make a mistake than you would be hunting for an operator control buried in a user app. This is the same instinct that keeps a building's electrical room locked and separate from its offices: not because the people in the offices are untrusted, but because the controls in that room are consequential enough that they deserve their own door, their own access list, and their own record of who went in.</p>
+</section>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">4</span>Operator actions are audited too</h2>
+  <p>Because operator actions carry weight, they are recorded on their own <strong>audit</strong> surface, just as actions inside a workspace are. When a platform operator provisions an environment, or a provider administrator changes a client's entitlement, that is written to an operator audit the same way a workspace action is written to its trail. And when a provider administrator enters a client's workspace to do work, that entry is recorded on the client's own trail, so the provider's power over a client is real but never invisible, a point the Client Vision course made and the operator surfaces enforce.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Operating the platform is not the same as owning a workspace's data. A platform operator can provision and run environments without that being a licence to read what is inside every workspace; the operator surfaces and the audit trails keep the two kinds of power distinct. This matters most in the provider case, where a provider has to be able to assure its clients that provisioning their workspace did not quietly hand the provider a key to read everything in it.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: place the surfaces</h2>
+  <p>Spend about thirty minutes, in a demo or an operator surface you can reach.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the three.</strong> Say what the central console, the control plane and the Provider Console each do.</li>
+    <li><strong>Map the levels.</strong> Match each surface to the platform, provider or client level.</li>
+    <li><strong>Justify the split.</strong> Give one reason operator surfaces are kept out of the user apps.</li>
+    <li><strong>Find the audit.</strong> Say where a provider administrator's entry into a client workspace is recorded.</li>
+    <li><strong>Separate the powers.</strong> Explain the difference between operating the platform and owning a workspace's data.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Operator surface</dt><dd>A console or control plane that runs the apps, distinct from the apps themselves.</dd></div>
+    <div><dt>Central console</dt><dd>The platform-level surface for environments, provisioning and operator audit.</dd></div>
+    <div><dt>Control plane</dt><dd>The machinery that provisions and runs the infrastructure.</dd></div>
+    <div><dt>Provider Console</dt><dd>The provider-level surface for running a book of client workspaces.</dd></div>
+    <div><dt>Super administrator</dt><dd>A platform operator at AiVRIC with the highest level of access.</dd></div>
+    <div><dt>Entitlement</dt><dd>What a client is switched on to use, set from the Provider Console.</dd></div>
+    <div><dt>Operator audit</dt><dd>The record of operator actions, kept apart from workspace audit.</dd></div>
+    <div><dt>Blast radius</dt><dd>How far an action can reach; kept small by separating the levels.</dd></div>
+  </dl>
+</section>

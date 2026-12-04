@@ -1,0 +1,88 @@
+<section class="lx-sec" id="a-finding">
+  <h2><span class="lx-n">1</span>What a finding is</h2>
+  <p>A <strong>finding</strong> is the result of one check against one resource. Each check either passes or fails, and a failed check becomes a finding you can act on: which resource, which check, why it failed and how to fix it. Findings carry a severity, and the severity is what turns a long list into a priority order.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Severity</th><th>Roughly means</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>Exploitable now, or a direct path to serious loss; fix first</td></tr>
+        <tr><td>High</td><td>Serious weakness that should be fixed soon</td></tr>
+        <tr><td>Medium</td><td>A real issue to schedule, lower urgency</td></tr>
+        <tr><td>Low</td><td>Minor hardening, fix when convenient</td></tr>
+        <tr><td>Informational</td><td>Context, not a failure to act on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Harbor Group's first scan returns thousands of results. Most pass. The work is not to read every line; it is to find the few that matter and move them toward a fix. Severity, filters and the attack surface are the three tools for that.</p>
+  <p>A finding is more useful than a bare alert because it comes with its context already attached. It names the exact resource, so there is no hunting for which bucket or which role is meant. It names the check that failed, so you can see the rule in full rather than guessing at intent. And it carries remediation guidance, so the person who picks it up is not starting from a web search. That completeness is what lets a finding travel: it can become a ticket an engineer can act on without coming back to ask what it means, which is the whole point of pushing findings into the tools a team already uses.</p>
+</section>
+
+<section class="lx-sec" id="filter">
+  <h2><span class="lx-n">2</span>Filtering to what matters</h2>
+  <p>The Findings area gives you ready-made views and a filter for everything else. The quick views, All, Critical and High, get you to the pointed end of the list in one click. <strong>Advanced Filters</strong> is where you narrow by the things that matter to your situation: provider, account, resource type, framework, status and more.</p>
+  <ul class="lx-list">
+    <li>Start from Critical and High to triage the sharpest risk first.</li>
+    <li>Filter to one account or resource type when you are working a specific area.</li>
+    <li>Filter by framework when you are preparing for a particular audit.</li>
+  </ul>
+  <p>The filter is also how you turn a scan into a fair piece of work to assign. Handing an engineer "all the findings" is a way to guarantee nothing gets done; handing them "the high-severity, failing findings on the payments account, this week" is a task with edges. A good filter answers three questions at once: how bad, where, and in what state, so the result is a list someone can finish rather than a backlog they will avoid. Saving the filters your team uses often, the sprint's account, the upcoming audit's framework, means the same clean slices are one click away each time, and two people looking at "this week's work" are genuinely looking at the same list.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">From all results to a fix</title>
+      <desc id="fig1-d">A funnel: thousands of results narrow to failed findings, then to Critical and High by severity, then to one account by filter, ending at a short list to fix.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="70" width="150" height="44" rx="9" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="87" y="90">All results</text><text x="87" y="106" font-size="11" fill="#b6bfce">mostly passing</text>
+        <rect x="200" y="70" width="140" height="44" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="270" y="90">Failed findings</text>
+        <rect x="378" y="70" width="140" height="44" rx="9" fill="rgba(255,107,107,.1)" stroke="#ff6b6b"/><text x="448" y="90">Critical &amp; High</text>
+        <rect x="556" y="70" width="140" height="44" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="626" y="90">One account</text><text x="626" y="106" font-size="11" fill="#b6bfce">a short list</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 92 L198 92" marker-end="url(#fig1-a)"/>
+          <path d="M340 92 L376 92" marker-end="url(#fig1-a)"/>
+          <path d="M518 92 L554 92" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="380" y="150" text-anchor="middle" font-size="12.5">Severity and filters turn a scan into a short list of real work</text>
+      </g>
+    </svg>
+    <figcaption>Narrow from everything the scan saw to the short list that is actually worth your afternoon.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="assets">
+  <h2><span class="lx-n">3</span>Assets and the attack surface</h2>
+  <p>Findings tell you what is wrong; <strong>Assets</strong> and <strong>Attack Surface</strong> tell you where and how exposed. Assets is the inventory of everything the scan found, from critical to inactive resources, so you can start from a resource and see its findings rather than the other way around. Attack Surface is the view from the outside: what of your estate is reachable, and therefore what an attacker would meet first.</p>
+  <p>Reading a finding alongside its asset and its exposure is what separates urgent from merely bad. A high-severity finding on an internet-facing resource is a different problem from the same finding on something isolated and unused.</p>
+  <p>The inventory also answers a question that pure findings cannot: what you have that you had forgotten about. Inactive and orphaned resources, a database nobody owns, a key that has not been used in a year, are exactly where risk accumulates quietly, because no one is watching them. Walking the asset inventory, not just the findings list, is how those turn up. A resource with no owner and an old high-severity finding is a stronger candidate for attention than its severity alone suggests, precisely because nobody is going to raise their hand for it. Reading findings and assets together, rather than one or the other, is the habit that separates a tidy dashboard from an actually safer estate.</p>
+</section>
+
+<section class="lx-sec" id="mutelist">
+  <h2><span class="lx-n">4</span>The mutelist, used honestly</h2>
+  <p>Not every finding is work. Some are accepted risks, some are false positives for your environment, and some are out of scope. The <strong>mutelist</strong> is how you take those out of the active view, one finding at a time or in bulk, so the list stays about real work. Used well, it keeps attention on what matters. Used badly, it hides risk. The test for whether a mute is honest is simple: could you explain it out loud to an auditor without flinching? A mute with a clear reason that anyone can read passes; a mute whose real purpose is to make the dashboard look better does not, and it will be found the moment someone compares the muted list against the raw scan.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Muting is not deciding. A muted finding should have a reason, and anything you are muting because you have chosen to live with it is a risk acceptance that belongs in a decision with an owner and, usually, an expiry, not a quiet mute that nobody revisits.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: triage a scan</h2>
+  <p>Work from a scan in a demo or test workspace, about forty minutes.</p>
+  <ol class="lx-steps">
+    <li><strong>Start at the top.</strong> Open the Critical view and read three findings: the resource, the check and the fix.</li>
+    <li><strong>Narrow with a filter.</strong> Use Advanced Filters to show only one account's high-severity, failing findings.</li>
+    <li><strong>Add exposure.</strong> For one high finding, check on Attack Surface whether the resource is reachable, and decide if that changes its urgency.</li>
+    <li><strong>Mute with a reason.</strong> Mute one genuine false positive, and write the reason you would record.</li>
+    <li><strong>Catch an acceptance.</strong> Find one finding you would be tempted to mute but that is really a risk acceptance, and say where that decision belongs instead.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Finding</dt><dd>The result of one check against one resource, failing and actionable.</dd></div>
+    <div><dt>Pass or fail</dt><dd>The outcome of a check; a fail becomes a finding.</dd></div>
+    <div><dt>Severity</dt><dd>Critical, High, Medium, Low or Informational, the priority order of findings.</dd></div>
+    <div><dt>Advanced Filters</dt><dd>The tool that narrows findings by provider, account, resource, framework and status.</dd></div>
+    <div><dt>Assets</dt><dd>The inventory of scanned resources, from critical to inactive.</dd></div>
+    <div><dt>Attack Surface</dt><dd>The outside-in view of what of your estate is reachable.</dd></div>
+    <div><dt>Mutelist</dt><dd>The list that removes accepted or out-of-scope findings from the active view.</dd></div>
+    <div><dt>Risk acceptance</dt><dd>A recorded decision to carry a risk, with an owner and an expiry, not a silent mute.</dd></div>
+  </dl>
+</section>

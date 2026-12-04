@@ -1,0 +1,57 @@
+{
+  "tldr": [
+    { "section": "one-set", "text": "The Control Baseline makes one idea real: run one set of controls and answer many frameworks from it. It is a single catalog, each control owned, assessed and evidenced once, built on a Secure Controls Framework structure, and crosswalked so a SOC 2, ISO 27001 or HIPAA requirement points at the same control and the same evidence." },
+    { "section": "getting-in", "text": "There are two ways to start. Import a catalog as a workbook if you already run a control set; the same route exports it back out. Or run the guided starter baseline, twenty-three questions coded SB-01 to SB-23, if you are starting from nothing. Either way controls carry a code, an objective, a lifecycle and a function from Govern through Recover." },
+    { "section": "crosswalk", "text": "A crosswalk maps one control to the framework requirements it satisfies. Map a control once and every framework that requirement belongs to lights up against it. When an auditor asks how you meet a criterion, the crosswalk points straight at the control and its evidence, so one assessment answers many frameworks." },
+    { "section": "assess", "text": "Each control carries an implementation status finer than pass or fail: Fully, Largely or Partially Implemented, In-Review, Not Implemented, Not Reviewed, Not Applicable. Each is assigned to an owner and carries evidence links. Not Reviewed and Not Implemented are different answers, and a status with no owner or evidence is a claim, not an assessment." },
+    { "section": "publish", "text": "Enterprise Vision reports and does not own the record. In a governed workspace the baseline is published to RiskOps: the controls, evidence links and active set go across, and from then on RiskOps holds the authoritative status while Vision presents it. In a self-managed workspace the baseline stays local until that link is made." },
+    { "section": "check", "text": "Next, sort the implementation statuses by what they really mean and choose the better-run control, then take the knowledge check. The throughline: one control, crosswalked, assessed honestly, owned by a name and backed by evidence, is worth more than a long list nobody stands behind." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "assess",
+      "title": "What does each status mean?",
+      "prompt": "Sort each description into the implementation status it matches.",
+      "buckets": [
+        { "id": "full", "label": "Fully Implemented" },
+        { "id": "notrev", "label": "Not Reviewed" },
+        { "id": "notimpl", "label": "Not Implemented" },
+        { "id": "na", "label": "Not Applicable" }
+      ],
+      "items": [
+        { "text": "In place and operating exactly as the control describes", "bucket": "full", "why": "That is the definition of Fully Implemented." },
+        { "text": "Nobody has assessed it yet, so its state is unknown", "bucket": "notrev", "why": "Not Reviewed means no assessment has been made." },
+        { "text": "Someone assessed it and the control is simply not there", "bucket": "notimpl", "why": "Not Implemented is an assessed absence, not an unknown." },
+        { "text": "Out of scope for this organization, with a recorded reason", "bucket": "na", "why": "Not Applicable marks a control that does not apply, with its reason." },
+        { "text": "The honest answer before an assessor has looked at a brand-new control", "bucket": "notrev", "why": "A control nobody has reached yet is Not Reviewed, not Not Implemented." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "assess",
+      "title": "Which control can you rely on?",
+      "prompt": "For each pair, choose the control an auditor could actually rely on.",
+      "pairs": [
+        {
+          "a": "Fully Implemented, with an owner and an evidence link to the access-review export",
+          "b": "Fully Implemented, with no owner and no evidence attached",
+          "better": "a",
+          "why": "A status is only an assessment when a named owner answers for it and evidence proves it operates; without them it is a claim."
+        },
+        {
+          "a": "One control crosswalked to SOC 2, ISO 27001 and HIPAA, assessed once",
+          "b": "Three separate controls, one per framework, assessed three times with three evidence sets",
+          "better": "a",
+          "why": "The whole point of the baseline is one crosswalked control answering many frameworks, so the work and the evidence are not duplicated or left to drift apart."
+        },
+        {
+          "a": "A control marked Not Implemented because someone looked and it is absent",
+          "b": "The same control marked Not Reviewed so the dashboard looks less red",
+          "better": "a",
+          "why": "Honesty about status is the point. Hiding an assessed absence as Not Reviewed misleads everyone who reads the baseline."
+        }
+      ]
+    }
+  ]
+}

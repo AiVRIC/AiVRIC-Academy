@@ -1,0 +1,54 @@
+{
+  "objectives": [
+    "Explain two-person signed approval and what it defends against",
+    "Describe canary rollout and rollback and how they bound the downside",
+    "Explain independent validation and closing on proof",
+    "Explain why a hash-chained evidence trail makes the model defensible"
+  ],
+  "checks": [
+    {
+      "q": "What does two-person signed approval defend against that a single approver does not?",
+      "options": [
+        "Only slow approvals",
+        "A single person being wrong, rushed, tricked or acting in bad faith, all at once",
+        "Nothing; it is just paperwork",
+        "The need for any record"
+      ],
+      "answer": 1,
+      "why": "Requiring two agreements, recorded cryptographically, defends against a single person being mistaken, hurried, manipulated or malicious, the classic two-person rule."
+    },
+    {
+      "q": "Why does AIRE roll a change out to a canary first?",
+      "options": [
+        "To make changes slower for no reason",
+        "Because changes cannot be applied widely",
+        "So an unexpected effect is caught on a small part and the change is held or reversed before it spreads",
+        "To skip approval"
+      ],
+      "answer": 2,
+      "why": "A canary applies the change to a small part and watches it, so a problem is caught early and, with rollback, undone before reaching the whole estate."
+    },
+    {
+      "q": "When does a remediation count as done in AIRE's governance?",
+      "options": [
+        "When automation reports success",
+        "When it is scheduled",
+        "When two people approve it",
+        "When independent validation confirms the fix actually worked, so the item closes on proof"
+      ],
+      "answer": 3,
+      "why": "Applying a fix and fixing the problem are different claims. Independent validation confirms the second, so the item closes on proof rather than on a report of success."
+    },
+    {
+      "q": "Why is the hash-chained evidence trail essential rather than optional bookkeeping?",
+      "options": [
+        "Trust without a record is just hope; the trail turns every control into a verifiable fact, making the model defensible",
+        "It is only for storage",
+        "It replaces the need for approval",
+        "It makes automation faster"
+      ],
+      "answer": 0,
+      "why": "Approvals, canaries and validation only have value if you can later show they happened. A tamper-evident record makes each control a fact on an unalterable ledger."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "tldr": [
+    { "section": "surfaces", "text": "Every app has a front users work in and a back operators run. The back is a set of operator surfaces, and this course is about them. Three are worth knowing: the central console, where platform operators run environments, provisioning and operator audit; the control plane, the machinery that provisions; and the Provider Console, where a service provider runs its book of clients." },
+    { "section": "levels", "text": "The operator surfaces map onto the three-level hierarchy. Platform level is the central console and control plane, run by AiVRIC's super administrators. Provider level is the Provider Console, run by a provider's administrators over a book of clients. The client level has no operator surface of its own. Each level has a different job and blast radius, and the surfaces enforce that separation." },
+    { "section": "why-separate", "text": "Folding operator functions into the apps would be simpler but dangerous: operator actions, creating an environment, provisioning, changing entitlements, are higher-consequence than anything a normal user does. Keeping them separate narrows who sees the dangerous controls, makes operator actions easy to audit, and keeps the apps simple and safe for everyday users." },
+    { "section": "audit", "text": "Operator actions carry weight, so they are recorded on their own audit surface, just as workspace actions are. Provisioning an environment or changing a client's entitlement is written down. And a provider administrator entering a client's workspace is recorded on the client's own trail, so the provider's power is real but never invisible, enforced rather than promised." },
+    { "section": "check", "text": "Next, sort the surfaces by level and choose the accurate statements, then take the knowledge check. The frame: three operator surfaces, mapped to three levels, kept apart from the user apps because their actions carry weight, and audited for exactly that reason." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "levels",
+      "title": "Which level runs it?",
+      "prompt": "Sort each operator surface into the level it belongs to.",
+      "buckets": [
+        { "id": "platform", "label": "Platform level" },
+        { "id": "provider", "label": "Provider level" }
+      ],
+      "items": [
+        { "text": "The central console for environments and provisioning", "bucket": "platform", "why": "The central console is platform-level, run by AiVRIC's super administrators." },
+        { "text": "The Provider Console for a book of clients", "bucket": "provider", "why": "The Provider Console is provider-level." },
+        { "text": "The control plane that provisions infrastructure", "bucket": "platform", "why": "The control plane is platform-level machinery." },
+        { "text": "The surface where a provider sets client entitlements", "bucket": "provider", "why": "Entitlements are set from the provider-level Provider Console." },
+        { "text": "The platform-wide operator audit", "bucket": "platform", "why": "The platform operator audit sits at the platform level." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "why-separate",
+      "title": "Why it is built this way",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "Operator surfaces are kept apart because their actions are higher-consequence",
+          "b": "Operator surfaces are kept apart for no particular reason",
+          "better": "a",
+          "why": "Separation limits who sees dangerous controls, eases audit and keeps apps simple, because operator actions carry real weight."
+        },
+        {
+          "a": "A provider admin entering a client workspace is recorded on the client's trail",
+          "b": "A provider admin can enter a client workspace invisibly",
+          "better": "a",
+          "why": "The provider's power is real but audited; every entry is recorded on the client's own trail."
+        },
+        {
+          "a": "Operating the platform is distinct from owning a workspace's data",
+          "b": "Operating the platform grants the right to read every workspace",
+          "better": "a",
+          "why": "Provisioning and running environments is not a licence to read workspace contents; the surfaces and audits keep the powers distinct."
+        }
+      ]
+    }
+  ]
+}

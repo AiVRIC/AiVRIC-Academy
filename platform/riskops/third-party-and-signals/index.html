@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Third-party risk, and how the signals arrive — RiskOps | AiVRIC Learning</title>
+    <meta name="description" content="Manage vendor risk with the third-party register and ratings, and understand how CloudSignals and AISignals publish findings and assets into RiskOps to be decided." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/riskops/third-party-and-signals/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Third-party risk, and how the signals arrive — RiskOps | AiVRIC Learning" />
+    <meta property="og:description" content="Manage vendor risk with the third-party register and ratings, and understand how CloudSignals and AISignals publish findings and assets into RiskOps to be decided." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/riskops/third-party-and-signals/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · RiskOps</small><b>RiskOps: Risk Operations</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="riskops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-riskops-is/" data-course="riskops" data-lesson="what-riskops-is"><span class="lx-rail-n"><span>1</span></span><span>What RiskOps is: the decision system of record</span></a></li><li><a href="../registers/" data-course="riskops" data-lesson="registers"><span class="lx-rail-n"><span>2</span></span><span>The registers: risk, threat and scenario</span></a></li><li><a href="../treatments/" data-course="riskops" data-lesson="treatments"><span class="lx-rail-n"><span>3</span></span><span>Treatments, acceptances and exceptions</span></a></li><li><a href="../quantification/" data-course="riskops" data-lesson="quantification"><span class="lx-rail-n"><span>4</span></span><span>Quantification and portfolio analytics</span></a></li><li><a href="../projects-poam/" data-course="riskops" data-lesson="projects-poam"><span class="lx-rail-n"><span>5</span></span><span>Risk operations: projects, POA&amp;M and the Request Hub</span></a></li><li><a href="../third-party-and-signals/" data-course="riskops" data-lesson="third-party-and-signals" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>Third-party risk, and how the signals arrive</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#tprm">Third-party risk</a><a href="#ratings">Rating and watching vendors</a><a href="#signals">How the signals arrive</a><a href="#decide-stage">RiskOps as the platform's decide stage</a><a href="#practice">In practice: vendors and sources</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">RiskOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 6 · 40 min</p>
+            <h1>Third-party risk, and how the signals arrive</h1>
+            <p class="sx-lede">Manage vendor risk with the third-party register and ratings, and understand how CloudSignals and AISignals publish findings and assets into RiskOps to be decided.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why third-party risk matters and what the third-party register holds</li><li>Use vendor ratings and the elevated-vendor view, weighing rating against role</li><li>Describe how the Signals apps publish findings into RiskOps</li><li>Summarize RiskOps' place as the platform's decide stage</li></ul></div>
+          </header>
+<section class="lx-sec" id="tprm">
+  <h2><span class="lx-n">1</span>Third-party risk</h2>
+  <p>Most organizations now run more of their critical work through other companies than through their own systems: the payment processor, the cloud provider, the dozen software vendors a product depends on. A weakness in any of them can hurt you as surely as one of your own, and you have far less visibility into it. <strong>Third-party risk management</strong>, the TPRM side of RiskOps, is how a program keeps track of the risk its vendors carry on its behalf.</p>
+  <p>The <strong>third-party register</strong> is the vendor equivalent of the risk register: the list of the companies you depend on, each assessed, rated and watched. It answers the question that becomes urgent the moment a vendor is in the news for a breach, "do we use them, for what, and how exposed are we", without a scramble to reconstruct the answer. This lesson covers managing that register and then closes the course by showing how the findings that drive all of RiskOps actually arrive from the Signals apps.</p>
+  <p>Third-party risk also has a lifecycle, not just a moment. A vendor is assessed before it is onboarded, when you have the most leverage to ask for evidence and set terms. It is then watched while it is in use, because a vendor that was solid two years ago may have let things slip since. And it is reassessed on a cadence, and especially when something changes, a new data flow, an acquisition, a public incident. Treating vendor risk as a one-time onboarding checkbox is how organizations end up depending on a company whose security quietly decayed years ago. The register, with its ratings and audit history in one place, is what makes the ongoing part practical rather than aspirational.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>third-party register</strong> is the list of the organization's vendors, each assessed, rated and monitored for the risk it carries on the organization's behalf.</p></aside>
+</section>
+
+<section class="lx-sec" id="ratings">
+  <h2><span class="lx-n">2</span>Rating and watching vendors</h2>
+  <p>You cannot scan a vendor's cloud the way you scan your own, so third-party risk leans on external ratings. RiskOps brings in vendor security ratings, through a ratings provider, so each vendor carries a graded view of its security posture without you having to audit it directly.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">A grade and score</p><p>An overall rating and a cyber score, so vendors can be compared and the weakest surfaced.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Specific exposures</p><p>Signals such as susceptibility to ransomware and an estimate of the probable loss a breach could cause.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Elevated vendors</p><p>The ones whose rating or role puts them above the line, surfaced so attention goes to them first.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Vendor audits</p><p>The record of assessments and questionnaires you have run, so a vendor's history is in one place.</p></div>
+  </div>
+  <p>The point is the same as everywhere in RiskOps: a rating is an input to a decision, not the decision. A low-rated vendor you barely use may matter less than a well-rated one your whole business runs through, which is why the register tracks not just the rating but what the vendor does for you.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Reading a vendor: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="signals">
+  <h2><span class="lx-n">3</span>How the signals arrive</h2>
+  <p>Everything in this course has started from findings, and it is worth closing the loop on where they come from. RiskOps does not scan anything itself; the Signals apps publish into it. CloudSignals publishes cloud findings; AISignals publishes the AI systems it discovers and the risks it detects. They do not reach into the RiskOps database, and RiskOps does not reach into theirs. Instead each app sends <strong>signed events</strong> to RiskOps, which it receives and turns into things to decide.</p>
+  <p>Connecting a source is a deliberate act with a key. A RiskOps workspace issues a <strong>connection key</strong> on its Sources page, and the Signals app is configured with it, so the flow is authenticated and intentional: you know which sources feed your decisions, and you can stop one. This is the same pattern throughout the platform, apps integrate through signed contracts and a gateway, never by sharing a database, which is what lets each app be replaced or scaled without breaking the others.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Signals publish into RiskOps</title>
+      <desc id="fig1-d">CloudSignals and AISignals on the left send signed events through a gateway into the RiskOps inbox, where they become findings and assets to decide; a connection key authorizes each source.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="40" width="140" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="82" y="62">CloudSignals</text>
+        <rect x="12" y="96" width="140" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="82" y="118">AISignals</text>
+        <rect x="300" y="68" width="130" height="38" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="365" y="92">Signed events</text>
+        <rect x="560" y="62" width="180" height="50" rx="10" fill="rgba(46,229,157,.1)" stroke="#2ee59d" stroke-width="2"/><text x="650" y="84">RiskOps inbox</text><text x="650" y="101" font-size="10.5" fill="#b6bfce">decide what to do</text>
+        <text x="365" y="130" text-anchor="middle" font-size="10.5" fill="#b6bfce">authorized by a connection key</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M152 57 C 230 57, 230 83, 298 83" marker-end="url(#fig1-a)"/>
+          <path d="M152 113 C 230 113, 230 91, 298 91" marker-end="url(#fig1-a)"/>
+          <path d="M430 87 L 558 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Signals apps publish signed events into the RiskOps inbox, authorized by a connection key, to become decisions.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>How the platform fits together: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="decide-stage">
+  <h2><span class="lx-n">4</span>RiskOps as the platform's decide stage</h2>
+  <p>Putting it together: RiskOps sits at the center of the platform as the place decisions are made and kept. The Signals apps feed it findings and discovered assets; it turns those into owned risks, treatments, exceptions and tracked remediation; and the Vision apps read from it to report the program. When the platform acts on a decision through governed remediation, and when that remediation is independently validated, those outcomes flow back to RiskOps as evidence, so a remediation item can close on proof rather than assertion. Learning RiskOps is, in a real sense, learning how the whole platform turns observation into accountable action.</p>
+  <p>This is also why the distinction from the first lesson matters so much in practice. A Signals app can tell you a thousand true things about your estate, but none of them is a decision until a person in RiskOps makes it one. The platform is deliberately built so that the machine's job ends at the observation and the human's job begins at the judgement, with a clean, authenticated handoff between them. Everything you have learned in this course, the registers, the treatments, the quantification, the projects and the vendor tracking, is the human side of that handoff: the discipline of turning a flood of observations into a short list of owned, defensible decisions that the rest of the platform can act on and report. That discipline is what a program is, and the tool is only as good as the judgement poured into it.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: vendors and sources</h2>
+  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the register.</strong> Open the third-party register and find your most critical vendor and its rating.</li>
+    <li><strong>Weigh rating against role.</strong> Find a low-rated vendor you barely use and a well-rated one you depend on, and say which worries you more and why.</li>
+    <li><strong>Check elevated vendors.</strong> Look at the elevated vendors and say what put each above the line.</li>
+    <li><strong>Trace a source.</strong> On the Sources page, see how a signal source is connected with a key, and say how you would stop one.</li>
+    <li><strong>Close the loop.</strong> For one finding, name the Signals app that published it and the decision it became.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Third-party risk management</dt><dd>Tracking the risk an organization's vendors carry on its behalf.</dd></div>
+    <div><dt>Third-party register</dt><dd>The list of vendors, each assessed, rated and monitored.</dd></div>
+    <div><dt>Vendor rating</dt><dd>An external grade and score of a vendor's security posture.</dd></div>
+    <div><dt>Elevated vendor</dt><dd>A vendor whose rating or role puts it above the line for attention.</dd></div>
+    <div><dt>Vendor audit</dt><dd>The record of assessments and questionnaires run against a vendor.</dd></div>
+    <div><dt>Signed event</dt><dd>The authenticated message a Signals app sends to publish into RiskOps.</dd></div>
+    <div><dt>Connection key</dt><dd>The key a RiskOps workspace issues to authorize a signal source.</dd></div>
+    <div><dt>Decide stage</dt><dd>RiskOps' role: turning observations into owned, accountable decisions.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A vendor appears in the news for a breach. What does a well-kept third-party register let you answer without a scramble?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Whether you use them, for what, and how exposed you are</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Nothing; vendor risk cannot be tracked in advance</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The vendor's internal scan results</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Which of your own findings are open</span></button></div>
+              <p class="lx-why" data-why="The register lists your vendors, what they do for you and their rating, so the urgent question after a vendor breach is already answered rather than reconstructed under pressure." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does RiskOps rely on external ratings for vendors rather than scanning them?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because scanning vendors is cheaper</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because you cannot scan a vendor's cloud the way you scan your own, so a graded external view stands in</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because ratings are always perfectly accurate</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because vendors have no security posture to measure</span></button></div>
+              <p class="lx-why" data-why="You have little direct visibility into a vendor's environment, so RiskOps brings in external security ratings to give each vendor a comparable, graded posture." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A low-rated vendor you barely use and a well-rated vendor your whole business runs through. Which should worry you more?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Always the lower-rated one, because the score is worse</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Neither; ratings decide everything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It depends on role: a well-rated vendor you depend on can matter more than a low-rated one you barely touch</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Always the well-rated one, because it is used more</span></button></div>
+              <p class="lx-why" data-why="A rating is an input, not the decision. The register tracks what a vendor does for you, so dependence, not score alone, drives how much a vendor's risk matters." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>How do CloudSignals and AISignals get findings into RiskOps?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>They write directly into the RiskOps database</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>They send signed events, authorized by a connection key, which RiskOps receives and turns into decisions</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>An analyst copies findings over by hand each day</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>They do not; RiskOps scans for itself</span></button></div>
+              <p class="lx-why" data-why="The apps never share a database. Each sends signed events, authorized by a connection key issued on the Sources page, which RiskOps turns into things to decide." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why does the platform have apps integrate through signed events and a gateway rather than a shared database?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make integration slower</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So each app can be replaced or scaled without breaking the others, and the flow is authenticated and intentional</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because databases cannot be shared technically</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To hide findings from RiskOps</span></button></div>
+              <p class="lx-why" data-why="Integrating through signed contracts and a gateway keeps the apps independent, so one can change without breaking the rest, and makes every source authenticated and stoppable." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../projects-poam/"><small>← Previous</small><b>Risk operations: projects, POA&amp;M and the Request Hub</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"riskops","lesson":"third-party-and-signals","title":"Third-party risk, and how the signals arrive","checks":[{"answer":0},{"answer":1},{"answer":2},{"answer":1},{"answer":1}],"tldr":[{"section":"tprm","text":"Most organizations run more critical work through other companies than their own systems, and a weakness in any of them can hurt you. Third-party risk management is how a program tracks the risk its vendors carry on its behalf. The third-party register is the vendor equivalent of the risk register: your vendors, each assessed, rated and watched."},{"section":"ratings","text":"You cannot scan a vendor's cloud the way you scan your own, so third-party risk leans on external ratings: a grade and cyber score to compare vendors, specific signals like ransomware susceptibility and probable loss, an elevated-vendors view for the ones above the line, and a record of vendor audits. A rating is an input to a decision, not the decision; role matters as much as score."},{"section":"signals","text":"RiskOps scans nothing itself; the Signals apps publish into it. CloudSignals publishes cloud findings, AISignals the AI systems and risks it finds. They do not share a database; each sends signed events to RiskOps, authorized by a connection key issued on the Sources page. The same pattern runs through the platform: signed contracts and a gateway, never a shared database.","say":"each sends signed events to RiskOps, authorized by a connection key issued on the Sources page."},{"section":"decide-stage","text":"Putting it together: RiskOps sits at the center as the place decisions are made and kept. Signals feed it findings and assets; it turns those into owned risks, treatments, exceptions and remediation; and Vision reads from it to report. When remediation is applied and independently validated, those outcomes flow back as evidence, so an item can close on proof, not assertion."},{"section":"check","text":"Next, sort the vendor signals and choose how to weigh a vendor's risk, then take the knowledge check. The close of the course: vendors are risks you track without scanning, findings arrive from the Signals apps as signed events, and RiskOps is where the whole platform turns observation into accountable action."}],"activities":[{"type":"sort","after":"ratings","title":"Reading a vendor","prompt":"Sort each item into what it tells you about a vendor.","buckets":[{"id":"rating","label":"Rating & score"},{"id":"exposure","label":"Specific exposure"},{"id":"elevated","label":"Elevated vendor"},{"id":"audit","label":"Vendor audit"}],"items":[{"text":"An overall grade used to compare vendors at a glance","bucket":"rating","why":"The grade and cyber score let vendors be compared."},{"text":"An estimate of the probable loss a breach could cause","bucket":"exposure","why":"Probable loss is a specific exposure signal."},{"text":"Surfaced for attention because its rating or role puts it above the line","bucket":"elevated","why":"That is what the elevated-vendors view shows."},{"text":"The record of questionnaires and assessments you have run","bucket":"audit","why":"Vendor audits hold a vendor's assessment history."},{"text":"Susceptibility to ransomware","bucket":"exposure","why":"A specific exposure signal about the vendor."}]},{"type":"choose","after":"signals","title":"How the platform fits together","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"CloudSignals publishes findings to RiskOps as signed events, authorized by a connection key","b":"CloudSignals writes findings directly into the RiskOps database","better":"a","why":"Apps integrate through signed events and a gateway, never a shared database; a key on the Sources page authorizes each source."},{"a":"A vendor's risk depends on its rating and on what it does for you","b":"A vendor's risk is fully determined by its rating alone","better":"a","why":"A rating is an input; dependence and role decide how much a vendor's risk actually matters to you."},{"a":"A validated remediation outcome flows back to RiskOps so an item can close on proof","b":"An item closes as soon as someone believes it is fixed, with no validation","better":"a","why":"Independent validation flowing back as evidence lets an item close on proof rather than assertion, which is the whole point of the record."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"RiskOps: Risk Operations","item":"https://academy.aivric.com/platform/riskops/"},{"@type":"ListItem","position":4,"name":"Third-party risk, and how the signals arrive","item":"https://academy.aivric.com/platform/riskops/third-party-and-signals/"}]},{"@type":"LearningResource","name":"Third-party risk, and how the signals arrive","description":"Manage vendor risk with the third-party register and ratings, and understand how CloudSignals and AISignals publish findings and assets into RiskOps to be decided.","url":"https://academy.aivric.com/platform/riskops/third-party-and-signals/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"RiskOps: Risk Operations","url":"https://academy.aivric.com/platform/riskops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

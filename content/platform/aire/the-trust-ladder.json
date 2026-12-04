@@ -1,0 +1,54 @@
+{
+  "objectives": [
+    "Explain the trust ladder as graduated, per-action autonomy",
+    "Order and describe the five rungs L0 to L4",
+    "Describe climbing the ladder at an organization's own pace",
+    "Name the hard floors and why they sit below the ladder"
+  ],
+  "checks": [
+    {
+      "q": "What is the central idea of the trust ladder?",
+      "options": [
+        "Automation authority is on or off",
+        "Automation's authority is a dial turned up as trust is earned, with graduated rungs between no automation and full automation",
+        "Automation must always be fully autonomous",
+        "Humans can never grant any autonomy"
+      ],
+      "answer": 1,
+      "why": "The ladder makes autonomy graduated, so an organization grants exactly as much authority as it is comfortable with and moves up deliberately."
+    },
+    {
+      "q": "At L2, Approve to execute, what may automation do?",
+      "options": [
+        "Only watch and report",
+        "Act freely up to a budget",
+        "Carry out a fix, but only after a human approves it",
+        "Delete data without review"
+      ],
+      "answer": 2,
+      "why": "L2 lets automation carry out a fix, but a human must approve it first. L0 observes, L1 recommends, L3 acts within guardrails, L4 acts within a budget."
+    },
+    {
+      "q": "What is the right way to use the trust ladder?",
+      "options": [
+        "Set one level once for everything",
+        "Always use L4 to save time",
+        "Never move above L0",
+        "Per kind of action: more autonomy for low-risk, well-understood fixes, less for sensitive ones, earning each climb"
+      ],
+      "answer": 3,
+      "why": "The ladder is used per kind of action, like a manager delegating: small reversible tasks first, more autonomy as trust is earned, high-stakes decisions kept close."
+    },
+    {
+      "q": "Why is disabling logging a hard floor that automation may never do alone?",
+      "options": [
+        "Because logging is unimportant",
+        "Because an automation that could turn off the record of what it did could act and then hide it, which governance must make impossible",
+        "Because logs are too large",
+        "Because only L4 can disable logging"
+      ],
+      "answer": 1,
+      "why": "The hard floor on disabling logging closes the loophole where automation could act and hide the evidence, a failure a governed system must prevent by design."
+    }
+  ]
+}

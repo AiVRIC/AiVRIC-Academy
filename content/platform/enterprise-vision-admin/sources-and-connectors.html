@@ -1,0 +1,77 @@
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">1</span>The administrator connects the signals</h2>
+  <p>Enterprise Vision reports on posture, but the posture has to come from somewhere, and connecting the sources is an administrator's job. Until a source is connected, a workspace runs on a <strong>sample estate</strong>, fictional devices that keep the screens from being empty and are clearly chipped so no one mistakes them for real data. The moment a real source is connected and synced, the sample estate gives way to the organization's actual posture. Getting the right sources connected, with the right access, is therefore the step that turns a set-up workspace into a working program.</p>
+  <p>This lesson covers what an administrator connects, from where, on what schedule, and how to be honest about what is and is not covered. The guiding rule is the one from the practitioner course: sources are granted <strong>read-only</strong> access, because Enterprise Vision reads posture, it never changes your estate. For an administrator, that rule is also a reassurance to offer the teams who own the clouds being connected: granting Enterprise Vision access does not give it the power to change anything, only to look, which usually turns a nervous conversation about access into a short one.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>connector</strong> is a configured, read-only link from Enterprise Vision to a signal source, such as CloudSignals.</p></aside>
+</section>
+
+<section class="lx-sec" id="registry">
+  <h2><span class="lx-n">2</span>The connector registry</h2>
+  <p>The connectors available to a workspace are listed in a registry, each with what it brings and whether it is ready today. Reading the registry honestly is part of planning a program, because a connector that is planned rather than live is a gap to design around, not a feature to assume.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">CloudSignals</p><p>The primary source, live today, bringing the full cloud posture: findings, resources and compliance across the connected clouds.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Microsoft Security</p><p>Device and vulnerability data from the Microsoft security stack, extending coverage beyond cloud posture.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Other cloud-security sources</p><p>Further sources, such as cloud-native security services and dedicated posture tools, are planned as the platform's data layer grows.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Metric sources</p><p>Feeds that supply specific measures, such as training completion or vulnerability counts, for the program's indicators.</p></div>
+  </div>
+  <p>The spread matters because a complete picture of an organization's posture rarely comes from one place. Cloud posture is the backbone, but device security, training and other signals round it out, and the registry is where an administrator sees which of those are flowing and which are still to come. Each connector also reflects the same least-privilege principle in its own credentials: whatever a source needs, it needs only in read-only form, and an administrator who keeps that line clean, granting each connector the minimum it requires and nothing more, keeps the workspace's reach over the organization's systems as small as the job allows. A sensible way to plan is to start from the one source that covers the most, usually CloudSignals, get it connected and syncing cleanly, and add the others in order of how much coverage each brings, rather than wiring everything at once and leaving several half-configured. A program with one source working well is further ahead than one with five sources all nearly connected.</p>
+</section>
+
+<section class="lx-sec" id="schedule">
+  <h2><span class="lx-n">3</span>Setting a sync schedule</h2>
+  <p>A connected source is read on a schedule the administrator sets. The choices run from manual, where a sync happens only when someone asks, through every few hours, to daily or weekly. Crucially, <strong>nothing is synced until a workspace opts in</strong>; connecting a source and choosing to sync it are two steps, so an administrator controls both whether and how often data flows.</p>
+  <p>Choosing a cadence is the same trade-off as in CloudSignals, and the right answer depends on how fast the connected estate actually changes rather than on a general rule. Too infrequent and posture drifts between syncs; too frequent on a large estate and you spend effort for little new information, since cloud configuration does not change by the minute. Daily is a sound default for most workspaces, with a manual sync available whenever a change needs confirming. Each sync is stamped with a time, so every figure the program shows carries an honest answer to the question of how fresh it is. An administrator who sets a sensible cadence and leaves it alone gives the whole program a steady heartbeat, so the people reading reports can trust that the numbers are never more than a day or so behind reality.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Sources into the workspace</title>
+      <desc id="fig1-d">Several sources, CloudSignals live, Microsoft Security, others planned, connect into the workspace on a chosen schedule; until then a sample estate stands in.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="30" width="170" height="26" rx="6" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="105" y="48">CloudSignals · live</text>
+        <rect x="20" y="62" width="170" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="105" y="80">Microsoft Security</text>
+        <rect x="20" y="94" width="170" height="26" rx="6" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="105" y="112">Others · planned</text>
+        <rect x="320" y="56" width="160" height="40" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="400" y="80">Workspace</text>
+        <rect x="600" y="56" width="140" height="40" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="670" y="80">Real posture</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".75">
+          <path d="M190 43 C 260 43, 260 70, 318 72" marker-end="url(#fig1-a)"/>
+          <path d="M190 75 L 318 76" marker-end="url(#fig1-a)"/>
+          <path d="M480 76 L 598 76" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="400" y="130" text-anchor="middle" font-size="10.5" fill="#b6bfce">on a schedule you set · sample estate until connected</text>
+      </g>
+    </svg>
+    <figcaption>An administrator connects sources and sets the sync cadence; until a source is connected, a clearly-marked sample estate stands in.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="coverage">
+  <h2><span class="lx-n">4</span>Reading coverage honestly</h2>
+  <p>The last administrator discipline is to be honest about <strong>coverage</strong>, both to yourself and to the people reading the program. A workspace with one cloud connected and the rest still to come has real posture for that cloud and nothing for the others, and a report should make that plain rather than imply a completeness it does not have. The provenance chips and as-of times exist for exactly this, and an administrator's job is to make sure what is connected matches what the program claims to cover. A posture score that looks healthy because half the estate is not yet connected is worse than no score, because it misleads. The honest move is to state coverage alongside the score, so a reader knows a strong number reflects the whole estate and not just the easy half, and to treat closing the coverage gap as a visible item of work rather than a quiet omission.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Before anyone presents the program as complete, confirm which sources are actually connected and synced. A gap in coverage is a real risk to communicate, not a blank to leave unexplained.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: connect the signals</h2>
+  <p>Spend about forty minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the registry.</strong> List the connectors and mark which are live and which are planned.</li>
+    <li><strong>Connect read-only.</strong> Describe the read-only access you would grant for one source.</li>
+    <li><strong>Set a cadence.</strong> Choose a sync schedule and justify it for your estate's rate of change.</li>
+    <li><strong>Confirm the sample estate.</strong> Find where a sample estate is in use and how it is marked.</li>
+    <li><strong>State coverage.</strong> Write one honest sentence about what the program currently covers and what it does not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Connector</dt><dd>A configured, read-only link from the workspace to a signal source.</dd></div>
+    <div><dt>Connector registry</dt><dd>The list of available connectors, with what each brings and whether it is live.</dd></div>
+    <div><dt>CloudSignals</dt><dd>The primary, live source bringing full cloud posture.</dd></div>
+    <div><dt>Metric source</dt><dd>A feed supplying a specific measure for the program's indicators.</dd></div>
+    <div><dt>Sync schedule</dt><dd>How often a source is read: manual, every few hours, daily or weekly.</dd></div>
+    <div><dt>Opt-in sync</dt><dd>The rule that nothing syncs until the workspace chooses to.</dd></div>
+    <div><dt>Sample estate</dt><dd>Clearly-marked fictional data shown before a real source is connected.</dd></div>
+    <div><dt>Coverage</dt><dd>What of the estate a workspace's connected sources actually see.</dd></div>
+  </dl>
+</section>

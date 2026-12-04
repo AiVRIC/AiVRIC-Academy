@@ -1,0 +1,77 @@
+<section class="lx-sec" id="create">
+  <h2><span class="lx-n">1</span>Creating a client workspace</h2>
+  <p>Onboarding a client begins in the Provider Console, where you create the client's workspace: its name, its slug, and the brand and settings it will run under. From that moment the client exists as a sealed environment on your console, ready for its program. The quality of this first step matters more than it looks, because a workspace is the boundary that keeps one client's data from touching another's, and getting its identity right at creation saves confusion later.</p>
+  <p>This lesson follows Keystone Security onboarding a new client, Meridian, from an empty workspace to a live program. The whole arc has a goal worth stating up front: the less the client has to do to get value, the better the onboarding, and Client Vision is built so that a provider can do nearly all of it on the client's behalf.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>client workspace</strong> is the sealed environment a provider creates for one client, carrying that client's data, brand and program.</p></aside>
+</section>
+
+<section class="lx-sec" id="born-live">
+  <h2><span class="lx-n">2</span>Born live</h2>
+  <p>The best onboarding is one where the client's first sign-in already shows real data. Client Vision supports this with a <strong>born-live</strong> workspace: when a provider creates the workspace, the create form can take a CloudSignals connection key, so the workspace is connected to its data source from the instant it exists. The client never has to touch a settings page; they log in and their posture is already there.</p>
+  <p>This is the white-glove path, and it is how a provider delivers a premium experience. Keystone collects Meridian's read-only CloudSignals access as part of its own onboarding paperwork, enters the key when creating the workspace, and Meridian's first view is its real estate, not an empty shell or a demo. The alternative, handing the client a key to paste in themselves, still works and is covered in the ROAR lesson, but born-live is the difference between "here is a tool, go set it up" and "here is your program, already running".</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Onboarding a client born live</title>
+      <desc id="fig1-d">Four steps: the provider collects the client's read-only key, creates the workspace with the key, the workspace syncs on creation, and the client's first sign-in shows live posture.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="60" width="160" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="90" y="82">Collect the key</text><text x="90" y="99" font-size="10.5" fill="#b6bfce">read-only CloudSignals</text>
+        <rect x="200" y="60" width="160" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="280" y="82">Create workspace</text><text x="280" y="99" font-size="10.5" fill="#b6bfce">key on the form</text>
+        <rect x="390" y="60" width="160" height="50" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="470" y="82">Sync on creation</text><text x="470" y="99" font-size="10.5" fill="#b6bfce">first snapshot</text>
+        <rect x="580" y="60" width="170" height="50" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="665" y="82">Client signs in</text><text x="665" y="99" font-size="10.5" fill="#b6bfce">already live</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M170 85 L198 85" marker-end="url(#fig1-a)"/>
+          <path d="M360 85 L388 85" marker-end="url(#fig1-a)"/>
+          <path d="M550 85 L578 85" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Born live: the provider connects the source at creation, so the client's first view is real posture, not an empty shell.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="authority">
+  <h2><span class="lx-n">3</span>Access by authority, not by joining</h2>
+  <p>There is one piece of history worth knowing, because it changed how provider access works. An earlier version of Client Vision let an operator <strong>Join</strong> a client workspace, taking on a membership in it. That has been retired. Access is now based on <strong>authority</strong>, not membership: a super administrator can reach every workspace, and a provider administrator can reach the workspaces assigned to them, without being made a member of each one. If you read older material that tells you to Join a workspace, it is out of date.</p>
+  <p>The important property of the new model is that <strong>every entry is audited</strong>, on the client's own audit trail. When a provider administrator opens a client's workspace to do work, that access is recorded where the client can see it. This is what makes the arrangement trustworthy to a client: the provider can act on their behalf, but never invisibly. The provider's power over a client workspace is real, and it is accountable.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Provisioning a client is not the same as having access to its data. Creating a workspace sets it up; reaching into it to work is a separate, audited act. The two are kept apart on purpose, so that setting up many clients does not silently grant data access to all of them. This is the kind of distinction that sounds pedantic until the day a client asks, during a security review of its own, exactly who at the provider can see its data and how that is controlled.</p></aside>
+</section>
+
+<section class="lx-sec" id="client-users">
+  <h2><span class="lx-n">4</span>Client users and their roles</h2>
+  <p>A client's own people get accounts too, with roles scoped to what a client should see. Those roles are narrower than a provider's, and each shows the client only the sections its role covers.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Client Admin</p><p>Manages the client's own users and settings, including connecting or re-syncing the data source.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client Executive</p><p>Reads the reports and the posture, the view a client's leadership wants.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client Ops Team</p><p>Works the day-to-day findings and remediation on the client side.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client Auditor</p><p>Reads the record and the evidence, without changing it.</p></div>
+  </div>
+  <p>Inviting a client user follows a clean path: an invitation, a token link, and an accept step that adds the person's membership, role and an audit entry in one go. Keeping client roles distinct from provider roles is what lets a client safely have its own logins without ever seeing the provider's console or another client.</p>
+  <p>How much a provider opens up to a client is a relationship decision as much as a technical one. Some clients want only to receive a report and never log in; for them, a single Executive account, or none at all, is right. Others want their own ops team working findings alongside the provider; there, Ops Team accounts make the engagement genuinely collaborative. The role model exists so a provider can meet each client where they are, granting exactly the access that client wants and no more, and change it as the relationship deepens. A client that starts read-only can be given working access later without any of the structure having to change, because the roles were there from the start.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: onboard a client</h2>
+  <p>Spend about forty-five minutes in a provider demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Create a workspace.</strong> Set up a new client workspace with a name and slug, and note that it is sealed from the others.</li>
+    <li><strong>Make it born live.</strong> Describe how you would collect a client's read-only key and enter it at creation so the workspace is live on first sign-in.</li>
+    <li><strong>Use authority, not Join.</strong> Open the client's workspace as a provider administrator and find where that access is recorded on the client's audit trail.</li>
+    <li><strong>Invite a client user.</strong> Send an invitation and assign a client role, and say what that role will and will not see.</li>
+    <li><strong>Separate the two powers.</strong> State the difference between provisioning a client and having access to its data.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Client workspace</dt><dd>The sealed environment a provider creates for one client.</dd></div>
+    <div><dt>Born live</dt><dd>A workspace created with a connection key, so it shows real data on first sign-in.</dd></div>
+    <div><dt>Connection key</dt><dd>The CloudSignals credential that connects a workspace to its data source.</dd></div>
+    <div><dt>Access by authority</dt><dd>Reaching a workspace through role authority rather than membership; Join is retired.</dd></div>
+    <div><dt>Audited entry</dt><dd>Every provider access to a client workspace, recorded on the client's audit trail.</dd></div>
+    <div><dt>Client role</dt><dd>A narrower role for a client's own users: Admin, Executive, Ops Team or Auditor.</dd></div>
+    <div><dt>nav scope</dt><dd>The sections a client role is allowed to see.</dd></div>
+    <div><dt>Invitation</dt><dd>The invite, token link and atomic accept that adds a user, role and audit entry.</dd></div>
+  </dl>
+</section>

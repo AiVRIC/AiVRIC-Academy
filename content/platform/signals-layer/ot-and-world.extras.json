@@ -1,0 +1,55 @@
+{
+  "tldr": [
+    { "section": "ot", "text": "Most of this school is about information technology, but many organizations also run operational technology: the systems that control physical processes, machines, sensors, controllers. OT fails differently, a breach can stop a line or endanger people. OTSignals is the planned Signal app for it. It is separate from CloudSignals because OT devices are often old and fragile and cannot tolerate the active scanning IT takes for granted." },
+    { "section": "world", "text": "The other coming signal looks outward. Where existing signals watch what an organization runs, WorldSignals is the planned Signal app for external risk: threats, exposures and intelligence from outside the organization's systems. Much of real risk is not inside the estate at all. Bringing that external view in as a signal lets a program weigh outside pressure and inside posture together, in one place." },
+    { "section": "status", "text": "If these signals arrive, they fit exactly as the model predicts: each publishes into RiskOps through the same contract, becoming owned decisions reported in Vision, new coverage not new tools. But the honest part is timing: OTSignals and WorldSignals are coming, not connected today. Hold them as direction, not current capability, useful for planning but not to count on as live coverage." },
+    { "section": "check", "text": "Next, choose the accurate statements about the two coming signals, then take the knowledge check, and with it this short course and the Platform school. The frame: OTSignals for operational technology, WorldSignals for external risk, both fitting the Signals model, both coming rather than live today." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "world",
+      "title": "Which signal would cover it?",
+      "prompt": "Sort each concern into the signal that would cover it.",
+      "buckets": [
+        { "id": "ot", "label": "OTSignals" },
+        { "id": "world", "label": "WorldSignals" },
+        { "id": "live", "label": "A live signal today" }
+      ],
+      "items": [
+        { "text": "A controller on a factory floor", "bucket": "ot", "why": "Operational technology is OTSignals' domain." },
+        { "text": "What attackers are actively doing in the wider world", "bucket": "world", "why": "External threat intelligence is WorldSignals' domain." },
+        { "text": "A misconfigured cloud storage bucket", "bucket": "live", "why": "Cloud posture is CloudSignals, live today." },
+        { "text": "A utility's physical sensors and equipment", "bucket": "ot", "why": "Physical-process systems are operational technology." },
+        { "text": "Risky behavior in a production language model", "bucket": "live", "why": "AI behavior is AISignals, live today." },
+        { "text": "Something exposed about the organization online", "bucket": "world", "why": "External exposure is WorldSignals' domain." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "status",
+      "title": "Direction versus today",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "OTSignals and WorldSignals are coming, to plan toward",
+          "b": "OTSignals and WorldSignals are live and should be relied on now",
+          "better": "a",
+          "why": "They are coming signals; useful as direction, but not to count on as current coverage."
+        },
+        {
+          "a": "A new signal would add coverage to the program you already run",
+          "b": "A new signal would be a separate product to learn from scratch",
+          "better": "a",
+          "why": "The Signals model means a new signal feeds the same RiskOps and Vision, adding coverage rather than a new tool."
+        },
+        {
+          "a": "OT needs its own signal because its devices are fragile and scan-intolerant",
+          "b": "OT can be fully covered by cloud scanning",
+          "better": "a",
+          "why": "Operational technology is genuinely different and needs an approach built for it, which is why it is a separate signal."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "provisioning", "text": "Provisioning brings a new workspace, or a whole provider, into existence, complete and ready. When a customer signs up or a provider onboards a client, something creates the space, sets its defaults and makes it ready for first sign-in. From the operator surfaces that is a deliberate, recorded action, not a server built by hand, and the goal is that the receiving user never has to think about the machinery." },
+    { "section": "environment", "text": "Behind every workspace is an environment: the configured space it runs in. For a provider it is pointed, because each provider runs on its own deployment and database, separate from every other. An environment is a real boundary, not just a setting, which is why one provider's world cannot touch another's, why isolation can be proven, and why provisioning is a high-consequence operator action." },
+    { "section": "central-console", "text": "Platform operators work from the central console, which gathers the operator functions: environments, where boundaries are managed; provisioning, where workspaces and providers are created; admins, the operators themselves; and audit, the record of operator actions. It runs from the apps' codebase in an operator mode, so the operator surface stays consistent with the product." },
+    { "section": "born-ready", "text": "The payoff is a born-ready workspace: a provider onboarding a client does not wait days for infrastructure; the workspace is provisioned in one action and is immediately usable, even born live with data connected. The operator work is front-loaded and automated so the customer-facing moment is instant, which is the quiet value an operator provides." },
+    { "section": "check", "text": "Next, put provisioning in order and choose the accurate statements, then take the knowledge check. The frame: provisioning creates a born-ready workspace in one recorded action, an environment is a real boundary especially per provider, and the central console is where platform operators do this work." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "central-console",
+      "title": "Provision a workspace",
+      "prompt": "Put the provisioning flow in order.",
+      "steps": [
+        "An operator triggers provisioning from the central console",
+        "An environment, the bounded space, is created or selected",
+        "The workspace is configured with its defaults",
+        "For a provider, its own deployment and database are stood up",
+        "The action is written to the operator audit",
+        "The user signs in to a born-ready workspace"
+      ],
+      "why": "Each step depends on the last: the environment is the space the workspace needs, configuration makes it usable, and the audit records a consequential action before the user ever arrives."
+    },
+    {
+      "type": "choose",
+      "after": "environment",
+      "title": "Understand the boundary",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "Each provider runs in its own environment, a real boundary",
+          "b": "All providers share one environment with a filter between them",
+          "better": "a",
+          "why": "Per-provider deployment and database make the boundary physical, which is why isolation can be proven rather than promised."
+        },
+        {
+          "a": "A born-ready workspace is usable on first sign-in",
+          "b": "A provisioned workspace needs the user to build its infrastructure",
+          "better": "a",
+          "why": "Provisioning front-loads the setup so the workspace is ready immediately; that is the point of the automation."
+        },
+        {
+          "a": "Creating and removing environments is a consequential, audited action",
+          "b": "Removing an environment is as simple as deleting a row",
+          "better": "a",
+          "why": "An environment is a real boundary, so creating or removing one carries weight and leans on the audit record."
+        }
+      ]
+    }
+  ]
+}

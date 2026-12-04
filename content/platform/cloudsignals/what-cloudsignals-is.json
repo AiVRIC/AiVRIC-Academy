@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Describe what CloudSignals does and its place at the Signal stage",
+    "Tell the editions apart, including the white-label provider edition",
+    "Explain the two-level access model and tenant isolation",
+    "Navigate the five sidebar groups and what each is for"
+  ],
+  "checks": [
+    {
+      "q": "In the platform's four stages, what is CloudSignals' job?",
+      "options": [
+        "To decide which risks to accept and own the risk register",
+        "To remediate findings automatically under a trust ladder",
+        "To sense the clouds and publish findings, leaving decisions downstream",
+        "To present the board report for the whole program"
+      ],
+      "answer": 2,
+      "why": "CloudSignals is a Signal-stage app: it senses, normalizes and publishes. Deciding is RiskOps, acting is AIRE, and reporting is the Vision apps."
+    },
+    {
+      "q": "A learner opens a CloudSignals deployment and sees a Provider Console and RiskOps switched off by default. Which edition is this most likely to be?",
+      "options": [
+        "The white-label provider edition, which runs many client tenants and enables RiskOps per client",
+        "The Free edition, which has no console",
+        "The Premium edition for a single company",
+        "A broken deployment missing its RiskOps module"
+      ],
+      "answer": 0,
+      "why": "A Provider Console and RiskOps off by default are the signatures of the white-label provider edition, where capabilities are enabled per client tenant."
+    },
+    {
+      "q": "Why does CloudSignals separate platform permissions from GRC roles?",
+      "options": [
+        "To make the product harder to configure on purpose",
+        "Because GRC roles replaced permissions and both cannot coexist",
+        "So that running scans and accepting risk can be granted independently; the scanner need not be the risk approver",
+        "Because only Owners may ever see findings"
+      ],
+      "answer": 2,
+      "why": "The two-level model lets an engineer run scans and read findings without the authority to accept a risk or approve an exception, which belongs to a GRC role."
+    },
+    {
+      "q": "A Harbor Group analyst worries they might see another company's findings. What prevents that?",
+      "options": [
+        "A warning banner asking users not to look",
+        "Row-level security, which isolates each tenant's data at the database level",
+        "A manual review of every query by an administrator",
+        "Nothing; tenants share one findings list"
+      ],
+      "answer": 1,
+      "why": "CloudSignals is multi-tenant with row-level security, so each tenant's data is isolated at the database level and cannot be read across tenants."
+    },
+    {
+      "q": "Where would you go to schedule scans and read framework status?",
+      "options": [
+        "The Platform group, under Settings",
+        "The Command group, on Overview",
+        "The Surface group, under Findings",
+        "The Assurance group, under Compliance and Scans"
+      ],
+      "answer": 3,
+      "why": "Assurance holds Compliance (framework status and TrustSignals), Scans (run and scheduled) and Reports. Surface is findings and assets; Platform is settings."
+    }
+  ]
+}

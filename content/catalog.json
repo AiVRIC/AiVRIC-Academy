@@ -7,16 +7,30 @@
       "glow": "rgba(0,209,255,.22)",
       "tagline": "Vendor-neutral courses in the disciplines behind security, risk and compliance.",
       "lede": "Courses on the work itself, not on a product: how programs are governed, how risk is decided and evidenced, how information is managed and how AI systems are audited. Free to read, with a knowledge check in every lesson.",
-      "courses": ["grc-management", "information-management", "ai-auditing"]
+      "courses": [
+        "grc-management",
+        "information-management",
+        "ai-auditing"
+      ]
     },
     {
       "key": "platform",
       "name": "AiVRIC Platform",
       "tone": "#a78bfa",
       "glow": "rgba(167,139,250,.22)",
-      "tagline": "Training and certification on AiVRIC Enterprise Vision, Client Vision and the capabilities inside them.",
-      "lede": "Learn to run a security, risk and compliance program in AiVRIC: set up a workspace, connect its feeds, work the control baseline, record decisions and report to leadership. Certification returns with learner accounts.",
-      "courses": []
+      "tagline": "Operator training for the AiVRIC platform: Enterprise Vision, Client Vision, CloudSignals, RiskOps, AISignals and the capabilities around them.",
+      "lede": "Learn to run a real program in AiVRIC. The platform senses with CloudSignals and AISignals, decides in RiskOps, acts through AIRE Agentic Mesh, and shows the program in the two Vision apps. These courses teach each app the way an operator or administrator actually uses it, on what ships today.",
+      "courses": [
+        "enterprise-vision",
+        "cloudsignals",
+        "riskops",
+        "client-vision",
+        "aisignals",
+        "enterprise-vision-admin",
+        "control-panel",
+        "aire",
+        "signals-layer"
+      ]
     },
     {
       "key": "paths",
@@ -29,23 +43,212 @@
     }
   ],
   "courses": {
-    "grc-management": { "school": "foundations", "status": "live" },
+    "grc-management": {
+      "school": "foundations",
+      "status": "live"
+    },
     "information-management": {
-      "school": "foundations", "status": "outline",
-      "title": "Information Management Fundamentals", "short": "Information Management", "level": "Foundations", "hours": "About 5 hours",
+      "school": "foundations",
+      "status": "outline",
+      "title": "Information Management Fundamentals",
+      "short": "Information Management",
+      "level": "Foundations",
+      "hours": "About 5 hours",
       "summary": "Knowing what information you hold, where it lives, who may use it and when it should go: classification, handling, retention and privacy as one discipline."
     },
     "ai-auditing": {
-      "school": "foundations", "status": "outline",
-      "title": "AI Auditing & Security Architecture", "short": "AI Auditing & Security", "level": "Foundations to Practitioner", "hours": "About 7 hours",
+      "school": "foundations",
+      "status": "outline",
+      "title": "AI Auditing & Security Architecture",
+      "short": "AI Auditing & Security",
+      "level": "Foundations to Practitioner",
+      "hours": "About 7 hours",
       "summary": "How AI systems are governed, attacked, defended and audited: model and data risk, AI security architecture, and the evidence an AI audit looks for."
+    },
+    "enterprise-vision": {
+      "school": "platform",
+      "status": "live",
+      "title": "AiVRIC Enterprise Vision",
+      "short": "Enterprise Vision",
+      "level": "Practitioner",
+      "hours": "About 6 hours",
+      "summary": "Run your own security, risk and compliance program in Enterprise Vision: read the estate, work the control baseline, record decisions against your risk appetite, and report to the board with ROAR and GROC."
+    },
+    "cloudsignals": {
+      "school": "platform",
+      "status": "live",
+      "title": "CloudSignals: Cloud Posture & Compliance",
+      "short": "CloudSignals",
+      "level": "Practitioner",
+      "hours": "About 5 hours",
+      "summary": "Connect clouds, run scans, and turn findings into continuous compliance: assets and attack surface, ThreatScore, frameworks and TrustSignals, the Vision assistant, and the API and MCP server."
+    },
+    "riskops": {
+      "school": "platform",
+      "status": "live",
+      "title": "RiskOps: Risk Operations",
+      "short": "RiskOps",
+      "level": "Practitioner",
+      "hours": "About 5 hours",
+      "summary": "Turn findings into owned decisions: the risk and threat registers, treatments and acceptances, quantification, projects and POA&M on an SLA, third-party risk, and the Request Hub, as they run inside CloudSignals today."
+    },
+    "client-vision": {
+      "school": "platform",
+      "status": "live",
+      "title": "Client Vision for Providers",
+      "short": "Client Vision",
+      "level": "Practitioner",
+      "hours": "About 5 hours",
+      "summary": "For MSPs, MSSPs and vCISOs: run many clients from one console. Onboard a client workspace born live, sync from CloudSignals, deliver the ROAR under your own brand, and manage the book from the Provider Console."
+    },
+    "aisignals": {
+      "school": "platform",
+      "status": "live",
+      "title": "AISignals: AI Security & Observability",
+      "short": "AISignals",
+      "level": "Practitioner",
+      "hours": "About 5 hours",
+      "summary": "See and test the AI you run in production: trace models and agents, manage and evaluate prompts, run AI security checks against the OWASP LLM Top 10, keep an AI System Register, and produce AI governance evidence."
+    },
+    "enterprise-vision-admin": {
+      "school": "platform",
+      "status": "live",
+      "title": "Enterprise Vision Administration",
+      "short": "Enterprise Vision Admin",
+      "level": "Administrator",
+      "hours": "About 4 hours",
+      "summary": "Stand up and run an Enterprise Vision workspace: scopes, people, roles and permissions, identity and sign-in, connectors and signal sources, plans, the launch guide, and the audit trail."
+    },
+    "control-panel": {
+      "school": "platform",
+      "status": "live",
+      "title": "Platform Administration: Control Panel",
+      "short": "Control Panel",
+      "level": "Administrator",
+      "hours": "About 3 hours",
+      "summary": "The operator surfaces behind the apps: the control plane and central console, provisioning and environments, the Provider Console client lifecycle, entitlements, branding and isolation."
+    },
+    "aire": {
+      "school": "platform",
+      "status": "live",
+      "title": "AIRE Agentic Mesh: Governed Remediation",
+      "short": "AIRE Agentic Mesh",
+      "level": "Foundations to Practitioner",
+      "hours": "About 2 hours",
+      "summary": "How AiVRIC turns a fix into something you can defend: the L0\u2013L4 trust ladder, the actions automation may never take, two-person approval, canary rollout with rollback, and hash-chained evidence."
+    },
+    "signals-layer": {
+      "school": "platform",
+      "status": "live",
+      "title": "The Signals Layer: OT and World",
+      "short": "Signals Layer",
+      "level": "Foundations",
+      "hours": "About 1 hour",
+      "summary": "A short look at where the platform is growing: OTSignals for operational technology and WorldSignals for external risk, how the Signals model extends, and what connects today versus what is coming."
     }
   },
   "paths": [
-    { "role": "GRC analyst", "steps": [["GRC Management Fundamentals", "grc-management"], ["Information Management Fundamentals", "information-management"], ["Enterprise Vision Practitioner", null]] },
-    { "role": "Security leader / CISO", "steps": [["GRC Management Fundamentals", "grc-management"], ["AI Auditing & Security Architecture", "ai-auditing"], ["Enterprise Vision for leaders", null]] },
-    { "role": "Auditor", "steps": [["GRC Management Fundamentals", "grc-management"], ["AI Auditing & Security Architecture", "ai-auditing"], ["Evidence and the audit trail in AiVRIC", null]] },
-    { "role": "Security architect", "steps": [["AI Auditing & Security Architecture", "ai-auditing"], ["Information Management Fundamentals", "information-management"], ["Enterprise Vision Administrator", null]] },
-    { "role": "MSP or vCISO", "steps": [["GRC Management Fundamentals", "grc-management"], ["Client Vision Partner", null], ["Running programs for many clients", null]] }
+    {
+      "role": "GRC analyst",
+      "steps": [
+        [
+          "GRC Management Fundamentals",
+          "grc-management"
+        ],
+        [
+          "Information Management Fundamentals",
+          "information-management"
+        ],
+        [
+          "AiVRIC Enterprise Vision",
+          "enterprise-vision"
+        ]
+      ]
+    },
+    {
+      "role": "Security leader / CISO",
+      "steps": [
+        [
+          "GRC Management Fundamentals",
+          "grc-management"
+        ],
+        [
+          "AI Auditing & Security Architecture",
+          "ai-auditing"
+        ],
+        [
+          "AiVRIC Enterprise Vision",
+          "enterprise-vision"
+        ]
+      ]
+    },
+    {
+      "role": "Cloud security operator",
+      "steps": [
+        [
+          "CloudSignals: Cloud Posture & Compliance",
+          "cloudsignals"
+        ],
+        [
+          "RiskOps: Risk Operations",
+          "riskops"
+        ],
+        [
+          "AiVRIC Enterprise Vision",
+          "enterprise-vision"
+        ]
+      ]
+    },
+    {
+      "role": "MSP or vCISO",
+      "steps": [
+        [
+          "GRC Management Fundamentals",
+          "grc-management"
+        ],
+        [
+          "Client Vision for Providers",
+          "client-vision"
+        ],
+        [
+          "Platform Administration: Control Panel",
+          "control-panel"
+        ]
+      ]
+    },
+    {
+      "role": "AI governance / ML engineer",
+      "steps": [
+        [
+          "AI Auditing & Security Architecture",
+          "ai-auditing"
+        ],
+        [
+          "AISignals: AI Security & Observability",
+          "aisignals"
+        ],
+        [
+          "AiVRIC Enterprise Vision",
+          "enterprise-vision"
+        ]
+      ]
+    },
+    {
+      "role": "Auditor",
+      "steps": [
+        [
+          "GRC Management Fundamentals",
+          "grc-management"
+        ],
+        [
+          "AI Auditing & Security Architecture",
+          "ai-auditing"
+        ],
+        [
+          "AiVRIC Enterprise Vision",
+          "enterprise-vision"
+        ]
+      ]
+    }
   ]
 }

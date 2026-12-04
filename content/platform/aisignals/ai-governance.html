@@ -1,0 +1,76 @@
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">1</span>The AI System Register</h2>
+  <p>You cannot govern what you do not know you are running, and in most organizations AI has spread faster than anyone has tracked. A team stood up a chatbot, another wired a model into a workflow, a third gave an agent some tools, and nobody has the full list. The <strong>AI System Register</strong> is AISignals' answer: an inventory of every AI system the organization runs, built partly by discovery so it reflects reality rather than what someone remembered to write down.</p>
+  <p>The register holds more than model names. It distinguishes the kinds of AI asset, an AI system, a model, an agent, a prompt, a dataset, a tool, an MCP server, because they carry different risks and need different handling. Each asset moves through a lifecycle of its own, from <strong>discovered</strong> to triaged, registered, and eventually retired, and each carries a <strong>risk tier</strong>, so the organization can focus its governance on the high-risk AI rather than spreading equal attention across a chatbot that suggests help articles and an agent that can move money. This lesson is about turning that inventory into a governed program and the evidence a program has to produce. The inventory is the foundation, because every other part of governance assumes you have it: you cannot set a policy for AI you do not know exists, cannot review it, and cannot prove to a regulator that it is controlled. Many AI governance efforts stall precisely here, at a register that was built once by hand and was out of date within a month. Discovery is what keeps the foundation honest. An inventory a tool refreshes is one you can actually trust a quarter later, when the audit arrives and three systems have changed since anyone last wrote the register down by hand.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>AI System Register</strong> is the discovered, risk-tiered inventory of every AI system, model, agent, prompt, dataset and tool an organization runs.</p></aside>
+</section>
+
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">2</span>The AI governance lifecycle</h2>
+  <p>Governing AI is not a one-time review; it is a lifecycle that a system travels from the first idea to retirement. AISignals supports that lifecycle, and knowing its stages tells you what good AI governance actually asks for.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The AI governance lifecycle</title>
+      <desc id="fig1-d">Six stages left to right: intake, evaluation and red-teaming, deployment with guardrails, monitoring, periodic review, and retirement, forming an ongoing cycle.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <line x1="40" y1="80" x2="720" y2="80" stroke="#36506e" stroke-width="2"/>
+        <g>
+          <circle cx="60" cy="80" r="7" fill="#00d1ff"/><text x="60" y="60">Intake</text>
+          <circle cx="190" cy="80" r="7" fill="#00d1ff"/><text x="190" y="60">Evaluation</text><text x="190" y="108" font-size="9.5" fill="#b6bfce">red-team</text>
+          <circle cx="330" cy="80" r="7" fill="#ffc46b"/><text x="330" y="60">Deployment</text><text x="330" y="108" font-size="9.5" fill="#b6bfce">guardrails</text>
+          <circle cx="470" cy="80" r="7" fill="#2ee59d"/><text x="470" y="60">Monitoring</text>
+          <circle cx="600" cy="80" r="7" fill="#a78bfa"/><text x="600" y="60">Review</text>
+          <circle cx="710" cy="80" r="7" fill="#7f8a9d"/><text x="705" y="108">Retirement</text>
+        </g>
+        <path d="M600 88 C 600 128, 470 128, 470 88" stroke="#a78bfa" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+      </g>
+    </svg>
+    <figcaption>AI governance is a lifecycle: intake, evaluation, deployment with guardrails, monitoring, periodic review, and retirement.</figcaption>
+  </figure>
+  <p>Two practices run through it. A <strong>two-person rule</strong> for production AI means no single individual puts a model in front of customers alone, the same control serious systems have always used for consequential actions. And a <strong>guardrail library</strong> provides the runtime protections, around safety, privacy, integrity and compliance, that a deployed system runs behind. A new guardrail starts in a monitor mode, so you see what it would catch before it blocks anything, and is only switched to enforce once you trust it, the same understand-before-you-enforce discipline as the MCP policy.</p>
+</section>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">3</span>Evidence and the frameworks</h2>
+  <p>A governance program has to be able to prove itself, to a regulator, a customer or an auditor, and AISignals turns the observability and testing it already does into <strong>evidence</strong> mapped to the frameworks that matter for AI.</p>
+  <ul class="lx-list">
+    <li>The <strong>OWASP LLM Top 10</strong>, for the security of the AI applications.</li>
+    <li>The <strong>NIST AI Risk Management Framework</strong>, for a structured approach to AI risk.</li>
+    <li>The <strong>EU AI Act</strong>, for the regulatory obligations on higher-risk AI.</li>
+    <li>Controls that support an <strong>ISO 42001</strong> AI management system.</li>
+  </ul>
+  <p>The point of mapping to frameworks is that the work you do to run AI well, the tracing, the evaluation, the red-teaming, the register, is the same work that answers the question "can you show us your AI is governed". Rather than a separate compliance exercise, the evidence falls out of the operation, exported as reports a reviewer can read. For an organization facing the EU AI Act or a customer's AI questionnaire, that is the difference between scrambling and pointing.</p>
+</section>
+
+<section class="lx-sec" id="to-riskops">
+  <h2><span class="lx-n">4</span>Handing off to RiskOps</h2>
+  <p>AISignals senses and publishes; it does not decide. The AI it discovers and the risks it detects are <strong>published to RiskOps</strong>, the platform's decision system of record, as assets and findings. A RiskOps workspace issues a connection key, AISignals is configured with it, and from then on the AI systems AISignals discovers flow into RiskOps to be governed alongside every other kind of risk. The decision about whether an AI system is acceptable, and the record of that decision, lives where all the organization's risk decisions live.</p>
+  <p>This is the platform's design showing through once more. A governance capability that AISignals carries today, such as its AI-management control library, is planned to move to RiskOps over time, so that AISignals stays focused on sensing AI and RiskOps remains the single place decisions are made. For a learner, the lesson is the same one this whole school teaches: each app does one job, the AI signal senses AI, and the judgement about what to do belongs to the decide stage, with the two connected by an authenticated, auditable handoff.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Discovering an AI system is not the same as approving it. AISignals finding and inventorying a model does not mean anyone has decided it is acceptable to run; that decision is made in RiskOps. Keep the observation and the decision distinct, exactly as the Finding-versus-Issue rule taught.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: govern your AI</h2>
+  <p>Spend about forty minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the register.</strong> Find the AI System Register and note the kinds of asset and their risk tiers.</li>
+    <li><strong>Place a system.</strong> Pick one AI system and say which lifecycle stage it is in and what the next stage asks for.</li>
+    <li><strong>Stage a guardrail.</strong> Describe how you would introduce a new guardrail in monitor mode before enforcing it.</li>
+    <li><strong>Map to a framework.</strong> Take one piece of evidence and say which framework obligation it helps answer.</li>
+    <li><strong>Trace the handoff.</strong> Say what AISignals publishes to RiskOps and where the decision about an AI system is made.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI System Register</dt><dd>The discovered, risk-tiered inventory of every AI system an organization runs.</dd></div>
+    <div><dt>AI asset kind</dt><dd>The type of an entry: system, model, agent, prompt, dataset, tool or MCP server.</dd></div>
+    <div><dt>Risk tier</dt><dd>The tag that focuses governance on the higher-risk AI.</dd></div>
+    <div><dt>Governance lifecycle</dt><dd>Intake, evaluation, deployment, monitoring, review and retirement.</dd></div>
+    <div><dt>Two-person rule</dt><dd>No single person puts a production AI in front of customers alone.</dd></div>
+    <div><dt>Guardrail library</dt><dd>Runtime protections, started in monitor mode and switched to enforce once trusted.</dd></div>
+    <div><dt>AI governance evidence</dt><dd>Exports mapped to the OWASP LLM Top 10, NIST AI RMF, the EU AI Act and ISO 42001.</dd></div>
+    <div><dt>Publish to RiskOps</dt><dd>Sending discovered AI assets and findings to the decision system of record.</dd></div>
+  </dl>
+</section>

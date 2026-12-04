@@ -1,0 +1,57 @@
+<section class="lx-sec" id="provisioning">
+  <h2><span class="lx-n">1</span>What provisioning is</h2>
+  <p><strong>Provisioning</strong> is the act of bringing a new workspace, or a whole new provider, into existence, complete and ready to use. When a customer signs up for Enterprise Vision, or a provider onboards a client, something has to create the space that workspace will live in, set its defaults, and make it ready for its first sign-in. That something is provisioning, and from the operator surfaces it is a deliberate, recorded action rather than a server someone builds by hand.</p>
+  <p>The goal of good provisioning is that the person who receives the workspace never has to think about the machinery behind it. They sign in and it works. All the setup that would otherwise be a project, the space, its configuration, its connection to the rest of the platform, has already happened, triggered by one operator action. This lesson is about how that works, what an environment is, and the central console an operator does it from. It is a short lesson, because for most learners the point is not to operate the platform themselves but to understand where a workspace comes from, so that when a provider onboards a client in seconds, or a customer signs up and is working the same day, the magic behind it is no longer a mystery but a known, deliberate operator action with a record attached.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Provisioning</strong> is the operator action that creates a workspace or provider, configured and ready, so its users can simply sign in and work.</p></aside>
+</section>
+
+<section class="lx-sec" id="environment">
+  <h2><span class="lx-n">2</span>What an environment is</h2>
+  <p>Behind every workspace is an <strong>environment</strong>: the configured space it actually runs in. For a single company this is straightforward. For a provider it is more pointed, because, as the Client Vision course covered, each provider runs on its own deployment and its own database, separate from every other provider. An environment, then, is not just a setting; it is a real boundary, and provisioning a provider means standing up that separate space with its own data, its own secrets and its own isolation.</p>
+  <p>Understanding environments as boundaries explains a lot of how the platform behaves. It is why one provider's world cannot touch another's: they are in different environments. It is why isolation can be proven rather than promised: the boundary is physical, not just a filter. And it is why provisioning is an operator action with weight: creating or changing an environment is creating or changing one of those boundaries, which is precisely the kind of high-consequence action the operator surfaces exist to contain. An operator who thinks of an environment as a sealed room, with its own lock and its own contents, has the right mental model for everything that follows. It also explains why environments are not created or destroyed casually: a sealed room full of a client's data is not something you knock down on a whim, which is why provisioning and deprovisioning are deliberate, audited actions rather than routine toggles.</p>
+</section>
+
+<section class="lx-sec" id="central-console">
+  <h2><span class="lx-n">3</span>The central console</h2>
+  <p>Platform operators do this work from the <strong>central console</strong>, the platform-level surface that gathers the operator functions into one place. Its views cover what an operator needs to run the platform.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Environments</p><p>The spaces workspaces run in, where an operator can see and manage the boundaries the platform is divided into.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Provisioning</p><p>Where new workspaces and providers are created, the action that brings a born-ready space into existence.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Admins</p><p>The platform operators themselves, who holds the highest-level access and can act at this level.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Audit</p><p>The record of operator actions, so provisioning and environment changes are accountable like everything else.</p></div>
+  </div>
+  <p>The central console runs from the same codebase as the apps, in an operator mode, which is a neat piece of design: the people who build the apps and the people who operate them share one foundation, so the operator surface stays consistent with the product rather than drifting into a separate, neglected tool. For a learner, the practical point is that the central console is where the platform-level answers live, how many environments exist, who the operators are, what was provisioned and when.</p>
+</section>
+
+<section class="lx-sec" id="born-ready">
+  <h2><span class="lx-n">4</span>Why born-ready matters</h2>
+  <p>The payoff of all this machinery is the experience it produces: a workspace that is <strong>born ready</strong>. A provider onboarding a client does not wait days for infrastructure to be built; the client's workspace is provisioned in one action and is immediately usable, and, as the Client Vision course showed, it can even be born live with its data already connected. The operator work is front-loaded and automated so that the customer-facing moment is instant.</p>
+  <p>This is worth dwelling on because it is the quiet value an operator provides. Every hour of provisioning automation is an hour a provider does not spend standing up a client, and a client who is live the same day is a client who forms a good first impression. The operator surfaces turn what would be slow, error-prone manual setup into a fast, repeatable, audited action, and that reliability is what lets a provider promise a new client they will be up and running this week rather than next month. A provider who can onboard quickly and consistently can take on more clients without a proportional increase in setup work, which is the whole economic case for building a practice on a platform rather than assembling one by hand.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Because provisioning creates a real environment, undoing it is not as simple as deleting a row. Treat creating and removing environments as the consequential operator actions they are, and lean on the audit record so there is always a clear account of what was provisioned and by whom.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: understand provisioning</h2>
+  <p>Spend about thirty-five minutes, in a demo or an operator surface you can reach.</p>
+  <ol class="lx-steps">
+    <li><strong>Define it.</strong> In your own words, say what provisioning does and what it saves the receiving user from.</li>
+    <li><strong>Picture the boundary.</strong> Explain what an environment is and why a provider gets its own.</li>
+    <li><strong>Tour the console.</strong> Name the central console's environments, provisioning, admins and audit views and what each is for.</li>
+    <li><strong>Trace born-ready.</strong> Describe how a client goes from a provider's action to a usable, even live, workspace.</li>
+    <li><strong>Respect the weight.</strong> Say why creating and removing environments is treated as a consequential, audited action.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Provisioning</dt><dd>The operator action that creates a workspace or provider, ready to use.</dd></div>
+    <div><dt>Environment</dt><dd>The configured, bounded space a workspace runs in.</dd></div>
+    <div><dt>Per-provider environment</dt><dd>Each provider on its own deployment and database, a real boundary.</dd></div>
+    <div><dt>Central console</dt><dd>The platform-level surface for environments, provisioning, admins and audit.</dd></div>
+    <div><dt>Operator mode</dt><dd>The central console running from the apps' codebase in an operator configuration.</dd></div>
+    <div><dt>Born ready</dt><dd>A workspace provisioned complete and immediately usable.</dd></div>
+    <div><dt>Born live</dt><dd>A workspace provisioned with its data already connected.</dd></div>
+    <div><dt>Operator audit</dt><dd>The record of provisioning and environment changes.</dd></div>
+  </dl>
+</section>

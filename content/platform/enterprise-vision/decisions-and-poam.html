@@ -1,0 +1,97 @@
+<section class="lx-sec" id="appetite">
+  <h2><span class="lx-n">1</span>Risk appetite: the line decisions are measured against</h2>
+  <p>Every decision in the workspace is measured against how much risk leadership has said it will carry. In Enterprise Vision that is declared as a <strong>risk appetite</strong>: a level, from 1 to 5, set for each risk area, and compared with the exposure the estate actually shows.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>Roughly means</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Averse</td><td>Avoid this risk wherever possible</td></tr>
+        <tr><td>2</td><td>Minimal</td><td>Accept only the smallest, well-controlled exposure</td></tr>
+        <tr><td>3</td><td>Cautious</td><td>Prefer safe options; take measured risk for clear benefit</td></tr>
+        <tr><td>4</td><td>Open</td><td>Take justified risk for reward</td></tr>
+        <tr><td>5</td><td>Hungry</td><td>Seek risk for advantage, within limits</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Appetite is declared across risk areas. Several areas, such as compliance, ransomware, data protection, third party, availability and attack surface, are <strong>measured</strong>: each states what it is measured from, and live posture from your scans and registers is compared with the declared level. A few areas, such as AI and emerging technology, insider and reputational risk, are <strong>declared only</strong>, because there is no live signal to measure them against yet. This lesson follows Harbor Group turning appetite into day-to-day decisions.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 210" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">Measured exposure against the declared line</title>
+      <desc id="fig4-d">Four risk areas as horizontal bars. A dashed line marks the declared appetite. Ransomware and attack surface sit above the line and are marked exceeds; compliance sits just under, approaching; data protection is well within.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">EXPOSURE vs DECLARED APPETITE</text>
+        <line x1="470" y1="36" x2="470" y2="188" stroke="#ffc46b" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="476" y="48" fill="#ffc46b" font-size="11">declared line</text>
+        <g>
+          <text x="12" y="70">Data protection</text><rect x="150" y="58" width="180" height="16" rx="4" fill="#2ee59d" opacity=".8"/><text x="338" y="70" fill="#2ee59d">within</text>
+          <text x="12" y="104">Compliance</text><rect x="150" y="92" width="300" height="16" rx="4" fill="#ffc46b" opacity=".85"/><text x="458" y="104" fill="#ffc46b">approaching</text>
+          <text x="12" y="138">Ransomware</text><rect x="150" y="126" width="540" height="16" rx="4" fill="#ff6b6b" opacity=".85"/><text x="150" y="162" font-size="11" fill="#ff6b6b">exceeds the line</text>
+          <text x="12" y="186">Attack surface</text><rect x="150" y="174" width="500" height="16" rx="4" fill="#ff6b6b" opacity=".85"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Where measured exposure sits above the declared line, the area shows as exceeding it, and accepting that needs a written justification.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="queue">
+  <h2><span class="lx-n">2</span>The decisions queue</h2>
+  <p>The <strong>Decisions</strong> page is a single queue of the calls waiting to be made: treatments to approve, exception requests to rule on, and acceptances to sign off, alongside the appetite view. The queue is ordered the way a working team needs it, overdue first, then soonest due, then undated, so nothing important ages quietly out of sight.</p>
+  <p>Where measured exposure sits above the declared line, the area shows as exceeding it. Choosing to live with that exposure is not a silent act: accepting a risk above appetite needs a written justification, recorded where an auditor will find it. The decision, its owner and its reasoning stay on the record.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>An acceptance is a risk decision, not a fix. Accepting a risk that exceeds appetite does not lower the exposure; it records that leadership chose to carry it, with a reason and, usually, an expiry.</p></aside>
+</section>
+
+<section class="lx-sec" id="treatments">
+  <h2><span class="lx-n">3</span>Treatments and acceptances</h2>
+  <p>The four treatment options are the ones from the GRC course, now as recorded decisions in the workspace.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Mitigate</p><p>Reduce the risk with a control or a fix. In the platform, a mitigate decision leads to tracked remediation work.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Accept</p><p>Decide to carry the risk as it is, with a written justification and usually an expiry, because treating it costs more than it is worth.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Transfer</p><p>Shift the loss to someone else, through insurance or a contract. The risk is still yours to watch.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Avoid</p><p>Stop doing the thing that creates the risk.</p></div>
+  </div>
+  <p>A <strong>security exception</strong> is the controlled way to say "not yet": a time-limited, approved deviation from a standard, with compensating controls and an expiry, so the gap is visible and bounded rather than quietly permanent.</p>
+</section>
+
+<section class="lx-sec" id="poam">
+  <h2><span class="lx-n">4</span>The POA&amp;M: every gap, owned and tracked</h2>
+  <p>A decision to mitigate has to turn into tracked work, and that is what the <strong>Plan of Action and Milestones</strong> is for. Each item has a reference in the form POAM.YYYY.### and moves through a lifecycle, so you always know where it stands.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Open states</p><p>Draft Finding, Assigned, In-Remediation, Partially Remediated, Largely Remediated, and Assessor Validation when the fix is being checked.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Closed states</p><p>Closed - Remediated, Closed - Descoped, Closed - Finding in Error, and Closed - Information for Audit.</p></div>
+  </div>
+  <p>Each item carries an inherent risk rating and a class, such as Control Weakness, Compliance Gap, Security Vulnerability or Policy Violation, so the register sorts by the kind of problem as well as its severity. Repeated detections of the same issue roll up under one master finding, so the list reflects real problems rather than duplicate noise, and the whole register imports and exports as a spreadsheet. A POA&amp;M item can link back to the register risk it came from, so the chain from risk to remediation stays intact.</p>
+  <p>The lifecycle is what keeps the register honest about age as well as state. A gap that is real but unfunded does not vanish; it sits in an open state with an owner and a date, visible at every review, which is uncomfortable by design. The closed states are just as deliberate: an item closed as remediated is a different outcome from one descoped, one found to be an error, or one kept only as information for an audit, and keeping them apart means a later reader can tell why something is no longer open rather than assuming it was fixed.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>POA&amp;M item</strong> is an owned, tracked unit of remediation with a reference, a lifecycle state, an inherent risk rating and a class, carried to closure.</p></aside>
+</section>
+
+<section class="lx-sec" id="where-decided">
+  <h2><span class="lx-n">5</span>Where the decision is actually made</h2>
+  <p>As always, which mode the workspace is in decides where the write lands. In a self-managed workspace, treatments and exceptions are recorded here. In a workspace governed by RiskOps, the decision is made in RiskOps, and Enterprise Vision shows it and links out. Before you record an acceptance for someone, confirm the mode, so the decision is written where the system of record expects it.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: work the queue</h2>
+  <p>Spend about forty-five minutes in the demo workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the appetite.</strong> Open the appetite view and find one area that exceeds the line and one that is within it. Note what each is measured from, or that it is declared only.</li>
+    <li><strong>Sort the queue.</strong> On Decisions, confirm the order is overdue first, then soonest due, then undated, and find the oldest overdue item.</li>
+    <li><strong>Make one treatment decision.</strong> Choose mitigate, accept, transfer or avoid for one risk, and, if you accept one above appetite, write the justification it requires.</li>
+    <li><strong>Raise a POA&amp;M.</strong> Turn a mitigate decision into a POA&amp;M item with an owner and a date, and give it a class.</li>
+    <li><strong>Follow a lifecycle.</strong> Pick one existing POA&amp;M item and name its current state and what has to happen for it to close.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk appetite</dt><dd>The level, 1 to 5 from Averse to Hungry, that leadership declares for each risk area.</dd></div>
+    <div><dt>Measured area</dt><dd>A risk area compared with live posture, each stating what it is measured from.</dd></div>
+    <div><dt>Declared-only area</dt><dd>A risk area with a stated appetite but no live signal to measure it against yet.</dd></div>
+    <div><dt>Decisions queue</dt><dd>The single list of treatments, exceptions and acceptances, ordered overdue first.</dd></div>
+    <div><dt>Treatment</dt><dd>The chosen response to a risk: mitigate, accept, transfer or avoid.</dd></div>
+    <div><dt>Security exception</dt><dd>A time-limited, approved deviation from a standard, with compensating controls and an expiry.</dd></div>
+    <div><dt>POA&amp;M item</dt><dd>An owned, tracked unit of remediation with a reference, a lifecycle state and a class.</dd></div>
+    <div><dt>Master finding</dt><dd>One record that repeated detections of the same issue roll up under.</dd></div>
+  </dl>
+</section>

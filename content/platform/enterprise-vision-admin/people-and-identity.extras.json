@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "roles", "text": "A program is run by people, and an administrator gives each the right access, no more. Enterprise Vision ships built-in roles: Administrator runs the workspace, Security Analyst works findings and risk, Compliance Officer owns control and framework work, Read-Only sees but does not touch. Each has a sensible home page. Roles are built from individual permissions, so you can reason about what someone can actually do." },
+    { "section": "permissions", "text": "Underneath are permission flags, each a specific capability: manage users, run scans, see everything, and the authority permissions like set a treatment or approve an acceptance. Access is the union across a person's roles, so a second role only adds capability. Working authority is the cluster that lets someone change the program and commit the organization, granted most carefully." },
+    { "section": "scoped", "text": "Two refinements make access precise. A scope-bound assignment gives authority over a scope and everything below it, so a regional lead covers their region but not the rest, which is how a large program delegates. And a time-boxed assignment is active only for a period, perfect for a contractor or an auditor, closing the gap of access that outlived its reason without anyone remembering." },
+    { "section": "identity", "text": "People sign in through the platform's shared identity provider, which brokers the organization's own login behind it, so Google, Microsoft or an existing provider all work. With a claimed domain, just-in-time provisioning brings a matching person in on first sign-in, mapped to a role. Local passwords are not the path, a limited break-glass exists for emergencies, and directory-sync provisioning is not built." },
+    { "section": "check", "text": "Next, choose the right access decisions and sort the roles, then take the knowledge check. The spine: reason in permissions, reserve working authority, scope and time-box access, and tie sign-in to real organizational identity rather than local accounts." }
+  ],
+  "activities": [
+    {
+      "type": "choose",
+      "after": "scoped",
+      "title": "Grant access well",
+      "prompt": "For each case, choose the sounder administrator choice.",
+      "pairs": [
+        {
+          "a": "An auditor needing access for a two-week review: a time-boxed assignment",
+          "b": "An auditor: a permanent role nobody remembers to remove",
+          "better": "a",
+          "why": "Time-boxing expires on its own, closing the gap of access that outlives its reason."
+        },
+        {
+          "a": "A regional lead: analyst authority scoped to their region",
+          "b": "A regional lead: analyst authority over the whole organization",
+          "better": "a",
+          "why": "A scoped assignment delegates precisely; a global role over-grants beyond the lead's remit."
+        },
+        {
+          "a": "Sign-in tied to the organization's identity provider",
+          "b": "Sign-in via shared local passwords",
+          "better": "a",
+          "why": "Organizational identity ties access to joiners and leavers; shared local passwords do not."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "after": "roles",
+      "title": "Which role fits?",
+      "prompt": "Sort each person into the built-in role that fits best.",
+      "buckets": [
+        { "id": "admin", "label": "Administrator" },
+        { "id": "analyst", "label": "Security Analyst" },
+        { "id": "compliance", "label": "Compliance Officer" },
+        { "id": "readonly", "label": "Read-Only" }
+      ],
+      "items": [
+        { "text": "Sets up connectors, manages users and the scope tree", "bucket": "admin", "why": "Workspace setup and user management is the Administrator." },
+        { "text": "Works findings and the risk register day to day", "bucket": "analyst", "why": "Findings and risk work is the Security Analyst." },
+        { "text": "Owns the control baseline and framework mappings", "bucket": "compliance", "why": "Control and framework work is the Compliance Officer." },
+        { "text": "A board member who only needs to read reports", "bucket": "readonly", "why": "See but not touch is Read-Only." },
+        { "text": "Connects a new signal source and sets the sync schedule", "bucket": "admin", "why": "Connecting sources is an administrator task." }
+      ]
+    }
+  ]
+}

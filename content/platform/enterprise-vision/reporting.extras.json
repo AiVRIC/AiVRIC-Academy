@@ -1,0 +1,57 @@
+{
+  "tldr": [
+    { "section": "same-source", "text": "The promise of reporting is that the board's number is the team's number, because both come from the same governed stores: the estate, the baseline, the registers and the decisions. There are two reports: the ROAR, the Risk and Opportunity Assessment Report, and the GROC, the Governance, Risk, Operations and Compliance report." },
+    { "section": "roar", "text": "The ROAR is the risk report a business reads, in ten numbered sections from the executive summary through scope, risk landscape, findings, risk analysis, opportunities, the remediation roadmap, trends and the appendix. Risk analysis uses the 5-by-5 scale with bands Low 1 to 4, Medium 5 to 9, High 10 to 16, Critical 17 to 25, and the roadmap is computed from dependencies.", "say": "Risk analysis uses the five by five scale with bands Low one to four, Medium five to nine, High ten to sixteen, Critical seventeen to twenty-five." },
+    { "section": "groc", "text": "The GROC is the governance report: an ISMS-level view that answers whether the program is being run, not just where the risk is. Six sections: executive briefing, governance, risk, operations, compliance and metrics, all drawn from the same governed stores as the ROAR." },
+    { "section": "snapshot", "text": "A report is read three ways. Present mode is the live boardroom view. Print makes a PDF. A snapshot freezes the report for a scope at a point in time. Share a snapshot, not a live link, when a report must stay fixed, because a live report keeps moving with the data." },
+    { "section": "trust", "text": "TrustSignals builds a public or gated trust page that shares an approved snapshot of posture, never the raw findings. A customer sees a curated view, and any deeper access goes through an approval queue, so disclosure stays a decision rather than a default." },
+    { "section": "aiva", "text": "AiVA drafts the narrative sections and explains records. Two rules keep it safe: every narrative is a draft a person edits and approves, and it is grounded in a digest of your real figures so it describes your data rather than inventing a story. Usage is metered, with a warning before the limit and a stop at it." },
+    { "section": "check", "text": "Next, sort which report answers which question and choose when to freeze a snapshot, then take the knowledge check. The lesson, and the course, come down to one idea: one honest set of numbers, shown the right way to each audience, and stood behind by a person." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "groc",
+      "title": "Which report answers it?",
+      "prompt": "Sort each question into the report that answers it.",
+      "buckets": [
+        { "id": "roar", "label": "ROAR" },
+        { "id": "groc", "label": "GROC" }
+      ],
+      "items": [
+        { "text": "Where is our risk concentrated across the estate?", "bucket": "roar", "why": "The risk landscape and analysis are ROAR sections." },
+        { "text": "Is the program actually being governed and run?", "bucket": "groc", "why": "The GROC is the ISMS-level governance view." },
+        { "text": "What is the remediation roadmap, in dependency order?", "bucket": "roar", "why": "The remediation roadmap is a ROAR section." },
+        { "text": "How does the control baseline stand against our frameworks?", "bucket": "groc", "why": "Compliance against frameworks is a GROC section." },
+        { "text": "What are the quick-win opportunities worth taking?", "bucket": "roar", "why": "Opportunity analysis, value against confidence, is a ROAR section." },
+        { "text": "What indicators does leadership hold the program to?", "bucket": "groc", "why": "Metrics and measures is a GROC section." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "snapshot",
+      "title": "Live report or frozen snapshot?",
+      "prompt": "For each need, choose the right way to share the report.",
+      "pairs": [
+        {
+          "a": "A board pack that must read the same in the meeting as when it was sent: a frozen snapshot",
+          "b": "A board pack: a live link so the board always sees the latest",
+          "better": "a",
+          "why": "A board pack must not change under the reader; a snapshot freezes it, while a live link keeps moving with the data."
+        },
+        {
+          "a": "A customer asking for assurance: send the raw findings export",
+          "b": "A customer asking for assurance: an approved TrustSignals snapshot, with deeper access by request",
+          "better": "b",
+          "why": "TrustSignals shares a curated, approved snapshot; the raw findings are not for an external audience, and more access is a decision through the approval queue."
+        },
+        {
+          "a": "An AiVA executive summary: edit and approve it, then publish",
+          "b": "An AiVA executive summary: publish it as generated to save time",
+          "better": "a",
+          "why": "AiVA narratives are drafts grounded in your figures; the approval step is what stands behind the words, so a person reads and approves before it goes out."
+        }
+      ]
+    }
+  ]
+}

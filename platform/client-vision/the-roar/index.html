@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivering the ROAR — Client Vision | AiVRIC Learning</title>
+    <meta name="description" content="The nine-section ROAR, how it is generated from a real CloudSignals source or a simulated feed at one seam, the sync pipeline, and the provenance chips that keep a demo from passing as live." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/client-vision/the-roar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Delivering the ROAR — Client Vision | AiVRIC Learning" />
+    <meta property="og:description" content="The nine-section ROAR, how it is generated from a real CloudSignals source or a simulated feed at one seam, the sync pipeline, and the provenance chips that keep a demo from passing as live." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/client-vision/the-roar/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · Client Vision</small><b>Client Vision for Providers</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="client-vision" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-client-vision-is/" data-course="client-vision" data-lesson="what-client-vision-is"><span class="lx-rail-n"><span>1</span></span><span>What Client Vision is: one console, every client</span></a></li><li><a href="../onboarding-clients/" data-course="client-vision" data-lesson="onboarding-clients"><span class="lx-rail-n"><span>2</span></span><span>Onboarding a client workspace</span></a></li><li><a href="../the-roar/" data-course="client-vision" data-lesson="the-roar" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Delivering the ROAR</span></a></li><li><a href="../delivery-and-trust/" data-course="client-vision" data-lesson="delivery-and-trust"><span class="lx-rail-n"><span>4</span></span><span>Delivery and the trust center</span></a></li><li><a href="../branding-and-isolation/" data-course="client-vision" data-lesson="branding-and-isolation"><span class="lx-rail-n"><span>5</span></span><span>Branding and tenant isolation</span></a></li><li><a href="../running-the-book/" data-course="client-vision" data-lesson="running-the-book"><span class="lx-rail-n"><span>6</span></span><span>Running the book from the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#what-roar">The ROAR: the report your client reads</a><a href="#generated">How the ROAR is generated</a><a href="#two-sources">Two sources, one seam, no silent fallback</a><a href="#connect">Connecting a source, and reading provenance</a><a href="#practice">In practice: deliver a ROAR</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Client Vision</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 6 · 45 min</p>
+            <h1>Delivering the ROAR</h1>
+            <p class="sx-lede">The nine-section ROAR, how it is generated from a real CloudSignals source or a simulated feed at one seam, the sync pipeline, and the provenance chips that keep a demo from passing as live.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Describe the ROAR and its sections as the client-facing deliverable</li><li>Explain the fetch-normalize-persist-serve pipeline</li><li>State the two-sources-one-seam design and the no-silent-fallback rule</li><li>Connect a source and read provenance chips correctly</li></ul></div>
+          </header>
+<section class="lx-sec" id="what-roar">
+  <h2><span class="lx-n">1</span>The ROAR: the report your client reads</h2>
+  <p>The <strong>ROAR</strong>, the Risk and Opportunities Assessment Report, is the flagship deliverable a provider gives each client. It is the document a client's leadership reads to understand where they stand and what to do next, and it carries the provider's brand on the cover. If Client Vision were judged by one thing, it would be the quality and trustworthiness of this report, because it is what the client is really paying for.</p>
+  <p>The ROAR runs as a sequence of sections that take a reader from the headline to the detail: an executive summary, the scope and how the assessment was done, the risk landscape, the findings, a risk analysis on the familiar five-by-five scale, an opportunity analysis of the quick wins worth taking, a remediation roadmap, the trends over time, and an appendix of evidence and accepted risks. This lesson follows Keystone Security delivering Meridian's ROAR, and focuses on the thing that makes it trustworthy: knowing exactly where its numbers come from.</p>
+  <p>The opportunity analysis deserves a word, because it is what separates a ROAR from a plain audit report. An audit tells a client everything that is wrong; a ROAR also tells them what is most worth doing about it, ranking opportunities by the value they return against the effort they take, so the client's limited budget goes to the quick wins first. For a provider, this is where the report earns its keep: a client does not want a longer list of problems, they want a shorter list of the right next moves. Pairing the risks with the opportunities, in one document drawn from the same data, is what turns the ROAR from a verdict into a plan the client can act on. A client who receives only problems feels audited; a client who receives a ranked set of next moves feels advised, and the second is what keeps a provider engagement renewing year after year. That is why a provider should read the opportunity analysis as carefully as the risk analysis before every delivery, and shape it into advice the client can actually follow.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>ROAR</strong> is the branded, client-facing risk and opportunity report, generated from a client workspace's own data.</p></aside>
+</section>
+
+<section class="lx-sec" id="generated">
+  <h2><span class="lx-n">2</span>How the ROAR is generated</h2>
+  <p>A report is only as good as the pipeline behind it, and Client Vision uses one clear path: <strong>fetch, normalize, persist, serve</strong>. Data is fetched from the source, normalized into a consistent shape, persisted into the workspace's store, and then served to the report. The report never reads the source directly; it reads the persisted store, which is what makes it fast, stable and consistent across every section. Every sync is stamped with a time, so a figure always knows how fresh it is.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Two sources at one seam</title>
+      <desc id="fig1-d">A live CloudSignals source and a simulated feed both plug into the same sync seam, which fetches, normalizes and persists into the store; the ROAR is served from the store. A note says failures are shown, never silently replaced with simulated data.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="85" y="62">Live CloudSignals</text>
+        <rect x="10" y="100" width="150" height="34" rx="8" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="85" y="122">Simulated feed</text>
+        <rect x="210" y="68" width="150" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="86">One sync seam</text><text x="285" y="101" font-size="10" fill="#b6bfce">fetch, normalize</text>
+        <rect x="410" y="68" width="130" height="40" rx="9" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="475" y="92">Persisted store</text>
+        <rect x="590" y="68" width="160" height="40" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="670" y="92">ROAR served</text>
+        <text x="380" y="160" text-anchor="middle" font-size="11.5" fill="#ff6b6b">A failed live sync is shown, never silently replaced with simulated numbers</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M160 57 C 190 57, 190 82, 208 82" marker-end="url(#fig1-a)"/>
+          <path d="M160 117 C 190 117, 190 94, 208 94" marker-end="url(#fig1-a)"/>
+          <path d="M360 88 L 408 88" marker-end="url(#fig1-a)"/>
+          <path d="M540 88 L 588 88" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Two sources plug into one seam; the ROAR is served from the persisted store, and a failed live sync is surfaced, not papered over.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>From source to report: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="two-sources">
+  <h2><span class="lx-n">3</span>Two sources, one seam, no silent fallback</h2>
+  <p>Here is the design choice that defines the product's honesty. The same sync seam accepts two kinds of source: the <strong>live CloudSignals</strong> connection, which pulls the client's real posture over an authenticated connection, and a <strong>simulated feed</strong>, a deterministic demo dataset for showing the product before a client is connected. Both produce a ROAR that looks the same, which is exactly why the next rule matters so much.</p>
+  <p>A live workspace <strong>never silently falls back</strong> to simulated numbers. If a live sync fails, the failure is recorded in the sync history and shown on screen; the report does not quietly substitute fake data so the dashboard looks healthy. This is the difference between a tool you can put in front of a client's board and one you cannot. A provider's entire credibility rests on the client being able to trust that the numbers in their report are their numbers, and the no-silent-fallback rule is what protects that trust even when something upstream breaks.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If a client's figures ever look suspiciously perfect, check the sync history before you present them. A healthy-looking report on a failed sync should be impossible here by design, but confirming the last successful live sync is a habit worth keeping before any board meeting.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Keep the report honest: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">4</span>Connecting a source, and reading provenance</h2>
+  <p>When a client is not born live, connecting them is deliberately simple. On Settings, the client or the provider pastes the <strong>connection key</strong> from the welcome pack and presses <strong>Connect &amp; sync</strong>. The app checks the server, pulls the first snapshot, and the status flips to Live. The key is sealed before it is stored and only ever shown as its last four characters, and it can be removed in a couple of clearly labelled steps. The deeper settings, the server address, operational key references and raw connection diagnostics, sit under an Advanced area for operators.</p>
+  <p>Throughout, a <strong>provenance chip</strong> tells everyone what they are looking at, so a demo is never mistaken for live posture. Reading the chip should become reflexive: it is the first thing to glance at on any report, because it is the one-word answer to the question that matters most before you trust a number, namely where that number came from.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Demo</p><p>Simulated data, for showing the product.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">No scan yet</p><p>Connected, but never synced.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Synced</p><p>Served from the store after a sync.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Live</p><p>From this client's connected scanner.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Projected</p><p>Figures that are projected rather than measured.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: deliver a ROAR</h2>
+  <p>Spend about forty-five minutes in a provider demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Walk the sections.</strong> Open a ROAR and read its sections in order, from the executive summary to the appendix.</li>
+    <li><strong>Trace the pipeline.</strong> Say how a figure on the report got there: fetched, normalized, persisted, served.</li>
+    <li><strong>Read the chip.</strong> Find the provenance chip and say whether the workspace is Demo, Synced, Live or No scan yet.</li>
+    <li><strong>Connect a source.</strong> On Settings, describe the Connect &amp; sync flow and how the key is stored and shown.</li>
+    <li><strong>Check the sync.</strong> Find the sync history and confirm a failed sync would be shown rather than hidden behind simulated numbers.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>ROAR</dt><dd>The branded, client-facing Risk and Opportunities Assessment Report.</dd></div>
+    <div><dt>Fetch, normalize, persist, serve</dt><dd>The pipeline that turns source data into a report.</dd></div>
+    <div><dt>Sync seam</dt><dd>The one point where a live or simulated source plugs in.</dd></div>
+    <div><dt>Live CloudSignals source</dt><dd>The authenticated connection that pulls a client's real posture.</dd></div>
+    <div><dt>Simulated feed</dt><dd>A deterministic demo dataset for showing the product.</dd></div>
+    <div><dt>No silent fallback</dt><dd>The rule that a failed live sync is shown, never replaced with simulated data.</dd></div>
+    <div><dt>Connect &amp; sync</dt><dd>The Settings action that connects a source and pulls the first snapshot.</dd></div>
+    <div><dt>Provenance chip</dt><dd>The label saying whether data is Demo, No scan yet, Synced, Live or Projected.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why does the ROAR read from the persisted store rather than the source directly?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To avoid ever updating the data</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because the source cannot be read</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>So the report is fast, stable and consistent across sections, each figure stamped with a sync time</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To hide where the data came from</span></button></div>
+              <p class="lx-why" data-why="Fetch, normalize, persist, serve means the report reads a consistent persisted store, which is fast and stable, and every figure carries its sync time." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A live client workspace's sync to CloudSignals fails. What does Client Vision do?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Records the failure in the sync history and shows it, never replacing real data with simulated numbers</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Silently substitutes simulated data so the dashboard looks healthy</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Deletes the client's report</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Switches the workspace to demo permanently</span></button></div>
+              <p class="lx-why" data-why="A live workspace never silently falls back to simulated data. A failed sync is recorded and surfaced, which is what lets a provider trust the report in front of a board." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Both a live and a simulated source produce a ROAR that looks the same. Why does that make the provenance chip essential?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It does not; the chip is decorative</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because live data is never shown to clients</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because simulated reports are always wrong</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because without the chip a demo could be mistaken for live posture, so the chip states which it is</span></button></div>
+              <p class="lx-why" data-why="Since both look alike, the provenance chip, Demo, No scan yet, Synced, Live or Projected, is what keeps a demo from being taken for a client's real posture." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>How is a client connected when they are not born live?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>By emailing their password to support</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>On Settings, paste the connection key from the welcome pack and press Connect &amp; sync; the key is sealed and shown only as its last four characters</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>By granting admin access to their whole cloud</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Automatically, with no key</span></button></div>
+              <p class="lx-why" data-why="The Connect &amp; sync flow takes the welcome-pack key, checks the server and pulls the first snapshot. The key is sealed and displayed only as its last four characters." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A client's report looks suspiciously perfect before a board meeting. What is the habit to keep?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Present it as-is; perfect is good</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Switch to the simulated feed to be safe</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Check the sync history for the last successful live sync before presenting</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Delete the report and start over</span></button></div>
+              <p class="lx-why" data-why="A healthy report on a failed sync should be impossible by design, but confirming the last successful live sync before a board meeting is a sound habit." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../onboarding-clients/"><small>← Previous</small><b>Onboarding a client workspace</b></a>
+            <a class="is-next" href="../delivery-and-trust/"><small>Next lesson →</small><b>Delivery and the trust center</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"client-vision","lesson":"the-roar","title":"Delivering the ROAR","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":1},{"answer":2}],"tldr":[{"section":"what-roar","text":"The ROAR, the Risk and Opportunities Assessment Report, is the flagship deliverable a provider gives each client, branded on the cover. It runs from an executive summary through scope, risk landscape, findings, a five-by-five risk analysis, opportunities, a remediation roadmap, trends and an appendix. It is what the client is really paying for, so its trustworthiness is everything."},{"section":"generated","text":"A report is only as good as its pipeline, and Client Vision uses one clear path: fetch, normalize, persist, serve. Data is fetched from the source, normalized, persisted into the store, and served to the report. The report reads the store, not the source, which makes it fast, stable and consistent, and every sync is stamped with a time."},{"section":"two-sources","text":"The same seam accepts two sources: a live CloudSignals connection that pulls real posture, and a simulated feed for demos. Both produce a ROAR that looks the same, which is why the rule matters: a live workspace never silently falls back to simulated numbers. A failed sync is recorded and shown, so a provider's credibility rests on the client's numbers being their own."},{"section":"connect","text":"When a client is not born live, connecting is simple: on Settings, paste the connection key from the welcome pack and press Connect & sync. The key is sealed and shown only as its last four characters, and removable in two steps. Advanced holds the server address and diagnostics. A provenance chip, Demo, No scan yet, Synced, Live or Projected, says what you are looking at."},{"section":"check","text":"Next, put the pipeline in order and choose the honest handling of a source, then take the knowledge check. The heart of the lesson: the ROAR is served from a persisted store, two sources plug into one seam, and a live workspace never dresses a failed sync up as healthy data."}],"activities":[{"type":"sequence","after":"generated","title":"From source to report","prompt":"Put the ROAR pipeline in order.","steps":["A source, live or simulated, plugs into the sync seam","Data is fetched from the source","It is normalized into a consistent shape","It is persisted into the workspace store with a sync time","The ROAR is served from the store","A provenance chip states whether it is Demo, Synced or Live"],"why":"The order is the pipeline itself: fetch before normalize, persist before serve, and the chip reads the persisted provenance so no one mistakes a demo for live posture."},{"type":"choose","after":"two-sources","title":"Keep the report honest","prompt":"For each case, choose the trustworthy behavior.","pairs":[{"a":"A live sync fails: record it and show the failure","b":"A live sync fails: quietly show simulated numbers so the dashboard looks fine","better":"a","why":"No silent fallback is the rule that lets a provider trust the client's numbers; hiding a failure behind fake data destroys that trust."},{"a":"Before a board meeting: confirm the last successful live sync","b":"Before a board meeting: present a suspiciously perfect report without checking","better":"a","why":"Checking the sync history guards against presenting stale or failed data, even though the design aims to make that impossible."},{"a":"Storing a client's key: sealed, shown only as its last four characters","b":"Storing a client's key: in plain text so it is easy to copy","better":"a","why":"The key is a credential; sealing it and showing only the last four characters protects it, while plain text leaks it."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Client Vision for Providers","item":"https://academy.aivric.com/platform/client-vision/"},{"@type":"ListItem","position":4,"name":"Delivering the ROAR","item":"https://academy.aivric.com/platform/client-vision/the-roar/"}]},{"@type":"LearningResource","name":"Delivering the ROAR","description":"The nine-section ROAR, how it is generated from a real CloudSignals source or a simulated feed at one seam, the sync pipeline, and the provenance chips that keep a demo from passing as live.","url":"https://academy.aivric.com/platform/client-vision/the-roar/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Client Vision for Providers","url":"https://academy.aivric.com/platform/client-vision/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

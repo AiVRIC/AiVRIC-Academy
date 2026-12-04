@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Provisioning and the central console — Control Panel | AiVRIC Learning</title>
+    <meta name="description" content="How workspaces and providers are provisioned, what an environment is, and the central console's environments, admins, audit and provisioning views." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/control-panel/provisioning-and-environments/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Provisioning and the central console — Control Panel | AiVRIC Learning" />
+    <meta property="og:description" content="How workspaces and providers are provisioned, what an environment is, and the central console's environments, admins, audit and provisioning views." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/control-panel/provisioning-and-environments/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Control Panel</small><b>Platform Administration: Control Panel</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="control-panel" data-total="3"><span></span></div></a>
+          <ol><li><a href="../what-control-panel-is/" data-course="control-panel" data-lesson="what-control-panel-is"><span class="lx-rail-n"><span>1</span></span><span>The operator surfaces behind the apps</span></a></li><li><a href="../provisioning-and-environments/" data-course="control-panel" data-lesson="provisioning-and-environments" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>Provisioning and the central console</span></a></li><li><a href="../provider-operations/" data-course="control-panel" data-lesson="provider-operations"><span class="lx-rail-n"><span>3</span></span><span>Running the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#provisioning">What provisioning is</a><a href="#environment">What an environment is</a><a href="#central-console">The central console</a><a href="#born-ready">Why born-ready matters</a><a href="#practice">In practice: understand provisioning</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Control Panel</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 3 · 40 min</p>
+            <h1>Provisioning and the central console</h1>
+            <p class="sx-lede">How workspaces and providers are provisioned, what an environment is, and the central console's environments, admins, audit and provisioning views.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what provisioning is and what it spares the receiving user</li><li>Describe an environment as a real boundary, especially per provider</li><li>Name the central console's views and their purpose</li><li>Explain the value of a born-ready workspace</li></ul></div>
+          </header>
+<section class="lx-sec" id="provisioning">
+  <h2><span class="lx-n">1</span>What provisioning is</h2>
+  <p><strong>Provisioning</strong> is the act of bringing a new workspace, or a whole new provider, into existence, complete and ready to use. When a customer signs up for Enterprise Vision, or a provider onboards a client, something has to create the space that workspace will live in, set its defaults, and make it ready for its first sign-in. That something is provisioning, and from the operator surfaces it is a deliberate, recorded action rather than a server someone builds by hand.</p>
+  <p>The goal of good provisioning is that the person who receives the workspace never has to think about the machinery behind it. They sign in and it works. All the setup that would otherwise be a project, the space, its configuration, its connection to the rest of the platform, has already happened, triggered by one operator action. This lesson is about how that works, what an environment is, and the central console an operator does it from. It is a short lesson, because for most learners the point is not to operate the platform themselves but to understand where a workspace comes from, so that when a provider onboards a client in seconds, or a customer signs up and is working the same day, the magic behind it is no longer a mystery but a known, deliberate operator action with a record attached.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Provisioning</strong> is the operator action that creates a workspace or provider, configured and ready, so its users can simply sign in and work.</p></aside>
+</section>
+
+<section class="lx-sec" id="environment">
+  <h2><span class="lx-n">2</span>What an environment is</h2>
+  <p>Behind every workspace is an <strong>environment</strong>: the configured space it actually runs in. For a single company this is straightforward. For a provider it is more pointed, because, as the Client Vision course covered, each provider runs on its own deployment and its own database, separate from every other provider. An environment, then, is not just a setting; it is a real boundary, and provisioning a provider means standing up that separate space with its own data, its own secrets and its own isolation.</p>
+  <p>Understanding environments as boundaries explains a lot of how the platform behaves. It is why one provider's world cannot touch another's: they are in different environments. It is why isolation can be proven rather than promised: the boundary is physical, not just a filter. And it is why provisioning is an operator action with weight: creating or changing an environment is creating or changing one of those boundaries, which is precisely the kind of high-consequence action the operator surfaces exist to contain. An operator who thinks of an environment as a sealed room, with its own lock and its own contents, has the right mental model for everything that follows. It also explains why environments are not created or destroyed casually: a sealed room full of a client's data is not something you knock down on a whim, which is why provisioning and deprovisioning are deliberate, audited actions rather than routine toggles.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Understand the boundary: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="central-console">
+  <h2><span class="lx-n">3</span>The central console</h2>
+  <p>Platform operators do this work from the <strong>central console</strong>, the platform-level surface that gathers the operator functions into one place. Its views cover what an operator needs to run the platform.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Environments</p><p>The spaces workspaces run in, where an operator can see and manage the boundaries the platform is divided into.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Provisioning</p><p>Where new workspaces and providers are created, the action that brings a born-ready space into existence.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Admins</p><p>The platform operators themselves, who holds the highest-level access and can act at this level.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Audit</p><p>The record of operator actions, so provisioning and environment changes are accountable like everything else.</p></div>
+  </div>
+  <p>The central console runs from the same codebase as the apps, in an operator mode, which is a neat piece of design: the people who build the apps and the people who operate them share one foundation, so the operator surface stays consistent with the product rather than drifting into a separate, neglected tool. For a learner, the practical point is that the central console is where the platform-level answers live, how many environments exist, who the operators are, what was provisioned and when.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Provision a workspace: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="born-ready">
+  <h2><span class="lx-n">4</span>Why born-ready matters</h2>
+  <p>The payoff of all this machinery is the experience it produces: a workspace that is <strong>born ready</strong>. A provider onboarding a client does not wait days for infrastructure to be built; the client's workspace is provisioned in one action and is immediately usable, and, as the Client Vision course showed, it can even be born live with its data already connected. The operator work is front-loaded and automated so that the customer-facing moment is instant.</p>
+  <p>This is worth dwelling on because it is the quiet value an operator provides. Every hour of provisioning automation is an hour a provider does not spend standing up a client, and a client who is live the same day is a client who forms a good first impression. The operator surfaces turn what would be slow, error-prone manual setup into a fast, repeatable, audited action, and that reliability is what lets a provider promise a new client they will be up and running this week rather than next month. A provider who can onboard quickly and consistently can take on more clients without a proportional increase in setup work, which is the whole economic case for building a practice on a platform rather than assembling one by hand.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Because provisioning creates a real environment, undoing it is not as simple as deleting a row. Treat creating and removing environments as the consequential operator actions they are, and lean on the audit record so there is always a clear account of what was provisioned and by whom.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: understand provisioning</h2>
+  <p>Spend about thirty-five minutes, in a demo or an operator surface you can reach.</p>
+  <ol class="lx-steps">
+    <li><strong>Define it.</strong> In your own words, say what provisioning does and what it saves the receiving user from.</li>
+    <li><strong>Picture the boundary.</strong> Explain what an environment is and why a provider gets its own.</li>
+    <li><strong>Tour the console.</strong> Name the central console's environments, provisioning, admins and audit views and what each is for.</li>
+    <li><strong>Trace born-ready.</strong> Describe how a client goes from a provider's action to a usable, even live, workspace.</li>
+    <li><strong>Respect the weight.</strong> Say why creating and removing environments is treated as a consequential, audited action.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Provisioning</dt><dd>The operator action that creates a workspace or provider, ready to use.</dd></div>
+    <div><dt>Environment</dt><dd>The configured, bounded space a workspace runs in.</dd></div>
+    <div><dt>Per-provider environment</dt><dd>Each provider on its own deployment and database, a real boundary.</dd></div>
+    <div><dt>Central console</dt><dd>The platform-level surface for environments, provisioning, admins and audit.</dd></div>
+    <div><dt>Operator mode</dt><dd>The central console running from the apps' codebase in an operator configuration.</dd></div>
+    <div><dt>Born ready</dt><dd>A workspace provisioned complete and immediately usable.</dd></div>
+    <div><dt>Born live</dt><dd>A workspace provisioned with its data already connected.</dd></div>
+    <div><dt>Operator audit</dt><dd>The record of provisioning and environment changes.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>4 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What is the goal of good provisioning?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the receiving user configure their own infrastructure</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>That the person who receives the workspace never has to think about the machinery; they sign in and it works</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To delay the first sign-in</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To expose the control plane to every user</span></button></div>
+              <p class="lx-why" data-why="Provisioning front-loads all the setup so the workspace is ready on first sign-in, turning what would be a project into one operator action." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why is an environment described as a real boundary rather than just a setting?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because each provider runs on its own deployment and database, separate from every other</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because environments are only cosmetic</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because all providers share one environment</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because it is a filter in the application code only</span></button></div>
+              <p class="lx-why" data-why="Each provider has its own deployment and database, so an environment is a physical boundary, which is why isolation can be proven rather than promised." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Where do platform operators create new workspaces and providers?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Inside the Enterprise Vision user app</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>In a spreadsheet</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The provisioning view of the central console</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The client's own workspace</span></button></div>
+              <p class="lx-why" data-why="The central console gathers operator functions, including provisioning, into one platform-level surface, alongside environments, admins and audit." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is the quiet value an operator provides through born-ready provisioning?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Slower, more careful onboarding</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>More manual steps for the provider</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Nothing; it is just automation</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A client live the same day, forming a good first impression, instead of waiting weeks for infrastructure</span></button></div>
+              <p class="lx-why" data-why="Automated provisioning turns slow, error-prone manual setup into a fast, repeatable, audited action, so a provider can promise a client they will be up this week." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../what-control-panel-is/"><small>← Previous</small><b>The operator surfaces behind the apps</b></a>
+            <a class="is-next" href="../provider-operations/"><small>Next lesson →</small><b>Running the Provider Console</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"control-panel","lesson":"provisioning-and-environments","title":"Provisioning and the central console","checks":[{"answer":1},{"answer":0},{"answer":2},{"answer":3}],"tldr":[{"section":"provisioning","text":"Provisioning brings a new workspace, or a whole provider, into existence, complete and ready. When a customer signs up or a provider onboards a client, something creates the space, sets its defaults and makes it ready for first sign-in. From the operator surfaces that is a deliberate, recorded action, not a server built by hand, and the goal is that the receiving user never has to think about the machinery."},{"section":"environment","text":"Behind every workspace is an environment: the configured space it runs in. For a provider it is pointed, because each provider runs on its own deployment and database, separate from every other. An environment is a real boundary, not just a setting, which is why one provider's world cannot touch another's, why isolation can be proven, and why provisioning is a high-consequence operator action."},{"section":"central-console","text":"Platform operators work from the central console, which gathers the operator functions: environments, where boundaries are managed; provisioning, where workspaces and providers are created; admins, the operators themselves; and audit, the record of operator actions. It runs from the apps' codebase in an operator mode, so the operator surface stays consistent with the product."},{"section":"born-ready","text":"The payoff is a born-ready workspace: a provider onboarding a client does not wait days for infrastructure; the workspace is provisioned in one action and is immediately usable, even born live with data connected. The operator work is front-loaded and automated so the customer-facing moment is instant, which is the quiet value an operator provides."},{"section":"check","text":"Next, put provisioning in order and choose the accurate statements, then take the knowledge check. The frame: provisioning creates a born-ready workspace in one recorded action, an environment is a real boundary especially per provider, and the central console is where platform operators do this work."}],"activities":[{"type":"sequence","after":"central-console","title":"Provision a workspace","prompt":"Put the provisioning flow in order.","steps":["An operator triggers provisioning from the central console","An environment, the bounded space, is created or selected","The workspace is configured with its defaults","For a provider, its own deployment and database are stood up","The action is written to the operator audit","The user signs in to a born-ready workspace"],"why":"Each step depends on the last: the environment is the space the workspace needs, configuration makes it usable, and the audit records a consequential action before the user ever arrives."},{"type":"choose","after":"environment","title":"Understand the boundary","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"Each provider runs in its own environment, a real boundary","b":"All providers share one environment with a filter between them","better":"a","why":"Per-provider deployment and database make the boundary physical, which is why isolation can be proven rather than promised."},{"a":"A born-ready workspace is usable on first sign-in","b":"A provisioned workspace needs the user to build its infrastructure","better":"a","why":"Provisioning front-loads the setup so the workspace is ready immediately; that is the point of the automation."},{"a":"Creating and removing environments is a consequential, audited action","b":"Removing an environment is as simple as deleting a row","better":"a","why":"An environment is a real boundary, so creating or removing one carries weight and leans on the audit record."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Platform Administration: Control Panel","item":"https://academy.aivric.com/platform/control-panel/"},{"@type":"ListItem","position":4,"name":"Provisioning and the central console","item":"https://academy.aivric.com/platform/control-panel/provisioning-and-environments/"}]},{"@type":"LearningResource","name":"Provisioning and the central console","description":"How workspaces and providers are provisioned, what an environment is, and the central console's environments, admins, audit and provisioning views.","url":"https://academy.aivric.com/platform/control-panel/provisioning-and-environments/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Platform Administration: Control Panel","url":"https://academy.aivric.com/platform/control-panel/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

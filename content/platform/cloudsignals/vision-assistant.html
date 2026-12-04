@@ -1,0 +1,83 @@
+<section class="lx-sec" id="assistant">
+  <h2><span class="lx-n">1</span>The Vision assistant</h2>
+  <p>CloudSignals carries an in-app AI assistant, the <strong>Vision</strong> workspace, sometimes called the AI CISO. You can ask it about your posture, your findings and your compliance in plain language, and it answers from the data in your workspace. Two guardrails make that safe to rely on. First, its answers are <strong>permission-scoped</strong>: it only draws on what you are allowed to see, so it cannot leak across what your role hides. Second, <strong>personal data is scrubbed</strong> before anything leaves for the model, so a question about findings does not ship personal information to a third party.</p>
+  <p>Harbor Group's analysts use it to get oriented fast: "what are my worst findings in the EU account" is quicker asked than filtered. It is a way into the data, not a replacement for reading it. This lesson covers the assistant, how it is configured, and the AI-written briefs that come from the same place.</p>
+  <p>The two guardrails are worth dwelling on, because they are what make an AI assistant safe to put in front of security data at all. Permission-scoping means the assistant is not a back door around the role model: a user who cannot see a restricted account's findings in the interface cannot coax them out of the assistant either, because the assistant is working from the same scoped view they are. Scrubbing personal data means the content that reaches the model is about configuration and risk, not about people, so using the assistant does not quietly turn your findings into personal data sitting in a third party's logs. Neither guardrail is a setting you have to remember to switch on; they are how the assistant works. Knowing they are there is what lets you use it freely without second-guessing every question.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">How a question is answered safely</title>
+      <desc id="fig1-d">A question flows left to right: scoped to the user's permissions, personal data scrubbed, sent to the configured model, and an answer returned grounded in the workspace data.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="62" width="120" height="48" rx="9" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="70" y="84">Your question</text>
+        <rect x="160" y="62" width="130" height="48" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="225" y="82">Scope to your</text><text x="225" y="98">permissions</text>
+        <rect x="320" y="62" width="130" height="48" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="385" y="82">Scrub personal</text><text x="385" y="98">data</text>
+        <rect x="480" y="62" width="120" height="48" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="540" y="84">Configured model</text>
+        <rect x="630" y="62" width="120" height="48" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="690" y="84">Grounded answer</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M130 86 L158 86" marker-end="url(#fig1-a)"/>
+          <path d="M290 86 L318 86" marker-end="url(#fig1-a)"/>
+          <path d="M450 86 L478 86" marker-end="url(#fig1-a)"/>
+          <path d="M600 86 L628 86" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A question is scoped to your permissions and scrubbed of personal data before it reaches the model.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="workspace">
+  <h2><span class="lx-n">2</span>Chat, Prompt Vault and Model Insights</h2>
+  <p>The Vision workspace is more than a chat box.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Chat</p><p>The conversation with your data: ask about posture, findings and compliance, and get answers grounded in the workspace.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Prompt Vault</p><p>Saved, reusable prompts, so the questions your team asks often are one click rather than retyped each time.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Model Insights</p><p>Visibility into how the assistant is being used and how the model is performing.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AI Signals Config</p><p>Where the assistant's behavior and connections are set up.</p></div>
+  </div>
+  <p>The Prompt Vault deserves a second look, because it quietly raises the quality of what a team gets from the assistant. A good analytical question is a small skill: it names the scope, asks for the right grouping, and avoids the vagueness that produces a vague answer. When one person works out a question that reliably returns something useful, saving it to the vault means everyone else asks it just as well, rather than each person reinventing a worse version. Over time the vault becomes a shared library of how your team interrogates its own posture, which is worth more than any single answer the assistant gives.</p>
+</section>
+
+<section class="lx-sec" id="model">
+  <h2><span class="lx-n">3</span>Choosing the model</h2>
+  <p>The assistant is not tied to one model provider. Under its configuration you choose which provider and model it uses, from the major hosted options, so the workspace can match an organization's existing agreements and data preferences. The scrubbing of personal data happens regardless of the provider you pick, so the choice is about capability and contracts, not about whether the basic protection applies.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The assistant answers from your data, but it is still a model, and a model can be confidently wrong. Treat an answer as a lead to confirm in the findings, not as a fact to quote in a report without checking.</p></aside>
+</section>
+
+<section class="lx-sec" id="briefs">
+  <h2><span class="lx-n">4</span>The AI briefs</h2>
+  <p>The same AI that powers the assistant writes the <strong>briefs</strong>: longer, structured narratives you read rather than ask for. The AI Security Brief lays out posture in views such as an executive insight, a driver map, the risk landscape, compliance posture and a work queue. There is an AI Privacy Brief for the privacy angle, and RiskOps Insights for the risk program. The AI also helps draft a Plan of Action and Milestones from a decision, and groups findings by their root cause so a hundred symptoms of one problem read as one problem.</p>
+  <ul class="lx-list">
+    <li>The AI Security Brief: executive insight, driver map, risk landscape, compliance posture, work queue.</li>
+    <li>The AI Privacy Brief and RiskOps Insights for the privacy and risk views.</li>
+    <li>AI help to draft a POA&amp;M and to group findings by root cause.</li>
+  </ul>
+  <p>As with any AI narrative on the platform, these are drafts to read and stand behind, not output to publish unseen.</p>
+  <p>The briefs earn their place by doing the tedious first pass a human would otherwise do: reading across hundreds of findings, grouping what belongs together, and writing the paragraph that says what this quarter's posture actually means. That is genuinely useful, and it is also exactly the kind of work where a model's confident fluency can smooth over a gap or overstate a trend. The discipline, then, is the same one the whole platform asks for: let the AI do the draft, and keep the judgement human. Read the brief against the findings it summarizes, correct what it got wrong, and only then put your name on it. Used that way, the assistant and the briefs give you back hours without costing you the accuracy a security report lives or dies by.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: use the assistant well</h2>
+  <p>Spend about thirty-five minutes in a demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Ask and verify.</strong> Ask the assistant for your worst findings in one account, then confirm the answer against the Findings view.</li>
+    <li><strong>Save a prompt.</strong> Put one question your team asks often into the Prompt Vault.</li>
+    <li><strong>Check the model.</strong> Find which model provider the workspace is configured to use, and confirm personal data scrubbing applies regardless.</li>
+    <li><strong>Read a brief.</strong> Open the AI Security Brief and find the work queue; decide whether you would act on its top item.</li>
+    <li><strong>Catch a mistake.</strong> Ask the assistant something it is likely to get slightly wrong, and practice treating the answer as a lead to confirm.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Vision assistant</dt><dd>The in-app AI workspace, the AI CISO, that answers from your data.</dd></div>
+    <div><dt>Permission-scoped</dt><dd>The rule that the assistant draws only on what your role may see.</dd></div>
+    <div><dt>Personal data scrubbing</dt><dd>Removing personal information before anything is sent to the model.</dd></div>
+    <div><dt>Prompt Vault</dt><dd>Saved, reusable prompts for the questions a team asks often.</dd></div>
+    <div><dt>Model Insights</dt><dd>Visibility into assistant usage and model performance.</dd></div>
+    <div><dt>Model choice</dt><dd>The configured provider and model the assistant uses.</dd></div>
+    <div><dt>AI Security Brief</dt><dd>The AI-written posture narrative, with executive, driver, landscape, compliance and work-queue views.</dd></div>
+    <div><dt>Root-cause grouping</dt><dd>Collapsing many findings that share one cause into a single problem.</dd></div>
+  </dl>
+</section>

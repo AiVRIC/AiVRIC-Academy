@@ -1,0 +1,54 @@
+{
+  "objectives": [
+    "Name the three operator surfaces and what each does",
+    "Map each surface to the platform, provider or client level",
+    "Explain why operator surfaces are kept apart from the user apps",
+    "Describe how operator actions are audited"
+  ],
+  "checks": [
+    {
+      "q": "Which operator surface does a service provider use to run its book of clients?",
+      "options": [
+        "The central console",
+        "The Provider Console",
+        "The control plane",
+        "The client's own workspace"
+      ],
+      "answer": 1,
+      "why": "The Provider Console is the provider-level surface for running client workspaces. The central console and control plane are platform-level."
+    },
+    {
+      "q": "Why does the platform keep operator surfaces separate from the user apps?",
+      "options": [
+        "To make the product harder to use",
+        "Because operators dislike the apps",
+        "Operator actions are higher-consequence, so separating them narrows who sees them, eases auditing, and keeps apps simple",
+        "Because the apps cannot show any admin controls at all"
+      ],
+      "answer": 2,
+      "why": "Mixing high-consequence operator controls into the everyday interface risks routine clicks becoming accidents. Separation limits exposure, aids audit and keeps apps simple."
+    },
+    {
+      "q": "A platform operator provisions an environment. Where is that recorded?",
+      "options": [
+        "Nowhere; operator actions are not audited",
+        "Only in the user's workspace",
+        "On the operator audit, the same way workspace actions are written to their trail",
+        "On the cloud provider's billing"
+      ],
+      "answer": 2,
+      "why": "Operator actions carry weight, so they are recorded on an operator audit surface, just as actions inside a workspace are written to the workspace's trail."
+    },
+    {
+      "q": "What is the difference between operating the platform and owning a workspace's data?",
+      "options": [
+        "Operating the platform lets you provision and run environments, which is not a licence to read inside every workspace",
+        "They are the same thing",
+        "Only clients can operate the platform",
+        "Owning data means you cannot provision anything"
+      ],
+      "answer": 0,
+      "why": "A platform operator can provision and run environments without that granting the right to read workspace contents; the surfaces and audit trails keep the two powers distinct."
+    }
+  ]
+}

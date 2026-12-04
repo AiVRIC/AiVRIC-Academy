@@ -1,0 +1,76 @@
+<section class="lx-sec" id="launch">
+  <h2><span class="lx-n">1</span>The launch guide</h2>
+  <p>A blank workspace is daunting, and Enterprise Vision answers that with a guided <strong>launch</strong>: an eight-step sequence that walks an administrator from an empty workspace to a running program, so nothing essential is forgotten and the order makes sense. Each step is a real setup decision, and taken together they are a sensible checklist for standing up a program.</p>
+  <ol class="lx-steps">
+    <li><strong>Welcome</strong>, orienting to what the workspace is for.</li>
+    <li><strong>Say where you stand</strong>, a first read of the organization's starting posture.</li>
+    <li><strong>Choose your framework</strong>, the standard the program will answer to first.</li>
+    <li><strong>Let the estate speak</strong>, connecting a source so real posture appears.</li>
+    <li><strong>Say where decisions live</strong>, self-managed or governed by RiskOps.</li>
+    <li><strong>Be ready to declare</strong>, preparing incident response.</li>
+    <li><strong>Invite your people</strong>, bringing in the team with their roles.</li>
+    <li><strong>Publish a trust page</strong>, making posture shareable.</li>
+  </ol>
+  <p>The launch ends by asking for a first real decision, whether to start remediation now or plan it over the next ninety days, which turns setup straight into action. That closing nudge is deliberate design: the failure mode of a setup process is a workspace that is perfectly configured and then sits idle because nobody decided what to do first. By ending on a decision, the launch guide makes the natural next step a piece of real work rather than a return to an empty dashboard. This lesson covers the launch, the AI allowance an administrator manages, and the audit trail that records everything. The three belong together because they are the finishing touches that turn a configured workspace into a program people can rely on: the launch makes sure nothing was missed, the allowance keeps the AI that writes the reports affordable, and the audit trail makes every action in the workspace accountable after the fact.</p>
+</section>
+
+<section class="lx-sec" id="allowance">
+  <h2><span class="lx-n">2</span>The AI allowance</h2>
+  <p>Enterprise Vision uses AI for its narratives and explanations, and that use is <strong>metered</strong> so it cannot run away with cost. Each workspace has a monthly token allowance set by its plan, and the system watches it: a warning appears as the allowance runs low, and when it is reached, further AI requests are refused rather than silently billed. The behavior is deliberately a hard stop, not a soft overage, so AI cost is predictable. Predictability is the point: an organization can know in advance what its AI use will cost rather than discovering it on a bill, which is exactly the property a finance team wants from any feature that spends money per use. The trade is that heavy AI use needs enough allowance planned for, which is a plan decision an administrator makes deliberately rather than a surprise to absorb.</p>
+  <p>The allowance is a budget, and like any budget it is best set with the actual need in mind rather than left at a default and hit by surprise. An administrator has one real choice here: whether the workspace uses its own AI provider key or the platform's. A workspace can supply its own sealed key, which lets an organization use its own AI account and agreements, with the platform key as a fallback. Either way the metering and the honesty rules apply, so the choice is about whose account and contract the AI runs under, not about whether the controls are in place. Most organizations that already have an AI provider relationship prefer to use their own key, so the AI usage sits on an account they control and can govern, while a workspace without such a relationship can rely on the platform key and still get the full feature set from day one.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If AI narratives stop generating mid-month, check the allowance before assuming a fault. Hitting the monthly limit is a refusal by design, and the fix is more allowance, through the plan, not a configuration change.</p></aside>
+</section>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">3</span>The audit trail</h2>
+  <p>Everything consequential that happens in a workspace is recorded on an <strong>audit trail</strong>, and its properties are what make the whole program trustworthy. The trail is <strong>append-only</strong>: entries are added, never edited or deleted, so the record of what happened cannot be quietly rewritten. It is <strong>hash-chained</strong>: each entry is linked to the one before by a cryptographic hash, so the chain can be checked and any tampering would show. A one-click <strong>integrity check</strong> verifies the chain, and the trail can be <strong>exported to a SIEM</strong>, so an organization's own security monitoring sees workspace activity alongside everything else it watches.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 140" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The hash-chained audit trail</title>
+      <desc id="fig1-d">A row of audit entries, each linked to the previous by a hash, forming a chain that can be verified and exported to a SIEM; the entries cannot be edited or deleted.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <g>
+          <rect x="30" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="90" y="74">Entry 1</text>
+          <rect x="190" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="250" y="74">Entry 2</text>
+          <rect x="350" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="410" y="74">Entry 3</text>
+          <rect x="560" y="50" width="160" height="40" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="640" y="74">SIEM export</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M150 70 L188 70" marker-end="url(#fig1-a)"/><text x="170" y="42" font-size="9" fill="#7f8a9d">hash</text>
+          <path d="M310 70 L348 70" marker-end="url(#fig1-a)"/><text x="330" y="42" font-size="9" fill="#7f8a9d">hash</text>
+          <path d="M470 70 L558 70" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="380" y="120" text-anchor="middle" font-size="10.5" fill="#b6bfce">append-only · each entry linked to the last · verifiable</text>
+      </g>
+    </svg>
+    <figcaption>Each audit entry is linked to the previous by a hash, so the chain can be verified and exported, and tampering would show.</figcaption>
+  </figure>
+  <p>For an administrator, the audit trail is both a safeguard and a deliverable. It protects the program by making actions accountable, and it is itself evidence an auditor will want, which is why being able to verify its integrity and feed it to the organization's monitoring matters. The quiet value of a tamper-evident trail is that it protects good administrators as much as it catches bad actors: when every action is on an unalterable record, an administrator who did the right thing can prove it, and a dispute about what happened is settled by the chain rather than by whose memory is trusted. That property is worth explaining to a nervous team: the trail is not surveillance of their work, it is protection for everyone, because it turns every action into a fact on the record instead of a claim to be argued over later.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: finish the setup</h2>
+  <p>Spend about thirty-five minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Run the launch.</strong> Walk the eight launch steps and name the one your workspace still needs.</li>
+    <li><strong>Read the allowance.</strong> Find the AI token allowance and the warning threshold, and decide whose key the workspace should use.</li>
+    <li><strong>Verify the chain.</strong> Run the audit trail's integrity check and confirm it passes.</li>
+    <li><strong>Export to a SIEM.</strong> Describe how you would feed the audit trail to your security monitoring.</li>
+    <li><strong>Diagnose a stop.</strong> If AI narratives stopped mid-month, say what you would check first and why.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Launch</dt><dd>The eight-step guide from an empty workspace to a running program.</dd></div>
+    <div><dt>AI allowance</dt><dd>The monthly token budget for AI use, set by the plan.</dd></div>
+    <div><dt>Metering</dt><dd>Watching AI use, warning as the allowance runs low and refusing at the limit.</dd></div>
+    <div><dt>Own provider key</dt><dd>A workspace's own sealed AI key, with the platform key as fallback.</dd></div>
+    <div><dt>Audit trail</dt><dd>The record of consequential actions in a workspace.</dd></div>
+    <div><dt>Append-only</dt><dd>Entries are added, never edited or deleted.</dd></div>
+    <div><dt>Hash chain</dt><dd>Each entry linked to the previous, so tampering would show.</dd></div>
+    <div><dt>SIEM export</dt><dd>Feeding the audit trail to the organization's security monitoring.</dd></div>
+  </dl>
+</section>

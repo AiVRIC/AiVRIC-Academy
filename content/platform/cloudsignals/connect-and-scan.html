@@ -1,0 +1,91 @@
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">1</span>Connecting a cloud account</h2>
+  <p>Nothing happens in CloudSignals until a cloud account is connected. Connecting is a short wizard on the Cloud Providers page: you choose the provider, add credentials, and test the connection before the first scan runs. The guiding principle throughout is <strong>read-only access</strong>. CloudSignals assesses a cloud; it does not change it, so the access you grant is the least it needs to look, never to act.</p>
+  <p>Harbor Group starts with one AWS account for its freight platform. The pattern is the same for every provider: grant a read-only identity, hand CloudSignals the way to assume or use it, and confirm the connection before trusting the first scan.</p>
+  <p>The test step is worth slowing down on, because a connection that half works is worse than one that fails outright. A test confirms that the credential is valid and that it can actually read the services CloudSignals needs to assess. If the identity is missing a permission, the test is where you find out, not three scans later when a whole category of findings is quietly empty. Treat a clean test as the real start of the work, and treat a test that passes with warnings as a prompt to widen the read-only role before you rely on the results.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If you are ever asked to grant write or admin access to connect a cloud, stop. A posture scanner needs read-only. Over-granting access widens your blast radius for no benefit.</p></aside>
+</section>
+
+<section class="lx-sec" id="providers">
+  <h2><span class="lx-n">2</span>The providers, and what each needs</h2>
+  <p>CloudSignals connects to many clouds and platforms. The credential differs by provider, but the shape is always a scoped, read-only identity.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Provider</th><th>How CloudSignals connects</th></tr></thead>
+      <tbody>
+        <tr><td>Amazon Web Services</td><td>Assume a read-only IAM role, protected by an external ID</td></tr>
+        <tr><td>Microsoft Azure</td><td>A service principal with a reader or security-auditor role on the subscription</td></tr>
+        <tr><td>Google Cloud</td><td>A service account key with security-reviewer and viewer roles</td></tr>
+        <tr><td>Kubernetes</td><td>A kubeconfig and cluster context with read-only access</td></tr>
+        <tr><td>GitHub</td><td>A token or app with read access to the organization</td></tr>
+        <tr><td>Microsoft 365</td><td>An app registration with certificate authentication</td></tr>
+        <tr><td>Oracle Cloud and others</td><td>Tenancy and user identifiers, or the provider's read-only equivalent</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>There are more providers than this, including a digital attack-surface connector that needs only a domain, with no credentials at all. The detail lives in the connector guide; what matters to learn here is the pattern, not every field.</p>
+  <p>One habit pays off across all of them: create the read-only identity specifically for CloudSignals, rather than reusing a role that already exists for something else. A dedicated identity is easy to reason about, easy to audit, and easy to revoke if you ever stop using the product, without wondering what else depended on it. It also makes the scope obvious: a role named for this one purpose, with read-only permissions, tells the next engineer exactly what it is and why it exists. Reusing a broad existing role might be quicker today, but it blurs the line between what CloudSignals can see and what everything else can, which is the opposite of what a security tool should encourage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The connect-and-scan flow</title>
+      <desc id="fig1-d">Four steps left to right: Choose provider, Add read-only credentials, Test connection, then Scan runs as an isolated job and produces findings.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="87" y="84">Choose provider</text><text x="87" y="102" font-size="11" fill="#b6bfce">AWS, Azure, GCP…</text>
+        <rect x="200" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="275" y="84">Add credentials</text><text x="275" y="102" font-size="11" fill="#b6bfce">read-only</text>
+        <rect x="388" y="60" width="150" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="463" y="84">Test connection</text><text x="463" y="102" font-size="11" fill="#b6bfce">confirm access</text>
+        <rect x="576" y="60" width="172" height="54" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="662" y="84">Scan &amp; findings</text><text x="662" y="102" font-size="11" fill="#b6bfce">isolated job</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 87 L198 87" marker-end="url(#fig1-a)"/>
+          <path d="M350 87 L386 87" marker-end="url(#fig1-a)"/>
+          <path d="M538 87 L574 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Choose a provider, add a read-only credential, test it, and the first scan runs as an isolated job.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="scans">
+  <h2><span class="lx-n">3</span>Running scans</h2>
+  <p>A <strong>scan</strong> is a run of the checks against a connected account. There are three ways one starts, and each has its place.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Single-run at connection</p><p>The first scan fires when you connect an account, so you see posture the same day without waiting.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">On-demand</p><p>Run a scan whenever you need fresh results, for example after a fix or before a review.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Scheduled</p><p>A recurring scan, commonly daily, so posture stays current without anyone remembering to press the button.</p></div>
+  </div>
+  <p>Each scan runs as an <strong>isolated job</strong>, sized for the account it is assessing, so one large account's scan does not starve another's. Scan activity shows whether a run was triggered by hand or on a schedule, which is useful when you are reconciling a sudden change in the results.</p>
+  <p>Choosing a cadence is a small but real decision. Too infrequent, and posture drifts between scans, so a risky change can sit undetected for days. Too frequent on a large estate, and you spend effort and cost for little new information, since most cloud configuration does not change hour to hour. A daily scan is a sensible default for most accounts, with an on-demand scan whenever you have made a change you want to confirm. The point of the schedule is to make posture something that maintains itself, so the team's attention goes to the findings rather than to remembering to look. When a result jumps, the scan history, with its hand-versus-schedule marker, is the first place to check whether a person or the clock triggered the run that surfaced it.</p>
+</section>
+
+<section class="lx-sec" id="overview">
+  <h2><span class="lx-n">4</span>Overview and ThreatScore</h2>
+  <p>Once a scan has run, the Overview page is where you read the result at a glance. Its headline is the <strong>ThreatScore</strong>, CloudSignals' posture score: a single number that weighs the findings by severity so a handful of critical issues are not hidden behind thousands of passing checks. Like any posture score, it is most useful as a trend. A ThreatScore that drops after a deployment is a prompt to open the findings and see what changed, not a grade to feel bad about.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>ThreatScore</strong> is CloudSignals' severity-weighted posture score for a connected estate, read on Overview.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: connect and scan</h2>
+  <p>Work in a demo or test workspace; do not point a learning exercise at production without approval.</p>
+  <ol class="lx-steps">
+    <li><strong>Plan the credential.</strong> For one provider you use, write down the exact read-only identity you would create, and confirm it grants no write access.</li>
+    <li><strong>Walk the wizard.</strong> On Cloud Providers, step through choose, add credentials and test, and note what the test actually checks.</li>
+    <li><strong>Run on demand.</strong> Trigger a scan and watch it run as its own job to completion.</li>
+    <li><strong>Set a schedule.</strong> Add a daily scan, and say why a schedule matters for keeping posture current.</li>
+    <li><strong>Read the ThreatScore.</strong> Note the score and its as-of time, then say what you would do if it dropped after the next scan.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Connector</dt><dd>The configured link from CloudSignals to one cloud account or platform.</dd></div>
+    <div><dt>Read-only access</dt><dd>The least privilege a posture scanner needs: to look, never to change.</dd></div>
+    <div><dt>External ID</dt><dd>The shared secret that protects an assumed AWS role from misuse.</dd></div>
+    <div><dt>Scan</dt><dd>A run of the checks against a connected account.</dd></div>
+    <div><dt>Single-run scan</dt><dd>The first scan that fires when an account is connected.</dd></div>
+    <div><dt>Scheduled scan</dt><dd>A recurring scan, commonly daily, that keeps posture current.</dd></div>
+    <div><dt>Isolated job</dt><dd>The sandboxed unit each scan runs in, sized for its account.</dd></div>
+    <div><dt>ThreatScore</dt><dd>CloudSignals' severity-weighted posture score, read on Overview.</dd></div>
+  </dl>
+</section>

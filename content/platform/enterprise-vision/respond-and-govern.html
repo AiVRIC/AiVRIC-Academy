@@ -1,0 +1,86 @@
+<section class="lx-sec" id="declare">
+  <h2><span class="lx-n">1</span>Declaring an incident</h2>
+  <p>When something goes wrong, the workspace needs to become an incident command surface in one step. Enterprise Vision keeps an <strong>incident beacon</strong> in the header, so declaring an incident is always one click away, at two in the morning as much as in a drill. Declaring is gated: it takes the declare-incident permission to open one and the respond-incident permission to work it, so the right people act and the record shows who did.</p>
+  <p>Each incident gets a reference in the form INC-YYYY-NNN and a severity of critical, high, medium or low. From the moment it is declared, the incident has one job: to gather every action onto a single, trustworthy record. This lesson follows Harbor Group through a declared incident and then into the governance documents that outlast it.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>An <strong>incident</strong> in Enterprise Vision is a declared, tracked event with a reference, a severity and an append-only timeline of every response action.</p></aside>
+</section>
+
+<section class="lx-sec" id="timeline">
+  <h2><span class="lx-n">2</span>The response timeline</h2>
+  <p>An incident moves through a fixed sequence of phases, and the whole response is recorded on an <strong>append-only timeline</strong>: entries are added, never edited or deleted, so the record of what happened and when cannot be quietly rewritten afterward.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The incident response phases</title>
+      <desc id="fig5-d">Seven phases in a row along a timeline: Declared, Triage, Containment, Eradication, Recovery, Post-incident, Closed. A note beneath says every action is appended, never edited.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#b6bfce">
+        <text x="12" y="24" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE APPEND-ONLY TIMELINE</text>
+        <line x1="30" y1="86" x2="730" y2="86" stroke="#36506e" stroke-width="2"/>
+        <g text-anchor="middle">
+          <circle cx="45" cy="86" r="7" fill="#00d1ff"/><text x="45" y="64" fill="#eef2f8">Declared</text>
+          <circle cx="160" cy="86" r="7" fill="#00d1ff"/><text x="160" y="64" fill="#eef2f8">Triage</text>
+          <circle cx="285" cy="86" r="7" fill="#ffc46b"/><text x="285" y="64" fill="#eef2f8">Containment</text>
+          <circle cx="410" cy="86" r="7" fill="#ffc46b"/><text x="410" y="64" fill="#eef2f8">Eradication</text>
+          <circle cx="520" cy="86" r="7" fill="#2ee59d"/><text x="520" y="64" fill="#eef2f8">Recovery</text>
+          <circle cx="635" cy="86" r="7" fill="#a78bfa"/><text x="635" y="112" fill="#eef2f8">Post-incident</text>
+          <circle cx="715" cy="86" r="7" fill="#7f8a9d"/><text x="715" y="64" fill="#eef2f8">Closed</text>
+        </g>
+        <text x="380" y="150" text-anchor="middle" font-size="12.5" fill="#eef2f8">Every action is appended with its time and author; nothing is edited or removed</text>
+      </g>
+    </svg>
+    <figcaption>Declared, triage, containment, eradication, recovery, post-incident, closed, each action recorded once and kept.</figcaption>
+  </figure>
+  <p>The phases are not just labels. They tell everyone where the response stands and what the next move is, and the post-incident phase is where the lessons are captured before the incident closes. In the heat of a response that shared vocabulary matters: when someone joins the call and asks where things are, "we are in containment, moving to eradication" says more than a paragraph. The phases also stop a team skipping ahead, declaring victory and recovering before the cause has actually been removed, which is one of the most common ways an incident reopens a week later.</p>
+  <p>Because the timeline is append-only, it doubles as the first draft of the post-incident review. There is no separate reconstruction from memory and chat logs; the sequence of what was done, and when, and by whom, is already there. That saves hours after a tiring incident, and it removes the temptation, conscious or not, to tidy the story into something that reflects better on the team than what actually happened.</p>
+</section>
+
+<section class="lx-sec" id="custody">
+  <h2><span class="lx-n">3</span>Evidence, contacts and what is ready in advance</h2>
+  <p>Three things make a response hold up afterward, and all three are in the incident record.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Evidence with custody</p><p>Each piece of evidence carries a custody log: registered, accessed, verified, exported, transferred. You can show not just what the evidence is but who handled it and when.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">A call list</p><p>The contacts to reach during a response, in one place, so nobody is hunting for a phone number mid-incident.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">A resource catalog</p><p>Response plans, playbooks and runbooks, kept where the team can reach them. The workspace ships a starter set, one response plan, five playbooks and three runbooks, so a new program is not starting from a blank page.</p></div>
+  </div>
+  <p>The difference between a response that reassures an auditor and one that does not is usually custody: being able to prove the evidence was handled cleanly, not just that it exists. A log file with no record of who copied it, or when, is easy to challenge; the same file with a custody trail showing it was registered at collection, verified against a hash, and exported only to named people is far harder to dispute. The starter plans and playbooks matter for the same reason: a response that follows a pre-agreed plan, rather than being improvised under pressure, is both faster on the night and easier to defend afterward, because the team can show it did what it had decided in calmer times it would do.</p>
+</section>
+
+<section class="lx-sec" id="govdocs">
+  <h2><span class="lx-n">4</span>Governance documents and their lifecycle</h2>
+  <p>Incidents pass; the program's written governance stays. The <strong>Governance Docs</strong> studio is where policies, standards and the rest are authored and kept current. Documents come in types, standard, master ISPPS, enterprise policy, policy, guideline, process, plan, procedure, charter and others, matching the hierarchy the GRC course taught.</p>
+  <p>What makes the studio more than a text editor is the <strong>lifecycle</strong>. A document moves through defined states, and a version freezes when it is published, so you can always show exactly what was in force at a given time.</p>
+  <ul class="lx-checklist">
+    <li>Draft: being written, not yet in force.</li>
+    <li>In review: out for the approvals the document needs.</li>
+    <li>Approved: signed off, ready to publish.</li>
+    <li>Published: in force; this version is frozen.</li>
+    <li>Retired: replaced or withdrawn, kept for the record.</li>
+  </ul>
+  <p>Published documents can be printed to PDF or Word, so the same governed source produces the file a colleague or an auditor needs without a second, divergent copy living in a shared drive. This is the quiet benefit of a document lifecycle: there is one place a policy lives, one version that is in force, and one export anyone receives, so the familiar problem of three slightly different copies of the same policy circulating by email simply does not arise. When the policy changes, the new version is published from the same place, and the old one is retired rather than deleted, so the history of what the organization committed to, and when, stays intact.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Editing a published policy does not change the published version; it starts a new draft. The frozen version is what was in force, and an auditor relies on being able to see it unchanged.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: run a response and a document</h2>
+  <p>Spend about forty minutes in the demo workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Declare a drill.</strong> Use the beacon to declare a low-severity incident, note its INC reference, and confirm which permission let you open it.</li>
+    <li><strong>Walk the phases.</strong> Move the incident from triage toward recovery, adding a timeline entry at each step, and confirm you cannot edit an earlier entry.</li>
+    <li><strong>Log evidence.</strong> Attach one piece of evidence and follow its custody log through registered and verified.</li>
+    <li><strong>Open a playbook.</strong> Find one of the starter playbooks or runbooks and read how it would guide this response.</li>
+    <li><strong>Version a policy.</strong> Open a published governance document, start an edit, and confirm it creates a new draft rather than changing the frozen version.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Incident beacon</dt><dd>The header control that declares an incident in one click.</dd></div>
+    <div><dt>Incident phases</dt><dd>Declared, triage, containment, eradication, recovery, post-incident, closed.</dd></div>
+    <div><dt>Append-only timeline</dt><dd>The incident record where entries are added but never edited or deleted.</dd></div>
+    <div><dt>Custody log</dt><dd>The handling history of a piece of evidence: registered, accessed, verified, exported, transferred.</dd></div>
+    <div><dt>Resource catalog</dt><dd>The response plans, playbooks and runbooks kept ready, including a shipped starter set.</dd></div>
+    <div><dt>Governance Docs</dt><dd>The studio where policies, standards and procedures are authored and kept current.</dd></div>
+    <div><dt>Document lifecycle</dt><dd>Draft, in review, approved, published, retired, with the published version frozen.</dd></div>
+    <div><dt>Frozen version</dt><dd>The exact text of a document as published, kept unchanged for the record.</dd></div>
+  </dl>
+</section>

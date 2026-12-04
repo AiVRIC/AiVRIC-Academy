@@ -1,0 +1,70 @@
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">1</span>Users and roles</h2>
+  <p>A program is run by people, and an administrator's job is to give each the right access, no more and no less. Enterprise Vision ships a set of built-in <strong>roles</strong> that cover the common shapes: an <strong>Administrator</strong> who runs the workspace, a <strong>Security Analyst</strong> who works the findings and risk, a <strong>Compliance Officer</strong> who owns the control and framework work, and a <strong>Read-Only</strong> role for people who need to see but not touch. Each role also has a sensible home, the page a person of that role lands on, so an executive opens to a briefing and an analyst to their queue.</p>
+  <p>Roles are a starting point, not a straitjacket. They are built from individual permissions, which means an administrator can reason about access at the level of what someone can actually do, and grant exactly the combination a person needs. This lesson covers that permission model, how assignments can be scoped and time-boxed, and how people sign in at all. Access is one of the places where an administrator's care is most visible to a security auditor, because it answers the question every audit asks: who can do what, and why. A workspace where every answer is deliberate, this person has exactly these permissions, scoped to their area, for as long as they need them, is a workspace that passes that scrutiny without a scramble.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>role</strong> is a named bundle of permissions; a person's access is the sum of the permissions in the roles they hold.</p></aside>
+</section>
+
+<section class="lx-sec" id="permissions">
+  <h2><span class="lx-n">2</span>The permission model</h2>
+  <p>Underneath the roles is a set of <strong>permission flags</strong>, each a specific capability: manage users, manage integrations, run scans, see everything, and the authority permissions such as assign an owner, set a treatment, approve an acceptance, declare an incident or manage controls. A person's effective access is the <strong>union</strong> of the permissions across all their roles, so giving someone a second role only ever adds capability.</p>
+  <p>A useful idea to hold is <strong>working authority</strong>: the cluster of permissions that let someone actually change the program, set treatments, approve acceptances, assign owners, manage entities, declare and respond to incidents, manage controls. These are the permissions that commit the organization, and they are the ones to grant most carefully. An analyst can do a great deal of useful work without any of them; reserving them for the people who are meant to carry that weight is the heart of running access well. A good test when granting a role is to ask what the worst thing is that this person could now do, and whether that matches their responsibility. An analyst who can read everything and propose changes is low-risk even with broad visibility; the same person with the authority to accept risks on the organization's behalf is a different proposition, and the role model exists precisely so those two can be separated.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 160" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Access is the union of roles</title>
+      <desc id="fig1-d">A person holds two roles; their effective permissions are the combined set. A separate note shows an assignment bound to a scope reaches that scope and everything below it.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="40" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="115" y="61">Analyst role</text>
+        <rect x="40" y="86" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="115" y="107">Compliance role</text>
+        <rect x="260" y="63" width="170" height="34" rx="9" fill="rgba(46,229,157,.1)" stroke="#2ee59d"/><text x="345" y="84">Union of permissions</text>
+        <rect x="500" y="50" width="240" height="60" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="620" y="74">A scoped assignment reaches</text><text x="620" y="92" font-size="10.5" fill="#b6bfce">its scope and everything below it</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M190 57 C 225 57, 225 78, 258 80" marker-end="url(#fig1-a)"/>
+          <path d="M190 103 C 225 103, 225 82, 258 82" marker-end="url(#fig1-a)"/>
+          <path d="M430 80 L 498 80" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A person's access is the union of their roles, and a scope-bound assignment reaches that scope and everything beneath it.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="scoped">
+  <h2><span class="lx-n">3</span>Scoped and time-boxed access</h2>
+  <p>Two refinements make access precise. An assignment can be <strong>bound to a scope</strong>, so a regional lead has analyst authority over their region and everything beneath it, but not over the rest of the organization. This is how a large program delegates without handing everyone the keys to the whole estate. And an assignment can be <strong>time-boxed</strong>, active only for a period, which is exactly what you want for a contractor, an auditor who needs access for a review, or anyone whose need is temporary.</p>
+  <p>Time-boxing is quietly important for hygiene. The access that causes trouble is usually access that outlived its reason, the contractor who left, the elevated role granted for one incident and never removed. An assignment that expires on its own closes that gap without anyone having to remember, which is the kind of control that holds up precisely because it does not depend on vigilance.</p>
+</section>
+
+<section class="lx-sec" id="identity">
+  <h2><span class="lx-n">4</span>Identity and sign-in</h2>
+  <p>People reach the workspace through the platform's shared <strong>identity provider</strong>, which brokers an organization's own sign-in behind it. In practice that means a workspace can offer sign-in with Google or Microsoft, and an organization's existing identity provider can sit behind the shared one, so people use the login they already have. When a verified email domain is claimed, <strong>just-in-time provisioning</strong> can bring a matching person in on first sign-in, mapped to a role, rather than waiting for an invitation, though inviting people individually still works too. For a small team, invitations are simple and fine; for a large organization, just-in-time provisioning on a claimed domain is what makes onboarding scale, so the right choice depends on how many people will come through and how often.</p>
+  <p>Two guardrails are worth an administrator's attention. Local password sign-in is not the path; access runs through real organizational identity, which keeps it tied to joiners and leavers. And a tightly limited <strong>break-glass</strong> credential exists for emergencies, available only to the highest level and behind a switch, for the rare case where normal sign-in is unavailable. One thing to plan around: automated user provisioning through the common directory-sync standard is not built, so growth in people is managed through just-in-time provisioning and invitations rather than a directory sync.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Just-in-time provisioning only brings in people whose email domain is verified and claimed. If people are not appearing on sign-in as expected, check the domain claim first; it is the usual cause.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: run access</h2>
+  <p>Spend about forty-five minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Map the roles.</strong> List the built-in roles and say which person on a team each fits.</li>
+    <li><strong>Reason in permissions.</strong> For one person, name the exact permissions they need and one you would withhold.</li>
+    <li><strong>Scope an assignment.</strong> Give a regional lead authority over one region and confirm it does not reach the rest.</li>
+    <li><strong>Time-box access.</strong> Grant an auditor time-boxed access for a review and note when it expires.</li>
+    <li><strong>Check sign-in.</strong> Confirm how people sign in, that the domain is claimed, and that break-glass is reserved and limited.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Role</dt><dd>A named bundle of permissions, such as Administrator or Security Analyst.</dd></div>
+    <div><dt>Permission flag</dt><dd>A specific capability, such as run scans or approve an acceptance.</dd></div>
+    <div><dt>Union of permissions</dt><dd>A person's access, summed across all their roles.</dd></div>
+    <div><dt>Working authority</dt><dd>The permissions that let someone change the program and commit the organization.</dd></div>
+    <div><dt>Scoped assignment</dt><dd>A role bound to a scope, reaching that scope and everything below it.</dd></div>
+    <div><dt>Time-boxed assignment</dt><dd>Access active only for a period, then expiring on its own.</dd></div>
+    <div><dt>Just-in-time provisioning</dt><dd>Bringing a verified-domain person in on first sign-in, mapped to a role.</dd></div>
+    <div><dt>Break-glass</dt><dd>A tightly limited emergency credential for the highest level only.</dd></div>
+  </dl>
+</section>

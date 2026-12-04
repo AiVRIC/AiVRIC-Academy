@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain the AI System Register and why discovery and risk tiers matter",
+    "Describe the AI governance lifecycle and its two running practices",
+    "Map AISignals' work to the frameworks that govern AI",
+    "Explain what AISignals publishes to RiskOps and where decisions are made"
+  ],
+  "checks": [
+    {
+      "q": "Why does an organization need an AI System Register built partly by discovery?",
+      "options": [
+        "Because AI never spreads without being tracked",
+        "To replace the need for any security testing",
+        "Because AI has often spread faster than anyone tracked, so you cannot govern what you do not know you run",
+        "To make a longer list for its own sake"
+      ],
+      "answer": 2,
+      "why": "In most organizations AI has spread without a full list. A discovered inventory reflects reality rather than what someone remembered, which is the basis of governance."
+    },
+    {
+      "q": "Why does the register carry a risk tier on each AI asset?",
+      "options": [
+        "To focus governance on high-risk AI rather than spreading equal attention over everything",
+        "To make all AI equally urgent",
+        "Because tiers are required by law to be random",
+        "To hide the risky systems"
+      ],
+      "answer": 0,
+      "why": "A risk tier lets the organization concentrate on the agent that can move money rather than the chatbot that suggests help articles, focusing governance where it matters."
+    },
+    {
+      "q": "A team introduces a new runtime guardrail. What is the safe way to roll it out?",
+      "options": [
+        "Enforce it immediately on all traffic",
+        "Never deploy it",
+        "Apply it only in testing forever",
+        "Start it in monitor mode to see what it would catch, then switch to enforce once trusted"
+      ],
+      "answer": 3,
+      "why": "A new guardrail starts in monitor mode so you see what it would catch before it blocks anything, then is enforced once trusted, the understand-before-enforce discipline."
+    },
+    {
+      "q": "What is the advantage of mapping AISignals' work to frameworks like the EU AI Act and NIST AI RMF?",
+      "options": [
+        "The evidence falls out of the operation, so proving governance is pointing rather than scrambling",
+        "It removes the need to run AI well",
+        "It only matters for marketing",
+        "It makes the frameworks optional"
+      ],
+      "answer": 0,
+      "why": "The tracing, evaluation, red-teaming and register are the same work that answers can you show your AI is governed, so the evidence is a by-product, not a separate exercise."
+    },
+    {
+      "q": "AISignals discovers and inventories a new model. Has the model been approved to run?",
+      "options": [
+        "Yes; discovery is approval",
+        "No; discovery is an observation, and the decision to accept an AI system is made in RiskOps",
+        "Yes, once it appears in the register",
+        "Only if it has a low risk tier"
+      ],
+      "answer": 1,
+      "why": "Discovering an AI system is not approving it, exactly like Finding versus Issue. AISignals publishes assets and findings to RiskOps, where the decision is made and recorded."
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What CloudSignals is, and how it is organized — CloudSignals | AiVRIC Learning</title>
+    <meta name="description" content="The cloud posture and compliance engine at the Signal stage, its editions and the white-label provider edition, the roles and tenancy model, and a tour of the navigation." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/cloudsignals/what-cloudsignals-is/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="What CloudSignals is, and how it is organized — CloudSignals | AiVRIC Learning" />
+    <meta property="og:description" content="The cloud posture and compliance engine at the Signal stage, its editions and the white-label provider edition, the roles and tenancy model, and a tour of the navigation." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/cloudsignals/what-cloudsignals-is/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · CloudSignals</small><b>CloudSignals: Cloud Posture &amp; Compliance</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="cloudsignals" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-cloudsignals-is/" data-course="cloudsignals" data-lesson="what-cloudsignals-is" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>What CloudSignals is, and how it is organized</span></a></li><li><a href="../connect-and-scan/" data-course="cloudsignals" data-lesson="connect-and-scan"><span class="lx-rail-n"><span>2</span></span><span>Connecting clouds and running scans</span></a></li><li><a href="../findings/" data-course="cloudsignals" data-lesson="findings"><span class="lx-rail-n"><span>3</span></span><span>Findings, assets and the attack surface</span></a></li><li><a href="../compliance/" data-course="cloudsignals" data-lesson="compliance"><span class="lx-rail-n"><span>4</span></span><span>Compliance frameworks and TrustSignals</span></a></li><li><a href="../vision-assistant/" data-course="cloudsignals" data-lesson="vision-assistant"><span class="lx-rail-n"><span>5</span></span><span>The Vision assistant and the AI briefs</span></a></li><li><a href="../integrations-api-mcp/" data-course="cloudsignals" data-lesson="integrations-api-mcp"><span class="lx-rail-n"><span>6</span></span><span>Integrations, the API and the MCP server</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#what-it-is">What CloudSignals is</a><a href="#editions">Editions, and the provider edition</a><a href="#roles">Roles and tenancy</a><a href="#nav">A tour of the navigation</a><a href="#practice">In practice: orient yourself</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">CloudSignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 6 · 35 min</p>
+            <h1>What CloudSignals is, and how it is organized</h1>
+            <p class="sx-lede">The cloud posture and compliance engine at the Signal stage, its editions and the white-label provider edition, the roles and tenancy model, and a tour of the navigation.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Describe what CloudSignals does and its place at the Signal stage</li><li>Tell the editions apart, including the white-label provider edition</li><li>Explain the two-level access model and tenant isolation</li><li>Navigate the five sidebar groups and what each is for</li></ul></div>
+          </header>
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>What CloudSignals is</h2>
+  <p>CloudSignals is the platform's cloud security posture engine. It connects to the clouds an organization runs, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. In the platform's four stages it is a <strong>Signal</strong> app: it senses, normalizes and publishes, and leaves the decisions to the stages downstream of it. What it publishes becomes the raw material for risk decisions in RiskOps and for the reports in the Vision apps.</p>
+  <p>It began as, and still builds on, a well-known open-source cloud scanner, extended into a full posture and governance product. For a learner that heritage is good news: the checks are mature and broad, and they cover the clouds and platforms most organizations actually run. This course follows Harbor Group, a freight-software company, as it connects its first cloud and grows into continuous compliance.</p>
+  <p>It helps to be clear about what CloudSignals is not. It is not an agent you install on every server, and it is not a tool that changes your cloud for you. It reads your configuration from the outside, through credentials you grant it, and tells you where that configuration falls short of a control. The fixing happens in your cloud, by your team or, further along the platform, through governed remediation. Keeping that boundary in mind explains many of its design choices, from the read-only access it asks for to the way it hands findings onward rather than acting on them itself.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>CloudSignals</strong> is the cloud security posture and compliance engine that senses an organization's clouds and publishes findings the rest of the platform acts on.</p></aside>
+</section>
+
+<section class="lx-sec" id="editions">
+  <h2><span class="lx-n">2</span>Editions, and the provider edition</h2>
+  <p>CloudSignals is sold in tiers, and knowing which one a workspace is on tells you what to expect on screen.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Edition</th><th>Who it is for</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>One cloud account, limited scans and a framework preview, to get started</td></tr>
+        <tr><td>Growth Trial</td><td>A time-limited trial that opens up the full risk and compliance features</td></tr>
+        <tr><td>Premium</td><td>A team running a real program, with a set number of GRC users and a support commitment</td></tr>
+        <tr><td>Enterprise</td><td>Larger programs that need single sign-on, long retention and a dedicated contact</td></tr>
+        <tr><td>White-label Provider</td><td>Service providers running many client tenants under their own brand</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The <strong>white-label provider edition</strong> is a different shape. A provider runs many client tenants from one console under its own branding, and some capabilities, such as the RiskOps module, are off by default and switched on per client. If you are learning on a provider deployment, expect to see a Provider Console that a single-company deployment does not have.</p>
+  <p>The practical reason the edition matters to an operator is that it changes what you should expect to see and do. On a single-company Premium or Enterprise deployment, everyone works in one tenant and the whole feature set is simply present. On a provider deployment, a given client's workspace may have risk operations turned off, a different brand on the login page, and a layer of provider staff above the client's own users. Knowing which world you are in saves you from hunting for a feature that was never enabled, or from assuming a branding choice is a bug. The Client Vision course covers the provider side in depth; here it is enough to recognize the edition from what is on screen.</p>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">3</span>Roles and tenancy</h2>
+  <p>CloudSignals is multi-tenant, and each tenant's data is isolated at the database level by row-level security, so one tenant can never read another's findings. Within a tenant, access is controlled on two levels.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Platform access</p><p>Membership is Owner or Member, and a set of permissions controls what each person can do: manage users, manage integrations, run scans, see everything, and the risk permissions such as assign an owner or approve an acceptance.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">GRC roles</p><p>On top of that, governance roles such as ISO Manager, Risk Owner, Auditor and Viewer gate the risk and compliance work, so the person who runs scans is not automatically the person who accepts risk.</p></div>
+  </div>
+  <p>Separating the two matters: an engineer may need to run scans and read findings without the authority to accept a risk or approve an exception, and the role model lets you grant exactly that.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">CloudSignals in the Signal stage</title>
+      <desc id="fig1-d">Clouds on the left (AWS, Azure, GCP, Kubernetes) feed CloudSignals in the centre, which publishes findings, a score and compliance status outward to RiskOps and the Vision apps on the right.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">SENSE, THEN PUBLISH</text>
+        <g font-size="12" fill="#eef2f8" text-anchor="middle">
+          <rect x="12" y="40" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="58">AWS</text>
+          <rect x="12" y="74" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="92">Azure</text>
+          <rect x="12" y="108" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="126">GCP &amp; Kubernetes</text>
+        </g>
+        <rect x="300" y="58" width="160" height="60" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/>
+        <text x="380" y="84" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="700">CloudSignals</text>
+        <text x="380" y="103" text-anchor="middle">scan &amp; publish</text>
+        <g font-size="12" fill="#eef2f8" text-anchor="middle">
+          <rect x="628" y="46" width="120" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="688" y="66">RiskOps</text>
+          <rect x="628" y="86" width="120" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="688" y="106">Vision apps</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M132 88 C 220 88, 220 88, 298 88" marker-end="url(#fig1-a)"/>
+          <path d="M460 80 C 540 80, 540 61, 626 61" marker-end="url(#fig1-a)"/>
+          <path d="M460 96 C 540 96, 540 101, 626 101" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>CloudSignals senses the clouds and publishes findings, a score and compliance status for the stages downstream.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Grant the right access: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="nav">
+  <h2><span class="lx-n">4</span>A tour of the navigation</h2>
+  <p>The sidebar groups the work into a few areas, and learning them is the fastest way to find your way around.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Command</p><p>Overview, where the posture score and the shape of the estate live, and the Vision assistant.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Surface</p><p>Assets, Findings and Attack Surface: what you run and what is wrong with it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">RiskOps</p><p>Risk governance and risk operations: the registers, treatments, projects and third-party risk, gated by the risk permissions.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Assurance</p><p>Compliance, scans and reports: framework status, TrustSignals, scan scheduling and the AI briefs.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Platform</p><p>Settings: cloud providers, users and roles, integrations, API keys and the audit log.</p></div>
+  </div>
+  <p>The rest of this course follows that shape: connect and scan in Surface, read findings there, turn them into compliance in Assurance, and reach the data from outside in Platform. If you ever lose your bearings, the groups are a reliable map: anything about what you run and what is wrong with it is in Surface, anything about proving or governing it is in Assurance and RiskOps, and anything about running the workspace itself is in Platform.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Which group holds it?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: orient yourself</h2>
+  <p>Spend about thirty minutes in a CloudSignals workspace, demo or your own.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the edition.</strong> From what you can see, such as account limits or a Provider Console, decide which edition the workspace is on.</li>
+    <li><strong>Read your access.</strong> Check your own permissions and GRC role, and note one thing you can do and one you cannot.</li>
+    <li><strong>Walk the five groups.</strong> Open Command, Surface, RiskOps, Assurance and Platform, and name the first page in each.</li>
+    <li><strong>Place it in the platform.</strong> Say out loud what CloudSignals publishes and which stages consume it.</li>
+    <li><strong>Spot the isolation.</strong> Confirm you only ever see one tenant's data, and note that row-level security is what enforces that.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>CloudSignals</dt><dd>The cloud security posture and compliance engine at the platform's Signal stage.</dd></div>
+    <div><dt>Signal stage</dt><dd>The sensing layer that detects and publishes, leaving decisions downstream.</dd></div>
+    <div><dt>White-label provider edition</dt><dd>The edition where a provider runs many client tenants under its own brand.</dd></div>
+    <div><dt>Provider Console</dt><dd>The surface a provider uses to manage its client tenants.</dd></div>
+    <div><dt>Platform permissions</dt><dd>The per-person rights, such as run scans or approve an acceptance.</dd></div>
+    <div><dt>GRC role</dt><dd>A governance role, such as ISO Manager or Auditor, that gates the risk and compliance work.</dd></div>
+    <div><dt>Row-level security</dt><dd>The database control that isolates each tenant's data from every other.</dd></div>
+    <div><dt>Overview</dt><dd>The Command dashboard where the posture score and the estate are summarized.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>In the platform's four stages, what is CloudSignals' job?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To decide which risks to accept and own the risk register</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To remediate findings automatically under a trust ladder</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To sense the clouds and publish findings, leaving decisions downstream</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To present the board report for the whole program</span></button></div>
+              <p class="lx-why" data-why="CloudSignals is a Signal-stage app: it senses, normalizes and publishes. Deciding is RiskOps, acting is AIRE, and reporting is the Vision apps." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A learner opens a CloudSignals deployment and sees a Provider Console and RiskOps switched off by default. Which edition is this most likely to be?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The white-label provider edition, which runs many client tenants and enables RiskOps per client</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The Free edition, which has no console</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The Premium edition for a single company</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A broken deployment missing its RiskOps module</span></button></div>
+              <p class="lx-why" data-why="A Provider Console and RiskOps off by default are the signatures of the white-label provider edition, where capabilities are enabled per client tenant." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Why does CloudSignals separate platform permissions from GRC roles?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the product harder to configure on purpose</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because GRC roles replaced permissions and both cannot coexist</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>So that running scans and accepting risk can be granted independently; the scanner need not be the risk approver</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because only Owners may ever see findings</span></button></div>
+              <p class="lx-why" data-why="The two-level model lets an engineer run scans and read findings without the authority to accept a risk or approve an exception, which belongs to a GRC role." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A Harbor Group analyst worries they might see another company's findings. What prevents that?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A warning banner asking users not to look</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Row-level security, which isolates each tenant's data at the database level</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A manual review of every query by an administrator</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Nothing; tenants share one findings list</span></button></div>
+              <p class="lx-why" data-why="CloudSignals is multi-tenant with row-level security, so each tenant's data is isolated at the database level and cannot be read across tenants." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Where would you go to schedule scans and read framework status?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The Platform group, under Settings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The Command group, on Overview</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The Surface group, under Findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The Assurance group, under Compliance and Scans</span></button></div>
+              <p class="lx-why" data-why="Assurance holds Compliance (framework status and TrustSignals), Scans (run and scheduled) and Reports. Surface is findings and assets; Platform is settings." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>CloudSignals: Cloud Posture &amp; Compliance</b></a>
+            <a class="is-next" href="../connect-and-scan/"><small>Next lesson →</small><b>Connecting clouds and running scans</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"cloudsignals","lesson":"what-cloudsignals-is","title":"What CloudSignals is, and how it is organized","checks":[{"answer":2},{"answer":0},{"answer":2},{"answer":1},{"answer":3}],"tldr":[{"section":"what-it-is","text":"CloudSignals is the platform's cloud security posture engine. It connects to your clouds, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. It is a Signal app: it senses and publishes, and leaves the decisions to RiskOps and the reports to the Vision apps."},{"section":"editions","text":"CloudSignals comes in tiers: Free to get started, a Growth Trial, Premium for a real team, Enterprise with single sign-on and retention, and a white-label provider edition. The provider edition is a different shape: one console runs many client tenants under the provider's brand, with capabilities like RiskOps switched on per client."},{"section":"roles","text":"It is multi-tenant, with each tenant isolated by row-level security. Access has two levels: platform permissions, such as run scans or approve an acceptance, and GRC roles, such as ISO Manager, Risk Owner or Auditor. Separating them lets an engineer run scans and read findings without the authority to accept risk."},{"section":"nav","text":"The sidebar has five groups. Command is Overview and the Vision assistant. Surface is Assets, Findings and Attack Surface. RiskOps is the registers and risk work. Assurance is compliance, scans and reports. Platform is settings: providers, users, integrations and the audit log."},{"section":"check","text":"Next, sort the sidebar groups by what lives in each and choose the edition from what you see, then take the knowledge check. The frame to carry forward: CloudSignals senses and publishes, and everything in this course hangs off that one job."}],"activities":[{"type":"sort","after":"nav","title":"Which group holds it?","prompt":"Sort each page into the sidebar group it lives in.","buckets":[{"id":"surface","label":"Surface"},{"id":"assurance","label":"Assurance"},{"id":"platform","label":"Platform"},{"id":"command","label":"Command"}],"items":[{"text":"The posture score and the shape of the estate","bucket":"command","why":"Overview is in the Command group."},{"text":"The list of findings and their severities","bucket":"surface","why":"Findings sit in Surface, alongside Assets and Attack Surface."},{"text":"Framework status across standards","bucket":"assurance","why":"Compliance and framework status are in Assurance."},{"text":"Adding a cloud provider and managing API keys","bucket":"platform","why":"Cloud providers, users and API keys are under Settings in Platform."},{"text":"Scheduling a scan","bucket":"assurance","why":"Scans, run and scheduled, are in Assurance."},{"text":"The attack surface view","bucket":"surface","why":"Attack Surface is part of the Surface group."}]},{"type":"choose","after":"roles","title":"Grant the right access","prompt":"For each need, choose the access that fits.","pairs":[{"a":"An engineer who must run scans and read findings but not accept risk: scan permissions without an approval GRC role","b":"The same engineer: make them an Owner with every permission","better":"a","why":"The two-level model exists so you can grant scanning and reading without the authority to accept risk; making them an Owner over-grants."},{"a":"Stopping one tenant reading another's findings: ask users not to","b":"Stopping one tenant reading another's findings: rely on row-level security at the database","better":"b","why":"Isolation is enforced technically by row-level security, not by asking people to behave."},{"a":"A provider running ten clients under its brand: the white-label provider edition with a Provider Console","b":"A provider running ten clients: ten separate Free workspaces with no console","better":"a","why":"The provider edition is built for exactly this: many client tenants from one branded console, with capabilities enabled per client."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"CloudSignals: Cloud Posture & Compliance","item":"https://academy.aivric.com/platform/cloudsignals/"},{"@type":"ListItem","position":4,"name":"What CloudSignals is, and how it is organized","item":"https://academy.aivric.com/platform/cloudsignals/what-cloudsignals-is/"}]},{"@type":"LearningResource","name":"What CloudSignals is, and how it is organized","description":"The cloud posture and compliance engine at the Signal stage, its editions and the white-label provider edition, the roles and tenancy model, and a tour of the navigation.","url":"https://academy.aivric.com/platform/cloudsignals/what-cloudsignals-is/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"CloudSignals: Cloud Posture & Compliance","url":"https://academy.aivric.com/platform/cloudsignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

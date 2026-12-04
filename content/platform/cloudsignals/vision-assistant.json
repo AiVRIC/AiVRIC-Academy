@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain the two guardrails that make the Vision assistant safe to use",
+    "Name the parts of the Vision workspace and what each is for",
+    "Describe how the model provider is chosen and what stays constant",
+    "Use the AI briefs as drafts, verifying answers against the findings"
+  ],
+  "checks": [
+    {
+      "q": "Why can the Vision assistant not leak findings a user is not allowed to see?",
+      "options": [
+        "It warns users not to ask about restricted data",
+        "Its answers are permission-scoped, so it draws only on what the user may see",
+        "It only answers questions about compliance, never findings",
+        "It requires a manager to approve every question"
+      ],
+      "answer": 1,
+      "why": "The assistant is permission-scoped: it draws only on the data the asking user is allowed to see, so it cannot reveal what the role hides."
+    },
+    {
+      "q": "A privacy officer worries that asking about findings sends personal data to a model provider. What actually happens?",
+      "options": [
+        "Personal data is scrubbed before anything leaves for the model, regardless of provider",
+        "Personal data is sent as-is to whichever model is chosen",
+        "The assistant cannot be used where privacy matters",
+        "Only the Enterprise edition scrubs data"
+      ],
+      "answer": 0,
+      "why": "Personal data is scrubbed before the request reaches the model, and that applies whatever provider is configured, so the model choice is about capability and contracts, not basic protection."
+    },
+    {
+      "q": "The assistant gives a confident answer about a finding. How should an analyst treat it?",
+      "options": [
+        "Quote it directly in the board report",
+        "Treat it as a lead to confirm in the Findings view before relying on it",
+        "Assume it is wrong and ignore it",
+        "Forward it to the customer as assurance"
+      ],
+      "answer": 1,
+      "why": "The assistant answers from your data but is still a model that can be confidently wrong. Confirm its answer against the findings before quoting it."
+    },
+    {
+      "q": "A team keeps retyping the same posture question every morning. What feature helps?",
+      "options": [
+        "Model Insights",
+        "The Prompt Vault, which saves reusable prompts",
+        "Audit Schedules",
+        "The mutelist"
+      ],
+      "answer": 1,
+      "why": "The Prompt Vault saves reusable prompts, so the questions a team asks often are one click rather than retyped."
+    },
+    {
+      "q": "What does AI root-cause grouping do for a noisy findings list?",
+      "options": [
+        "Deletes low-severity findings",
+        "Collapses many findings that share one cause so they read as a single problem",
+        "Hides all findings until an audit",
+        "Sends every finding to a model individually"
+      ],
+      "answer": 1,
+      "why": "Grouping by root cause means a hundred symptoms of one underlying problem are read as one problem, which is easier to act on than a hundred separate lines."
+    }
+  ]
+}

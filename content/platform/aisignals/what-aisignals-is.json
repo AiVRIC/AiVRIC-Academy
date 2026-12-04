@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why AI needs a dedicated signal and what AISignals senses",
+    "Place AISignals at the Signal stage alongside CloudSignals",
+    "Describe the two audiences it serves and why that matters",
+    "State how access is controlled and why traces are sensitive"
+  ],
+  "checks": [
+    {
+      "q": "What can AISignals see that a cloud posture scanner cannot?",
+      "options": [
+        "Whether the server is patched",
+        "Whether the firewall is configured",
+        "That a model leaks its system prompt or an agent can be talked into misusing a tool",
+        "The cloud account's billing"
+      ],
+      "answer": 2,
+      "why": "A posture scanner checks infrastructure. AISignals sees AI-specific risk, such as prompt leakage or an agent being manipulated into misusing a tool."
+    },
+    {
+      "q": "In the platform's four stages, what is AISignals?",
+      "options": [
+        "A Signal app that senses AI and publishes findings, leaving decisions downstream",
+        "The decision system of record",
+        "The remediation engine",
+        "The board reporting app"
+      ],
+      "answer": 0,
+      "why": "AISignals is a Signal app, a sibling to CloudSignals. It observes, evaluates and tests AI and publishes; deciding is RiskOps and reporting is the Vision apps."
+    },
+    {
+      "q": "Why is it valuable that AISignals serves both engineers and security or governance people?",
+      "options": [
+        "It lets security work be skipped",
+        "It duplicates data for each team",
+        "It has no real benefit; the audiences conflict",
+        "AI risk lives in the prompts and designs engineers make daily, so a tool they want to use produces honest security signal as a by-product"
+      ],
+      "answer": 3,
+      "why": "AI risk cannot be bolted on later; it lives in daily engineering choices. A tool engineers use for their own reasons produces the security and governance signal naturally."
+    },
+    {
+      "q": "How do you get into AISignals?",
+      "options": [
+        "By creating a standalone local account",
+        "Through the shared identity provider; local passwords and self-registration are off",
+        "By sharing one team password",
+        "Through the cloud provider's console"
+      ],
+      "answer": 1,
+      "why": "Access is through the platform's single identity, tying it to the organization's real joiners-and-leavers process; local password sign-in and self-registration are disabled."
+    },
+    {
+      "q": "Why should AISignals traces be treated as sensitive?",
+      "options": [
+        "They are always public anyway",
+        "They are only metadata with no content",
+        "They can contain prompts, inputs and outputs that may include customer data or intellectual property",
+        "They contain nothing of value"
+      ],
+      "answer": 2,
+      "why": "Traces record what your AI systems actually did, including prompts, inputs and outputs, which may carry customer data or your own IP, so they are sensitive."
+    }
+  ]
+}

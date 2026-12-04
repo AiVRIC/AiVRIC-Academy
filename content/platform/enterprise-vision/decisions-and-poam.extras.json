@@ -1,0 +1,53 @@
+{
+  "tldr": [
+    { "section": "appetite", "text": "Every decision is measured against how much risk leadership will carry. Enterprise Vision declares that as a risk appetite, a level from 1 Averse to 5 Hungry, set per area. Measured areas like ransomware and compliance compare live posture against the line; declared-only areas like insider and reputational risk have a level but no live signal yet." },
+    { "section": "queue", "text": "The Decisions page is one queue of treatments to approve, exceptions to rule on and acceptances to sign off, ordered overdue first, then soonest due, then undated. Where exposure sits above the declared line the area shows as exceeding it, and choosing to live with that needs a written justification on the record." },
+    { "section": "treatments", "text": "The four treatments are the familiar ones, now as recorded decisions: mitigate reduces the risk and leads to tracked work; accept carries it with a justification and usually an expiry; transfer shifts the loss but not the ownership; avoid stops the activity. A security exception is the controlled, time-limited way to say not yet." },
+    { "section": "poam", "text": "A mitigate decision becomes tracked work in the Plan of Action and Milestones. Each item has a reference like POAM.YYYY.### and a lifecycle, open states from Draft Finding to Assessor Validation and closed states like Closed Remediated. Repeated detections roll up under one master finding, and items link back to the register risk they came from.", "say": "Each item has a reference like poe-am dot year dot number and a lifecycle, open states from Draft Finding to Assessor Validation and closed states like Closed Remediated." },
+    { "section": "where-decided", "text": "Which mode the workspace is in decides where the write lands. Self-managed records treatments and exceptions here. Governed by RiskOps makes the decision in RiskOps, with Enterprise Vision showing it and linking out. Confirm the mode before recording an acceptance for someone, so it is written where the system of record expects it." },
+    { "section": "check", "text": "Next, put a POA&M item in order through its lifecycle and choose the right call for each situation, then take the knowledge check. The spine of the lesson: a decision measured against a declared line, recorded with a reason, and carried to closure as owned work." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "poam",
+      "title": "A gap from finding to closed",
+      "prompt": "Put the steps of one POA&M item in order, from the decision to its close.",
+      "steps": [
+        "A risk is measured above the declared appetite and a mitigate decision is made",
+        "A POA&M item is raised with a reference, an owner and a due date",
+        "The item moves from Assigned to In-Remediation as the fix is built",
+        "The owner marks it Largely Remediated and sends it for checking",
+        "An assessor validates the fix at Assessor Validation",
+        "The item closes as Closed - Remediated"
+      ],
+      "why": "Each state depends on the one before: a decision raises the item, remediation advances it, and only an independent validation lets it close, which is what makes the register trustworthy."
+    },
+    {
+      "type": "choose",
+      "after": "treatments",
+      "title": "Pick the right call",
+      "prompt": "For each situation, choose the response that fits.",
+      "pairs": [
+        {
+          "a": "Exposure above appetite, treating it is cheap: raise a POA&M to mitigate",
+          "b": "Exposure above appetite, treating it is cheap: accept it with a justification",
+          "better": "a",
+          "why": "When a fix is cheap and the exposure is over the line, mitigate and track the work; acceptance is for when treating costs more than carrying the risk."
+        },
+        {
+          "a": "A standard cannot be met for one quarter during a migration: grant a security exception with compensating controls and an expiry",
+          "b": "A standard cannot be met for one quarter: quietly lower the standard so nothing shows as non-compliant",
+          "better": "a",
+          "why": "A security exception makes the gap visible, bounded and compensated; weakening the standard hides the gap and removes the pressure to close it."
+        },
+        {
+          "a": "A rarely used feature creates ongoing risk with little business value: avoid it by turning it off",
+          "b": "The same feature: transfer the risk by buying insurance and keep running it",
+          "better": "a",
+          "why": "When the activity has little value, avoiding the risk by stopping it is cleaner than paying to transfer a loss you could simply not incur."
+        }
+      ]
+    }
+  ]
+}
