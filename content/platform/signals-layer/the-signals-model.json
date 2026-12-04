@@ -1,0 +1,54 @@
+{
+  "objectives": [
+    "Define a Signal app and where it stops",
+    "Name the two live Signal apps and their domains",
+    "Describe how a new signal publishes through the same contract",
+    "Explain why the Signals layer grows without rebuilding the platform"
+  ],
+  "checks": [
+    {
+      "q": "What does a Signal app do, and where does it stop?",
+      "options": [
+        "It decides what findings mean and remediates them",
+        "It watches one domain of risk, normalizes and publishes, and stops at sensing",
+        "It reports the program to the board",
+        "It owns the risk register"
+      ],
+      "answer": 1,
+      "why": "A Signal app senses one domain, normalizes it and publishes for the platform to act on. Deciding is RiskOps, acting is AIRE, reporting is the Vision apps."
+    },
+    {
+      "q": "How does a new Signal app join the platform?",
+      "options": [
+        "By reaching into RiskOps's database directly",
+        "By replacing CloudSignals",
+        "Through the same contract: publishing signed events to RiskOps, authorized by a connection key",
+        "By becoming a Vision app"
+      ],
+      "answer": 2,
+      "why": "A new signal publishes findings and assets as signed events to RiskOps through the same contract, authorized by a connection key, without sharing databases."
+    },
+    {
+      "q": "Why can the Signals layer grow without rebuilding the rest of the platform?",
+      "options": [
+        "Because the hard, stable work of deciding and reporting is done once, so adding coverage is adding a sensor that speaks the same language",
+        "Because new signals are never added",
+        "Because each signal rebuilds RiskOps",
+        "Because the Vision apps change every time"
+      ],
+      "answer": 0,
+      "why": "RiskOps already knows how to receive published findings and the Vision apps how to report them, so a new signal just feeds the same stages rather than re-architecting them."
+    },
+    {
+      "q": "Why can a program read cloud posture and AI risk side by side in one place?",
+      "options": [
+        "Because they are the same domain",
+        "Because AI risk is ignored",
+        "Because they use unrelated separate tools",
+        "Because CloudSignals and AISignals are two instances of the same Signals pattern, decided in one RiskOps and reported in one Vision"
+      ],
+      "answer": 3,
+      "why": "Different domains handled by the same pattern feed one decision stage and one reporting stage, so very different risks appear together in one program."
+    }
+  ]
+}

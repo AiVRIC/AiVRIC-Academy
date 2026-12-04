@@ -1,0 +1,53 @@
+{
+  "tldr": [
+    { "section": "what-signal", "text": "You have met two Signal apps, CloudSignals and AISignals, both described the same way: sense, normalize, publish. That is a pattern the platform is built around. A Signal app watches one domain of risk, turns what it sees into a consistent shape, and publishes it for the rest of the platform to act on, stopping at sensing. Defining the role this narrowly is what lets the platform grow." },
+    { "section": "two-live", "text": "Two Signal apps are live. CloudSignals watches the clouds, publishing posture and compliance findings, the backbone of most programs. AISignals watches the AI, publishing AI findings and an inventory of AI systems. These are different domains that once needed separate tools; in the Signals model they are two instances of one pattern, so they read side by side in one program." },
+    { "section": "plug-in", "text": "A new Signal app joins through the same contract: it publishes findings and discovered assets as signed events to RiskOps, authorized by a connection key, just as the live ones do, without sharing databases. This is why the layer grows without rebuilding the platform: the hard, stable work of deciding and reporting is done once, and adding coverage is adding a sensor that speaks the same language." },
+    { "section": "check", "text": "Next, choose the accurate statements about the Signals model, then take the knowledge check. The frame: a Signal app senses one domain and publishes, two are live today, and a new one plugs into the same contract, which is what lets the platform add coverage without being rebuilt." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "two-live",
+      "title": "Signal, or another stage?",
+      "prompt": "Sort each job into whether it is a Signal-app job or belongs to another stage.",
+      "buckets": [
+        { "id": "signal", "label": "Signal app" },
+        { "id": "other", "label": "Another stage" }
+      ],
+      "items": [
+        { "text": "Watch the clouds and publish posture findings", "bucket": "signal", "why": "Sensing cloud posture is CloudSignals, a Signal app." },
+        { "text": "Decide and record what to do about a finding", "bucket": "other", "why": "Deciding is RiskOps, the Decide stage." },
+        { "text": "Observe models and publish AI findings", "bucket": "signal", "why": "Sensing AI is AISignals, a Signal app." },
+        { "text": "Report the whole program to the board", "bucket": "other", "why": "Reporting is the Vision apps, the Show stage." },
+        { "text": "Carry out a remediation on a decision", "bucket": "other", "why": "Acting is AIRE, the Act stage." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "plug-in",
+      "title": "How the layer grows",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "A new signal publishes through the same contract into RiskOps",
+          "b": "A new signal reaches directly into other apps' databases",
+          "better": "a",
+          "why": "Signals integrate only through signed events and a connection key, never by sharing databases."
+        },
+        {
+          "a": "Adding coverage is adding a sensor that speaks the same language",
+          "b": "Adding coverage means re-architecting RiskOps and the Vision apps",
+          "better": "a",
+          "why": "The deciding and reporting work is done once, so a new signal just feeds the same stages."
+        },
+        {
+          "a": "Cloud posture and AI risk read side by side in one program",
+          "b": "Cloud and AI risk need two separate, unrelated programs",
+          "better": "a",
+          "why": "Both are instances of the Signals pattern feeding one RiskOps and one Vision, so they appear together."
+        }
+      ]
+    }
+  ]
+}
