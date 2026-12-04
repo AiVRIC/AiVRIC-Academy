@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "start", "text": "Every program begins with a workspace, created two ways: by AiVRIC as a standard workspace, the usual customer path, or through self-registration where enabled, where a verified company email creates the organization, makes the person its first administrator and claims the domain. The domain claim establishes who belongs, which later enables automatic onboarding. A workspace's identity starts at creation." },
+    { "section": "plans", "text": "A workspace runs on a plan. Free is the self-serve start: one connected account, shorter history, one framework, weekly sync and a modest AI allowance, with members never limited. Standard is for an organization AiVRIC creates, with a larger allowance and room for a real program. The plan is a real constraint to design around, not a detail; an account limit is fixed by a plan change." },
+    { "section": "scopes", "text": "The most consequential setup decision is the scope tree, the model of the organization every report filters through. Each workspace has one root and a tree of scopes beneath it: organization, business unit, subsidiary, region, environment. A cloud account binds to the scope it belongs to, and an unbound account counts at the root. Reports carry their scope, so one control reads for a unit or the whole." },
+    { "section": "get-it-right", "text": "The scope tree is painful to change later, because access, rollups and account attachment all hang off it. Sketch it to match how leadership wants to see the program: by business unit, by region where law differs, rolled up for the board. Model it on the organization, not the cloud accounts; accounts bind to the tree, so a tree shaped like the business keeps making sense as accounts come and go." },
+    { "section": "check", "text": "Next, choose the right setup decisions and sort scope kinds, then take the knowledge check. The foundation to carry: a workspace's identity starts at its domain claim, the plan is a real constraint, and the scope tree, modeled on the organization, is the decision everything else reads through." }
+  ],
+  "activities": [
+    {
+      "type": "choose",
+      "after": "scopes",
+      "title": "Set up well",
+      "prompt": "For each decision, choose the sounder administrator choice.",
+      "pairs": [
+        {
+          "a": "Model the scope tree on the organization's structure",
+          "b": "Model the scope tree on the list of cloud accounts",
+          "better": "a",
+          "why": "Accounts bind to the tree; a tree shaped like the business keeps making sense as accounts change, while one shaped like accounts constantly churns."
+        },
+        {
+          "a": "Check the plan's account limit before designing a five-account program",
+          "b": "Build for five accounts on a one-account Free plan and hope",
+          "better": "a",
+          "why": "The account count is a plan limit, so designing within it, or planning the upgrade, avoids building a structure the plan cannot carry."
+        },
+        {
+          "a": "Bind each cloud account to the environment scope it belongs to",
+          "b": "Leave every account unbound at the root",
+          "better": "a",
+          "why": "Binding places accounts correctly in the rollups; unbound accounts all pile up at the root and blur the per-scope views."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "after": "scopes",
+      "title": "Which scope kind?",
+      "prompt": "Sort each example into the scope kind it fits.",
+      "buckets": [
+        { "id": "org", "label": "Organization" },
+        { "id": "bu", "label": "Business unit" },
+        { "id": "region", "label": "Region" },
+        { "id": "env", "label": "Environment" }
+      ],
+      "items": [
+        { "text": "The whole company, the root everything rolls up to", "bucket": "org", "why": "The organization is the root scope." },
+        { "text": "The Logistics Services division", "bucket": "bu", "why": "A division is a business unit." },
+        { "text": "The EU, where data residency differs", "bucket": "region", "why": "A geography with its own law is a region." },
+        { "text": "Production, where a cloud account is bound", "bucket": "env", "why": "Production is an environment, where accounts attach." },
+        { "text": "Staging", "bucket": "env", "why": "Staging is another environment scope." }
+      ]
+    }
+  ]
+}

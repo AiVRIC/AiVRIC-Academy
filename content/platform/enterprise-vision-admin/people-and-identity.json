@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Use the built-in roles and reason about access in permissions",
+    "Explain working authority and why those permissions are granted carefully",
+    "Scope and time-box assignments",
+    "Describe sign-in, just-in-time provisioning and the break-glass credential"
+  ],
+  "checks": [
+    {
+      "q": "How is a person's effective access determined when they hold two roles?",
+      "options": [
+        "The lower-privilege role wins",
+        "It is the union of the permissions across all their roles, so a second role only adds capability",
+        "Only the first role assigned counts",
+        "Roles cannot be combined"
+      ],
+      "answer": 1,
+      "why": "Access is the union of permissions across a person's roles, so adding a role only ever adds capability; roles are built from individual permission flags."
+    },
+    {
+      "q": "Why are working-authority permissions granted most carefully?",
+      "options": [
+        "They are purely cosmetic",
+        "They only affect reporting",
+        "They are needed by everyone equally",
+        "They let someone change the program and commit the organization, so they belong to people meant to carry that weight"
+      ],
+      "answer": 3,
+      "why": "Working authority, setting treatments, approving acceptances, declaring incidents, managing controls, commits the organization, so it is reserved rather than handed out broadly."
+    },
+    {
+      "q": "A regional lead should have analyst authority over the EU region but not the rest of the organization. How is that done?",
+      "options": [
+        "A scope-bound assignment that reaches the EU region and everything below it",
+        "A global analyst role with a note",
+        "A time-boxed role with no scope",
+        "A read-only role for the whole organization"
+      ],
+      "answer": 0,
+      "why": "A scoped assignment gives authority over a scope and everything beneath it, which is how a large program delegates without handing over the whole estate."
+    },
+    {
+      "q": "Why is time-boxing an assignment good access hygiene?",
+      "options": [
+        "It makes access permanent",
+        "An assignment that expires on its own closes the gap of access that outlived its reason, without relying on anyone remembering",
+        "It removes the need for roles",
+        "It only applies to administrators"
+      ],
+      "answer": 1,
+      "why": "The access that causes trouble is usually access left behind. A time-boxed assignment expires automatically, so it does not depend on someone remembering to revoke it."
+    },
+    {
+      "q": "People with a claimed company domain are not appearing on sign-in. What should an administrator check first?",
+      "options": [
+        "Whether the audit trail is enabled",
+        "Whether the cloud accounts are connected",
+        "Whether the domain is actually verified and claimed, since just-in-time provisioning depends on it",
+        "Whether the plan is Free"
+      ],
+      "answer": 2,
+      "why": "Just-in-time provisioning only brings in people whose email domain is verified and claimed, so a missing or unverified domain claim is the usual cause."
+    }
+  ]
+}

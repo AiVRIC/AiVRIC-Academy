@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Use the eight-step launch guide to stand up a program",
+    "Manage the AI allowance and choose whose provider key to use",
+    "Explain the audit trail's append-only, hash-chained properties",
+    "Verify audit integrity and export the trail to a SIEM"
+  ],
+  "checks": [
+    {
+      "q": "What does the launch guide's final step ask for?",
+      "options": [
+        "A payment",
+        "A first real decision: start remediation now or plan it over the next ninety days",
+        "A new scope tree",
+        "A password reset"
+      ],
+      "answer": 1,
+      "why": "The launch ends by asking for a first real decision, turning setup straight into action rather than leaving a configured but idle workspace."
+    },
+    {
+      "q": "AI narratives stop generating in the third week of the month. What should an administrator check first?",
+      "options": [
+        "The AI token allowance, since hitting the monthly limit is a refusal by design",
+        "The scope tree",
+        "The SIEM export",
+        "The number of users"
+      ],
+      "answer": 0,
+      "why": "AI use is metered with a hard stop at the monthly allowance. A mid-month halt is usually the limit, and the fix is more allowance through the plan."
+    },
+    {
+      "q": "What is the administrator's real choice about the AI provider key?",
+      "options": [
+        "Whether to disable metering",
+        "Whether to turn off the honesty rules",
+        "Whether the workspace uses its own sealed key or the platform's, with metering and honesty rules applying either way",
+        "Whether AI is used at all, which cannot be changed"
+      ],
+      "answer": 2,
+      "why": "A workspace can use its own AI key or the platform's. The choice is about whose account and contract the AI runs under; the controls apply regardless."
+    },
+    {
+      "q": "Why can an audit entry not be quietly changed after the fact?",
+      "options": [
+        "Because only admins can read it",
+        "Because the trail is append-only and hash-chained, so each entry is linked to the last and tampering would show",
+        "Because it is deleted nightly",
+        "Because it is stored as an image"
+      ],
+      "answer": 1,
+      "why": "The trail is append-only and each entry is linked to the previous by a hash, so the chain can be verified and any alteration is detectable."
+    },
+    {
+      "q": "Why export the audit trail to a SIEM?",
+      "options": [
+        "To delete it from the workspace",
+        "To hide activity from the organization",
+        "To stop the integrity check",
+        "So the organization's own security monitoring sees workspace activity alongside everything else it watches"
+      ],
+      "answer": 3,
+      "why": "SIEM export puts workspace activity into the organization's central monitoring, so audit events are correlated with the rest of its security telemetry."
+    }
+  ]
+}

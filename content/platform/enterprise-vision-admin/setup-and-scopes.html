@@ -1,0 +1,77 @@
+<section class="lx-sec" id="start">
+  <h2><span class="lx-n">1</span>Starting a workspace</h2>
+  <p>Every Enterprise Vision program begins with a workspace, and there are two ways one comes into being. An organization can be created by AiVRIC as a <strong>standard</strong> workspace, the usual path for a customer, or, where it is enabled, a person can start one themselves through <strong>self-registration</strong>, signing up with a verified company email that creates the organization, makes them its first administrator, and claims their email domain. Self-registration sits behind a switch, so not every deployment offers it; as an administrator, knowing which path your workspace came through tells you where its first account and its domain claim came from.</p>
+  <p>The domain claim matters more than it first appears. When an organization claims a verified email domain, it establishes that people with that company email belong to this organization, which is what later allows people to be brought in automatically rather than invited one by one. A workspace's identity, in other words, starts at creation, and this lesson is about the setup decisions, the plan and the scope tree, that shape everything built on top of it. These are the decisions an administrator makes once and lives with for a long time, which is why they repay a little thought before the first user ever signs in. A program whose foundation matches the organization runs smoothly for years; one built on a hasty setup generates friction that no amount of later configuration fully removes.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>workspace</strong> is one organization's Enterprise Vision environment, created by AiVRIC or through self-registration, and identified by its claimed email domain.</p></aside>
+</section>
+
+<section class="lx-sec" id="plans">
+  <h2><span class="lx-n">2</span>Plans</h2>
+  <p>A workspace runs on a plan, and the plan sets the limits an administrator works within.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Free</p><p>The self-serve starting point: a single connected account, a shorter history, one framework in full, on-demand or weekly sync, and a modest monthly AI token allowance. Members are never limited, so a team can all use it.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Standard</p><p>The plan for an organization AiVRIC creates, with a larger AI allowance and the room a real program needs. The upgrade path from Free is a conversation rather than a button.</p></div>
+  </div>
+  <p>The practical point for an administrator is that the plan is a real constraint to design around, not a detail. If a workspace is on Free with one connected account, standing up a program across five cloud accounts will not work as hoped, and the fix is a plan change, not a configuration tweak. Knowing the plan's limits up front saves building a structure the plan cannot carry. The allowance for AI use is part of this too: a program that leans heavily on AI-written narratives will feel the Free plan's modest token budget quickly, and planning for that avoids the surprise of narratives that stop generating partway through a busy month.</p>
+</section>
+
+<section class="lx-sec" id="scopes">
+  <h2><span class="lx-n">3</span>Building the scope tree</h2>
+  <p>The most consequential setup decision is the <strong>scope tree</strong>: the model of the organization's internal structure that every report and read-model filters through. Enterprise Vision gives each workspace one root and lets an administrator build a tree of scopes beneath it, of defined kinds.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">A scope tree</title>
+      <desc id="fig1-d">A tree rooted at the organization, branching to business units, then to regions and environments, with cloud accounts bound to the environment scopes at the leaves.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="30" rx="8" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="380" y="32">Organization</text>
+        <rect x="150" y="66" width="150" height="28" rx="7" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="225" y="85">Business unit A</text>
+        <rect x="460" y="66" width="150" height="28" rx="7" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="535" y="85">Business unit B</text>
+        <rect x="90" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="155" y="135">EU region</text>
+        <rect x="240" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="305" y="135">Production</text>
+        <rect x="470" y="118" width="130" height="26" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="535" y="135">Production</text>
+        <text x="305" y="166" font-size="10" fill="#b6bfce">cloud accounts bind here</text>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none" opacity=".65">
+          <path d="M340 42 C 300 54, 260 58, 225 64"/>
+          <path d="M420 42 C 460 54, 500 58, 535 64"/>
+          <path d="M200 94 L 160 116"/>
+          <path d="M250 94 L 300 116"/>
+          <path d="M535 94 L 535 116"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>The scope tree nests organization, business units, regions and environments, with cloud accounts bound at the leaves.</figcaption>
+  </figure>
+  <p>The kinds, organization, business unit, subsidiary, region and environment, exist so the tree can mirror how the business is actually shaped and governed. A cloud account is bound to the scope it belongs to, usually an environment, and an account left unbound counts at the root. Snapshots and reports carry the scope they were produced for, so once the tree is right, the same control or risk reads for one business unit or for the whole organization without any rework. This is why the scope kinds are worth matching to reality rather than inventing: a business unit should be a real business unit, a region a real region, so that when a unit lead or a regional lead reads their view, it corresponds to the part of the business they actually answer for. A tree of abstract or arbitrary scopes gives technically-correct rollups that no human recognizes, which defeats the purpose of having a tree at all.</p>
+</section>
+
+<section class="lx-sec" id="get-it-right">
+  <h2><span class="lx-n">4</span>Why getting it right early pays off</h2>
+  <p>The scope tree is the one setup decision that is painful to change later, because so much hangs off it: who sees what, how reports roll up, where accounts attach. An administrator who sketches the tree to match how leadership actually wants to see the program, by business unit for the unit leads, by region where law and residency differ, rolled up at the root for the board, saves everyone downstream from fighting the structure. A tree that mirrors the real organization is invisible; one that does not shows up as a constant friction of reports that do not match how people think about the business. It is worth sketching the tree on paper with a leader before building it, precisely because it is cheap to redraw on paper and expensive to restructure once a program is running on it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Do not model the scope tree on your cloud accounts; model it on the organization. Accounts bind to the tree, not the other way round. A tree shaped like your business keeps making sense as accounts come and go. Accounts are migrated, renamed and retired all the time; a business unit changes far less often, so anchoring the tree to the organization gives it a stability the cloud estate never has.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: set up the foundation</h2>
+  <p>Spend about forty minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the origin.</strong> Determine whether the workspace was AiVRIC-created or self-registered, and what domain it claimed.</li>
+    <li><strong>Read the plan.</strong> Note the plan and its limits on accounts, history and AI allowance, and whether they fit your program.</li>
+    <li><strong>Sketch the tree.</strong> Draw the scope tree you would build to match how leadership wants to see the program.</li>
+    <li><strong>Bind an account.</strong> Say which scope a given cloud account should bind to, and what happens if it is left unbound.</li>
+    <li><strong>Test a rollup.</strong> Confirm that a report for one business unit and for the whole organization come from the same data through the tree.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Workspace</dt><dd>One organization's Enterprise Vision environment.</dd></div>
+    <div><dt>Self-registration</dt><dd>Starting a workspace from a verified company email, behind a switch.</dd></div>
+    <div><dt>Domain claim</dt><dd>Establishing that a company email domain belongs to an organization.</dd></div>
+    <div><dt>Plan</dt><dd>Free or standard, setting limits on accounts, history and AI allowance.</dd></div>
+    <div><dt>Scope tree</dt><dd>The model of the organization that every read-model filters through.</dd></div>
+    <div><dt>Scope kind</dt><dd>Organization, business unit, subsidiary, region or environment.</dd></div>
+    <div><dt>Account binding</dt><dd>Attaching a cloud account to the scope it belongs to.</dd></div>
+    <div><dt>Root scope</dt><dd>The top of the tree, where unbound accounts and whole-organization views sit.</dd></div>
+  </dl>
+</section>

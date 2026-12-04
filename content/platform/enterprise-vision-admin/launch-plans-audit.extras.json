@@ -1,0 +1,51 @@
+{
+  "tldr": [
+    { "section": "launch", "text": "A blank workspace is daunting, so Enterprise Vision offers a guided launch: eight steps from empty to running. Welcome, say where you stand, choose your framework, let the estate speak, say where decisions live, be ready to declare, invite your people, publish a trust page. It ends by asking for a first real decision, start remediation now or plan it over ninety days, turning setup into action." },
+    { "section": "allowance", "text": "Enterprise Vision uses AI for narratives and explanations, metered so cost cannot run away. Each workspace has a monthly token allowance set by its plan; a warning appears as it runs low, and at the limit further requests are refused rather than silently billed, a hard stop by design. An administrator chooses whether the workspace uses its own AI key or the platform's; metering and the honesty rules apply either way." },
+    { "section": "audit", "text": "Everything consequential is recorded on an audit trail, and its properties make the program trustworthy. It is append-only, so entries cannot be edited or deleted; hash-chained, so each links to the last and tampering would show; verifiable with a one-click integrity check; and exportable to a SIEM, so the organization's own monitoring sees workspace activity. It is both a safeguard and audit evidence." },
+    { "section": "check", "text": "Next, put the launch flow in order and choose the right administrator responses, then take the knowledge check, and with it this course. The spine: the launch turns an empty workspace into a running program, the AI allowance keeps cost predictable, and the append-only, hash-chained audit trail makes the whole program accountable." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "launch",
+      "title": "From empty to running",
+      "prompt": "Put the launch steps in order.",
+      "steps": [
+        "Welcome and orient to the workspace",
+        "Say where you stand: a first read of posture",
+        "Choose the framework to answer first",
+        "Let the estate speak: connect a source",
+        "Say where decisions live: self-managed or governed",
+        "Invite your people and publish a trust page"
+      ],
+      "why": "The order builds the program up: understand the workspace, read posture, pick a framework, get real data, decide where decisions live, then bring in people and share."
+    },
+    {
+      "type": "choose",
+      "after": "audit",
+      "title": "Administer the finish",
+      "prompt": "For each case, choose the right administrator response.",
+      "pairs": [
+        {
+          "a": "AI narratives stop mid-month: check the AI allowance first",
+          "b": "AI narratives stop: assume a software fault and file a bug",
+          "better": "a",
+          "why": "A mid-month stop is usually the metered allowance being reached, a refusal by design; the fix is more allowance, not a bug report."
+        },
+        {
+          "a": "Prove the audit record is intact: run the integrity check on the hash chain",
+          "b": "Prove it is intact: trust that nobody edited it",
+          "better": "a",
+          "why": "The hash chain is verifiable with a one-click check; trust is not evidence, verification is."
+        },
+        {
+          "a": "Let security monitor workspace activity: export the audit trail to the SIEM",
+          "b": "Let security monitor it: email screenshots occasionally",
+          "better": "a",
+          "why": "SIEM export puts audit events into central monitoring, correlated with everything else, where ad-hoc screenshots cannot."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Launch, plans and the audit trail — Enterprise Vision Admin | AiVRIC Learning</title>
+    <meta name="description" content="The eight-step launch guide, the free and standard plans and the AI token allowance, and the append-only, hash-chained audit trail with SIEM export." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/enterprise-vision-admin/launch-plans-audit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Launch, plans and the audit trail — Enterprise Vision Admin | AiVRIC Learning" />
+    <meta property="og:description" content="The eight-step launch guide, the free and standard plans and the AI token allowance, and the append-only, hash-chained audit trail with SIEM export." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/enterprise-vision-admin/launch-plans-audit/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Enterprise Vision Admin</small><b>Enterprise Vision Administration</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="enterprise-vision-admin" data-total="4"><span></span></div></a>
+          <ol><li><a href="../setup-and-scopes/" data-course="enterprise-vision-admin" data-lesson="setup-and-scopes"><span class="lx-rail-n"><span>1</span></span><span>Setting up a workspace and its scopes</span></a></li><li><a href="../people-and-identity/" data-course="enterprise-vision-admin" data-lesson="people-and-identity"><span class="lx-rail-n"><span>2</span></span><span>People, roles and identity</span></a></li><li><a href="../sources-and-connectors/" data-course="enterprise-vision-admin" data-lesson="sources-and-connectors"><span class="lx-rail-n"><span>3</span></span><span>Signal sources and connectors</span></a></li><li><a href="../launch-plans-audit/" data-course="enterprise-vision-admin" data-lesson="launch-plans-audit" aria-current="page"><span class="lx-rail-n"><span>4</span></span><span>Launch, plans and the audit trail</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#launch">The launch guide</a><a href="#allowance">The AI allowance</a><a href="#audit">The audit trail</a><a href="#practice">In practice: finish the setup</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Enterprise Vision Admin</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 4 of 4 · 35 min</p>
+            <h1>Launch, plans and the audit trail</h1>
+            <p class="sx-lede">The eight-step launch guide, the free and standard plans and the AI token allowance, and the append-only, hash-chained audit trail with SIEM export.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Use the eight-step launch guide to stand up a program</li><li>Manage the AI allowance and choose whose provider key to use</li><li>Explain the audit trail's append-only, hash-chained properties</li><li>Verify audit integrity and export the trail to a SIEM</li></ul></div>
+          </header>
+<section class="lx-sec" id="launch">
+  <h2><span class="lx-n">1</span>The launch guide</h2>
+  <p>A blank workspace is daunting, and Enterprise Vision answers that with a guided <strong>launch</strong>: an eight-step sequence that walks an administrator from an empty workspace to a running program, so nothing essential is forgotten and the order makes sense. Each step is a real setup decision, and taken together they are a sensible checklist for standing up a program.</p>
+  <ol class="lx-steps">
+    <li><strong>Welcome</strong>, orienting to what the workspace is for.</li>
+    <li><strong>Say where you stand</strong>, a first read of the organization's starting posture.</li>
+    <li><strong>Choose your framework</strong>, the standard the program will answer to first.</li>
+    <li><strong>Let the estate speak</strong>, connecting a source so real posture appears.</li>
+    <li><strong>Say where decisions live</strong>, self-managed or governed by RiskOps.</li>
+    <li><strong>Be ready to declare</strong>, preparing incident response.</li>
+    <li><strong>Invite your people</strong>, bringing in the team with their roles.</li>
+    <li><strong>Publish a trust page</strong>, making posture shareable.</li>
+  </ol>
+  <p>The launch ends by asking for a first real decision, whether to start remediation now or plan it over the next ninety days, which turns setup straight into action. That closing nudge is deliberate design: the failure mode of a setup process is a workspace that is perfectly configured and then sits idle because nobody decided what to do first. By ending on a decision, the launch guide makes the natural next step a piece of real work rather than a return to an empty dashboard. This lesson covers the launch, the AI allowance an administrator manages, and the audit trail that records everything. The three belong together because they are the finishing touches that turn a configured workspace into a program people can rely on: the launch makes sure nothing was missed, the allowance keeps the AI that writes the reports affordable, and the audit trail makes every action in the workspace accountable after the fact.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>From empty to running: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="allowance">
+  <h2><span class="lx-n">2</span>The AI allowance</h2>
+  <p>Enterprise Vision uses AI for its narratives and explanations, and that use is <strong>metered</strong> so it cannot run away with cost. Each workspace has a monthly token allowance set by its plan, and the system watches it: a warning appears as the allowance runs low, and when it is reached, further AI requests are refused rather than silently billed. The behavior is deliberately a hard stop, not a soft overage, so AI cost is predictable. Predictability is the point: an organization can know in advance what its AI use will cost rather than discovering it on a bill, which is exactly the property a finance team wants from any feature that spends money per use. The trade is that heavy AI use needs enough allowance planned for, which is a plan decision an administrator makes deliberately rather than a surprise to absorb.</p>
+  <p>The allowance is a budget, and like any budget it is best set with the actual need in mind rather than left at a default and hit by surprise. An administrator has one real choice here: whether the workspace uses its own AI provider key or the platform's. A workspace can supply its own sealed key, which lets an organization use its own AI account and agreements, with the platform key as a fallback. Either way the metering and the honesty rules apply, so the choice is about whose account and contract the AI runs under, not about whether the controls are in place. Most organizations that already have an AI provider relationship prefer to use their own key, so the AI usage sits on an account they control and can govern, while a workspace without such a relationship can rely on the platform key and still get the full feature set from day one.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If AI narratives stop generating mid-month, check the allowance before assuming a fault. Hitting the monthly limit is a refusal by design, and the fix is more allowance, through the plan, not a configuration change.</p></aside>
+</section>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">3</span>The audit trail</h2>
+  <p>Everything consequential that happens in a workspace is recorded on an <strong>audit trail</strong>, and its properties are what make the whole program trustworthy. The trail is <strong>append-only</strong>: entries are added, never edited or deleted, so the record of what happened cannot be quietly rewritten. It is <strong>hash-chained</strong>: each entry is linked to the one before by a cryptographic hash, so the chain can be checked and any tampering would show. A one-click <strong>integrity check</strong> verifies the chain, and the trail can be <strong>exported to a SIEM</strong>, so an organization's own security monitoring sees workspace activity alongside everything else it watches.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 140" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The hash-chained audit trail</title>
+      <desc id="fig1-d">A row of audit entries, each linked to the previous by a hash, forming a chain that can be verified and exported to a SIEM; the entries cannot be edited or deleted.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" fill="#eef2f8" text-anchor="middle">
+        <g>
+          <rect x="30" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="90" y="74">Entry 1</text>
+          <rect x="190" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="250" y="74">Entry 2</text>
+          <rect x="350" y="50" width="120" height="40" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="410" y="74">Entry 3</text>
+          <rect x="560" y="50" width="160" height="40" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="640" y="74">SIEM export</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".8">
+          <path d="M150 70 L188 70" marker-end="url(#fig1-a)"/><text x="170" y="42" font-size="9" fill="#7f8a9d">hash</text>
+          <path d="M310 70 L348 70" marker-end="url(#fig1-a)"/><text x="330" y="42" font-size="9" fill="#7f8a9d">hash</text>
+          <path d="M470 70 L558 70" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="380" y="120" text-anchor="middle" font-size="10.5" fill="#b6bfce">append-only · each entry linked to the last · verifiable</text>
+      </g>
+    </svg>
+    <figcaption>Each audit entry is linked to the previous by a hash, so the chain can be verified and exported, and tampering would show.</figcaption>
+  </figure>
+  <p>For an administrator, the audit trail is both a safeguard and a deliverable. It protects the program by making actions accountable, and it is itself evidence an auditor will want, which is why being able to verify its integrity and feed it to the organization's monitoring matters. The quiet value of a tamper-evident trail is that it protects good administrators as much as it catches bad actors: when every action is on an unalterable record, an administrator who did the right thing can prove it, and a dispute about what happened is settled by the chain rather than by whose memory is trusted. That property is worth explaining to a nervous team: the trail is not surveillance of their work, it is protection for everyone, because it turns every action into a fact on the record instead of a claim to be argued over later.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Administer the finish: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: finish the setup</h2>
+  <p>Spend about thirty-five minutes in a workspace you can administer, or a demo.</p>
+  <ol class="lx-steps">
+    <li><strong>Run the launch.</strong> Walk the eight launch steps and name the one your workspace still needs.</li>
+    <li><strong>Read the allowance.</strong> Find the AI token allowance and the warning threshold, and decide whose key the workspace should use.</li>
+    <li><strong>Verify the chain.</strong> Run the audit trail's integrity check and confirm it passes.</li>
+    <li><strong>Export to a SIEM.</strong> Describe how you would feed the audit trail to your security monitoring.</li>
+    <li><strong>Diagnose a stop.</strong> If AI narratives stopped mid-month, say what you would check first and why.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Launch</dt><dd>The eight-step guide from an empty workspace to a running program.</dd></div>
+    <div><dt>AI allowance</dt><dd>The monthly token budget for AI use, set by the plan.</dd></div>
+    <div><dt>Metering</dt><dd>Watching AI use, warning as the allowance runs low and refusing at the limit.</dd></div>
+    <div><dt>Own provider key</dt><dd>A workspace's own sealed AI key, with the platform key as fallback.</dd></div>
+    <div><dt>Audit trail</dt><dd>The record of consequential actions in a workspace.</dd></div>
+    <div><dt>Append-only</dt><dd>Entries are added, never edited or deleted.</dd></div>
+    <div><dt>Hash chain</dt><dd>Each entry linked to the previous, so tampering would show.</dd></div>
+    <div><dt>SIEM export</dt><dd>Feeding the audit trail to the organization's security monitoring.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What does the launch guide's final step ask for?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A payment</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A first real decision: start remediation now or plan it over the next ninety days</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A new scope tree</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A password reset</span></button></div>
+              <p class="lx-why" data-why="The launch ends by asking for a first real decision, turning setup straight into action rather than leaving a configured but idle workspace." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>AI narratives stop generating in the third week of the month. What should an administrator check first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The AI token allowance, since hitting the monthly limit is a refusal by design</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The scope tree</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The SIEM export</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The number of users</span></button></div>
+              <p class="lx-why" data-why="AI use is metered with a hard stop at the monthly allowance. A mid-month halt is usually the limit, and the fix is more allowance through the plan." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>What is the administrator's real choice about the AI provider key?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Whether to disable metering</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Whether to turn off the honesty rules</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Whether the workspace uses its own sealed key or the platform's, with metering and honesty rules applying either way</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Whether AI is used at all, which cannot be changed</span></button></div>
+              <p class="lx-why" data-why="A workspace can use its own AI key or the platform's. The choice is about whose account and contract the AI runs under; the controls apply regardless." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why can an audit entry not be quietly changed after the fact?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because only admins can read it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because the trail is append-only and hash-chained, so each entry is linked to the last and tampering would show</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because it is deleted nightly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because it is stored as an image</span></button></div>
+              <p class="lx-why" data-why="The trail is append-only and each entry is linked to the previous by a hash, so the chain can be verified and any alteration is detectable." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why export the audit trail to a SIEM?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To delete it from the workspace</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To hide activity from the organization</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To stop the integrity check</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>So the organization's own security monitoring sees workspace activity alongside everything else it watches</span></button></div>
+              <p class="lx-why" data-why="SIEM export puts workspace activity into the organization's central monitoring, so audit events are correlated with the rest of its security telemetry." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../sources-and-connectors/"><small>← Previous</small><b>Signal sources and connectors</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"enterprise-vision-admin","lesson":"launch-plans-audit","title":"Launch, plans and the audit trail","checks":[{"answer":1},{"answer":0},{"answer":2},{"answer":1},{"answer":3}],"tldr":[{"section":"launch","text":"A blank workspace is daunting, so Enterprise Vision offers a guided launch: eight steps from empty to running. Welcome, say where you stand, choose your framework, let the estate speak, say where decisions live, be ready to declare, invite your people, publish a trust page. It ends by asking for a first real decision, start remediation now or plan it over ninety days, turning setup into action."},{"section":"allowance","text":"Enterprise Vision uses AI for narratives and explanations, metered so cost cannot run away. Each workspace has a monthly token allowance set by its plan; a warning appears as it runs low, and at the limit further requests are refused rather than silently billed, a hard stop by design. An administrator chooses whether the workspace uses its own AI key or the platform's; metering and the honesty rules apply either way."},{"section":"audit","text":"Everything consequential is recorded on an audit trail, and its properties make the program trustworthy. It is append-only, so entries cannot be edited or deleted; hash-chained, so each links to the last and tampering would show; verifiable with a one-click integrity check; and exportable to a SIEM, so the organization's own monitoring sees workspace activity. It is both a safeguard and audit evidence."},{"section":"check","text":"Next, put the launch flow in order and choose the right administrator responses, then take the knowledge check, and with it this course. The spine: the launch turns an empty workspace into a running program, the AI allowance keeps cost predictable, and the append-only, hash-chained audit trail makes the whole program accountable."}],"activities":[{"type":"sequence","after":"launch","title":"From empty to running","prompt":"Put the launch steps in order.","steps":["Welcome and orient to the workspace","Say where you stand: a first read of posture","Choose the framework to answer first","Let the estate speak: connect a source","Say where decisions live: self-managed or governed","Invite your people and publish a trust page"],"why":"The order builds the program up: understand the workspace, read posture, pick a framework, get real data, decide where decisions live, then bring in people and share."},{"type":"choose","after":"audit","title":"Administer the finish","prompt":"For each case, choose the right administrator response.","pairs":[{"a":"AI narratives stop mid-month: check the AI allowance first","b":"AI narratives stop: assume a software fault and file a bug","better":"a","why":"A mid-month stop is usually the metered allowance being reached, a refusal by design; the fix is more allowance, not a bug report."},{"a":"Prove the audit record is intact: run the integrity check on the hash chain","b":"Prove it is intact: trust that nobody edited it","better":"a","why":"The hash chain is verifiable with a one-click check; trust is not evidence, verification is."},{"a":"Let security monitor workspace activity: export the audit trail to the SIEM","b":"Let security monitor it: email screenshots occasionally","better":"a","why":"SIEM export puts audit events into central monitoring, correlated with everything else, where ad-hoc screenshots cannot."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Enterprise Vision Administration","item":"https://academy.aivric.com/platform/enterprise-vision-admin/"},{"@type":"ListItem","position":4,"name":"Launch, plans and the audit trail","item":"https://academy.aivric.com/platform/enterprise-vision-admin/launch-plans-audit/"}]},{"@type":"LearningResource","name":"Launch, plans and the audit trail","description":"The eight-step launch guide, the free and standard plans and the AI token allowance, and the append-only, hash-chained audit trail with SIEM export.","url":"https://academy.aivric.com/platform/enterprise-vision-admin/launch-plans-audit/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Enterprise Vision Administration","url":"https://academy.aivric.com/platform/enterprise-vision-admin/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

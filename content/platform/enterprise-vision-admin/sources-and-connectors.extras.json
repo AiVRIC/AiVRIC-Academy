@@ -1,0 +1,53 @@
+{
+  "tldr": [
+    { "section": "connect", "text": "Enterprise Vision reports on posture, but the posture comes from sources an administrator connects. Until one is connected, the workspace runs on a clearly-marked sample estate. The moment a real source is connected and synced, actual posture replaces it. Sources are granted read-only access, because Vision reads posture and never changes your estate." },
+    { "section": "registry", "text": "The connector registry lists what is available and whether it is live. CloudSignals is the primary, live source, bringing full cloud posture. Microsoft Security adds device and vulnerability data. Other cloud-security sources are planned as the data layer grows, and metric sources supply specific measures. Reading the registry honestly means treating a planned connector as a gap, not a feature." },
+    { "section": "schedule", "text": "A connected source is read on a schedule the administrator sets: manual, every few hours, daily or weekly. Nothing syncs until the workspace opts in, so connecting and syncing are two steps. Daily is a sound default, since configuration does not change by the minute, with a manual sync to confirm a change. Each sync is stamped, so every figure shows how fresh it is." },
+    { "section": "coverage", "text": "The last discipline is honesty about coverage. A workspace with one cloud connected has real posture for that cloud and nothing for the others, and a report should say so. Provenance chips and as-of times exist for this. A posture score that looks healthy because half the estate is unconnected is worse than none, because it misleads." },
+    { "section": "check", "text": "Next, choose the sound source decisions and sort connectors by status, then take the knowledge check. The spine: connect read-only, read the registry honestly, sync on a sensible opt-in cadence, and never let missing coverage masquerade as a healthy score." }
+  ],
+  "activities": [
+    {
+      "type": "choose",
+      "after": "schedule",
+      "title": "Connect it right",
+      "prompt": "For each case, choose the sounder administrator choice.",
+      "pairs": [
+        {
+          "a": "Grant read-only access for a new source",
+          "b": "Grant write access so the source can be fixed too",
+          "better": "a",
+          "why": "Vision reads posture and never changes the estate, so read-only is correct; write access over-grants."
+        },
+        {
+          "a": "Daily sync, with a manual sync to confirm a change",
+          "b": "Sync every minute on a large estate",
+          "better": "a",
+          "why": "Configuration changes slowly, so daily keeps posture current without wasting effort, while per-minute syncing spends effort for little new information."
+        },
+        {
+          "a": "State plainly that only one cloud is connected",
+          "b": "Present the score as covering the whole estate",
+          "better": "a",
+          "why": "Honest coverage is essential; a score made healthy by missing sources misleads everyone who reads it."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "after": "registry",
+      "title": "Live or planned?",
+      "prompt": "Sort each source by its status today.",
+      "buckets": [
+        { "id": "live", "label": "Live today" },
+        { "id": "planned", "label": "Planned / supplementary" }
+      ],
+      "items": [
+        { "text": "CloudSignals cloud posture", "bucket": "live", "why": "CloudSignals is the primary, live source." },
+        { "text": "Microsoft Security device and vulnerability data", "bucket": "live", "why": "Microsoft Security extends coverage and is available." },
+        { "text": "Further cloud-native posture sources", "bucket": "planned", "why": "Additional cloud-security sources are planned as the data layer grows." },
+        { "text": "A metric feed for training completion", "bucket": "planned", "why": "Metric sources supplement the core posture with specific measures." }
+      ]
+    }
+  ]
+}

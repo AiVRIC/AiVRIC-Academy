@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Describe the two ways a workspace is created and what a domain claim does",
+    "Read a plan's limits and design within them",
+    "Build a scope tree that mirrors the organization",
+    "Bind cloud accounts to scopes and explain the default for unbound accounts"
+  ],
+  "checks": [
+    {
+      "q": "What does claiming a verified email domain establish for a workspace?",
+      "options": [
+        "Nothing; it is cosmetic",
+        "That people with that company email belong to this organization, enabling later automatic onboarding",
+        "That the workspace is on the standard plan",
+        "That the cloud accounts are connected"
+      ],
+      "answer": 1,
+      "why": "A domain claim ties a company email domain to the organization, which is what later allows people to be provisioned automatically rather than invited one by one."
+    },
+    {
+      "q": "A workspace is on the Free plan with one connected account, but the program needs five cloud accounts. What is the right fix?",
+      "options": [
+        "A plan change, since the account limit is a plan constraint, not a configuration tweak",
+        "Reconfiguring the scope tree",
+        "Deleting the audit trail",
+        "Adding more members"
+      ],
+      "answer": 0,
+      "why": "The number of connected accounts is a plan limit. Five accounts needs a plan change, not a configuration change, which is why knowing the plan up front matters."
+    },
+    {
+      "q": "What should the scope tree be modeled on?",
+      "options": [
+        "The cloud accounts, which the tree should mirror",
+        "The alphabetical order of resources",
+        "The organization and how leadership wants to see the program",
+        "The number of findings"
+      ],
+      "answer": 2,
+      "why": "Model the tree on the organization, by business unit, region and environment. Accounts bind to the tree, not the other way round, so it keeps making sense as accounts change."
+    },
+    {
+      "q": "A cloud account is connected but not bound to any scope. Where does it count?",
+      "options": [
+        "It is ignored entirely",
+        "At the root scope, until it is bound to a more specific scope",
+        "In every scope at once",
+        "It cannot be connected unbound"
+      ],
+      "answer": 1,
+      "why": "An account left unbound counts at the root. Binding it to the environment or scope it belongs to places it correctly in the rollups."
+    },
+    {
+      "q": "Why is the scope tree the setup decision worth getting right early?",
+      "options": [
+        "Because it can never be changed at all",
+        "Because it only affects branding",
+        "Because it is irrelevant to reporting",
+        "Because so much hangs off it, who sees what and how reports roll up, that changing it later is painful"
+      ],
+      "answer": 3,
+      "why": "Access, rollups and account attachment all depend on the tree, so a tree that mirrors the real organization avoids constant downstream friction."
+    }
+  ]
+}
