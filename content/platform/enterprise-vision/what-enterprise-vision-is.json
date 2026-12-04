@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Place Enterprise Vision as the Show stage in the Signal-Decide-Act-Show model",
+    "Explain why Vision owns no domain object and what that means for decisions",
+    "Tell self-managed mode from governed mode by what the workspace lets you do",
+    "Read scopes and provenance chips, and recognize the honesty rules on screen"
+  ],
+  "checks": [
+    {
+      "q": "A new analyst asks where the authoritative copy of an accepted risk lives once a workspace is linked to RiskOps. What is the correct answer?",
+      "options": [
+        "In Enterprise Vision, because that is where the team reads and works the program",
+        "In RiskOps, the system of record; Enterprise Vision shows it read-through and links out to it",
+        "In CloudSignals, because the risk started as a finding from a scan",
+        "In both equally, since the platform keeps a synchronized master copy in each app"
+      ],
+      "answer": 1,
+      "why": "Vision reports and owns no domain object. Once governed by RiskOps, registers are a read-through view and decisions are made in RiskOps, which holds the authoritative copy."
+    },
+    {
+      "q": "In a workspace governed by RiskOps, an operator cannot find the button to accept a risk and asks if the page is broken. What is actually happening?",
+      "options": [
+        "The page failed to load the decisions component and should be refreshed",
+        "The operator lacks the permission, which is the only reason a button is hidden",
+        "By design there is no accept button in governed mode; the decision is made in RiskOps via an Open in RiskOps link",
+        "Acceptances were removed from the product and must now be done by email"
+      ],
+      "answer": 2,
+      "why": "In governed mode the registers are read-through. Decision buttons give way to Open in RiskOps, and a write here is refused with a decided-in-RiskOps message. It is behaving as designed."
+    },
+    {
+      "q": "Which job belongs to the Signal stage rather than to Enterprise Vision?",
+      "options": [
+        "Sensing cloud posture and publishing findings, as CloudSignals does",
+        "Presenting the posture score and the roadmap to the board",
+        "Showing a risk register read-through with an as-of time",
+        "Producing a frozen ROAR snapshot for a scope"
+      ],
+      "answer": 0,
+      "why": "Sensing and publishing findings is the Signal stage (CloudSignals, AISignals). The other three are reporting jobs that belong to the Show stage, Enterprise Vision."
+    },
+    {
+      "q": "A figure on the home page shows the word \"No signal\" instead of a percentage. According to the honesty rules, what does this tell you?",
+      "options": [
+        "The metric is zero and the organization has failed that measure",
+        "The workspace has no input for that metric, so it refuses to print a number that would look like data",
+        "The feature is disabled for this plan and will never populate",
+        "The figure is still loading and will resolve to a number shortly"
+      ],
+      "answer": 1,
+      "why": "An absent input shows a word, never a 0 or 0.0% pretending to be a measurement. \"No signal\" means there is nothing to measure yet, not a score of zero."
+    },
+    {
+      "q": "A regional lead at Harbor Group opens the workspace and sees only the EU region's posture, while the board sees the whole company. What makes that possible?",
+      "options": [
+        "Separate logins are issued per region, each pointing at a different database",
+        "Scopes: read-models filter by the scope in view, and the scope switcher moves between them",
+        "The regional lead exported a filtered spreadsheet that the board cannot see",
+        "Each region is a separate tenant with no shared organization above it"
+      ],
+      "answer": 1,
+      "why": "Enterprise Vision models the organization as a tree of scopes. Every read-model filters by the scope you stand in, so the same data reads for one region or for the whole organization."
+    }
+  ]
+}

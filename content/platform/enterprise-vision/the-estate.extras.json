@@ -1,0 +1,47 @@
+{
+  "tldr": [
+    { "section": "connect", "text": "Enterprise Vision shows posture but does not gather it. You connect a signal source first. The live source today is CloudSignals, read over its MCP server on a schedule. Until a source is connected, the workspace runs on a clearly chipped sample estate, and a connected source that has never synced shows No scan yet, not a zero.", "say": "The live source today is CloudSignals, read over its M C P server on a schedule." },
+    { "section": "posture", "text": "The posture score is the headline number: a severity-weighted pass ratio for the scope you stand in, computed by one formula everywhere, so the home page, Posture and the ROAR always agree. Read it as a trend, and use what moved the score to trace a change back to the findings or accounts behind it." },
+    { "section": "assets", "text": "Two pages answer what you run. Assets is the resource-level inventory, every scanned resource with its findings. Landscape is the estate as a map of clouds, accounts, services and regions with pass rates. Account rollups are exact; service and topology detail is drawn only from what synced, never invented." },
+    { "section": "threats", "text": "The Threats page pulls external intelligence, including the CISA Known Exploited Vulnerabilities catalog and security news. The value is the triage: mark each item relevant or dismissed, and link a relevant one to a register risk so it becomes tracked work rather than a feed.", "say": "The Threats page pulls external intelligence, including the sissa Known Exploited Vulnerabilities catalog and security news." },
+    { "section": "exposure", "text": "Some workspaces also run Exposure, an attack graph that raises an alert when a known-exploited issue lines up with a reachable asset. It is switched on by a flag, and an asset match that feeds the graph is confirmed by a person, never by the model alone. It is a sharper lens on the same estate, not a second source of truth." },
+    { "section": "check", "text": "Next, put the estate views in order from signal to decision and sort which page answers which question, then take the knowledge check. The theme throughout: read the number, then read what is behind it, and never trust a line the data did not draw." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "posture",
+      "title": "From signal to a traced change",
+      "prompt": "Put the steps in order, from connecting a source to explaining a posture drop.",
+      "steps": [
+        "Connect CloudSignals as a signal source on the Connectors page",
+        "The first scheduled sync pulls findings into the workspace store with an as-of time",
+        "The posture score computes for the scope from the synced findings",
+        "The score drops at the next sync",
+        "Open what moved the score and find the new findings behind the drop",
+        "Link the worst new finding's threat to a risk in the register"
+      ],
+      "why": "Each step depends on the one before: no sync, no score; no score, no trend; and only a synced, scored estate lets you trace a drop to its cause and carry it into a decision."
+    },
+    {
+      "type": "sort",
+      "after": "assets",
+      "title": "Which page answers the question?",
+      "prompt": "Sort each question into the estate page that answers it best.",
+      "buckets": [
+        { "id": "posture", "label": "Posture" },
+        { "id": "assets", "label": "Assets" },
+        { "id": "landscape", "label": "Landscape" },
+        { "id": "threats", "label": "Threats" }
+      ],
+      "items": [
+        { "text": "What is our score for the EU region, and is it moving?", "bucket": "posture", "why": "The posture score and its trend, read per scope, live on Posture." },
+        { "text": "Which storage bucket has the open finding I was told about?", "bucket": "assets", "why": "Resource-level lookup is what the Assets inventory is for." },
+        { "text": "Which accounts carry the most open findings?", "bucket": "landscape", "why": "The account rollup with pass rates and open findings is the Landscape map." },
+        { "text": "Is this newly exploited CVE something we should act on?", "bucket": "threats", "why": "External intelligence triaged against the estate is the Threats page." },
+        { "text": "How many clouds and accounts are in scope, with their pass rates?", "bucket": "landscape", "why": "The estate-as-a-map rollup is Landscape." },
+        { "text": "Did the score drop because of new findings or a new account?", "bucket": "posture", "why": "What moved the score, on Posture, separates new findings from newly connected accounts." }
+      ]
+    }
+  ]
+}

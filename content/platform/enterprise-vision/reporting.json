@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why report figures match the working data, and name the ROAR's and GROC's purpose",
+    "Read the ROAR's ten sections and the 5×5 risk bands",
+    "Choose between a live report and a frozen snapshot, and know when to share each",
+    "Use TrustSignals and AiVA narratives safely, within their approval rules"
+  ],
+  "checks": [
+    {
+      "q": "Why can the board report and the ops review never show different numbers for the same posture?",
+      "options": [
+        "The board report is rounded while the ops review is exact",
+        "Both are built from the same governed stores, so the figures come from one place",
+        "An analyst reconciles the two reports by hand before each meeting",
+        "The board report uses last quarter's data on purpose"
+      ],
+      "answer": 1,
+      "why": "Every page of a report is generated from the same governed data the team works from, so the numbers do not shift between rooms."
+    },
+    {
+      "q": "On the ROAR risk analysis, a risk is rated 14 on the 5×5 scale. Which band is that?",
+      "options": [
+        "High",
+        "Medium",
+        "Critical",
+        "Low"
+      ],
+      "answer": 0,
+      "why": "The bands are Low 1 to 4, Medium 5 to 9, High 10 to 16, Critical 17 to 25. A score of 14 falls in the High band."
+    },
+    {
+      "q": "A board member asks for a report they can rely on not changing before the next meeting. What should you give them?",
+      "options": [
+        "A live link to the report, which always shows the latest data",
+        "A frozen snapshot for the scope, so the shared version will not change when new data lands",
+        "A screenshot pasted into an email",
+        "Access to the workspace so they can run it themselves"
+      ],
+      "answer": 1,
+      "why": "A snapshot freezes the report at a point in time. A live link keeps moving with the data, which is exactly what you do not want in a board pack."
+    },
+    {
+      "q": "A customer asks to see Harbor Group's security posture. What does TrustSignals share, and how is more access handled?",
+      "options": [
+        "The raw finding list, immediately and in full",
+        "Nothing; TrustSignals is internal only",
+        "An approved snapshot of posture, with any deeper access going through an approval queue",
+        "A live admin login to the workspace"
+      ],
+      "answer": 2,
+      "why": "TrustSignals shares an approved snapshot, never the raw findings. Requests for more go through an approval queue, so disclosure stays a decision."
+    },
+    {
+      "q": "An analyst wants to publish an AiVA-written executive summary straight to the board. What do the rules require first?",
+      "options": [
+        "Nothing; AiVA output is final once generated",
+        "A person must edit and approve the draft; AiVA narratives are grounded drafts, never auto-published",
+        "A second AiVA pass to check the first",
+        "Manager sign-off only if the report is external"
+      ],
+      "answer": 1,
+      "why": "Every AiVA narrative is a draft grounded in your real figures. A person edits and approves it before it goes out; nothing AiVA writes is published on its own."
+    }
+  ]
+}

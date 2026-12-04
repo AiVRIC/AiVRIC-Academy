@@ -1,0 +1,58 @@
+{
+  "tldr": [
+    { "section": "what-it-is", "text": "Enterprise Vision is the workspace a company runs its own security, risk and compliance program in. One organization, its own data, reporting on the signals it connects. It does not scan clouds itself and it is not the risk register of record; it reads what the rest of the platform produces and gives people a place to work." },
+    { "section": "pipeline", "text": "The platform has four stages. Signal senses, with CloudSignals and AISignals. Decide is RiskOps, the risk system of record. Act is AIRE Agentic Mesh, which remediates. Show is the two Vision apps, which present the program. Each app has one job, and they pass signed events rather than reading each other's databases." },
+    { "section": "owns-nothing", "text": "The rule to learn first: Vision owns no domain object. Risks, controls, POA&M items, exceptions and evidence live in RiskOps. That gives two modes. Self-managed keeps local registers and you decide here. Governed by RiskOps makes the registers read-through, replaces the decision buttons with Open in RiskOps, and refuses writes here.", "say": "The rule to learn first: Vision owns no domain object. Risks, controls, poe-am items, exceptions and evidence live in RiskOps." },
+    { "section": "scopes", "text": "Enterprise Vision models the organization as a tree of scopes: organization, business unit, subsidiary, region and environment. Every read-model filters by the scope you stand in, and a scope switcher moves up and down the tree, so a regional lead sees their region and the board sees the whole company from the same data." },
+    { "section": "honest", "text": "The app never dresses up missing data. An absent input shows a word, never a zero or a dash. Severity always carries its word. Every figure has an as-of time. A provenance chip says whether data is Demo, Sample estate, Synced or Live, so a demo is never mistaken for live posture." },
+    { "section": "check", "text": "Next, sort the four platform stages and choose the right mode for a situation, then take the knowledge check. Keep in mind the one rule everything hangs on: Vision shows the program, but RiskOps owns the decisions." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "pipeline",
+      "title": "Which stage does the job?",
+      "prompt": "Sort each job into the platform stage that owns it.",
+      "buckets": [
+        { "id": "signal", "label": "Signal" },
+        { "id": "decide", "label": "Decide" },
+        { "id": "act", "label": "Act" },
+        { "id": "show", "label": "Show" }
+      ],
+      "items": [
+        { "text": "Scan a cloud account and publish the findings", "bucket": "signal", "why": "Sensing and publishing findings is CloudSignals' job in the Signal stage." },
+        { "text": "Hold the authoritative risk register and record an acceptance", "bucket": "decide", "why": "The risk system of record is RiskOps, the Decide stage." },
+        { "text": "Apply a fix under a trust ladder and keep a hash-chained record", "bucket": "act", "why": "Governed remediation is AIRE Agentic Mesh, the Act stage." },
+        { "text": "Produce the board's ROAR for a region", "bucket": "show", "why": "Reporting the program is the Show stage, Enterprise Vision." },
+        { "text": "Detect risky behavior in a production language model", "bucket": "signal", "why": "Sensing the AI you run is AISignals, also a Signal-stage app." },
+        { "text": "Present posture and the roadmap to leadership", "bucket": "show", "why": "Presenting the program is the Show stage." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "owns-nothing",
+      "title": "Self-managed or governed?",
+      "prompt": "For each situation, choose the statement that is true of the workspace it describes.",
+      "pairs": [
+        {
+          "a": "A workspace linked to RiskOps still shows an Accept button on each risk",
+          "b": "A workspace linked to RiskOps shows Open in RiskOps and refuses a write here",
+          "better": "b",
+          "why": "In governed mode the registers are read-through; decisions move to RiskOps and a write here returns a decided-in-RiskOps message."
+        },
+        {
+          "a": "A self-managed workspace holds its own treatment and acceptance decisions",
+          "b": "A self-managed workspace cannot record a decision until RiskOps is connected",
+          "better": "a",
+          "why": "Self-managed is exactly the mode where the workspace keeps local registers and records decisions in place, before RiskOps is adopted."
+        },
+        {
+          "a": "Switching to governed mode is how a company makes Vision the system of record",
+          "b": "Switching to governed mode makes RiskOps the system of record and Vision a read-through view",
+          "better": "b",
+          "why": "Vision never becomes the system of record. Linking to RiskOps moves ownership there and leaves Vision presenting a read-through view."
+        }
+      ]
+    }
+  ]
+}

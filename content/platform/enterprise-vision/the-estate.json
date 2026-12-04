@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Connect a signal source and recognize the sample-estate and no-scan-yet states",
+    "Read the posture score for a scope and trace what moved it",
+    "Tell the Assets inventory from the Landscape map and know the limits of each",
+    "Triage a threat and link it to a register risk"
+  ],
+  "checks": [
+    {
+      "q": "Harbor Group connects CloudSignals, but the posture score still reads \"No scan yet\". What is the most likely explanation?",
+      "options": [
+        "The source is connected but its first sync has not run, so there is no data to score yet",
+        "The posture is perfect, so there is nothing to score",
+        "Enterprise Vision cannot read CloudSignals and the connection failed",
+        "The workspace is in governed mode, which hides the score"
+      ],
+      "answer": 0,
+      "why": "A connected source that has not synced shows No scan yet, not a zero. The score populates after the first sync runs, not before."
+    },
+    {
+      "q": "Why does the same posture score appear identically on the home page, on Posture and in the ROAR?",
+      "options": [
+        "Each page caches the first value it ever saw and never recomputes it",
+        "One formula computes the score everywhere, for the scope in view, so the views cannot disagree",
+        "An analyst types the score into each page by hand before a board meeting",
+        "The pages round to the nearest ten, which hides any difference"
+      ],
+      "answer": 1,
+      "why": "The score has one source of truth: a single formula, computed per scope. That is why the number never changes between the ops review and the boardroom."
+    },
+    {
+      "q": "On the Landscape map, two workloads that really do talk to each other show no connecting line. What does the map's design say about this?",
+      "options": [
+        "The map is broken and the line should be reported as a bug",
+        "The two workloads are in different scopes and can never be shown together",
+        "A topology link is drawn only when a feed carries it; the map never invents a connection it cannot see",
+        "Lines appear only in the paid Exposure feature and never on Landscape"
+      ],
+      "answer": 2,
+      "why": "Landscape is exact at the account level but draws service, region and topology detail only from what has synced. It will not invent a link it has no evidence for."
+    },
+    {
+      "q": "An operator marks a CISA KEV item \"relevant\" on the Threats page. What turns that from news into tracked work?",
+      "options": [
+        "Marking it relevant automatically remediates the affected assets",
+        "Linking it to a risk in the register, so it carries through to a decision",
+        "Exporting the threat feed to a spreadsheet for the weekly meeting",
+        "Nothing; a relevant mark is the end of the workflow"
+      ],
+      "answer": 1,
+      "why": "Triage records a judgement, but linking the relevant threat to a register risk is what makes it tracked work with an owner and a decision, rather than a feed item."
+    },
+    {
+      "q": "A business unit lead reports a posture drop that the company-wide score does not show. How is that possible, and who is right?",
+      "options": [
+        "Only the company-wide score is real; the business unit view is a demo",
+        "Both are right: the score is scope-aware, so a drop in one unit can be real while the company-wide average stays steady",
+        "The business unit lead is reading stale data and should refresh",
+        "Posture scores cannot differ by scope, so one of them is a bug"
+      ],
+      "answer": 1,
+      "why": "The posture score is computed per scope. A real drop in one business unit shows when you stand in that scope, even if it is diluted in the company-wide rollup."
+    }
+  ]
+}

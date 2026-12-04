@@ -1,0 +1,121 @@
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>What Enterprise Vision is</h2>
+  <p>AiVRIC Enterprise Vision is the workspace a company runs its own security, risk and compliance program in. One organization sits at the top, with its business units, regions and environments underneath, and every signal the platform gathers lands in one estate view with a board-grade narrative on top. It is built for the person who owns posture directly: the CISO, the head of risk, or the GRC lead, and the analysts who work the program with them.</p>
+  <p>Enterprise Vision is the reporting and workspace layer of a larger platform. It does not scan clouds itself and it does not run the risk register of record. It reads what the rest of the platform produces, gives people a place to work, and turns the result into something leadership can act on. This lesson is about where it sits, what it owns, and the two ways it can run. The examples follow Harbor Group, the fictional company that ships with the demo workspace, shown on sample data.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Enterprise Vision</strong> is the self-run edition of the AiVRIC workspace: one enterprise, its own program, its own data, reporting on the signals it connects.</p></aside>
+</section>
+
+<section class="lx-sec" id="pipeline">
+  <h2><span class="lx-n">2</span>Signal, Decide, Act, Show</h2>
+  <p>The platform is built as four stages, and each AiVRIC app has one job in the chain. Keeping the stages separate is what lets the apps stay small and exchange signed events instead of reading each other's databases.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Signal</p><p>CloudSignals senses cloud posture, and AISignals senses the AI you run. They detect, normalize and publish findings. They decide nothing downstream of detection.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decide</p><p>RiskOps is the system of record for risk. Findings become issues, treatments and acceptances there, owned by named people.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Act</p><p>AIRE Agentic Mesh carries out remediation under a governed trust ladder, and keeps a hash-chained record of what it changed.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Show</p><p>Enterprise Vision and Client Vision present the whole program: posture, decisions, the roadmap and the reports the business reads.</p></div>
+  </div>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 210" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The Signal, Decide, Act, Show pipeline</title>
+      <desc id="fig1-d">Four stages left to right. Signal (CloudSignals and AISignals) feeds Decide (RiskOps), which feeds Act (AIRE Agentic Mesh). Show (Enterprise Vision) reads from all three and is highlighted as the stage this course covers.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE JOB EACH, SIGNED EVENTS BETWEEN THEM</text>
+        <rect x="12" y="46" width="150" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="87" y="76" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Signal</text>
+        <text x="87" y="95" text-anchor="middle">CloudSignals</text>
+        <text x="87" y="110" text-anchor="middle">AISignals</text>
+        <rect x="204" y="46" width="150" height="70" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="279" y="76" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Decide</text>
+        <text x="279" y="97" text-anchor="middle">RiskOps</text>
+        <rect x="396" y="46" width="150" height="70" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/>
+        <text x="471" y="76" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Act</text>
+        <text x="471" y="97" text-anchor="middle">AIRE Agentic Mesh</text>
+        <rect x="588" y="40" width="160" height="82" rx="10" fill="rgba(167,139,250,.12)" stroke="#a78bfa" stroke-width="2"/>
+        <text x="668" y="72" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="700">Show</text>
+        <text x="668" y="92" text-anchor="middle">Enterprise Vision</text>
+        <text x="668" y="108" text-anchor="middle" fill="#a78bfa">this course</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 81 L202 81" marker-end="url(#fig1-a)"/>
+          <path d="M354 81 L394 81" marker-end="url(#fig1-a)"/>
+          <path d="M546 81 L586 81" marker-end="url(#fig1-a)"/>
+        </g>
+        <path d="M279 118 C 279 170, 668 170, 668 124" stroke="#a78bfa" stroke-width="1.4" fill="none" stroke-dasharray="4 4" opacity=".8" marker-end="url(#fig1-a)"/>
+        <text x="474" y="190" text-anchor="middle" font-size="13" fill="#eef2f8">Show reads from every earlier stage</text>
+      </g>
+    </svg>
+    <figcaption>Enterprise Vision is the Show stage: it reports on what Signal, Decide and Act produce.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="owns-nothing">
+  <h2><span class="lx-n">3</span>Vision reports; it owns no domain object</h2>
+  <p>The most important rule to learn first is what Enterprise Vision does not own. Risks, controls, POA&amp;M items, exceptions, evidence and approvals belong to RiskOps, the decide stage. Enterprise Vision presents them and gives people a place to work, but the authoritative copy lives in the system of record. This keeps one answer to every question, no matter which app you opened.</p>
+  <p>That rule produces two ways to run the workspace, and knowing which one you are in changes what the buttons do.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Self-managed</p><p>The workspace keeps its own local registers. You make treatment and acceptance decisions here, and Enterprise Vision holds them. This is how a company starts before it adopts RiskOps as its system of record.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Governed by RiskOps</p><p>Once the workspace is linked to RiskOps, the registers become a read-through view. The decision buttons give way to an Open in RiskOps link, and writes are refused here because the decision is made there.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Before you teach someone to accept a risk in Enterprise Vision, check which mode the workspace is in. In a governed workspace there is no accept button; the work moves to RiskOps, and trying to write here returns a decided-in-RiskOps message rather than saving.</p></aside>
+</section>
+
+<section class="lx-sec" id="scopes">
+  <h2><span class="lx-n">4</span>Scopes: one organization, many views</h2>
+  <p>A single enterprise is rarely one flat thing. Enterprise Vision models the internal shape of the organization as a tree of <strong>scopes</strong>, so a regional lead sees their region and the board sees the whole. Every read-model filters by the scope you are standing in, and the header carries a scope switcher so you can move up and down the tree.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Scope kind</th><th>What it usually represents at Harbor Group</th></tr></thead>
+      <tbody>
+        <tr><td>Organization</td><td>Harbor Group as a whole; the root everyone rolls up to</td></tr>
+        <tr><td>Business unit</td><td>Freight Platform, Logistics Services, Corporate</td></tr>
+        <tr><td>Subsidiary</td><td>An acquired company kept as its own entity</td></tr>
+        <tr><td>Region</td><td>North America, EU; often where data residency and law differ</td></tr>
+        <tr><td>Environment</td><td>Production, staging; where a cloud account is actually bound</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A cloud account is attached to the scope it belongs to, and an account left unattached counts at the root. Because a report is produced for a scope, the same control or risk can be read for one business unit or for the whole company without rekeying anything.</p>
+</section>
+
+<section class="lx-sec" id="honest">
+  <h2><span class="lx-n">5</span>Honest about what it does not know</h2>
+  <p>A reporting tool is only trusted if it never dresses up missing data as good news. Enterprise Vision follows a set of honesty rules you should recognize on screen, because they tell you how much weight a number carries.</p>
+  <ul class="lx-list">
+    <li>An input the workspace does not have shows a word, never a <strong>0</strong>, a <strong>0.0%</strong> or a dash pretending to be a measurement.</li>
+    <li>A severity never appears as a bare number; it carries its word, so High reads as High.</li>
+    <li>Every figure carries an <strong>as of</strong> time, so you know how fresh it is.</li>
+    <li>A provenance chip says where the data came from, so a demo is never mistaken for live posture.</li>
+  </ul>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Demo</p><p>Fully fictional data, for learning and showing the product.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Sample estate</p><p>Fictional devices stood up for a real organization before it connects a source.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Synced</p><p>Served from the workspace's store after a sync.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Live</p><p>From this organization's connected scanner.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: place your program</h2>
+  <p>Spend thirty minutes in the demo workspace, or against your own if you have one.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the four stages.</strong> For your organization, write down what plays the Signal, Decide, Act and Show role today, even if some are a spreadsheet or a person.</li>
+    <li><strong>Find your mode.</strong> Open the registers and look for decision buttons or an Open in RiskOps link. Decide whether the workspace is self-managed or governed.</li>
+    <li><strong>Draw your scope tree.</strong> Sketch your organization as scopes, from the root down to the environments where cloud accounts live. Mark which level each of your main audiences reads.</li>
+    <li><strong>Read a provenance chip.</strong> Find one figure on the home page and say, out loud, whether it is Demo, Sample estate, Synced or Live, and what its as-of time is.</li>
+    <li><strong>Spot a missing input.</strong> Find one place where the workspace shows a word instead of a number, and note what it would take to turn it into a real measurement.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Enterprise Vision</dt><dd>The self-run AiVRIC workspace where a company presents and works its own security, risk and compliance program.</dd></div>
+    <div><dt>Signal, Decide, Act, Show</dt><dd>The four platform stages: sense, decide, remediate, report, one job per app.</dd></div>
+    <div><dt>System of record</dt><dd>The authoritative store for an object. For risk, that is RiskOps, not Enterprise Vision.</dd></div>
+    <div><dt>Self-managed mode</dt><dd>A workspace that keeps its own local registers and makes decisions in place.</dd></div>
+    <div><dt>Governed mode</dt><dd>A workspace linked to RiskOps, where registers are read-through and decisions are made in RiskOps.</dd></div>
+    <div><dt>Scope</dt><dd>A node in the organization tree: organization, business unit, subsidiary, region or environment.</dd></div>
+    <div><dt>Provenance chip</dt><dd>The label on a figure that says whether data is Demo, Sample estate, Synced or Live.</dd></div>
+    <div><dt>As of</dt><dd>The time a figure was last true, shown alongside it so freshness is never guessed.</dd></div>
+  </dl>
+</section>

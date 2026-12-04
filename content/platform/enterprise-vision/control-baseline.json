@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why the baseline is one control set crosswalked to many frameworks",
+    "Choose between importing a catalog and the starter baseline",
+    "Record an honest implementation status, owner and evidence for a control",
+    "Describe what publishing the baseline to RiskOps changes"
+  ],
+  "checks": [
+    {
+      "q": "An auditor asks Harbor Group how it meets a specific SOC 2 access-control criterion. Using the baseline, what is the fastest honest answer?",
+      "options": [
+        "Point to a separate SOC 2 control list maintained apart from the main baseline",
+        "Follow the crosswalk from the SOC 2 criterion to the one access control and its evidence",
+        "Run a new scan to generate SOC 2 evidence on the spot",
+        "Explain that SOC 2 is handled by a different team and route the auditor there"
+      ],
+      "answer": 1,
+      "why": "The crosswalk maps the SOC 2 criterion to the single access control that satisfies it, so the same control and evidence answer the question without a separate list."
+    },
+    {
+      "q": "Harbor Group has no formal control set yet. Which path gets them to a working baseline fastest?",
+      "options": [
+        "Wait until an auditor provides a control list",
+        "Import a catalog they do not have",
+        "Run the guided starter baseline (SB-01 to SB-23) and refine the result",
+        "Create each control by hand from the framework PDFs"
+      ],
+      "answer": 2,
+      "why": "The starter baseline asks a short sequence of questions and produces a sensible first control set from nothing, which the team then refines."
+    },
+    {
+      "q": "A control has been looked at and is genuinely not in place. Which status is correct, and why does it matter?",
+      "options": [
+        "Not Reviewed, because any gap means the review is incomplete",
+        "Not Implemented, because someone assessed it and it is not there; Not Reviewed would hide that it was checked",
+        "Partially Implemented, because every control has some coverage",
+        "Not Applicable, because missing controls are out of scope"
+      ],
+      "answer": 1,
+      "why": "Not Implemented means it was assessed and is absent. Not Reviewed means nobody looked. Using the wrong one hides how much of the baseline is actually known."
+    },
+    {
+      "q": "A control shows a status of Fully Implemented but has no owner and no evidence link. How should it be treated?",
+      "options": [
+        "As complete, since the status is the authoritative record",
+        "As a claim rather than an assessment, because without an owner and evidence it cannot be relied on in an audit",
+        "As Not Applicable, since evidence is optional",
+        "As automatically failing, so the status should be set to Not Implemented"
+      ],
+      "answer": 1,
+      "why": "A status with no owner and no evidence is a claim, not an assessment. The owner answers for it and the evidence proves it operates; without both it is not audit-ready."
+    },
+    {
+      "q": "A workspace is linked to RiskOps and publishes its baseline. Where does the authoritative control status live afterward?",
+      "options": [
+        "In Enterprise Vision, which keeps the master copy",
+        "In RiskOps, which now governs the controls; Enterprise Vision presents them",
+        "In the imported spreadsheet, which stays the source of truth",
+        "In CloudSignals, because controls derive from scan findings"
+      ],
+      "answer": 1,
+      "why": "Publishing sends controls, evidence links and the control set to RiskOps. As the system of record, RiskOps then holds the authoritative status and Enterprise Vision shows it."
+    }
+  ]
+}

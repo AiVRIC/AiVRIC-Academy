@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Read a risk appetite declared by level and area, and tell measured from declared-only areas",
+    "Work the decisions queue and explain its ordering",
+    "Choose a treatment and record an acceptance above appetite with its justification",
+    "Track a gap through the POA&M lifecycle from Draft Finding to a closed state"
+  ],
+  "checks": [
+    {
+      "q": "Harbor Group's ransomware exposure sits above its declared appetite line. Leadership decides to carry it for now. What does the workspace require?",
+      "options": [
+        "A written justification recorded with the acceptance, usually with an expiry",
+        "Nothing; exceeding appetite is only a display color",
+        "An immediate change of the appetite level so the area no longer exceeds",
+        "A new scan to confirm the exposure before any decision"
+      ],
+      "answer": 0,
+      "why": "Accepting a risk above appetite is a recorded decision: it needs a written justification where an auditor will find it, usually with an expiry. It does not lower the exposure."
+    },
+    {
+      "q": "Why is the decisions queue ordered overdue first, then soonest due, then undated?",
+      "options": [
+        "To put the newest decisions on top so the team sees recent work",
+        "So nothing important ages quietly out of sight; the most pressing calls surface first",
+        "Because the database can only sort by date in that direction",
+        "To hide undated items, which are not real decisions"
+      ],
+      "answer": 1,
+      "why": "The ordering is built for a working team: overdue and soon-due decisions are the ones that bite, so they rise to the top rather than aging unseen."
+    },
+    {
+      "q": "An appetite area for insider risk is marked \"declared only\" rather than measured. What does that mean?",
+      "options": [
+        "Leadership has not set an appetite for it yet",
+        "The area is disabled and should be ignored",
+        "A level is declared, but there is no live signal to measure exposure against it yet",
+        "It is measured, but the measurement is hidden from analysts"
+      ],
+      "answer": 2,
+      "why": "Declared-only areas, such as insider and reputational risk, carry a stated appetite but have no live posture to compare against, unlike measured areas that state what they measure from."
+    },
+    {
+      "q": "A POA&M item is at Assessor Validation. What does that state tell you?",
+      "options": [
+        "The item is closed and remediated",
+        "The fix has been done and is being checked before the item can close",
+        "The item was raised in error and will be removed",
+        "Work has not started on it yet"
+      ],
+      "answer": 1,
+      "why": "Assessor Validation is an open state: remediation is believed done and is being verified. The item closes only after validation, to a state such as Closed - Remediated."
+    },
+    {
+      "q": "The same misconfiguration is detected on forty resources. How does the POA&M keep the register honest rather than noisy?",
+      "options": [
+        "It creates forty separate POA&M items, one per resource",
+        "Repeated detections roll up under one master finding, so the list reflects real problems",
+        "It discards all but the first detection and loses the rest",
+        "It merges them only if they are in the same cloud account"
+      ],
+      "answer": 1,
+      "why": "Detections of the same issue roll up under a single master finding, so the register shows the real problem once, with its detections beneath it, instead of forty duplicates."
+    }
+  ]
+}

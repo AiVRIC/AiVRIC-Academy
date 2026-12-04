@@ -1,0 +1,106 @@
+<section class="lx-sec" id="one-set">
+  <h2><span class="lx-n">1</span>One control set, not one per framework</h2>
+  <p>The GRC Management course made the case that an organization should run one set of controls and answer many frameworks from it. The <strong>Control Baseline</strong> is where Enterprise Vision makes that real. It is a single catalog of the controls the organization relies on, each one owned, assessed and evidenced once, and crosswalked to every framework it helps satisfy. A requirement in SOC 2, ISO 27001 or HIPAA points at the same control and the same evidence, so one piece of work answers all three.</p>
+  <p>The catalog is based on a <strong>Secure Controls Framework</strong> structure, a superset that other frameworks map onto, with overlays for the baseline, insurance and regulatory views. This lesson follows Harbor Group standing up its baseline for the first time.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>control baseline</strong> is the organization's single, owned set of controls, assessed once and crosswalked to the frameworks it answers.</p></aside>
+</section>
+
+<section class="lx-sec" id="getting-in">
+  <h2><span class="lx-n">2</span>Getting a baseline in</h2>
+  <p>There are two ways to start, and which you choose depends on how much you already have.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Import a catalog</p><p>If you already run a control set, import it as a workbook. The catalog, its mappings and the overlays come in as a spreadsheet, and the same route exports the baseline back out for an auditor or a spreadsheet-bound colleague.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">The starter baseline</p><p>If you are starting from nothing, the guided starter baseline asks a short sequence of questions, coded SB-01 through SB-23, and produces a sensible first control set you then refine. It is the fast way to go from empty to a working baseline.</p></div>
+  </div>
+  <p>Either way you end with a catalog of controls, each with a code, an objective and a function. Controls carry a lifecycle of Active, Draft or Retired, and a function drawn from Govern, Identify, Protect, Detect, Respond and Recover, so the baseline sorts the way a NIST-shaped reader expects. Most teams start from the imported or starter set and then prune: a control that does not apply to how the organization actually runs is marked out of scope with a reason rather than left to clutter the baseline, so the catalog stays a true picture of what the organization relies on rather than a generic checklist.</p>
+</section>
+
+<section class="lx-sec" id="crosswalk">
+  <h2><span class="lx-n">3</span>The crosswalk</h2>
+  <p>A <strong>crosswalk</strong> is the mapping from one control to the framework requirements it satisfies. It is the mechanism that lets one baseline answer many frameworks: map a control once, and every framework that requirement belongs to lights up against it. When an auditor asks how you meet a specific SOC 2 criterion, the crosswalk points straight at the control and its evidence.</p>
+  <p>The payoff grows with every framework you add. The first framework costs a full assessment; the second mostly reuses the controls already mapped, and you assess only what is genuinely new. A company that runs SOC 2 and is then asked for ISO 27001 by a large customer does not start over: most of the work is already mapped, and the crosswalk shows exactly which requirements still need a control. This is why adding a framework in a crosswalked baseline is a matter of mapping gaps rather than rebuilding a programme, and why one honest baseline is cheaper to keep than several parallel lists that drift apart over time.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 240" role="img" aria-labelledby="fig3-t fig3-d">
+      <title id="fig3-t">One control crosswalked to several frameworks</title>
+      <desc id="fig3-d">A single control, Access reviews, sits on the left. Lines fan out to five framework requirements on the right: SOC 2 CC6, ISO 27001 A.5.18, HIPAA access management, PCI DSS 7, and NIST 800-53 AC-2. One control answers all five.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="24" font-size="11" letter-spacing="2" fill="#7f8a9d">MAP ONCE, ANSWER MANY</text>
+        <rect x="12" y="92" width="170" height="60" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/>
+        <text x="97" y="118" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Access reviews</text>
+        <text x="97" y="137" text-anchor="middle">one control</text>
+        <g font-size="12.5" fill="#eef2f8">
+          <rect x="470" y="16" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="38">SOC 2 · CC6 logical access</text>
+          <rect x="470" y="60" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="82">ISO 27001 · A.5.18 access rights</text>
+          <rect x="470" y="104" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="126">HIPAA · access management</text>
+          <rect x="470" y="148" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="170">PCI DSS · Requirement 7</text>
+          <rect x="470" y="192" width="278" height="34" rx="8" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/><text x="486" y="214">NIST 800-53 · AC-2 accounts</text>
+        </g>
+        <g stroke="#a78bfa" stroke-width="1.4" fill="none" opacity=".7">
+          <path d="M182 122 C 330 122, 330 33, 468 33"/>
+          <path d="M182 122 C 330 122, 330 77, 468 77"/>
+          <path d="M182 122 L 468 121"/>
+          <path d="M182 122 C 330 122, 330 165, 468 165"/>
+          <path d="M182 122 C 330 122, 330 209, 468 209"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>One well-run control answers a requirement in five frameworks at once through the crosswalk.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="assess">
+  <h2><span class="lx-n">4</span>Status, ownership and evidence</h2>
+  <p>A baseline is only worth as much as it is honest about where the organization actually stands. Each control carries an <strong>implementation status</strong>, and the range is deliberately finer than a pass or fail, so partial work is not rounded up or down.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Status</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Fully Implemented</td><td>In place and operating as described</td></tr>
+        <tr><td>Largely Implemented</td><td>Mostly in place, with a known gap</td></tr>
+        <tr><td>Partially Implemented</td><td>Started, with substantial work left</td></tr>
+        <tr><td>In-Review</td><td>Being assessed now</td></tr>
+        <tr><td>Not Implemented</td><td>Not in place</td></tr>
+        <tr><td>Not Reviewed</td><td>No assessment has been made yet</td></tr>
+        <tr><td>Not Applicable</td><td>Out of scope, with a reason</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each control is <strong>assigned</strong> to a business entity and an owner, so there is a name against it, and it carries <strong>evidence links</strong> to the storage where the proof lives, plus comments and links to any POA&amp;M items raised against it. A control with a status but no owner and no evidence is a claim, not an assessment.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Not Reviewed and Not Implemented are different answers. Not Reviewed means nobody has looked; Not Implemented means someone looked and it is not there. Collapsing the two hides how much of the baseline is still unknown.</p></aside>
+</section>
+
+<section class="lx-sec" id="publish">
+  <h2><span class="lx-n">5</span>Publishing controls to RiskOps</h2>
+  <p>Remember that Enterprise Vision reports and does not own the system of record. When the workspace is linked to RiskOps, the baseline is <strong>published</strong> to it: the controls, their evidence links and the active control set are sent across so the decide stage governs them. From that point RiskOps carries the authoritative control status, and Enterprise Vision presents it. In a self-managed workspace the baseline lives locally until that link is made.</p>
+  <ul class="lx-list">
+    <li>Build and assess the baseline in Enterprise Vision.</li>
+    <li>Publish controls, evidence links and the control set to RiskOps when governed.</li>
+    <li>From then on, RiskOps holds the authoritative status and Enterprise Vision shows it.</li>
+  </ul>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: stand up a baseline</h2>
+  <p>Work in the demo workspace, giving yourself about forty-five minutes.</p>
+  <ol class="lx-steps">
+    <li><strong>Choose a start.</strong> Open the Control Baseline and decide whether you would import a catalog or run the starter baseline, and say why for your organization.</li>
+    <li><strong>Follow one crosswalk.</strong> Pick one control and list the frameworks it maps to. Confirm that one assessment of it answers all of them.</li>
+    <li><strong>Set three statuses.</strong> For three controls, choose a status from the full range, and make sure at least one is Not Reviewed rather than Not Implemented where that is the honest answer.</li>
+    <li><strong>Assign and evidence one.</strong> Give one control an owner and attach or point to a piece of evidence. Note what is missing to make it audit-ready.</li>
+    <li><strong>Check the mode.</strong> Decide whether this workspace would publish the baseline to RiskOps or keep it local, and say which it is.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Control Baseline</dt><dd>The organization's single catalog of controls, assessed once and crosswalked to frameworks.</dd></div>
+    <div><dt>Secure Controls Framework</dt><dd>The superset control structure the baseline is built on, that other frameworks map onto.</dd></div>
+    <div><dt>Starter baseline</dt><dd>A guided set of questions, coded SB-01 to SB-23, that produces a first control set from nothing.</dd></div>
+    <div><dt>Crosswalk</dt><dd>The mapping from one control to the framework requirements it satisfies.</dd></div>
+    <div><dt>Implementation status</dt><dd>How far a control is in place, from Fully Implemented to Not Reviewed and Not Applicable.</dd></div>
+    <div><dt>Assignment</dt><dd>The business entity and owner a control is given, so a name answers for it.</dd></div>
+    <div><dt>Evidence link</dt><dd>A pointer from a control to the stored proof that it operates.</dd></div>
+    <div><dt>Publish to RiskOps</dt><dd>Sending the baseline to the system of record once the workspace is governed.</dd></div>
+  </dl>
+</section>
