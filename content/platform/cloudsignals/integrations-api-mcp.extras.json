@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "integrations", "text": "A finding only helps if it reaches the people who act on it. CloudSignals connects out to the tools a team runs: ticketing like Jira and ServiceNow, chat like Slack and Teams, SIEM and security tools like Sentinel, Splunk, Elastic and PagerDuty, and storage like S3 and Blob. A critical finding becomes a ticket or an alert without anyone copying it by hand." },
+    { "section": "distribution", "text": "Where integrations push individual findings, the Distribution Center publishes reports and evidence to where people read them, in particular Microsoft 365, landing documents in SharePoint or Teams. It retries on failure, so a transient outage does not silently drop the report leadership was expecting." },
+    { "section": "api", "text": "Everything in the product is reachable programmatically through a REST API, authenticated with API keys you create under Settings. Use it to pull findings into your own pipeline, build a custom report, or wire posture into a workflow the built-in integrations do not cover. Treat an API key like any credential: scope it, store it safely, rotate it." },
+    { "section": "mcp", "text": "CloudSignals runs a Model Context Protocol server so AI tools can read your posture in a controlled way. Its tools are read-only by default: an assistant can list findings and read compliance, but not change anything. Writing is gated behind explicit opt-in, and a governance mode adds a few decision tools; enabling writeback is a real grant of authority.", "say": "CloudSignals runs a Model Context Protocol server so AI tools can read your posture in a controlled way." },
+    { "section": "check", "text": "Next, sort where each finding or report should go and choose when to enable a write capability, then take the knowledge check. The theme: get findings to where work happens, reach the data through keys and MCP, and keep writing behind a deliberate opt-in." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "api",
+      "title": "Where should it go?",
+      "prompt": "Sort each need into the right outbound path.",
+      "buckets": [
+        { "id": "ticket", "label": "Ticketing" },
+        { "id": "chat", "label": "Chat" },
+        { "id": "dist", "label": "Distribution Center" },
+        { "id": "api", "label": "REST API" }
+      ],
+      "items": [
+        { "text": "Turn a high-severity finding into tracked engineering work", "bucket": "ticket", "why": "A ticket in Jira or ServiceNow is tracked work for engineers." },
+        { "text": "Alert the on-call channel the moment a critical finding appears", "bucket": "chat", "why": "An immediate alert belongs in Slack or Teams." },
+        { "text": "Publish the weekly posture report to a leadership SharePoint", "bucket": "dist", "why": "Publishing reports to Microsoft 365 is the Distribution Center." },
+        { "text": "Pull findings into a custom internal data pipeline", "bucket": "api", "why": "A custom pipeline reads from the REST API with a key." },
+        { "text": "Feed posture into a workflow no built-in integration covers", "bucket": "api", "why": "The API is the general-purpose path when no integration fits." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "mcp",
+      "title": "Read or write?",
+      "prompt": "For each case, choose the safer setup.",
+      "pairs": [
+        {
+          "a": "Letting an assistant answer questions about posture: a read-only MCP connection",
+          "b": "Letting an assistant answer questions: enable every write tool just in case",
+          "better": "a",
+          "why": "Answering questions needs only reads; enabling writes it does not need adds risk for no benefit."
+        },
+        {
+          "a": "An API key for a reporting pipeline: scoped, stored in a secret store, rotated",
+          "b": "An API key: pasted into a shared document so the team can find it",
+          "better": "a",
+          "why": "An API key is a credential; scoping, safe storage and rotation protect it, while a shared document leaks it."
+        },
+        {
+          "a": "Enabling governance writeback: only after deciding an assistant should make those decisions",
+          "b": "Enabling governance writeback: by default, as a convenience",
+          "better": "a",
+          "why": "Writeback is a real grant of authority to make decisions, so it is turned on deliberately, not as a default convenience."
+        }
+      ]
+    }
+  ]
+}

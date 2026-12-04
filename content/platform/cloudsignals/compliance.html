@@ -1,0 +1,82 @@
+<section class="lx-sec" id="status">
+  <h2><span class="lx-n">1</span>From findings to framework status</h2>
+  <p>A scan produces findings; compliance turns those findings into an answer to the question an auditor or a customer actually asks: "are you meeting this standard?" The <strong>Framework Status</strong> page maps the checks CloudSignals runs onto the requirements of a framework, so each requirement shows as met or not based on the live scan results. Because it is driven by the same scan, the status is current, not a snapshot someone assembled by hand last quarter.</p>
+  <p>Harbor Group's customers ask for SOC 2; its EU customers ask about GDPR; a healthcare prospect asks about HIPAA. The same scan answers all three, each through its own framework view. This lesson is about reading and using that, and sharing it safely.</p>
+  <p>It is worth being precise about what framework status does and does not claim. It tells you, honestly and continuously, where your cloud configuration meets a standard's technical requirements and where it does not. It does not, on its own, make you certified, because certification also covers policy, process and evidence that a tool cannot see, and it is granted by an auditor, not a dashboard. Read framework status as the live, technical half of a compliance picture: the half that used to take a consultant weeks to assemble and goes stale the moment they leave. The other half, the written program, is what the Enterprise Vision control baseline and governance documents carry. Together they are a compliance posture; the scan alone is a strong, current start on it.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Framework status</strong> is the live mapping of CloudSignals' checks onto a standard's requirements, showing where the estate meets it and where it does not.</p></aside>
+</section>
+
+<section class="lx-sec" id="frameworks">
+  <h2><span class="lx-n">2</span>The frameworks it covers</h2>
+  <p>CloudSignals ships checks mapped to a broad set of frameworks, and more exist for some clouds than others. Rather than memorize a count, learn the families you will meet.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Security baselines</p><p>The CIS Benchmarks and cloud providers' own foundational best-practice sets.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Audit and attestation</p><p>SOC 2, ISO 27001, PCI DSS and HIPAA, the ones customers ask for most.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Government and sector</p><p>The NIST families, FedRAMP, and sector regimes depending on where you operate.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Threat-informed</p><p>Mappings such as MITRE ATT&amp;CK, which read posture through the lens of attacker techniques.</p></div>
+  </div>
+  <p>Coverage differs by provider, so confirm what is available for your clouds rather than assuming every framework applies everywhere. If a standard you need is not shown for a provider, that is a real gap to plan around, not something to assume is covered.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">One scan, many framework views</title>
+      <desc id="fig1-d">A single scan in the centre feeds three framework status views: SOC 2, HIPAA and PCI DSS, each reading the same findings through its own requirements.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="66" width="160" height="48" rx="10" fill="rgba(0,209,255,.1)" stroke="#00d1ff" stroke-width="2"/><text x="380" y="88">One scan</text><text x="380" y="105" font-size="11" fill="#b6bfce">live findings</text>
+        <rect x="560" y="20" width="180" height="36" rx="8" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="650" y="43">SOC 2 status</text>
+        <rect x="560" y="72" width="180" height="36" rx="8" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="650" y="95">HIPAA status</text>
+        <rect x="560" y="124" width="180" height="36" rx="8" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="650" y="147">PCI DSS status</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M460 82 C 520 82, 520 38, 558 38" marker-end="url(#fig1-a)"/>
+          <path d="M460 90 L 558 90" marker-end="url(#fig1-a)"/>
+          <path d="M460 98 C 520 98, 520 142, 558 142" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>One scan answers many frameworks, each reading the same findings through its own requirements.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">3</span>Audit schedules and evidence</h2>
+  <p>Compliance is not only a live score; it is also the work of being ready for an audit on a cadence. <strong>Audit Schedules</strong> lets you plan the reviews ahead, so evidence is gathered before an auditor asks rather than scrambled together the week they arrive. The findings, their history and the framework mappings are the evidence: because they come straight from the scan, they are dated and attributable, which is exactly what an assessor wants.</p>
+  <p>The difference a schedule makes is the difference between a program that is always roughly ready and one that lurches from audit to audit. When reviews are planned and evidence accrues as the scans run, an audit becomes a matter of pointing at what is already there. When they are not, the weeks before an auditor arrives turn into a scramble to reconstruct a quarter of history from memory and screenshots, which is both exhausting and weaker evidence. The history CloudSignals keeps is what makes the planned approach possible: you can show not only that a control passes today but that it has passed across the period an auditor cares about, which is the question a point-in-time screenshot can never answer.</p>
+  <ul class="lx-list">
+    <li>Plan reviews on Audit Schedules so nothing is last-minute.</li>
+    <li>Use live framework status and finding history as dated, attributable evidence.</li>
+    <li>Gather evidence as controls run, not in a rush before fieldwork.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="trustsignals">
+  <h2><span class="lx-n">4</span>TrustSignals: sharing posture safely</h2>
+  <p>When a customer asks for assurance, you rarely want to hand over the raw findings. <strong>TrustSignals</strong> builds a branded trust portal that shares a curated view of your posture and compliance, scoped to a managed entity, with the right badges and context. Customers can make structured requests for specific artifacts, such as a SOC 2 report, a bridge letter or a completed questionnaire, and you decide what each one sees.</p>
+  <p>A trust portal changes the shape of a common, draining interaction. Without one, every customer security review is a bespoke effort: a questionnaire to fill in by hand, documents to dig out and email, and a nervous wait while someone decides what is safe to share. With one, the common asks are answered once, from a curated view that is always current, and a requester who needs a specific document asks for it through a channel you control. The point is not only efficiency. It is that disclosure becomes a series of small, recorded decisions, each one made deliberately, rather than a scramble under time pressure where the safe choice and the easy choice pull in opposite directions.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A trust portal is a curated, approved view, not a live window into your findings. Share what builds confidence; keep the raw finding detail inside the workspace where it belongs.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: read and share compliance</h2>
+  <p>Spend about forty minutes in a demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read one framework.</strong> Open Framework Status for SOC 2 and find two requirements that are met and one that is not, and the findings behind the gap.</li>
+    <li><strong>Check coverage.</strong> For one of your clouds, confirm which frameworks are actually available, and note any standard you need that is not.</li>
+    <li><strong>Plan an audit.</strong> Add one review to Audit Schedules and name the evidence you would attach.</li>
+    <li><strong>Build a trust view.</strong> On TrustSignals, see what a customer would be shown, and confirm it is curated, not the raw findings.</li>
+    <li><strong>Handle a request.</strong> Decide how you would respond to a request for a SOC 2 report through the portal.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Framework status</dt><dd>The live mapping of checks onto a standard's requirements, met or not.</dd></div>
+    <div><dt>Security baseline</dt><dd>A foundational best-practice set such as the CIS Benchmarks.</dd></div>
+    <div><dt>Coverage</dt><dd>Which frameworks are available for a given cloud; it differs by provider.</dd></div>
+    <div><dt>Audit Schedules</dt><dd>The plan of upcoming reviews, so evidence is ready in advance.</dd></div>
+    <div><dt>Evidence</dt><dd>Dated, attributable findings, history and mappings drawn from the scan.</dd></div>
+    <div><dt>TrustSignals</dt><dd>The branded trust portal that shares a curated view of posture and compliance.</dd></div>
+    <div><dt>Managed entity</dt><dd>The scope a trust portal is built for and shared about.</dd></div>
+    <div><dt>Artifact request</dt><dd>A customer's structured ask for a document, such as a SOC 2 report or questionnaire.</dd></div>
+  </dl>
+</section>

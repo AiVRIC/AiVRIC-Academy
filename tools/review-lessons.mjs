@@ -9,7 +9,7 @@ const dir = join(here, '..', process.argv[2] || 'content/foundations/grc-managem
 const course = JSON.parse(readFileSync(join(dir, 'course.json'), 'utf8'));
 const ALLOWED = new Set(['lx-sec', 'lx-practice', 'lx-n', 'lx-list', 'lx-trio', 'lx-trio-item', 'lx-trio-k', 'lx-trio-q', 'lx-def', 'lx-def-k', 'lx-note', 'lx-note-k',
   'lx-grid2', 'lx-tile', 'lx-tile-k', 'lx-lines', 'lx-line-row', 'lx-line-k', 'lx-line-gov', 'lx-line-3', 'lx-tablewrap', 'lx-table', 'lx-checklist', 'lx-fig', 'lx-steps', 'lx-terms']);
-const RETIRED = /CloudSignals\+|Vision AI|Vision Enterprise|AiVRIC Eval|AIRE Security Mesh|AI-Powered Remediation|GovOps|AI Signals\b|RogueAgent/;
+const RETIRED = /CloudSignals\+|Vision AI|Vision Enterprise|AiVRIC Eval|AIRE Security Mesh|AI-Powered Remediation|GovOps|AI Signals(?! Config)\b|RogueAgent/;
 const PRODUCT = /AiVRIC|CloudSignals|AISignals|RiskOps|Enterprise Vision|Client Vision|Black Kite/;
 // Platform-school courses are ABOUT the products, so product names are expected there;
 // Foundations courses stay vendor-neutral. Retired names are forbidden everywhere.

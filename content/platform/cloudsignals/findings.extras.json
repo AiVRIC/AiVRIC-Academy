@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "a-finding", "text": "A finding is the result of one check against one resource. A check passes or fails, and a failed check becomes a finding: which resource, which check, why, and how to fix it. Findings carry a severity, Critical, High, Medium, Low or Informational, and severity is what turns a long list into a priority order." },
+    { "section": "filter", "text": "A first scan returns thousands of results, mostly passing. The quick views, All, Critical and High, get you to the sharp end in one click, and Advanced Filters narrows by provider, account, resource type, framework and status. Start from Critical and High, then filter to the account, resource or framework you are working." },
+    { "section": "assets", "text": "Findings say what is wrong; Assets and Attack Surface say where and how exposed. Assets is the inventory, so you can start from a resource and see its findings. Attack Surface is the outside-in view of what is reachable. A high finding on an internet-facing resource is a different problem from the same finding on something isolated." },
+    { "section": "mutelist", "text": "Not every finding is work. The mutelist removes accepted risks, false positives and out-of-scope items from the active view, one at a time or in bulk, so the list stays about real work. But muting is not deciding: a risk you have chosen to carry belongs in an acceptance with an owner and an expiry, not a quiet mute." },
+    { "section": "check", "text": "Next, sort findings by severity and choose honest from dishonest ways to use the mutelist, then take the knowledge check. The habit to build: triage by severity, judge urgency by exposure, and never let a mute stand in for a recorded decision." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "a-finding",
+      "title": "How urgent is it?",
+      "prompt": "Sort each finding into the severity that fits best.",
+      "buckets": [
+        { "id": "critical", "label": "Critical" },
+        { "id": "high", "label": "High" },
+        { "id": "low", "label": "Low" },
+        { "id": "info", "label": "Informational" }
+      ],
+      "items": [
+        { "text": "A storage bucket holding customer data is open to the public internet", "bucket": "critical", "why": "An exploitable, direct path to serious loss is Critical, fix first." },
+        { "text": "Multi-factor authentication is not enforced for an admin group", "bucket": "high", "why": "A serious weakness to fix soon is High." },
+        { "text": "A resource is missing a cost-allocation tag", "bucket": "low", "why": "Minor hardening or hygiene, fix when convenient, is Low." },
+        { "text": "A note that a region has no resources deployed", "bucket": "info", "why": "Context, not a failure to act on, is Informational." },
+        { "text": "Logging is disabled on a production account", "bucket": "high", "why": "Losing the audit trail on production is a serious weakness to fix soon." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "mutelist",
+      "title": "Mute, or decide?",
+      "prompt": "For each case, choose the honest handling.",
+      "pairs": [
+        {
+          "a": "A check that does not apply to your environment and is a true false positive: mute it with a reason",
+          "b": "The same false positive: leave it failing forever so the list stays honest",
+          "better": "a",
+          "why": "A genuine false positive is exactly what the mutelist is for, with a recorded reason, so attention stays on real work."
+        },
+        {
+          "a": "A real weakness the business has chosen to live with: a silent bulk mute",
+          "b": "The same weakness: a risk acceptance with an owner and an expiry",
+          "better": "b",
+          "why": "Choosing to carry a real risk is a decision that needs an owner and an expiry, not a mute nobody revisits."
+        },
+        {
+          "a": "Judging the urgency of a high finding: check whether the resource is internet-facing on Attack Surface",
+          "b": "Judging urgency: rely on the severity label alone",
+          "better": "a",
+          "why": "Exposure changes urgency; the same severity on a reachable resource is more pressing than on an isolated one."
+        }
+      ]
+    }
+  ]
+}

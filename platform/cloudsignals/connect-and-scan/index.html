@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connecting clouds and running scans — CloudSignals | AiVRIC Learning</title>
+    <meta name="description" content="Add a cloud account with read-only credentials across AWS, Azure, GCP, Kubernetes and more, run scans on demand or on a schedule, and read the overview and ThreatScore." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/cloudsignals/connect-and-scan/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Connecting clouds and running scans — CloudSignals | AiVRIC Learning" />
+    <meta property="og:description" content="Add a cloud account with read-only credentials across AWS, Azure, GCP, Kubernetes and more, run scans on demand or on a schedule, and read the overview and ThreatScore." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/cloudsignals/connect-and-scan/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · CloudSignals</small><b>CloudSignals: Cloud Posture &amp; Compliance</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="cloudsignals" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-cloudsignals-is/" data-course="cloudsignals" data-lesson="what-cloudsignals-is"><span class="lx-rail-n"><span>1</span></span><span>What CloudSignals is, and how it is organized</span></a></li><li><a href="../connect-and-scan/" data-course="cloudsignals" data-lesson="connect-and-scan" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>Connecting clouds and running scans</span></a></li><li><a href="../findings/" data-course="cloudsignals" data-lesson="findings"><span class="lx-rail-n"><span>3</span></span><span>Findings, assets and the attack surface</span></a></li><li><a href="../compliance/" data-course="cloudsignals" data-lesson="compliance"><span class="lx-rail-n"><span>4</span></span><span>Compliance frameworks and TrustSignals</span></a></li><li><a href="../vision-assistant/" data-course="cloudsignals" data-lesson="vision-assistant"><span class="lx-rail-n"><span>5</span></span><span>The Vision assistant and the AI briefs</span></a></li><li><a href="../integrations-api-mcp/" data-course="cloudsignals" data-lesson="integrations-api-mcp"><span class="lx-rail-n"><span>6</span></span><span>Integrations, the API and the MCP server</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#connect">Connecting a cloud account</a><a href="#providers">The providers, and what each needs</a><a href="#scans">Running scans</a><a href="#overview">Overview and ThreatScore</a><a href="#practice">In practice: connect and scan</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">CloudSignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 6 · 45 min</p>
+            <h1>Connecting clouds and running scans</h1>
+            <p class="sx-lede">Add a cloud account with read-only credentials across AWS, Azure, GCP, Kubernetes and more, run scans on demand or on a schedule, and read the overview and ThreatScore.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Connect a cloud account through the wizard with least-privilege, read-only access</li><li>Match each provider to the kind of read-only credential it needs</li><li>Choose between single-run, on-demand and scheduled scans</li><li>Read the ThreatScore as a trend and know what a drop should prompt</li></ul></div>
+          </header>
+<section class="lx-sec" id="connect">
+  <h2><span class="lx-n">1</span>Connecting a cloud account</h2>
+  <p>Nothing happens in CloudSignals until a cloud account is connected. Connecting is a short wizard on the Cloud Providers page: you choose the provider, add credentials, and test the connection before the first scan runs. The guiding principle throughout is <strong>read-only access</strong>. CloudSignals assesses a cloud; it does not change it, so the access you grant is the least it needs to look, never to act.</p>
+  <p>Harbor Group starts with one AWS account for its freight platform. The pattern is the same for every provider: grant a read-only identity, hand CloudSignals the way to assume or use it, and confirm the connection before trusting the first scan.</p>
+  <p>The test step is worth slowing down on, because a connection that half works is worse than one that fails outright. A test confirms that the credential is valid and that it can actually read the services CloudSignals needs to assess. If the identity is missing a permission, the test is where you find out, not three scans later when a whole category of findings is quietly empty. Treat a clean test as the real start of the work, and treat a test that passes with warnings as a prompt to widen the read-only role before you rely on the results.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If you are ever asked to grant write or admin access to connect a cloud, stop. A posture scanner needs read-only. Over-granting access widens your blast radius for no benefit.</p></aside>
+</section>
+
+<section class="lx-sec" id="providers">
+  <h2><span class="lx-n">2</span>The providers, and what each needs</h2>
+  <p>CloudSignals connects to many clouds and platforms. The credential differs by provider, but the shape is always a scoped, read-only identity.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Provider</th><th>How CloudSignals connects</th></tr></thead>
+      <tbody>
+        <tr><td>Amazon Web Services</td><td>Assume a read-only IAM role, protected by an external ID</td></tr>
+        <tr><td>Microsoft Azure</td><td>A service principal with a reader or security-auditor role on the subscription</td></tr>
+        <tr><td>Google Cloud</td><td>A service account key with security-reviewer and viewer roles</td></tr>
+        <tr><td>Kubernetes</td><td>A kubeconfig and cluster context with read-only access</td></tr>
+        <tr><td>GitHub</td><td>A token or app with read access to the organization</td></tr>
+        <tr><td>Microsoft 365</td><td>An app registration with certificate authentication</td></tr>
+        <tr><td>Oracle Cloud and others</td><td>Tenancy and user identifiers, or the provider's read-only equivalent</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>There are more providers than this, including a digital attack-surface connector that needs only a domain, with no credentials at all. The detail lives in the connector guide; what matters to learn here is the pattern, not every field.</p>
+  <p>One habit pays off across all of them: create the read-only identity specifically for CloudSignals, rather than reusing a role that already exists for something else. A dedicated identity is easy to reason about, easy to audit, and easy to revoke if you ever stop using the product, without wondering what else depended on it. It also makes the scope obvious: a role named for this one purpose, with read-only permissions, tells the next engineer exactly what it is and why it exists. Reusing a broad existing role might be quicker today, but it blurs the line between what CloudSignals can see and what everything else can, which is the opposite of what a security tool should encourage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The connect-and-scan flow</title>
+      <desc id="fig1-d">Four steps left to right: Choose provider, Add read-only credentials, Test connection, then Scan runs as an isolated job and produces findings.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="87" y="84">Choose provider</text><text x="87" y="102" font-size="11" fill="#b6bfce">AWS, Azure, GCP…</text>
+        <rect x="200" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="275" y="84">Add credentials</text><text x="275" y="102" font-size="11" fill="#b6bfce">read-only</text>
+        <rect x="388" y="60" width="150" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="463" y="84">Test connection</text><text x="463" y="102" font-size="11" fill="#b6bfce">confirm access</text>
+        <rect x="576" y="60" width="172" height="54" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="662" y="84">Scan &amp; findings</text><text x="662" y="102" font-size="11" fill="#b6bfce">isolated job</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 87 L198 87" marker-end="url(#fig1-a)"/>
+          <path d="M350 87 L386 87" marker-end="url(#fig1-a)"/>
+          <path d="M538 87 L574 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Choose a provider, add a read-only credential, test it, and the first scan runs as an isolated job.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="scans">
+  <h2><span class="lx-n">3</span>Running scans</h2>
+  <p>A <strong>scan</strong> is a run of the checks against a connected account. There are three ways one starts, and each has its place.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Single-run at connection</p><p>The first scan fires when you connect an account, so you see posture the same day without waiting.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">On-demand</p><p>Run a scan whenever you need fresh results, for example after a fix or before a review.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Scheduled</p><p>A recurring scan, commonly daily, so posture stays current without anyone remembering to press the button.</p></div>
+  </div>
+  <p>Each scan runs as an <strong>isolated job</strong>, sized for the account it is assessing, so one large account's scan does not starve another's. Scan activity shows whether a run was triggered by hand or on a schedule, which is useful when you are reconciling a sudden change in the results.</p>
+  <p>Choosing a cadence is a small but real decision. Too infrequent, and posture drifts between scans, so a risky change can sit undetected for days. Too frequent on a large estate, and you spend effort and cost for little new information, since most cloud configuration does not change hour to hour. A daily scan is a sensible default for most accounts, with an on-demand scan whenever you have made a change you want to confirm. The point of the schedule is to make posture something that maintains itself, so the team's attention goes to the findings rather than to remembering to look. When a result jumps, the scan history, with its hand-versus-schedule marker, is the first place to check whether a person or the clock triggered the run that surfaced it.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>From cloud to findings: this activity needs JavaScript.</p></noscript></div>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Which scan, which access?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="overview">
+  <h2><span class="lx-n">4</span>Overview and ThreatScore</h2>
+  <p>Once a scan has run, the Overview page is where you read the result at a glance. Its headline is the <strong>ThreatScore</strong>, CloudSignals' posture score: a single number that weighs the findings by severity so a handful of critical issues are not hidden behind thousands of passing checks. Like any posture score, it is most useful as a trend. A ThreatScore that drops after a deployment is a prompt to open the findings and see what changed, not a grade to feel bad about.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>ThreatScore</strong> is CloudSignals' severity-weighted posture score for a connected estate, read on Overview.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: connect and scan</h2>
+  <p>Work in a demo or test workspace; do not point a learning exercise at production without approval.</p>
+  <ol class="lx-steps">
+    <li><strong>Plan the credential.</strong> For one provider you use, write down the exact read-only identity you would create, and confirm it grants no write access.</li>
+    <li><strong>Walk the wizard.</strong> On Cloud Providers, step through choose, add credentials and test, and note what the test actually checks.</li>
+    <li><strong>Run on demand.</strong> Trigger a scan and watch it run as its own job to completion.</li>
+    <li><strong>Set a schedule.</strong> Add a daily scan, and say why a schedule matters for keeping posture current.</li>
+    <li><strong>Read the ThreatScore.</strong> Note the score and its as-of time, then say what you would do if it dropped after the next scan.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Connector</dt><dd>The configured link from CloudSignals to one cloud account or platform.</dd></div>
+    <div><dt>Read-only access</dt><dd>The least privilege a posture scanner needs: to look, never to change.</dd></div>
+    <div><dt>External ID</dt><dd>The shared secret that protects an assumed AWS role from misuse.</dd></div>
+    <div><dt>Scan</dt><dd>A run of the checks against a connected account.</dd></div>
+    <div><dt>Single-run scan</dt><dd>The first scan that fires when an account is connected.</dd></div>
+    <div><dt>Scheduled scan</dt><dd>A recurring scan, commonly daily, that keeps posture current.</dd></div>
+    <div><dt>Isolated job</dt><dd>The sandboxed unit each scan runs in, sized for its account.</dd></div>
+    <div><dt>ThreatScore</dt><dd>CloudSignals' severity-weighted posture score, read on Overview.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A connection guide for a new cloud asks you to grant CloudSignals an administrator role. What is the right response?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Grant it, since scanners need full access to see everything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Stop: a posture scanner needs read-only, and admin access widens your blast radius for no benefit</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Grant it temporarily and revoke it after the first scan</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Grant write access only, which is safer than admin</span></button></div>
+              <p class="lx-why" data-why="CloudSignals assesses but does not change a cloud, so it needs read-only access. Granting admin or write access adds risk without adding capability." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>How does CloudSignals connect to an AWS account?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>By storing long-lived root credentials</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>By assuming a read-only IAM role protected by an external ID</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>By installing an agent on every EC2 instance</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>By requiring the account's console password</span></button></div>
+              <p class="lx-why" data-why="AWS connects by assuming a read-only IAM role, with an external ID as a shared secret that protects the role from misuse." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Harbor Group connects a new account and wants to see posture the same day. What makes that possible?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A single-run scan that fires automatically when the account is connected</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A support ticket to request an initial scan</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Nothing; posture appears only after the first scheduled scan days later</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A manual export from the cloud provider</span></button></div>
+              <p class="lx-why" data-why="A single-run scan fires at connection, so posture lands the same day without waiting for the schedule." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why does each scan run as its own isolated job?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make scans slower and cheaper</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So that one large account's scan does not starve another's, and runs stay sandboxed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because scans cannot share any infrastructure</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To avoid needing read-only access</span></button></div>
+              <p class="lx-why" data-why="Isolated, per-account jobs keep one big scan from starving others and keep each run sandboxed and sized for its account." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>The ThreatScore drops sharply right after a deployment. What is the right read?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The score is a final grade and the team has failed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Ignore it; the score does not reflect real change</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It is a prompt to open the findings and see what the deployment changed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The scanner is broken and should be reconnected</span></button></div>
+              <p class="lx-why" data-why="The ThreatScore is most useful as a trend. A drop after a change is a signal to open the findings and trace what moved, not a grade to dwell on." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../what-cloudsignals-is/"><small>← Previous</small><b>What CloudSignals is, and how it is organized</b></a>
+            <a class="is-next" href="../findings/"><small>Next lesson →</small><b>Findings, assets and the attack surface</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"cloudsignals","lesson":"connect-and-scan","title":"Connecting clouds and running scans","checks":[{"answer":1},{"answer":1},{"answer":0},{"answer":1},{"answer":2}],"tldr":[{"section":"connect","text":"Nothing happens until a cloud account is connected. Connecting is a short wizard: choose the provider, add credentials, test the connection, then scan. The principle throughout is read-only access: CloudSignals assesses a cloud, it does not change it, so grant the least access it needs to look, never to act. If asked for write or admin, stop."},{"section":"providers","text":"CloudSignals connects to many clouds, and the credential differs by provider but the shape is always a scoped read-only identity: an assumed IAM role with an external ID for AWS, a reader service principal for Azure, a security-reviewer service account for GCP, a read-only kubeconfig for Kubernetes, and so on. One attack-surface connector needs only a domain.","say":"a scoped read-only identity: an assumed I-A-M role with an external I-D for AWS, a reader service principal for Azure."},{"section":"scans","text":"A scan runs the checks against a connected account. It starts three ways: a single-run scan fires when you connect, so posture lands the same day; an on-demand scan runs when you need fresh results; and a scheduled scan, commonly daily, keeps posture current. Each scan runs as its own isolated job, sized for the account."},{"section":"overview","text":"After a scan, Overview reads the result at a glance. Its headline is the ThreatScore, a severity-weighted posture score, so a few critical issues are not hidden behind thousands of passing checks. Read it as a trend: a drop after a deployment is a prompt to open the findings and see what changed."},{"section":"check","text":"Next, put the connect-and-scan steps in order and choose the right scan type for a situation, then take the knowledge check. The one rule to carry: read-only in, findings out, and the score is a trend to investigate, not a grade."}],"activities":[{"type":"sequence","after":"scans","title":"From cloud to findings","prompt":"Put the steps in order, from an unconnected cloud to a readable score.","steps":["Create a read-only identity in the cloud provider","Choose the provider in the Cloud Providers wizard","Add the read-only credential and test the connection","The single-run scan fires as an isolated job","Findings and a ThreatScore appear on Overview","Add a daily schedule so posture stays current"],"why":"Each step depends on the last: no identity, nothing to add; no tested connection, no trustworthy scan; and the schedule is what keeps the first result from going stale."},{"type":"choose","after":"scans","title":"Which scan, which access?","prompt":"For each need, choose the better option.","pairs":[{"a":"Keeping posture current without anyone remembering: a daily scheduled scan","b":"Keeping posture current: ask the team to run a manual scan each morning","better":"a","why":"A scheduled scan keeps posture current on its own; relying on people to remember is exactly what the schedule removes."},{"a":"Checking a fix worked right now: an on-demand scan","b":"Checking a fix worked: wait until tomorrow's scheduled scan","better":"a","why":"On-demand scans exist for exactly this: fresh results when you need them, such as right after a fix."},{"a":"Connecting AWS: assume a read-only role with an external ID","b":"Connecting AWS: store long-lived administrator keys","better":"a","why":"A read-only assumed role with an external ID is least-privilege and the intended pattern; admin keys over-grant and widen risk."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"CloudSignals: Cloud Posture & Compliance","item":"https://academy.aivric.com/platform/cloudsignals/"},{"@type":"ListItem","position":4,"name":"Connecting clouds and running scans","item":"https://academy.aivric.com/platform/cloudsignals/connect-and-scan/"}]},{"@type":"LearningResource","name":"Connecting clouds and running scans","description":"Add a cloud account with read-only credentials across AWS, Azure, GCP, Kubernetes and more, run scans on demand or on a schedule, and read the overview and ThreatScore.","url":"https://academy.aivric.com/platform/cloudsignals/connect-and-scan/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"CloudSignals: Cloud Posture & Compliance","url":"https://academy.aivric.com/platform/cloudsignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

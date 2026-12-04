@@ -1,0 +1,103 @@
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>What CloudSignals is</h2>
+  <p>CloudSignals is the platform's cloud security posture engine. It connects to the clouds an organization runs, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. In the platform's four stages it is a <strong>Signal</strong> app: it senses, normalizes and publishes, and leaves the decisions to the stages downstream of it. What it publishes becomes the raw material for risk decisions in RiskOps and for the reports in the Vision apps.</p>
+  <p>It began as, and still builds on, a well-known open-source cloud scanner, extended into a full posture and governance product. For a learner that heritage is good news: the checks are mature and broad, and they cover the clouds and platforms most organizations actually run. This course follows Harbor Group, a freight-software company, as it connects its first cloud and grows into continuous compliance.</p>
+  <p>It helps to be clear about what CloudSignals is not. It is not an agent you install on every server, and it is not a tool that changes your cloud for you. It reads your configuration from the outside, through credentials you grant it, and tells you where that configuration falls short of a control. The fixing happens in your cloud, by your team or, further along the platform, through governed remediation. Keeping that boundary in mind explains many of its design choices, from the read-only access it asks for to the way it hands findings onward rather than acting on them itself.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>CloudSignals</strong> is the cloud security posture and compliance engine that senses an organization's clouds and publishes findings the rest of the platform acts on.</p></aside>
+</section>
+
+<section class="lx-sec" id="editions">
+  <h2><span class="lx-n">2</span>Editions, and the provider edition</h2>
+  <p>CloudSignals is sold in tiers, and knowing which one a workspace is on tells you what to expect on screen.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Edition</th><th>Who it is for</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>One cloud account, limited scans and a framework preview, to get started</td></tr>
+        <tr><td>Growth Trial</td><td>A time-limited trial that opens up the full risk and compliance features</td></tr>
+        <tr><td>Premium</td><td>A team running a real program, with a set number of GRC users and a support commitment</td></tr>
+        <tr><td>Enterprise</td><td>Larger programs that need single sign-on, long retention and a dedicated contact</td></tr>
+        <tr><td>White-label Provider</td><td>Service providers running many client tenants under their own brand</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The <strong>white-label provider edition</strong> is a different shape. A provider runs many client tenants from one console under its own branding, and some capabilities, such as the RiskOps module, are off by default and switched on per client. If you are learning on a provider deployment, expect to see a Provider Console that a single-company deployment does not have.</p>
+  <p>The practical reason the edition matters to an operator is that it changes what you should expect to see and do. On a single-company Premium or Enterprise deployment, everyone works in one tenant and the whole feature set is simply present. On a provider deployment, a given client's workspace may have risk operations turned off, a different brand on the login page, and a layer of provider staff above the client's own users. Knowing which world you are in saves you from hunting for a feature that was never enabled, or from assuming a branding choice is a bug. The Client Vision course covers the provider side in depth; here it is enough to recognize the edition from what is on screen.</p>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">3</span>Roles and tenancy</h2>
+  <p>CloudSignals is multi-tenant, and each tenant's data is isolated at the database level by row-level security, so one tenant can never read another's findings. Within a tenant, access is controlled on two levels.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Platform access</p><p>Membership is Owner or Member, and a set of permissions controls what each person can do: manage users, manage integrations, run scans, see everything, and the risk permissions such as assign an owner or approve an acceptance.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">GRC roles</p><p>On top of that, governance roles such as ISO Manager, Risk Owner, Auditor and Viewer gate the risk and compliance work, so the person who runs scans is not automatically the person who accepts risk.</p></div>
+  </div>
+  <p>Separating the two matters: an engineer may need to run scans and read findings without the authority to accept a risk or approve an exception, and the role model lets you grant exactly that.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">CloudSignals in the Signal stage</title>
+      <desc id="fig1-d">Clouds on the left (AWS, Azure, GCP, Kubernetes) feed CloudSignals in the centre, which publishes findings, a score and compliance status outward to RiskOps and the Vision apps on the right.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="12" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">SENSE, THEN PUBLISH</text>
+        <g font-size="12" fill="#eef2f8" text-anchor="middle">
+          <rect x="12" y="40" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="58">AWS</text>
+          <rect x="12" y="74" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="92">Azure</text>
+          <rect x="12" y="108" width="120" height="26" rx="6" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="72" y="126">GCP &amp; Kubernetes</text>
+        </g>
+        <rect x="300" y="58" width="160" height="60" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/>
+        <text x="380" y="84" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="700">CloudSignals</text>
+        <text x="380" y="103" text-anchor="middle">scan &amp; publish</text>
+        <g font-size="12" fill="#eef2f8" text-anchor="middle">
+          <rect x="628" y="46" width="120" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="688" y="66">RiskOps</text>
+          <rect x="628" y="86" width="120" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="688" y="106">Vision apps</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M132 88 C 220 88, 220 88, 298 88" marker-end="url(#fig1-a)"/>
+          <path d="M460 80 C 540 80, 540 61, 626 61" marker-end="url(#fig1-a)"/>
+          <path d="M460 96 C 540 96, 540 101, 626 101" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>CloudSignals senses the clouds and publishes findings, a score and compliance status for the stages downstream.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="nav">
+  <h2><span class="lx-n">4</span>A tour of the navigation</h2>
+  <p>The sidebar groups the work into a few areas, and learning them is the fastest way to find your way around.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Command</p><p>Overview, where the posture score and the shape of the estate live, and the Vision assistant.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Surface</p><p>Assets, Findings and Attack Surface: what you run and what is wrong with it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">RiskOps</p><p>Risk governance and risk operations: the registers, treatments, projects and third-party risk, gated by the risk permissions.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Assurance</p><p>Compliance, scans and reports: framework status, TrustSignals, scan scheduling and the AI briefs.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Platform</p><p>Settings: cloud providers, users and roles, integrations, API keys and the audit log.</p></div>
+  </div>
+  <p>The rest of this course follows that shape: connect and scan in Surface, read findings there, turn them into compliance in Assurance, and reach the data from outside in Platform. If you ever lose your bearings, the groups are a reliable map: anything about what you run and what is wrong with it is in Surface, anything about proving or governing it is in Assurance and RiskOps, and anything about running the workspace itself is in Platform.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: orient yourself</h2>
+  <p>Spend about thirty minutes in a CloudSignals workspace, demo or your own.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the edition.</strong> From what you can see, such as account limits or a Provider Console, decide which edition the workspace is on.</li>
+    <li><strong>Read your access.</strong> Check your own permissions and GRC role, and note one thing you can do and one you cannot.</li>
+    <li><strong>Walk the five groups.</strong> Open Command, Surface, RiskOps, Assurance and Platform, and name the first page in each.</li>
+    <li><strong>Place it in the platform.</strong> Say out loud what CloudSignals publishes and which stages consume it.</li>
+    <li><strong>Spot the isolation.</strong> Confirm you only ever see one tenant's data, and note that row-level security is what enforces that.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>CloudSignals</dt><dd>The cloud security posture and compliance engine at the platform's Signal stage.</dd></div>
+    <div><dt>Signal stage</dt><dd>The sensing layer that detects and publishes, leaving decisions downstream.</dd></div>
+    <div><dt>White-label provider edition</dt><dd>The edition where a provider runs many client tenants under its own brand.</dd></div>
+    <div><dt>Provider Console</dt><dd>The surface a provider uses to manage its client tenants.</dd></div>
+    <div><dt>Platform permissions</dt><dd>The per-person rights, such as run scans or approve an acceptance.</dd></div>
+    <div><dt>GRC role</dt><dd>A governance role, such as ISO Manager or Auditor, that gates the risk and compliance work.</dd></div>
+    <div><dt>Row-level security</dt><dd>The database control that isolates each tenant's data from every other.</dd></div>
+    <div><dt>Overview</dt><dd>The Command dashboard where the posture score and the estate are summarized.</dd></div>
+  </dl>
+</section>

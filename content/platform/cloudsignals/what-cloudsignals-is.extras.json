@@ -1,0 +1,57 @@
+{
+  "tldr": [
+    { "section": "what-it-is", "text": "CloudSignals is the platform's cloud security posture engine. It connects to your clouds, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. It is a Signal app: it senses and publishes, and leaves the decisions to RiskOps and the reports to the Vision apps." },
+    { "section": "editions", "text": "CloudSignals comes in tiers: Free to get started, a Growth Trial, Premium for a real team, Enterprise with single sign-on and retention, and a white-label provider edition. The provider edition is a different shape: one console runs many client tenants under the provider's brand, with capabilities like RiskOps switched on per client." },
+    { "section": "roles", "text": "It is multi-tenant, with each tenant isolated by row-level security. Access has two levels: platform permissions, such as run scans or approve an acceptance, and GRC roles, such as ISO Manager, Risk Owner or Auditor. Separating them lets an engineer run scans and read findings without the authority to accept risk." },
+    { "section": "nav", "text": "The sidebar has five groups. Command is Overview and the Vision assistant. Surface is Assets, Findings and Attack Surface. RiskOps is the registers and risk work. Assurance is compliance, scans and reports. Platform is settings: providers, users, integrations and the audit log." },
+    { "section": "check", "text": "Next, sort the sidebar groups by what lives in each and choose the edition from what you see, then take the knowledge check. The frame to carry forward: CloudSignals senses and publishes, and everything in this course hangs off that one job." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "nav",
+      "title": "Which group holds it?",
+      "prompt": "Sort each page into the sidebar group it lives in.",
+      "buckets": [
+        { "id": "surface", "label": "Surface" },
+        { "id": "assurance", "label": "Assurance" },
+        { "id": "platform", "label": "Platform" },
+        { "id": "command", "label": "Command" }
+      ],
+      "items": [
+        { "text": "The posture score and the shape of the estate", "bucket": "command", "why": "Overview is in the Command group." },
+        { "text": "The list of findings and their severities", "bucket": "surface", "why": "Findings sit in Surface, alongside Assets and Attack Surface." },
+        { "text": "Framework status across standards", "bucket": "assurance", "why": "Compliance and framework status are in Assurance." },
+        { "text": "Adding a cloud provider and managing API keys", "bucket": "platform", "why": "Cloud providers, users and API keys are under Settings in Platform." },
+        { "text": "Scheduling a scan", "bucket": "assurance", "why": "Scans, run and scheduled, are in Assurance." },
+        { "text": "The attack surface view", "bucket": "surface", "why": "Attack Surface is part of the Surface group." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "roles",
+      "title": "Grant the right access",
+      "prompt": "For each need, choose the access that fits.",
+      "pairs": [
+        {
+          "a": "An engineer who must run scans and read findings but not accept risk: scan permissions without an approval GRC role",
+          "b": "The same engineer: make them an Owner with every permission",
+          "better": "a",
+          "why": "The two-level model exists so you can grant scanning and reading without the authority to accept risk; making them an Owner over-grants."
+        },
+        {
+          "a": "Stopping one tenant reading another's findings: ask users not to",
+          "b": "Stopping one tenant reading another's findings: rely on row-level security at the database",
+          "better": "b",
+          "why": "Isolation is enforced technically by row-level security, not by asking people to behave."
+        },
+        {
+          "a": "A provider running ten clients under its brand: the white-label provider edition with a Provider Console",
+          "b": "A provider running ten clients: ten separate Free workspaces with no console",
+          "better": "a",
+          "why": "The provider edition is built for exactly this: many client tenants from one branded console, with capabilities enabled per client."
+        }
+      ]
+    }
+  ]
+}

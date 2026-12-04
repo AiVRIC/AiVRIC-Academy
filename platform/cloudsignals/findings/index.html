@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Findings, assets and the attack surface — CloudSignals | AiVRIC Learning</title>
+    <meta name="description" content="Read findings by severity and pass or fail, filter and sort them, work the asset inventory and attack surface, and use the mutelist without hiding real risk." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/cloudsignals/findings/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Findings, assets and the attack surface — CloudSignals | AiVRIC Learning" />
+    <meta property="og:description" content="Read findings by severity and pass or fail, filter and sort them, work the asset inventory and attack surface, and use the mutelist without hiding real risk." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/cloudsignals/findings/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · CloudSignals</small><b>CloudSignals: Cloud Posture &amp; Compliance</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="cloudsignals" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-cloudsignals-is/" data-course="cloudsignals" data-lesson="what-cloudsignals-is"><span class="lx-rail-n"><span>1</span></span><span>What CloudSignals is, and how it is organized</span></a></li><li><a href="../connect-and-scan/" data-course="cloudsignals" data-lesson="connect-and-scan"><span class="lx-rail-n"><span>2</span></span><span>Connecting clouds and running scans</span></a></li><li><a href="../findings/" data-course="cloudsignals" data-lesson="findings" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Findings, assets and the attack surface</span></a></li><li><a href="../compliance/" data-course="cloudsignals" data-lesson="compliance"><span class="lx-rail-n"><span>4</span></span><span>Compliance frameworks and TrustSignals</span></a></li><li><a href="../vision-assistant/" data-course="cloudsignals" data-lesson="vision-assistant"><span class="lx-rail-n"><span>5</span></span><span>The Vision assistant and the AI briefs</span></a></li><li><a href="../integrations-api-mcp/" data-course="cloudsignals" data-lesson="integrations-api-mcp"><span class="lx-rail-n"><span>6</span></span><span>Integrations, the API and the MCP server</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#a-finding">What a finding is</a><a href="#filter">Filtering to what matters</a><a href="#assets">Assets and the attack surface</a><a href="#mutelist">The mutelist, used honestly</a><a href="#practice">In practice: triage a scan</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">CloudSignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 6 · 45 min</p>
+            <h1>Findings, assets and the attack surface</h1>
+            <p class="sx-lede">Read findings by severity and pass or fail, filter and sort them, work the asset inventory and attack surface, and use the mutelist without hiding real risk.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Read a finding and order findings by severity</li><li>Filter findings to the ones that matter for a situation</li><li>Use Assets and Attack Surface to judge real urgency</li><li>Use the mutelist honestly and tell muting from risk acceptance</li></ul></div>
+          </header>
+<section class="lx-sec" id="a-finding">
+  <h2><span class="lx-n">1</span>What a finding is</h2>
+  <p>A <strong>finding</strong> is the result of one check against one resource. Each check either passes or fails, and a failed check becomes a finding you can act on: which resource, which check, why it failed and how to fix it. Findings carry a severity, and the severity is what turns a long list into a priority order.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Severity</th><th>Roughly means</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>Exploitable now, or a direct path to serious loss; fix first</td></tr>
+        <tr><td>High</td><td>Serious weakness that should be fixed soon</td></tr>
+        <tr><td>Medium</td><td>A real issue to schedule, lower urgency</td></tr>
+        <tr><td>Low</td><td>Minor hardening, fix when convenient</td></tr>
+        <tr><td>Informational</td><td>Context, not a failure to act on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Harbor Group's first scan returns thousands of results. Most pass. The work is not to read every line; it is to find the few that matter and move them toward a fix. Severity, filters and the attack surface are the three tools for that.</p>
+  <p>A finding is more useful than a bare alert because it comes with its context already attached. It names the exact resource, so there is no hunting for which bucket or which role is meant. It names the check that failed, so you can see the rule in full rather than guessing at intent. And it carries remediation guidance, so the person who picks it up is not starting from a web search. That completeness is what lets a finding travel: it can become a ticket an engineer can act on without coming back to ask what it means, which is the whole point of pushing findings into the tools a team already uses.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>How urgent is it?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="filter">
+  <h2><span class="lx-n">2</span>Filtering to what matters</h2>
+  <p>The Findings area gives you ready-made views and a filter for everything else. The quick views, All, Critical and High, get you to the pointed end of the list in one click. <strong>Advanced Filters</strong> is where you narrow by the things that matter to your situation: provider, account, resource type, framework, status and more.</p>
+  <ul class="lx-list">
+    <li>Start from Critical and High to triage the sharpest risk first.</li>
+    <li>Filter to one account or resource type when you are working a specific area.</li>
+    <li>Filter by framework when you are preparing for a particular audit.</li>
+  </ul>
+  <p>The filter is also how you turn a scan into a fair piece of work to assign. Handing an engineer "all the findings" is a way to guarantee nothing gets done; handing them "the high-severity, failing findings on the payments account, this week" is a task with edges. A good filter answers three questions at once: how bad, where, and in what state, so the result is a list someone can finish rather than a backlog they will avoid. Saving the filters your team uses often, the sprint's account, the upcoming audit's framework, means the same clean slices are one click away each time, and two people looking at "this week's work" are genuinely looking at the same list.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">From all results to a fix</title>
+      <desc id="fig1-d">A funnel: thousands of results narrow to failed findings, then to Critical and High by severity, then to one account by filter, ending at a short list to fix.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="70" width="150" height="44" rx="9" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="87" y="90">All results</text><text x="87" y="106" font-size="11" fill="#b6bfce">mostly passing</text>
+        <rect x="200" y="70" width="140" height="44" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="270" y="90">Failed findings</text>
+        <rect x="378" y="70" width="140" height="44" rx="9" fill="rgba(255,107,107,.1)" stroke="#ff6b6b"/><text x="448" y="90">Critical &amp; High</text>
+        <rect x="556" y="70" width="140" height="44" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="626" y="90">One account</text><text x="626" y="106" font-size="11" fill="#b6bfce">a short list</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 92 L198 92" marker-end="url(#fig1-a)"/>
+          <path d="M340 92 L376 92" marker-end="url(#fig1-a)"/>
+          <path d="M518 92 L554 92" marker-end="url(#fig1-a)"/>
+        </g>
+        <text x="380" y="150" text-anchor="middle" font-size="12.5">Severity and filters turn a scan into a short list of real work</text>
+      </g>
+    </svg>
+    <figcaption>Narrow from everything the scan saw to the short list that is actually worth your afternoon.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="assets">
+  <h2><span class="lx-n">3</span>Assets and the attack surface</h2>
+  <p>Findings tell you what is wrong; <strong>Assets</strong> and <strong>Attack Surface</strong> tell you where and how exposed. Assets is the inventory of everything the scan found, from critical to inactive resources, so you can start from a resource and see its findings rather than the other way around. Attack Surface is the view from the outside: what of your estate is reachable, and therefore what an attacker would meet first.</p>
+  <p>Reading a finding alongside its asset and its exposure is what separates urgent from merely bad. A high-severity finding on an internet-facing resource is a different problem from the same finding on something isolated and unused.</p>
+  <p>The inventory also answers a question that pure findings cannot: what you have that you had forgotten about. Inactive and orphaned resources, a database nobody owns, a key that has not been used in a year, are exactly where risk accumulates quietly, because no one is watching them. Walking the asset inventory, not just the findings list, is how those turn up. A resource with no owner and an old high-severity finding is a stronger candidate for attention than its severity alone suggests, precisely because nobody is going to raise their hand for it. Reading findings and assets together, rather than one or the other, is the habit that separates a tidy dashboard from an actually safer estate.</p>
+</section>
+
+<section class="lx-sec" id="mutelist">
+  <h2><span class="lx-n">4</span>The mutelist, used honestly</h2>
+  <p>Not every finding is work. Some are accepted risks, some are false positives for your environment, and some are out of scope. The <strong>mutelist</strong> is how you take those out of the active view, one finding at a time or in bulk, so the list stays about real work. Used well, it keeps attention on what matters. Used badly, it hides risk. The test for whether a mute is honest is simple: could you explain it out loud to an auditor without flinching? A mute with a clear reason that anyone can read passes; a mute whose real purpose is to make the dashboard look better does not, and it will be found the moment someone compares the muted list against the raw scan.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Muting is not deciding. A muted finding should have a reason, and anything you are muting because you have chosen to live with it is a risk acceptance that belongs in a decision with an owner and, usually, an expiry, not a quiet mute that nobody revisits.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Mute, or decide?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: triage a scan</h2>
+  <p>Work from a scan in a demo or test workspace, about forty minutes.</p>
+  <ol class="lx-steps">
+    <li><strong>Start at the top.</strong> Open the Critical view and read three findings: the resource, the check and the fix.</li>
+    <li><strong>Narrow with a filter.</strong> Use Advanced Filters to show only one account's high-severity, failing findings.</li>
+    <li><strong>Add exposure.</strong> For one high finding, check on Attack Surface whether the resource is reachable, and decide if that changes its urgency.</li>
+    <li><strong>Mute with a reason.</strong> Mute one genuine false positive, and write the reason you would record.</li>
+    <li><strong>Catch an acceptance.</strong> Find one finding you would be tempted to mute but that is really a risk acceptance, and say where that decision belongs instead.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Finding</dt><dd>The result of one check against one resource, failing and actionable.</dd></div>
+    <div><dt>Pass or fail</dt><dd>The outcome of a check; a fail becomes a finding.</dd></div>
+    <div><dt>Severity</dt><dd>Critical, High, Medium, Low or Informational, the priority order of findings.</dd></div>
+    <div><dt>Advanced Filters</dt><dd>The tool that narrows findings by provider, account, resource, framework and status.</dd></div>
+    <div><dt>Assets</dt><dd>The inventory of scanned resources, from critical to inactive.</dd></div>
+    <div><dt>Attack Surface</dt><dd>The outside-in view of what of your estate is reachable.</dd></div>
+    <div><dt>Mutelist</dt><dd>The list that removes accepted or out-of-scope findings from the active view.</dd></div>
+    <div><dt>Risk acceptance</dt><dd>A recorded decision to carry a risk, with an owner and an expiry, not a silent mute.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A first scan returns thousands of results, most of them passing. What is the right way to start?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Read every line in order from the top</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Start from the Critical and High views to triage the sharpest risk first</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Mute everything and unmute items as time allows</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Delete the passing results so only failures remain</span></button></div>
+              <p class="lx-why" data-why="The work is to find the few findings that matter, not to read every line. Severity views get you to Critical and High in one click." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>The same high-severity finding appears on two resources: one internet-facing, one isolated and unused. How should you treat them?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Identically, because the finding and its severity are the same</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Differently: exposure changes urgency, so the internet-facing one is the more pressing problem</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Mute both, since one is unused</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only the isolated one matters, because it is forgotten</span></button></div>
+              <p class="lx-why" data-why="Reading a finding alongside its asset and its exposure separates urgent from merely bad. The reachable resource is the more pressing problem." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>An analyst mutes a batch of findings because the team has decided to live with them for now. What is wrong with stopping there?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing; muting is the correct way to accept risk</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Muting is not deciding; a chosen-to-carry risk belongs in an acceptance with an owner and an expiry, not a silent mute</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Muting in bulk is never allowed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The findings should have been deleted instead</span></button></div>
+              <p class="lx-why" data-why="A mute removes a finding from the active view but records no decision. Choosing to carry a risk is an acceptance that needs an owner and usually an expiry." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Which view answers &quot;what of our estate would an attacker reach first&quot;?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The Assets inventory</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The Critical findings view</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Attack Surface, the outside-in view of what is reachable</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The mutelist</span></button></div>
+              <p class="lx-why" data-why="Attack Surface is the view from outside: what of the estate is reachable, and therefore what an attacker meets first." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>You are preparing evidence for a specific audit. Which tool narrows findings to that framework?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Advanced Filters, by framework</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The ThreatScore</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The mutelist</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The single-run scan</span></button></div>
+              <p class="lx-why" data-why="Advanced Filters narrows by provider, account, resource, status and framework, so you can show just the findings that bear on one audit." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../connect-and-scan/"><small>← Previous</small><b>Connecting clouds and running scans</b></a>
+            <a class="is-next" href="../compliance/"><small>Next lesson →</small><b>Compliance frameworks and TrustSignals</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"cloudsignals","lesson":"findings","title":"Findings, assets and the attack surface","checks":[{"answer":1},{"answer":1},{"answer":1},{"answer":2},{"answer":0}],"tldr":[{"section":"a-finding","text":"A finding is the result of one check against one resource. A check passes or fails, and a failed check becomes a finding: which resource, which check, why, and how to fix it. Findings carry a severity, Critical, High, Medium, Low or Informational, and severity is what turns a long list into a priority order."},{"section":"filter","text":"A first scan returns thousands of results, mostly passing. The quick views, All, Critical and High, get you to the sharp end in one click, and Advanced Filters narrows by provider, account, resource type, framework and status. Start from Critical and High, then filter to the account, resource or framework you are working."},{"section":"assets","text":"Findings say what is wrong; Assets and Attack Surface say where and how exposed. Assets is the inventory, so you can start from a resource and see its findings. Attack Surface is the outside-in view of what is reachable. A high finding on an internet-facing resource is a different problem from the same finding on something isolated."},{"section":"mutelist","text":"Not every finding is work. The mutelist removes accepted risks, false positives and out-of-scope items from the active view, one at a time or in bulk, so the list stays about real work. But muting is not deciding: a risk you have chosen to carry belongs in an acceptance with an owner and an expiry, not a quiet mute."},{"section":"check","text":"Next, sort findings by severity and choose honest from dishonest ways to use the mutelist, then take the knowledge check. The habit to build: triage by severity, judge urgency by exposure, and never let a mute stand in for a recorded decision."}],"activities":[{"type":"sort","after":"a-finding","title":"How urgent is it?","prompt":"Sort each finding into the severity that fits best.","buckets":[{"id":"critical","label":"Critical"},{"id":"high","label":"High"},{"id":"low","label":"Low"},{"id":"info","label":"Informational"}],"items":[{"text":"A storage bucket holding customer data is open to the public internet","bucket":"critical","why":"An exploitable, direct path to serious loss is Critical, fix first."},{"text":"Multi-factor authentication is not enforced for an admin group","bucket":"high","why":"A serious weakness to fix soon is High."},{"text":"A resource is missing a cost-allocation tag","bucket":"low","why":"Minor hardening or hygiene, fix when convenient, is Low."},{"text":"A note that a region has no resources deployed","bucket":"info","why":"Context, not a failure to act on, is Informational."},{"text":"Logging is disabled on a production account","bucket":"high","why":"Losing the audit trail on production is a serious weakness to fix soon."}]},{"type":"choose","after":"mutelist","title":"Mute, or decide?","prompt":"For each case, choose the honest handling.","pairs":[{"a":"A check that does not apply to your environment and is a true false positive: mute it with a reason","b":"The same false positive: leave it failing forever so the list stays honest","better":"a","why":"A genuine false positive is exactly what the mutelist is for, with a recorded reason, so attention stays on real work."},{"a":"A real weakness the business has chosen to live with: a silent bulk mute","b":"The same weakness: a risk acceptance with an owner and an expiry","better":"b","why":"Choosing to carry a real risk is a decision that needs an owner and an expiry, not a mute nobody revisits."},{"a":"Judging the urgency of a high finding: check whether the resource is internet-facing on Attack Surface","b":"Judging urgency: rely on the severity label alone","better":"a","why":"Exposure changes urgency; the same severity on a reachable resource is more pressing than on an isolated one."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"CloudSignals: Cloud Posture & Compliance","item":"https://academy.aivric.com/platform/cloudsignals/"},{"@type":"ListItem","position":4,"name":"Findings, assets and the attack surface","item":"https://academy.aivric.com/platform/cloudsignals/findings/"}]},{"@type":"LearningResource","name":"Findings, assets and the attack surface","description":"Read findings by severity and pass or fail, filter and sort them, work the asset inventory and attack surface, and use the mutelist without hiding real risk.","url":"https://academy.aivric.com/platform/cloudsignals/findings/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"CloudSignals: Cloud Posture & Compliance","url":"https://academy.aivric.com/platform/cloudsignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

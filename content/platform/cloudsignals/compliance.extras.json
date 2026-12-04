@@ -1,0 +1,57 @@
+{
+  "tldr": [
+    { "section": "status", "text": "A scan produces findings; compliance turns them into an answer to the real question: are you meeting this standard? The Framework Status page maps the checks CloudSignals runs onto a framework's requirements, met or not, from the live scan. Because it is driven by the same scan, the status is current, not a snapshot assembled by hand last quarter." },
+    { "section": "frameworks", "text": "CloudSignals ships checks mapped to a broad set of frameworks: security baselines like the CIS Benchmarks, audit standards like SOC 2, ISO 27001, PCI DSS and HIPAA, government families like NIST and FedRAMP, and threat-informed mappings like MITRE ATT&CK. Coverage differs by provider, so confirm what is available for your clouds rather than assuming." },
+    { "section": "audit", "text": "Compliance is also being ready for an audit on a cadence. Audit Schedules plans the reviews ahead so evidence is gathered before an auditor asks. The findings, their history and the framework mappings are the evidence, and because they come straight from the scan they are dated and attributable, which is what an assessor wants." },
+    { "section": "trustsignals", "text": "When a customer asks for assurance, you rarely hand over raw findings. TrustSignals builds a branded trust portal that shares a curated view of posture and compliance, scoped to a managed entity. Customers make structured requests for artifacts like a SOC 2 report or a questionnaire, and you decide what each sees. It is a curated view, not a live window." },
+    { "section": "check", "text": "Next, sort the framework families and choose how to share posture safely, then take the knowledge check. The idea to hold: one live scan answers many frameworks, its findings are your dated evidence, and a trust portal shares confidence without handing over the raw detail." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "frameworks",
+      "title": "Which family is it?",
+      "prompt": "Sort each framework into its family.",
+      "buckets": [
+        { "id": "baseline", "label": "Security baseline" },
+        { "id": "audit", "label": "Audit & attestation" },
+        { "id": "gov", "label": "Government & sector" },
+        { "id": "threat", "label": "Threat-informed" }
+      ],
+      "items": [
+        { "text": "CIS Benchmarks", "bucket": "baseline", "why": "The CIS Benchmarks are foundational best-practice baselines." },
+        { "text": "SOC 2", "bucket": "audit", "why": "SOC 2 is an attestation standard customers ask for." },
+        { "text": "FedRAMP", "bucket": "gov", "why": "FedRAMP is a US government authorization regime." },
+        { "text": "MITRE ATT&CK", "bucket": "threat", "why": "ATT&CK reads posture through attacker techniques." },
+        { "text": "PCI DSS", "bucket": "audit", "why": "PCI DSS is an audited payment-security standard." },
+        { "text": "The NIST 800-53 families", "bucket": "gov", "why": "NIST 800-53 is a US government control catalog." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "trustsignals",
+      "title": "Share it right",
+      "prompt": "For each situation, choose the safer, more accurate handling.",
+      "pairs": [
+        {
+          "a": "A customer wants assurance: share a curated TrustSignals portal",
+          "b": "A customer wants assurance: email them the raw findings export",
+          "better": "a",
+          "why": "A trust portal shares a curated, approved view; the raw findings are internal detail not meant for an external audience."
+        },
+        {
+          "a": "A framework is not shown for a cloud you use: plan around it as a real gap",
+          "b": "A framework is not shown: assume it is covered silently",
+          "better": "a",
+          "why": "Coverage differs by provider, so an absent framework is a genuine gap to plan around, not a safe assumption."
+        },
+        {
+          "a": "Getting ready for an audit: gather evidence as controls run, planned on Audit Schedules",
+          "b": "Getting ready: assemble everything by hand the week the auditor arrives",
+          "better": "a",
+          "why": "Scheduling reviews and using scan-derived, dated evidence avoids the last-minute scramble and gives the assessor cleaner proof."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Vision assistant and the AI briefs — CloudSignals | AiVRIC Learning</title>
+    <meta name="description" content="Use the in-app Vision assistant, the prompt vault and model insights, with permission-scoped answers and personal data scrubbed, and read the AI-written briefs." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/cloudsignals/vision-assistant/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Vision assistant and the AI briefs — CloudSignals | AiVRIC Learning" />
+    <meta property="og:description" content="Use the in-app Vision assistant, the prompt vault and model insights, with permission-scoped answers and personal data scrubbed, and read the AI-written briefs." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/cloudsignals/vision-assistant/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · CloudSignals</small><b>CloudSignals: Cloud Posture &amp; Compliance</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="cloudsignals" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-cloudsignals-is/" data-course="cloudsignals" data-lesson="what-cloudsignals-is"><span class="lx-rail-n"><span>1</span></span><span>What CloudSignals is, and how it is organized</span></a></li><li><a href="../connect-and-scan/" data-course="cloudsignals" data-lesson="connect-and-scan"><span class="lx-rail-n"><span>2</span></span><span>Connecting clouds and running scans</span></a></li><li><a href="../findings/" data-course="cloudsignals" data-lesson="findings"><span class="lx-rail-n"><span>3</span></span><span>Findings, assets and the attack surface</span></a></li><li><a href="../compliance/" data-course="cloudsignals" data-lesson="compliance"><span class="lx-rail-n"><span>4</span></span><span>Compliance frameworks and TrustSignals</span></a></li><li><a href="../vision-assistant/" data-course="cloudsignals" data-lesson="vision-assistant" aria-current="page"><span class="lx-rail-n"><span>5</span></span><span>The Vision assistant and the AI briefs</span></a></li><li><a href="../integrations-api-mcp/" data-course="cloudsignals" data-lesson="integrations-api-mcp"><span class="lx-rail-n"><span>6</span></span><span>Integrations, the API and the MCP server</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#assistant">The Vision assistant</a><a href="#workspace">Chat, Prompt Vault and Model Insights</a><a href="#model">Choosing the model</a><a href="#briefs">The AI briefs</a><a href="#practice">In practice: use the assistant well</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">CloudSignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 5 of 6 · 35 min</p>
+            <h1>The Vision assistant and the AI briefs</h1>
+            <p class="sx-lede">Use the in-app Vision assistant, the prompt vault and model insights, with permission-scoped answers and personal data scrubbed, and read the AI-written briefs.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain the two guardrails that make the Vision assistant safe to use</li><li>Name the parts of the Vision workspace and what each is for</li><li>Describe how the model provider is chosen and what stays constant</li><li>Use the AI briefs as drafts, verifying answers against the findings</li></ul></div>
+          </header>
+<section class="lx-sec" id="assistant">
+  <h2><span class="lx-n">1</span>The Vision assistant</h2>
+  <p>CloudSignals carries an in-app AI assistant, the <strong>Vision</strong> workspace, sometimes called the AI CISO. You can ask it about your posture, your findings and your compliance in plain language, and it answers from the data in your workspace. Two guardrails make that safe to rely on. First, its answers are <strong>permission-scoped</strong>: it only draws on what you are allowed to see, so it cannot leak across what your role hides. Second, <strong>personal data is scrubbed</strong> before anything leaves for the model, so a question about findings does not ship personal information to a third party.</p>
+  <p>Harbor Group's analysts use it to get oriented fast: "what are my worst findings in the EU account" is quicker asked than filtered. It is a way into the data, not a replacement for reading it. This lesson covers the assistant, how it is configured, and the AI-written briefs that come from the same place.</p>
+  <p>The two guardrails are worth dwelling on, because they are what make an AI assistant safe to put in front of security data at all. Permission-scoping means the assistant is not a back door around the role model: a user who cannot see a restricted account's findings in the interface cannot coax them out of the assistant either, because the assistant is working from the same scoped view they are. Scrubbing personal data means the content that reaches the model is about configuration and risk, not about people, so using the assistant does not quietly turn your findings into personal data sitting in a third party's logs. Neither guardrail is a setting you have to remember to switch on; they are how the assistant works. Knowing they are there is what lets you use it freely without second-guessing every question.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">How a question is answered safely</title>
+      <desc id="fig1-d">A question flows left to right: scoped to the user's permissions, personal data scrubbed, sent to the configured model, and an answer returned grounded in the workspace data.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="62" width="120" height="48" rx="9" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="70" y="84">Your question</text>
+        <rect x="160" y="62" width="130" height="48" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="225" y="82">Scope to your</text><text x="225" y="98">permissions</text>
+        <rect x="320" y="62" width="130" height="48" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="385" y="82">Scrub personal</text><text x="385" y="98">data</text>
+        <rect x="480" y="62" width="120" height="48" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="540" y="84">Configured model</text>
+        <rect x="630" y="62" width="120" height="48" rx="9" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="690" y="84">Grounded answer</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M130 86 L158 86" marker-end="url(#fig1-a)"/>
+          <path d="M290 86 L318 86" marker-end="url(#fig1-a)"/>
+          <path d="M450 86 L478 86" marker-end="url(#fig1-a)"/>
+          <path d="M600 86 L628 86" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A question is scoped to your permissions and scrubbed of personal data before it reaches the model.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="workspace">
+  <h2><span class="lx-n">2</span>Chat, Prompt Vault and Model Insights</h2>
+  <p>The Vision workspace is more than a chat box.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Chat</p><p>The conversation with your data: ask about posture, findings and compliance, and get answers grounded in the workspace.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Prompt Vault</p><p>Saved, reusable prompts, so the questions your team asks often are one click rather than retyped each time.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Model Insights</p><p>Visibility into how the assistant is being used and how the model is performing.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AI Signals Config</p><p>Where the assistant's behavior and connections are set up.</p></div>
+  </div>
+  <p>The Prompt Vault deserves a second look, because it quietly raises the quality of what a team gets from the assistant. A good analytical question is a small skill: it names the scope, asks for the right grouping, and avoids the vagueness that produces a vague answer. When one person works out a question that reliably returns something useful, saving it to the vault means everyone else asks it just as well, rather than each person reinventing a worse version. Over time the vault becomes a shared library of how your team interrogates its own posture, which is worth more than any single answer the assistant gives.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Which part does the job?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="model">
+  <h2><span class="lx-n">3</span>Choosing the model</h2>
+  <p>The assistant is not tied to one model provider. Under its configuration you choose which provider and model it uses, from the major hosted options, so the workspace can match an organization's existing agreements and data preferences. The scrubbing of personal data happens regardless of the provider you pick, so the choice is about capability and contracts, not about whether the basic protection applies.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The assistant answers from your data, but it is still a model, and a model can be confidently wrong. Treat an answer as a lead to confirm in the findings, not as a fact to quote in a report without checking.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Use the assistant responsibly: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="briefs">
+  <h2><span class="lx-n">4</span>The AI briefs</h2>
+  <p>The same AI that powers the assistant writes the <strong>briefs</strong>: longer, structured narratives you read rather than ask for. The AI Security Brief lays out posture in views such as an executive insight, a driver map, the risk landscape, compliance posture and a work queue. There is an AI Privacy Brief for the privacy angle, and RiskOps Insights for the risk program. The AI also helps draft a Plan of Action and Milestones from a decision, and groups findings by their root cause so a hundred symptoms of one problem read as one problem.</p>
+  <ul class="lx-list">
+    <li>The AI Security Brief: executive insight, driver map, risk landscape, compliance posture, work queue.</li>
+    <li>The AI Privacy Brief and RiskOps Insights for the privacy and risk views.</li>
+    <li>AI help to draft a POA&amp;M and to group findings by root cause.</li>
+  </ul>
+  <p>As with any AI narrative on the platform, these are drafts to read and stand behind, not output to publish unseen.</p>
+  <p>The briefs earn their place by doing the tedious first pass a human would otherwise do: reading across hundreds of findings, grouping what belongs together, and writing the paragraph that says what this quarter's posture actually means. That is genuinely useful, and it is also exactly the kind of work where a model's confident fluency can smooth over a gap or overstate a trend. The discipline, then, is the same one the whole platform asks for: let the AI do the draft, and keep the judgement human. Read the brief against the findings it summarizes, correct what it got wrong, and only then put your name on it. Used that way, the assistant and the briefs give you back hours without costing you the accuracy a security report lives or dies by.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: use the assistant well</h2>
+  <p>Spend about thirty-five minutes in a demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Ask and verify.</strong> Ask the assistant for your worst findings in one account, then confirm the answer against the Findings view.</li>
+    <li><strong>Save a prompt.</strong> Put one question your team asks often into the Prompt Vault.</li>
+    <li><strong>Check the model.</strong> Find which model provider the workspace is configured to use, and confirm personal data scrubbing applies regardless.</li>
+    <li><strong>Read a brief.</strong> Open the AI Security Brief and find the work queue; decide whether you would act on its top item.</li>
+    <li><strong>Catch a mistake.</strong> Ask the assistant something it is likely to get slightly wrong, and practice treating the answer as a lead to confirm.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Vision assistant</dt><dd>The in-app AI workspace, the AI CISO, that answers from your data.</dd></div>
+    <div><dt>Permission-scoped</dt><dd>The rule that the assistant draws only on what your role may see.</dd></div>
+    <div><dt>Personal data scrubbing</dt><dd>Removing personal information before anything is sent to the model.</dd></div>
+    <div><dt>Prompt Vault</dt><dd>Saved, reusable prompts for the questions a team asks often.</dd></div>
+    <div><dt>Model Insights</dt><dd>Visibility into assistant usage and model performance.</dd></div>
+    <div><dt>Model choice</dt><dd>The configured provider and model the assistant uses.</dd></div>
+    <div><dt>AI Security Brief</dt><dd>The AI-written posture narrative, with executive, driver, landscape, compliance and work-queue views.</dd></div>
+    <div><dt>Root-cause grouping</dt><dd>Collapsing many findings that share one cause into a single problem.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why can the Vision assistant not leak findings a user is not allowed to see?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It warns users not to ask about restricted data</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Its answers are permission-scoped, so it draws only on what the user may see</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It only answers questions about compliance, never findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It requires a manager to approve every question</span></button></div>
+              <p class="lx-why" data-why="The assistant is permission-scoped: it draws only on the data the asking user is allowed to see, so it cannot reveal what the role hides." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A privacy officer worries that asking about findings sends personal data to a model provider. What actually happens?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Personal data is scrubbed before anything leaves for the model, regardless of provider</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Personal data is sent as-is to whichever model is chosen</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The assistant cannot be used where privacy matters</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only the Enterprise edition scrubs data</span></button></div>
+              <p class="lx-why" data-why="Personal data is scrubbed before the request reaches the model, and that applies whatever provider is configured, so the model choice is about capability and contracts, not basic protection." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>The assistant gives a confident answer about a finding. How should an analyst treat it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Quote it directly in the board report</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Treat it as a lead to confirm in the Findings view before relying on it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Assume it is wrong and ignore it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Forward it to the customer as assurance</span></button></div>
+              <p class="lx-why" data-why="The assistant answers from your data but is still a model that can be confidently wrong. Confirm its answer against the findings before quoting it." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A team keeps retyping the same posture question every morning. What feature helps?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Model Insights</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The Prompt Vault, which saves reusable prompts</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Audit Schedules</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The mutelist</span></button></div>
+              <p class="lx-why" data-why="The Prompt Vault saves reusable prompts, so the questions a team asks often are one click rather than retyped." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>What does AI root-cause grouping do for a noisy findings list?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Deletes low-severity findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Collapses many findings that share one cause so they read as a single problem</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Hides all findings until an audit</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Sends every finding to a model individually</span></button></div>
+              <p class="lx-why" data-why="Grouping by root cause means a hundred symptoms of one underlying problem are read as one problem, which is easier to act on than a hundred separate lines." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../compliance/"><small>← Previous</small><b>Compliance frameworks and TrustSignals</b></a>
+            <a class="is-next" href="../integrations-api-mcp/"><small>Next lesson →</small><b>Integrations, the API and the MCP server</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"cloudsignals","lesson":"vision-assistant","title":"The Vision assistant and the AI briefs","checks":[{"answer":1},{"answer":0},{"answer":1},{"answer":1},{"answer":1}],"tldr":[{"section":"assistant","text":"CloudSignals carries an in-app AI assistant, the Vision workspace or AI CISO. You ask about posture, findings and compliance in plain language and it answers from your workspace data. Two guardrails make it safe: answers are permission-scoped, so it draws only on what you may see, and personal data is scrubbed before anything leaves for the model."},{"section":"workspace","text":"The Vision workspace is more than chat. Chat is the conversation with your data. The Prompt Vault saves reusable prompts for the questions a team asks often. Model Insights shows how the assistant is used and how the model performs. AI Signals Config is where its behavior and connections are set up."},{"section":"model","text":"The assistant is not tied to one provider; you choose the provider and model under its configuration, to match your agreements and data preferences. Personal data scrubbing happens regardless of the provider, so the choice is about capability and contracts. And a model can be confidently wrong, so treat an answer as a lead to confirm."},{"section":"briefs","text":"The same AI writes the briefs you read rather than ask for. The AI Security Brief covers executive insight, a driver map, the risk landscape, compliance posture and a work queue. There is an AI Privacy Brief and RiskOps Insights, and the AI helps draft a POA&M and groups findings by root cause. As ever, these are drafts to stand behind, not output to publish unseen.","say":"the AI helps draft a poe-am and groups findings by root cause."},{"section":"check","text":"Next, sort the parts of the Vision workspace and choose the responsible way to use an answer, then take the knowledge check. The habit to build: ask to get oriented fast, then confirm in the findings, and never let a model's confidence stand in for checking."}],"activities":[{"type":"sort","after":"workspace","title":"Which part does the job?","prompt":"Sort each need into the part of the Vision workspace that serves it.","buckets":[{"id":"chat","label":"Chat"},{"id":"vault","label":"Prompt Vault"},{"id":"insights","label":"Model Insights"},{"id":"brief","label":"AI Security Brief"}],"items":[{"text":"Ask a one-off question about the EU account's worst findings","bucket":"chat","why":"A plain-language question about your data is Chat."},{"text":"Reuse the weekly posture question without retyping it","bucket":"vault","why":"Saved reusable prompts live in the Prompt Vault."},{"text":"See how much the assistant is being used and how it performs","bucket":"insights","why":"Usage and performance are Model Insights."},{"text":"Read a structured posture narrative with a work queue","bucket":"brief","why":"The structured narrative with a work queue is the AI Security Brief."},{"text":"Hand an executive a driver map and risk landscape to read","bucket":"brief","why":"Those are views within the AI Security Brief."}]},{"type":"choose","after":"model","title":"Use the assistant responsibly","prompt":"For each case, choose the better practice.","pairs":[{"a":"The assistant names your worst finding: confirm it in the Findings view before quoting it","b":"The assistant names your worst finding: paste it straight into the board report","better":"a","why":"A model can be confidently wrong, so its answer is a lead to confirm, not a fact to quote unseen."},{"a":"Choosing a model provider: pick one that fits your contracts, knowing scrubbing applies either way","b":"Avoiding the assistant entirely because it must leak personal data","better":"a","why":"Personal data is scrubbed regardless of provider, so the choice is about capability and contracts, not whether basic protection applies."},{"a":"An AI-drafted POA&M: read, edit and approve it","b":"An AI-drafted POA&M: publish it exactly as generated","better":"a","why":"AI narratives on the platform are drafts to stand behind; a person reads, edits and approves before it goes out."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"CloudSignals: Cloud Posture & Compliance","item":"https://academy.aivric.com/platform/cloudsignals/"},{"@type":"ListItem","position":4,"name":"The Vision assistant and the AI briefs","item":"https://academy.aivric.com/platform/cloudsignals/vision-assistant/"}]},{"@type":"LearningResource","name":"The Vision assistant and the AI briefs","description":"Use the in-app Vision assistant, the prompt vault and model insights, with permission-scoped answers and personal data scrubbed, and read the AI-written briefs.","url":"https://academy.aivric.com/platform/cloudsignals/vision-assistant/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"CloudSignals: Cloud Posture & Compliance","url":"https://academy.aivric.com/platform/cloudsignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Integrations, the API and the MCP server — CloudSignals | AiVRIC Learning</title>
+    <meta name="description" content="Push findings to ticketing, chat and SIEM, publish through the Distribution Center, use the REST API with keys, and connect AI tools to the read-only MCP server." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/cloudsignals/integrations-api-mcp/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Integrations, the API and the MCP server — CloudSignals | AiVRIC Learning" />
+    <meta property="og:description" content="Push findings to ticketing, chat and SIEM, publish through the Distribution Center, use the REST API with keys, and connect AI tools to the read-only MCP server." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/cloudsignals/integrations-api-mcp/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · CloudSignals</small><b>CloudSignals: Cloud Posture &amp; Compliance</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="cloudsignals" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-cloudsignals-is/" data-course="cloudsignals" data-lesson="what-cloudsignals-is"><span class="lx-rail-n"><span>1</span></span><span>What CloudSignals is, and how it is organized</span></a></li><li><a href="../connect-and-scan/" data-course="cloudsignals" data-lesson="connect-and-scan"><span class="lx-rail-n"><span>2</span></span><span>Connecting clouds and running scans</span></a></li><li><a href="../findings/" data-course="cloudsignals" data-lesson="findings"><span class="lx-rail-n"><span>3</span></span><span>Findings, assets and the attack surface</span></a></li><li><a href="../compliance/" data-course="cloudsignals" data-lesson="compliance"><span class="lx-rail-n"><span>4</span></span><span>Compliance frameworks and TrustSignals</span></a></li><li><a href="../vision-assistant/" data-course="cloudsignals" data-lesson="vision-assistant"><span class="lx-rail-n"><span>5</span></span><span>The Vision assistant and the AI briefs</span></a></li><li><a href="../integrations-api-mcp/" data-course="cloudsignals" data-lesson="integrations-api-mcp" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>Integrations, the API and the MCP server</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#integrations">Integrations: getting findings where work happens</a><a href="#distribution">The Distribution Center</a><a href="#api">The API</a><a href="#mcp">The MCP server</a><a href="#practice">In practice: wire it up</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">CloudSignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 6 · 40 min</p>
+            <h1>Integrations, the API and the MCP server</h1>
+            <p class="sx-lede">Push findings to ticketing, chat and SIEM, publish through the Distribution Center, use the REST API with keys, and connect AI tools to the read-only MCP server.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Route findings to ticketing, chat and SIEM tools a team already runs</li><li>Use the Distribution Center to publish reports reliably</li><li>Create and handle an API key for the REST API safely</li><li>Explain the MCP server's read-only default and when to enable writeback</li></ul></div>
+          </header>
+<section class="lx-sec" id="integrations">
+  <h2><span class="lx-n">1</span>Integrations: getting findings where work happens</h2>
+  <p>A finding only helps if it reaches the people and systems that act on it. CloudSignals connects out to the tools a team already runs, so a critical finding becomes a ticket, a message or a SIEM event without anyone copying it by hand.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Ticketing</p><p>Jira and ServiceNow, so a finding becomes tracked work in the system engineers already use.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Chat</p><p>Slack and Microsoft Teams, for alerts where the team is already talking.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">SIEM and security tools</p><p>Microsoft Sentinel, Splunk, Elastic Security, AWS Security Hub, SentinelOne and PagerDuty.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Storage</p><p>Amazon S3, Azure Blob and Google Cloud Storage, for exporting results.</p></div>
+  </div>
+  <p>Harbor Group routes critical findings to a Slack channel and raises Jira tickets for its high-severity work, so nothing waits in the CloudSignals tab for someone to notice. Not every integration is identical in maturity, so confirm the state of the one you need rather than assuming it is finished.</p>
+  <p>The value of an integration is less about the technology than about where attention already lives. A security team that works in a ticket queue should see findings as tickets; a team that lives in a chat channel should get alerts there; a SOC that watches a SIEM should have findings flow into it alongside everything else they correlate. Sending a finding to the place a person is already looking is the difference between it being acted on today and discovered next month. The mistake to avoid is turning on every integration at once, which produces so much noise that people mute all of it. Start with one well-chosen route for your most urgent findings, confirm it lands where you expect and carries enough context to act on, and add others only as a real need appears.</p>
+</section>
+
+<section class="lx-sec" id="distribution">
+  <h2><span class="lx-n">2</span>The Distribution Center</h2>
+  <p>Where integrations push individual findings, the <strong>Distribution Center</strong> publishes reports and evidence to where people read them, in particular to Microsoft 365, landing documents in SharePoint or Teams. It retries on failure, so a transient outage does not silently drop the report leadership was expecting. This is how a scheduled posture report reaches a leadership channel without a person exporting and uploading it each time.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">CloudSignals reaching the tools around it</title>
+      <desc id="fig1-d">CloudSignals in the centre connects out to four groups: ticketing, chat, SIEM and the API and MCP server, each a way findings and reports leave the product.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="66" width="160" height="48" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/><text x="380" y="94">CloudSignals</text>
+        <g font-size="11.5">
+          <rect x="590" y="12" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="31">Ticketing · Jira, ServiceNow</text>
+          <rect x="590" y="56" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="75">Chat · Slack, Teams</text>
+          <rect x="590" y="100" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="119">SIEM · Sentinel, Splunk</text>
+          <rect x="590" y="144" width="160" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="670" y="163">API &amp; MCP server</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M460 78 C 530 78, 530 27, 588 27" marker-end="url(#fig1-a)"/>
+          <path d="M460 84 C 530 84, 530 71, 588 71" marker-end="url(#fig1-a)"/>
+          <path d="M460 94 C 530 94, 530 115, 588 115" marker-end="url(#fig1-a)"/>
+          <path d="M460 102 C 530 102, 530 159, 588 159" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Findings and reports leave CloudSignals through integrations, the Distribution Center, the API and the MCP server.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="api">
+  <h2><span class="lx-n">3</span>The API</h2>
+  <p>Everything in the product is also reachable programmatically. CloudSignals exposes a <strong>REST API</strong>, authenticated with API keys you create under Settings, so you can pull findings into your own pipeline, build a custom report, or wire posture into a workflow the built-in integrations do not cover. Treat an API key like any credential: scope it, store it safely, and rotate it.</p>
+  <p>The API is what keeps CloudSignals from being a walled garden. The built-in integrations cover the common destinations, but every organization has one workflow that is its own: a data warehouse that posture should flow into, a custom executive dashboard, a nightly job that checks one thing the team cares about and pages someone if it regresses. The API is how those get built, reading the same findings and scores the interface shows, so the numbers never diverge from what the product reports. Because an API key carries the access of whoever created it, the same care you would give any production credential applies: give each integration its own key so you can revoke one without breaking the rest, keep keys out of source control and shared documents, and rotate them on a schedule so a leaked key has a short life.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Where should it go?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="mcp">
+  <h2><span class="lx-n">4</span>The MCP server</h2>
+  <p>CloudSignals also runs a <strong>Model Context Protocol server</strong>, which lets AI tools such as desktop assistants and coding agents read your posture directly, in a controlled way. By default its tools are <strong>read-only</strong>: an assistant can list findings, read compliance status and look up documentation, but it cannot change anything. Writing is gated behind explicit opt-in. A separate governance mode adds a small set of decision tools, for listing and deciding exception and treatment requests, and scan or credential writes each need their own flag turned on.</p>
+  <p>The MCP server is worth understanding even if you never turn on a write tool, because it changes who can ask questions of your posture. With a read-only connection, an engineer working in their coding assistant can ask whether a change they are about to make would create a finding, without leaving their editor or learning the CloudSignals interface. A leader can ask their desktop assistant for the state of a framework without logging in. The posture stops being something you have to go to a dashboard to consult and becomes something the tools people already use can answer. That reach is exactly why the write side is gated so deliberately: the same convenience that makes reading posture ambient would, if writing were open by default, let an assistant quietly change decisions, which is a very different thing to hand out.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The read-only default is the safe default. Turn on a write capability only when you have decided an assistant should be able to make that change, and treat enabling governance writeback as a real grant of authority, not a convenience toggle.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Read or write?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: wire it up</h2>
+  <p>Spend about forty minutes in a demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Route one alert.</strong> Set up, or read the configuration of, one chat or ticketing integration, and say which findings it should carry.</li>
+    <li><strong>Publish a report.</strong> Look at the Distribution Center and name where a scheduled report would land, and why retry matters.</li>
+    <li><strong>Make a key.</strong> Create an API key under Settings, note its scope, and say how you would store and rotate it.</li>
+    <li><strong>Read over MCP.</strong> Describe what a read-only MCP connection would let an assistant do, and what it would not.</li>
+    <li><strong>Reason about writeback.</strong> Decide one case where you would enable a governance write tool, and one where you would not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Integration</dt><dd>A connection that sends findings to a tool a team already runs.</dd></div>
+    <div><dt>Distribution Center</dt><dd>The feature that publishes reports and evidence, notably to Microsoft 365, with retry.</dd></div>
+    <div><dt>REST API</dt><dd>The programmatic interface to CloudSignals, authenticated with API keys.</dd></div>
+    <div><dt>API key</dt><dd>A credential for the API; scope it, store it safely and rotate it.</dd></div>
+    <div><dt>MCP server</dt><dd>The Model Context Protocol server that lets AI tools read posture in a controlled way.</dd></div>
+    <div><dt>Read-only default</dt><dd>The safe default for MCP: an assistant can read but not change.</dd></div>
+    <div><dt>Governance writeback</dt><dd>The opt-in MCP mode that adds a few decision tools for exceptions and treatments.</dd></div>
+    <div><dt>Opt-in flag</dt><dd>The explicit switch that enables a write capability over the API or MCP.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why route critical findings to Jira or Slack rather than leaving them in CloudSignals?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To reduce the number of findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So a finding becomes tracked work or an alert where the team already acts, without manual copying</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because CloudSignals cannot display critical findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To satisfy a compliance framework that bans dashboards</span></button></div>
+              <p class="lx-why" data-why="Integrations get findings to where work happens, so a critical finding becomes a ticket or an alert in the team's own tools rather than waiting to be noticed." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does the Distribution Center retry when publishing a report fails?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To send the report many times on purpose</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So a transient outage does not silently drop a report leadership was expecting</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because reports must be sent exactly at midnight</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To slow down publishing for safety</span></button></div>
+              <p class="lx-why" data-why="Retry on failure means a brief outage does not quietly lose the scheduled report, so the leadership channel still gets what it expected." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A team needs posture data in a custom pipeline no built-in integration covers. What should they use?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The REST API, authenticated with an API key</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The mutelist</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A screenshot of the dashboard</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The Prompt Vault</span></button></div>
+              <p class="lx-why" data-why="The REST API exposes the product programmatically, authenticated with API keys, so a team can pull posture into their own pipeline or report." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>By default, what can an AI tool connected to the CloudSignals MCP server do?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Change scan settings and mute findings</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Read posture, findings, compliance and docs, but not change anything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Nothing, until an administrator approves each query</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Accept risks on the user's behalf</span></button></div>
+              <p class="lx-why" data-why="The MCP server's tools are read-only by default: an assistant can read findings, compliance and documentation, while writing is gated behind explicit opt-in." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>An administrator considers enabling the MCP governance writeback tools. How should they treat that choice?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>As a convenience toggle to flip on for everyone</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>As a real grant of authority, enabled only when an assistant should be able to make those decisions</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>As required for the server to work at all</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>As identical to creating an API key</span></button></div>
+              <p class="lx-why" data-why="Governance writeback adds decision tools for exceptions and treatments. Enabling it is a real grant of authority, not a convenience, and the read-only default is the safe baseline." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../vision-assistant/"><small>← Previous</small><b>The Vision assistant and the AI briefs</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"cloudsignals","lesson":"integrations-api-mcp","title":"Integrations, the API and the MCP server","checks":[{"answer":1},{"answer":1},{"answer":0},{"answer":1},{"answer":1}],"tldr":[{"section":"integrations","text":"A finding only helps if it reaches the people who act on it. CloudSignals connects out to the tools a team runs: ticketing like Jira and ServiceNow, chat like Slack and Teams, SIEM and security tools like Sentinel, Splunk, Elastic and PagerDuty, and storage like S3 and Blob. A critical finding becomes a ticket or an alert without anyone copying it by hand."},{"section":"distribution","text":"Where integrations push individual findings, the Distribution Center publishes reports and evidence to where people read them, in particular Microsoft 365, landing documents in SharePoint or Teams. It retries on failure, so a transient outage does not silently drop the report leadership was expecting."},{"section":"api","text":"Everything in the product is reachable programmatically through a REST API, authenticated with API keys you create under Settings. Use it to pull findings into your own pipeline, build a custom report, or wire posture into a workflow the built-in integrations do not cover. Treat an API key like any credential: scope it, store it safely, rotate it."},{"section":"mcp","text":"CloudSignals runs a Model Context Protocol server so AI tools can read your posture in a controlled way. Its tools are read-only by default: an assistant can list findings and read compliance, but not change anything. Writing is gated behind explicit opt-in, and a governance mode adds a few decision tools; enabling writeback is a real grant of authority.","say":"CloudSignals runs a Model Context Protocol server so AI tools can read your posture in a controlled way."},{"section":"check","text":"Next, sort where each finding or report should go and choose when to enable a write capability, then take the knowledge check. The theme: get findings to where work happens, reach the data through keys and MCP, and keep writing behind a deliberate opt-in."}],"activities":[{"type":"sort","after":"api","title":"Where should it go?","prompt":"Sort each need into the right outbound path.","buckets":[{"id":"ticket","label":"Ticketing"},{"id":"chat","label":"Chat"},{"id":"dist","label":"Distribution Center"},{"id":"api","label":"REST API"}],"items":[{"text":"Turn a high-severity finding into tracked engineering work","bucket":"ticket","why":"A ticket in Jira or ServiceNow is tracked work for engineers."},{"text":"Alert the on-call channel the moment a critical finding appears","bucket":"chat","why":"An immediate alert belongs in Slack or Teams."},{"text":"Publish the weekly posture report to a leadership SharePoint","bucket":"dist","why":"Publishing reports to Microsoft 365 is the Distribution Center."},{"text":"Pull findings into a custom internal data pipeline","bucket":"api","why":"A custom pipeline reads from the REST API with a key."},{"text":"Feed posture into a workflow no built-in integration covers","bucket":"api","why":"The API is the general-purpose path when no integration fits."}]},{"type":"choose","after":"mcp","title":"Read or write?","prompt":"For each case, choose the safer setup.","pairs":[{"a":"Letting an assistant answer questions about posture: a read-only MCP connection","b":"Letting an assistant answer questions: enable every write tool just in case","better":"a","why":"Answering questions needs only reads; enabling writes it does not need adds risk for no benefit."},{"a":"An API key for a reporting pipeline: scoped, stored in a secret store, rotated","b":"An API key: pasted into a shared document so the team can find it","better":"a","why":"An API key is a credential; scoping, safe storage and rotation protect it, while a shared document leaks it."},{"a":"Enabling governance writeback: only after deciding an assistant should make those decisions","b":"Enabling governance writeback: by default, as a convenience","better":"a","why":"Writeback is a real grant of authority to make decisions, so it is turned on deliberately, not as a default convenience."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"CloudSignals: Cloud Posture & Compliance","item":"https://academy.aivric.com/platform/cloudsignals/"},{"@type":"ListItem","position":4,"name":"Integrations, the API and the MCP server","item":"https://academy.aivric.com/platform/cloudsignals/integrations-api-mcp/"}]},{"@type":"LearningResource","name":"Integrations, the API and the MCP server","description":"Push findings to ticketing, chat and SIEM, publish through the Distribution Center, use the REST API with keys, and connect AI tools to the read-only MCP server.","url":"https://academy.aivric.com/platform/cloudsignals/integrations-api-mcp/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"CloudSignals: Cloud Posture & Compliance","url":"https://academy.aivric.com/platform/cloudsignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

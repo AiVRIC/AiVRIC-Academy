@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Route findings to ticketing, chat and SIEM tools a team already runs",
+    "Use the Distribution Center to publish reports reliably",
+    "Create and handle an API key for the REST API safely",
+    "Explain the MCP server's read-only default and when to enable writeback"
+  ],
+  "checks": [
+    {
+      "q": "Why route critical findings to Jira or Slack rather than leaving them in CloudSignals?",
+      "options": [
+        "To reduce the number of findings",
+        "So a finding becomes tracked work or an alert where the team already acts, without manual copying",
+        "Because CloudSignals cannot display critical findings",
+        "To satisfy a compliance framework that bans dashboards"
+      ],
+      "answer": 1,
+      "why": "Integrations get findings to where work happens, so a critical finding becomes a ticket or an alert in the team's own tools rather than waiting to be noticed."
+    },
+    {
+      "q": "Why does the Distribution Center retry when publishing a report fails?",
+      "options": [
+        "To send the report many times on purpose",
+        "So a transient outage does not silently drop a report leadership was expecting",
+        "Because reports must be sent exactly at midnight",
+        "To slow down publishing for safety"
+      ],
+      "answer": 1,
+      "why": "Retry on failure means a brief outage does not quietly lose the scheduled report, so the leadership channel still gets what it expected."
+    },
+    {
+      "q": "A team needs posture data in a custom pipeline no built-in integration covers. What should they use?",
+      "options": [
+        "The REST API, authenticated with an API key",
+        "The mutelist",
+        "A screenshot of the dashboard",
+        "The Prompt Vault"
+      ],
+      "answer": 0,
+      "why": "The REST API exposes the product programmatically, authenticated with API keys, so a team can pull posture into their own pipeline or report."
+    },
+    {
+      "q": "By default, what can an AI tool connected to the CloudSignals MCP server do?",
+      "options": [
+        "Change scan settings and mute findings",
+        "Read posture, findings, compliance and docs, but not change anything",
+        "Nothing, until an administrator approves each query",
+        "Accept risks on the user's behalf"
+      ],
+      "answer": 1,
+      "why": "The MCP server's tools are read-only by default: an assistant can read findings, compliance and documentation, while writing is gated behind explicit opt-in."
+    },
+    {
+      "q": "An administrator considers enabling the MCP governance writeback tools. How should they treat that choice?",
+      "options": [
+        "As a convenience toggle to flip on for everyone",
+        "As a real grant of authority, enabled only when an assistant should be able to make those decisions",
+        "As required for the server to work at all",
+        "As identical to creating an API key"
+      ],
+      "answer": 1,
+      "why": "Governance writeback adds decision tools for exceptions and treatments. Enabling it is a real grant of authority, not a convenience, and the read-only default is the safe baseline."
+    }
+  ]
+}

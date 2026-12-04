@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain how framework status turns live findings into a compliance answer",
+    "Recognize the framework families CloudSignals covers and that coverage differs by provider",
+    "Use audit schedules and scan-derived evidence to be audit-ready",
+    "Share posture safely through a TrustSignals portal rather than raw findings"
+  ],
+  "checks": [
+    {
+      "q": "Why is CloudSignals' framework status more current than a hand-assembled compliance report?",
+      "options": [
+        "It is driven by the same scan as the findings, so it reflects the live estate",
+        "It is refreshed manually every quarter",
+        "It is a static snapshot kept for the auditor",
+        "It only covers one framework at a time"
+      ],
+      "answer": 0,
+      "why": "Framework status maps the live scan results onto a standard's requirements, so it is current rather than a point-in-time document someone built by hand."
+    },
+    {
+      "q": "A healthcare prospect, an EU customer and a US customer ask Harbor Group about HIPAA, GDPR and SOC 2. What does CloudSignals let them do with one scan?",
+      "options": [
+        "Answer only the single framework chosen at setup",
+        "Answer all three, each through its own framework view over the same findings",
+        "Run three separate scans, one per framework",
+        "Nothing; compliance is a separate product"
+      ],
+      "answer": 1,
+      "why": "The same scan feeds many framework views. One set of findings is read through each standard's requirements."
+    },
+    {
+      "q": "A standard you need is not shown for one of your clouds. What is the correct conclusion?",
+      "options": [
+        "It is covered silently and needs no action",
+        "The scan failed and must be rerun",
+        "Coverage differs by provider, so this is a real gap to plan around",
+        "The framework no longer exists"
+      ],
+      "answer": 2,
+      "why": "Framework coverage differs by provider. A standard not shown for a cloud is a genuine gap, not something to assume is covered."
+    },
+    {
+      "q": "What makes scan-derived findings good audit evidence?",
+      "options": [
+        "They are written by the compliance team from memory",
+        "They are dated and attributable, drawn straight from the scan",
+        "They are summarized so detail is removed",
+        "They are only available after the audit ends"
+      ],
+      "answer": 1,
+      "why": "Because the evidence comes straight from the scan, it is dated and attributable, which is exactly what an assessor wants, and it can be gathered as controls run."
+    },
+    {
+      "q": "A customer asks to see Harbor Group's compliance posture. What does TrustSignals share?",
+      "options": [
+        "The raw finding list in full",
+        "A curated, approved view scoped to a managed entity, with artifact requests handled per customer",
+        "Direct login to the CloudSignals workspace",
+        "Nothing shareable; posture is internal only"
+      ],
+      "answer": 1,
+      "why": "TrustSignals shares a curated, branded view, not the raw findings. Customers make structured artifact requests, and you decide what each one sees."
+    }
+  ]
+}

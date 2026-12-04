@@ -1,0 +1,79 @@
+<section class="lx-sec" id="integrations">
+  <h2><span class="lx-n">1</span>Integrations: getting findings where work happens</h2>
+  <p>A finding only helps if it reaches the people and systems that act on it. CloudSignals connects out to the tools a team already runs, so a critical finding becomes a ticket, a message or a SIEM event without anyone copying it by hand.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Ticketing</p><p>Jira and ServiceNow, so a finding becomes tracked work in the system engineers already use.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Chat</p><p>Slack and Microsoft Teams, for alerts where the team is already talking.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">SIEM and security tools</p><p>Microsoft Sentinel, Splunk, Elastic Security, AWS Security Hub, SentinelOne and PagerDuty.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Storage</p><p>Amazon S3, Azure Blob and Google Cloud Storage, for exporting results.</p></div>
+  </div>
+  <p>Harbor Group routes critical findings to a Slack channel and raises Jira tickets for its high-severity work, so nothing waits in the CloudSignals tab for someone to notice. Not every integration is identical in maturity, so confirm the state of the one you need rather than assuming it is finished.</p>
+  <p>The value of an integration is less about the technology than about where attention already lives. A security team that works in a ticket queue should see findings as tickets; a team that lives in a chat channel should get alerts there; a SOC that watches a SIEM should have findings flow into it alongside everything else they correlate. Sending a finding to the place a person is already looking is the difference between it being acted on today and discovered next month. The mistake to avoid is turning on every integration at once, which produces so much noise that people mute all of it. Start with one well-chosen route for your most urgent findings, confirm it lands where you expect and carries enough context to act on, and add others only as a real need appears.</p>
+</section>
+
+<section class="lx-sec" id="distribution">
+  <h2><span class="lx-n">2</span>The Distribution Center</h2>
+  <p>Where integrations push individual findings, the <strong>Distribution Center</strong> publishes reports and evidence to where people read them, in particular to Microsoft 365, landing documents in SharePoint or Teams. It retries on failure, so a transient outage does not silently drop the report leadership was expecting. This is how a scheduled posture report reaches a leadership channel without a person exporting and uploading it each time.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">CloudSignals reaching the tools around it</title>
+      <desc id="fig1-d">CloudSignals in the centre connects out to four groups: ticketing, chat, SIEM and the API and MCP server, each a way findings and reports leave the product.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="66" width="160" height="48" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/><text x="380" y="94">CloudSignals</text>
+        <g font-size="11.5">
+          <rect x="590" y="12" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="31">Ticketing · Jira, ServiceNow</text>
+          <rect x="590" y="56" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="75">Chat · Slack, Teams</text>
+          <rect x="590" y="100" width="160" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="670" y="119">SIEM · Sentinel, Splunk</text>
+          <rect x="590" y="144" width="160" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="670" y="163">API &amp; MCP server</text>
+        </g>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M460 78 C 530 78, 530 27, 588 27" marker-end="url(#fig1-a)"/>
+          <path d="M460 84 C 530 84, 530 71, 588 71" marker-end="url(#fig1-a)"/>
+          <path d="M460 94 C 530 94, 530 115, 588 115" marker-end="url(#fig1-a)"/>
+          <path d="M460 102 C 530 102, 530 159, 588 159" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Findings and reports leave CloudSignals through integrations, the Distribution Center, the API and the MCP server.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="api">
+  <h2><span class="lx-n">3</span>The API</h2>
+  <p>Everything in the product is also reachable programmatically. CloudSignals exposes a <strong>REST API</strong>, authenticated with API keys you create under Settings, so you can pull findings into your own pipeline, build a custom report, or wire posture into a workflow the built-in integrations do not cover. Treat an API key like any credential: scope it, store it safely, and rotate it.</p>
+  <p>The API is what keeps CloudSignals from being a walled garden. The built-in integrations cover the common destinations, but every organization has one workflow that is its own: a data warehouse that posture should flow into, a custom executive dashboard, a nightly job that checks one thing the team cares about and pages someone if it regresses. The API is how those get built, reading the same findings and scores the interface shows, so the numbers never diverge from what the product reports. Because an API key carries the access of whoever created it, the same care you would give any production credential applies: give each integration its own key so you can revoke one without breaking the rest, keep keys out of source control and shared documents, and rotate them on a schedule so a leaked key has a short life.</p>
+</section>
+
+<section class="lx-sec" id="mcp">
+  <h2><span class="lx-n">4</span>The MCP server</h2>
+  <p>CloudSignals also runs a <strong>Model Context Protocol server</strong>, which lets AI tools such as desktop assistants and coding agents read your posture directly, in a controlled way. By default its tools are <strong>read-only</strong>: an assistant can list findings, read compliance status and look up documentation, but it cannot change anything. Writing is gated behind explicit opt-in. A separate governance mode adds a small set of decision tools, for listing and deciding exception and treatment requests, and scan or credential writes each need their own flag turned on.</p>
+  <p>The MCP server is worth understanding even if you never turn on a write tool, because it changes who can ask questions of your posture. With a read-only connection, an engineer working in their coding assistant can ask whether a change they are about to make would create a finding, without leaving their editor or learning the CloudSignals interface. A leader can ask their desktop assistant for the state of a framework without logging in. The posture stops being something you have to go to a dashboard to consult and becomes something the tools people already use can answer. That reach is exactly why the write side is gated so deliberately: the same convenience that makes reading posture ambient would, if writing were open by default, let an assistant quietly change decisions, which is a very different thing to hand out.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The read-only default is the safe default. Turn on a write capability only when you have decided an assistant should be able to make that change, and treat enabling governance writeback as a real grant of authority, not a convenience toggle.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: wire it up</h2>
+  <p>Spend about forty minutes in a demo or test workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Route one alert.</strong> Set up, or read the configuration of, one chat or ticketing integration, and say which findings it should carry.</li>
+    <li><strong>Publish a report.</strong> Look at the Distribution Center and name where a scheduled report would land, and why retry matters.</li>
+    <li><strong>Make a key.</strong> Create an API key under Settings, note its scope, and say how you would store and rotate it.</li>
+    <li><strong>Read over MCP.</strong> Describe what a read-only MCP connection would let an assistant do, and what it would not.</li>
+    <li><strong>Reason about writeback.</strong> Decide one case where you would enable a governance write tool, and one where you would not.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Integration</dt><dd>A connection that sends findings to a tool a team already runs.</dd></div>
+    <div><dt>Distribution Center</dt><dd>The feature that publishes reports and evidence, notably to Microsoft 365, with retry.</dd></div>
+    <div><dt>REST API</dt><dd>The programmatic interface to CloudSignals, authenticated with API keys.</dd></div>
+    <div><dt>API key</dt><dd>A credential for the API; scope it, store it safely and rotate it.</dd></div>
+    <div><dt>MCP server</dt><dd>The Model Context Protocol server that lets AI tools read posture in a controlled way.</dd></div>
+    <div><dt>Read-only default</dt><dd>The safe default for MCP: an assistant can read but not change.</dd></div>
+    <div><dt>Governance writeback</dt><dd>The opt-in MCP mode that adds a few decision tools for exceptions and treatments.</dd></div>
+    <div><dt>Opt-in flag</dt><dd>The explicit switch that enables a write capability over the API or MCP.</dd></div>
+  </dl>
+</section>
