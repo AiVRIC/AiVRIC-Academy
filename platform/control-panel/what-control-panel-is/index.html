@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The operator surfaces behind the apps — Control Panel | AiVRIC Learning</title>
+    <meta name="description" content="The central console, the control plane and the Provider Console, the three levels they serve, and why the operator surfaces are kept separate from the apps they run." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/control-panel/what-control-panel-is/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The operator surfaces behind the apps — Control Panel | AiVRIC Learning" />
+    <meta property="og:description" content="The central console, the control plane and the Provider Console, the three levels they serve, and why the operator surfaces are kept separate from the apps they run." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/control-panel/what-control-panel-is/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Administrator · Control Panel</small><b>Platform Administration: Control Panel</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="control-panel" data-total="3"><span></span></div></a>
+          <ol><li><a href="../what-control-panel-is/" data-course="control-panel" data-lesson="what-control-panel-is" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>The operator surfaces behind the apps</span></a></li><li><a href="../provisioning-and-environments/" data-course="control-panel" data-lesson="provisioning-and-environments"><span class="lx-rail-n"><span>2</span></span><span>Provisioning and the central console</span></a></li><li><a href="../provider-operations/" data-course="control-panel" data-lesson="provider-operations"><span class="lx-rail-n"><span>3</span></span><span>Running the Provider Console</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#surfaces">The surfaces behind the apps</a><a href="#levels">Three surfaces, three levels</a><a href="#why-separate">Why operator surfaces are kept apart</a><a href="#audit">Operator actions are audited too</a><a href="#practice">In practice: place the surfaces</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">Control Panel</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 3 · 35 min</p>
+            <h1>The operator surfaces behind the apps</h1>
+            <p class="sx-lede">The central console, the control plane and the Provider Console, the three levels they serve, and why the operator surfaces are kept separate from the apps they run.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Name the three operator surfaces and what each does</li><li>Map each surface to the platform, provider or client level</li><li>Explain why operator surfaces are kept apart from the user apps</li><li>Describe how operator actions are audited</li></ul></div>
+          </header>
+<section class="lx-sec" id="surfaces">
+  <h2><span class="lx-n">1</span>The surfaces behind the apps</h2>
+  <p>Every app in this school, Enterprise Vision, Client Vision, CloudSignals, has a front that users work in and a back that operators run. The back is a set of <strong>operator surfaces</strong>, and this course is about them. Most people who use the platform never see these; an operator does, and understanding them is what separates someone who can use a workspace from someone who can stand one up, keep it running, and run many of them at once.</p>
+  <p>There are three operator surfaces worth knowing by name. The <strong>central console</strong> is where platform operators, at AiVRIC itself, run the environments, provisioning and operator audit for the whole platform. The <strong>control plane</strong> is the machinery underneath that actually provisions and runs the infrastructure. And the <strong>Provider Console</strong> is the surface a service provider works in to run its own book of clients. Together they are the control panel of the platform, and this lesson places each one before the later lessons go into provisioning and the provider workflow in detail. For most learners, the one that matters in daily work is the Provider Console, because that is where a service provider actually runs its business. The central console and the control plane matter more to platform operators at AiVRIC and to anyone who needs to understand where a workspace comes from, but even a provider administrator benefits from knowing they exist, because they explain why a new client workspace appears ready to use rather than as an empty server someone had to build by hand.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>operator surfaces</strong> are the consoles and control plane that run the apps, as distinct from the apps users work in.</p></aside>
+</section>
+
+<section class="lx-sec" id="levels">
+  <h2><span class="lx-n">2</span>Three surfaces, three levels</h2>
+  <p>The operator surfaces map onto the same three-level hierarchy the Client Vision course introduced, and holding that map in mind is the fastest way to keep them straight.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Platform level</p><p>The central console and the control plane, operated by AiVRIC's platform operators, the super administrators. This level runs the ground everything else stands on: the environments, the provisioning, the platform-wide operator audit.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Provider level</p><p>The Provider Console, operated by a service provider's administrators. This level runs a book of client workspaces under the provider's brand and entitlements.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Client level</p><p>No operator surface of its own; a client works in its own workspace. The operator surfaces exist above the client, running the environment the client lives in.</p></div>
+  </div>
+  <p>The reason the surfaces are separated this way is the same reason the apps are separated by stage: each level has a different job and a different blast radius, and keeping them apart means an action at one level cannot accidentally reach beyond it. A provider administrator running their book has real power over their clients and none at all over another provider's, and the surfaces enforce that rather than relying on good behavior.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Which level runs it?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="why-separate">
+  <h2><span class="lx-n">3</span>Why operator surfaces are kept apart</h2>
+  <p>It would be simpler, in one sense, to fold the operator functions into the apps, a super-admin button inside Enterprise Vision, a provisioning page inside CloudSignals. The platform deliberately does not, and the reason is worth understanding because it shapes how an operator works. Operator actions, creating an environment, provisioning a workspace, changing what a client is entitled to, are higher-consequence than anything a normal user does, and mixing them into the everyday interface is how a routine click becomes an accident with reach.</p>
+  <p>Keeping the operator surfaces separate does three things. It narrows who ever sees the dangerous controls to the small number of people who operate the platform or a provider. It makes operator actions easy to audit, because they happen in a known place rather than scattered through the apps. And it lets the apps stay simple for the people who use them, uncluttered by controls that would mean nothing to a normal user and would be dangerous in the wrong hands. An operator benefits from this separation too: working in a surface built for operation, you are less likely to make a mistake than you would be hunting for an operator control buried in a user app. This is the same instinct that keeps a building's electrical room locked and separate from its offices: not because the people in the offices are untrusted, but because the controls in that room are consequential enough that they deserve their own door, their own access list, and their own record of who went in.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Why it is built this way: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">4</span>Operator actions are audited too</h2>
+  <p>Because operator actions carry weight, they are recorded on their own <strong>audit</strong> surface, just as actions inside a workspace are. When a platform operator provisions an environment, or a provider administrator changes a client's entitlement, that is written to an operator audit the same way a workspace action is written to its trail. And when a provider administrator enters a client's workspace to do work, that entry is recorded on the client's own trail, so the provider's power over a client is real but never invisible, a point the Client Vision course made and the operator surfaces enforce.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Operating the platform is not the same as owning a workspace's data. A platform operator can provision and run environments without that being a licence to read what is inside every workspace; the operator surfaces and the audit trails keep the two kinds of power distinct. This matters most in the provider case, where a provider has to be able to assure its clients that provisioning their workspace did not quietly hand the provider a key to read everything in it.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: place the surfaces</h2>
+  <p>Spend about thirty minutes, in a demo or an operator surface you can reach.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the three.</strong> Say what the central console, the control plane and the Provider Console each do.</li>
+    <li><strong>Map the levels.</strong> Match each surface to the platform, provider or client level.</li>
+    <li><strong>Justify the split.</strong> Give one reason operator surfaces are kept out of the user apps.</li>
+    <li><strong>Find the audit.</strong> Say where a provider administrator's entry into a client workspace is recorded.</li>
+    <li><strong>Separate the powers.</strong> Explain the difference between operating the platform and owning a workspace's data.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Operator surface</dt><dd>A console or control plane that runs the apps, distinct from the apps themselves.</dd></div>
+    <div><dt>Central console</dt><dd>The platform-level surface for environments, provisioning and operator audit.</dd></div>
+    <div><dt>Control plane</dt><dd>The machinery that provisions and runs the infrastructure.</dd></div>
+    <div><dt>Provider Console</dt><dd>The provider-level surface for running a book of client workspaces.</dd></div>
+    <div><dt>Super administrator</dt><dd>A platform operator at AiVRIC with the highest level of access.</dd></div>
+    <div><dt>Entitlement</dt><dd>What a client is switched on to use, set from the Provider Console.</dd></div>
+    <div><dt>Operator audit</dt><dd>The record of operator actions, kept apart from workspace audit.</dd></div>
+    <div><dt>Blast radius</dt><dd>How far an action can reach; kept small by separating the levels.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>4 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Which operator surface does a service provider use to run its book of clients?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The central console</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The Provider Console</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The control plane</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The client's own workspace</span></button></div>
+              <p class="lx-why" data-why="The Provider Console is the provider-level surface for running client workspaces. The central console and control plane are platform-level." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does the platform keep operator surfaces separate from the user apps?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the product harder to use</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because operators dislike the apps</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Operator actions are higher-consequence, so separating them narrows who sees them, eases auditing, and keeps apps simple</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because the apps cannot show any admin controls at all</span></button></div>
+              <p class="lx-why" data-why="Mixing high-consequence operator controls into the everyday interface risks routine clicks becoming accidents. Separation limits exposure, aids audit and keeps apps simple." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A platform operator provisions an environment. Where is that recorded?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nowhere; operator actions are not audited</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Only in the user's workspace</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>On the operator audit, the same way workspace actions are written to their trail</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>On the cloud provider's billing</span></button></div>
+              <p class="lx-why" data-why="Operator actions carry weight, so they are recorded on an operator audit surface, just as actions inside a workspace are written to the workspace's trail." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is the difference between operating the platform and owning a workspace's data?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Operating the platform lets you provision and run environments, which is not a licence to read inside every workspace</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>They are the same thing</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Only clients can operate the platform</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Owning data means you cannot provision anything</span></button></div>
+              <p class="lx-why" data-why="A platform operator can provision and run environments without that granting the right to read workspace contents; the surfaces and audit trails keep the two powers distinct." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>Platform Administration: Control Panel</b></a>
+            <a class="is-next" href="../provisioning-and-environments/"><small>Next lesson →</small><b>Provisioning and the central console</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"control-panel","lesson":"what-control-panel-is","title":"The operator surfaces behind the apps","checks":[{"answer":1},{"answer":2},{"answer":2},{"answer":0}],"tldr":[{"section":"surfaces","text":"Every app has a front users work in and a back operators run. The back is a set of operator surfaces, and this course is about them. Three are worth knowing: the central console, where platform operators run environments, provisioning and operator audit; the control plane, the machinery that provisions; and the Provider Console, where a service provider runs its book of clients."},{"section":"levels","text":"The operator surfaces map onto the three-level hierarchy. Platform level is the central console and control plane, run by AiVRIC's super administrators. Provider level is the Provider Console, run by a provider's administrators over a book of clients. The client level has no operator surface of its own. Each level has a different job and blast radius, and the surfaces enforce that separation."},{"section":"why-separate","text":"Folding operator functions into the apps would be simpler but dangerous: operator actions, creating an environment, provisioning, changing entitlements, are higher-consequence than anything a normal user does. Keeping them separate narrows who sees the dangerous controls, makes operator actions easy to audit, and keeps the apps simple and safe for everyday users."},{"section":"audit","text":"Operator actions carry weight, so they are recorded on their own audit surface, just as workspace actions are. Provisioning an environment or changing a client's entitlement is written down. And a provider administrator entering a client's workspace is recorded on the client's own trail, so the provider's power is real but never invisible, enforced rather than promised."},{"section":"check","text":"Next, sort the surfaces by level and choose the accurate statements, then take the knowledge check. The frame: three operator surfaces, mapped to three levels, kept apart from the user apps because their actions carry weight, and audited for exactly that reason."}],"activities":[{"type":"sort","after":"levels","title":"Which level runs it?","prompt":"Sort each operator surface into the level it belongs to.","buckets":[{"id":"platform","label":"Platform level"},{"id":"provider","label":"Provider level"}],"items":[{"text":"The central console for environments and provisioning","bucket":"platform","why":"The central console is platform-level, run by AiVRIC's super administrators."},{"text":"The Provider Console for a book of clients","bucket":"provider","why":"The Provider Console is provider-level."},{"text":"The control plane that provisions infrastructure","bucket":"platform","why":"The control plane is platform-level machinery."},{"text":"The surface where a provider sets client entitlements","bucket":"provider","why":"Entitlements are set from the provider-level Provider Console."},{"text":"The platform-wide operator audit","bucket":"platform","why":"The platform operator audit sits at the platform level."}]},{"type":"choose","after":"why-separate","title":"Why it is built this way","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"Operator surfaces are kept apart because their actions are higher-consequence","b":"Operator surfaces are kept apart for no particular reason","better":"a","why":"Separation limits who sees dangerous controls, eases audit and keeps apps simple, because operator actions carry real weight."},{"a":"A provider admin entering a client workspace is recorded on the client's trail","b":"A provider admin can enter a client workspace invisibly","better":"a","why":"The provider's power is real but audited; every entry is recorded on the client's own trail."},{"a":"Operating the platform is distinct from owning a workspace's data","b":"Operating the platform grants the right to read every workspace","better":"a","why":"Provisioning and running environments is not a licence to read workspace contents; the surfaces and audits keep the powers distinct."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Platform Administration: Control Panel","item":"https://academy.aivric.com/platform/control-panel/"},{"@type":"ListItem","position":4,"name":"The operator surfaces behind the apps","item":"https://academy.aivric.com/platform/control-panel/what-control-panel-is/"}]},{"@type":"LearningResource","name":"The operator surfaces behind the apps","description":"The central console, the control plane and the Provider Console, the three levels they serve, and why the operator surfaces are kept separate from the apps they run.","url":"https://academy.aivric.com/platform/control-panel/what-control-panel-is/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Platform Administration: Control Panel","url":"https://academy.aivric.com/platform/control-panel/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

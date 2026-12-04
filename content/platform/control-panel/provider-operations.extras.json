@@ -1,0 +1,56 @@
+{
+  "tldr": [
+    { "section": "lifecycle", "text": "A provider's clients are in different states at once: a prospect in a demo, one onboarding, several active, one suspended over billing, an old one archived. The Provider Console models this as a client lifecycle, so a provider always knows where each client stands. Explicit states let a provider manage a book as a portfolio rather than a pile, giving each the right attention." },
+    { "section": "entitlements", "text": "Not every client gets every capability; a provider controls that through entitlements, set per client. A capability like risk operations can be off by default and switched on for clients paying for it, so service tiers are real product differences, not just price. Entitlements are how a provider packages the platform into the service it sells, and an upgrade is switching one on." },
+    { "section": "branding-packages", "text": "Branding profiles carry the provider's identity, set once and applied across clients, so the white-label experience is consistent. Default packages bundle entitlements and settings into named tiers, standard monitoring, managed compliance, mission-critical, so onboarding a client is choosing a package, not setting a dozen switches, and every client on a tier gets the same thing." },
+    { "section": "staff-roles", "text": "A provider's team is not undifferentiated. The Provider Console gives staff roles: Provider Admin runs the console, Operations delivers, Support handles clients, Billing handles the commercial side, Read-only has visibility only. The person who handles billing need not change security config; the support agent need not see commercial terms. The roles keep the operation tidy and scale with the team." },
+    { "section": "check", "text": "Next, sort the lifecycle states and choose the right provider actions, then take the knowledge check, and with it this course. The frame: run clients through an explicit lifecycle, sell real tiers through entitlements and packages, brand once, and give provider staff roles that match their jobs." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "lifecycle",
+      "title": "What state is the client in?",
+      "prompt": "Sort each client into its lifecycle state.",
+      "buckets": [
+        { "id": "prospect", "label": "Prospect" },
+        { "id": "onboarding", "label": "Onboarding" },
+        { "id": "active", "label": "Active" },
+        { "id": "suspended", "label": "Suspended" }
+      ],
+      "items": [
+        { "text": "In a sales demo, not yet signed", "bucket": "prospect", "why": "A potential client not yet onboarded is a prospect." },
+        { "text": "Workspace created, sources being connected", "bucket": "onboarding", "why": "Being set up is onboarding." },
+        { "text": "Live and being served normally", "bucket": "active", "why": "The normal running state is active." },
+        { "text": "Paused over a billing dispute, not removed", "bucket": "suspended", "why": "Paused without removal is suspended." },
+        { "text": "People being invited during setup", "bucket": "onboarding", "why": "Inviting people during setup is part of onboarding." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "entitlements",
+      "title": "Run the book well",
+      "prompt": "For each case, choose the sounder provider action.",
+      "pairs": [
+        {
+          "a": "Offer a basic and a full tier as the same platform configured by entitlements",
+          "b": "Offer two tiers as two separate products to maintain",
+          "better": "a",
+          "why": "Entitlements make tiers one platform configured two ways, which is far less to maintain than two separate things."
+        },
+        {
+          "a": "Onboard a client to a named package of entitlements and settings",
+          "b": "Set a dozen switches by hand for each new client",
+          "better": "a",
+          "why": "A package gives consistency and speed; hand-setting each client is slow and error-prone."
+        },
+        {
+          "a": "Give the billing person a Billing role, not security-config access",
+          "b": "Give every staff member full access for convenience",
+          "better": "a",
+          "why": "Role separation keeps the provider's operation safe and tidy; full access for all is unnecessary risk."
+        }
+      ]
+    }
+  ]
+}

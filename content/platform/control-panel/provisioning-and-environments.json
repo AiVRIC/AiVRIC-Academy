@@ -1,0 +1,54 @@
+{
+  "objectives": [
+    "Explain what provisioning is and what it spares the receiving user",
+    "Describe an environment as a real boundary, especially per provider",
+    "Name the central console's views and their purpose",
+    "Explain the value of a born-ready workspace"
+  ],
+  "checks": [
+    {
+      "q": "What is the goal of good provisioning?",
+      "options": [
+        "To make the receiving user configure their own infrastructure",
+        "That the person who receives the workspace never has to think about the machinery; they sign in and it works",
+        "To delay the first sign-in",
+        "To expose the control plane to every user"
+      ],
+      "answer": 1,
+      "why": "Provisioning front-loads all the setup so the workspace is ready on first sign-in, turning what would be a project into one operator action."
+    },
+    {
+      "q": "Why is an environment described as a real boundary rather than just a setting?",
+      "options": [
+        "Because each provider runs on its own deployment and database, separate from every other",
+        "Because environments are only cosmetic",
+        "Because all providers share one environment",
+        "Because it is a filter in the application code only"
+      ],
+      "answer": 0,
+      "why": "Each provider has its own deployment and database, so an environment is a physical boundary, which is why isolation can be proven rather than promised."
+    },
+    {
+      "q": "Where do platform operators create new workspaces and providers?",
+      "options": [
+        "Inside the Enterprise Vision user app",
+        "In a spreadsheet",
+        "The provisioning view of the central console",
+        "The client's own workspace"
+      ],
+      "answer": 2,
+      "why": "The central console gathers operator functions, including provisioning, into one platform-level surface, alongside environments, admins and audit."
+    },
+    {
+      "q": "What is the quiet value an operator provides through born-ready provisioning?",
+      "options": [
+        "Slower, more careful onboarding",
+        "More manual steps for the provider",
+        "Nothing; it is just automation",
+        "A client live the same day, forming a good first impression, instead of waiting weeks for infrastructure"
+      ],
+      "answer": 3,
+      "why": "Automated provisioning turns slow, error-prone manual setup into a fast, repeatable, audited action, so a provider can promise a client they will be up this week."
+    }
+  ]
+}
