@@ -1,0 +1,81 @@
+<section class="lx-sec" id="decide">
+  <h2><span class="lx-n">1</span>The stage where the platform decides</h2>
+  <p>The platform is built so that each stage does one job. The Signals apps sense and publish; the Vision apps report; and in between sits <strong>RiskOps</strong>, the stage where decisions are made and kept. When CloudSignals finds a misconfiguration, that is an observation, not yet a decision. RiskOps is where someone decides what the organization is going to do about it, records that decision with an owner, and tracks it to a close. It is, in the platform's words, the system of record for risk: the authoritative home of risks, treatments, exceptions, acceptances and the remediation that follows.</p>
+  <p>Separating deciding from sensing is not bureaucracy; it is what keeps either from corrupting the other. A scanner that also decided which findings mattered would quietly bury the inconvenient ones. A decision log fed straight from raw findings, with no one owning the call, would drown in noise. By giving deciding its own stage, with its own record, the platform makes the judgement visible: you can always see what was decided, by whom, and why. This course follows that operation as it runs today inside CloudSignals, where RiskOps lives as a group of pages, and where a finding becomes an owned, evidenced decision.</p>
+  <p>There is a second reason the separation matters, and it becomes obvious the first time an auditor or a board asks a hard question. The question is rarely "how many findings do you have"; it is "how did you decide to live with this one", or "who signed off on carrying that risk, and when". A pile of findings cannot answer that. A decision record can. By making RiskOps the one place decisions live, the platform means the answer to those questions is always in a single, consistent store, rather than scattered across email threads, spreadsheets and the memory of whoever happened to make the call. That is the difference between a program that can prove it is governed and one that merely hopes it is.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>RiskOps</strong> is the platform's decision system of record: where findings become owned risks, treatments, exceptions and tracked remediation.</p></aside>
+</section>
+
+<section class="lx-sec" id="finding-issue">
+  <h2><span class="lx-n">2</span>Finding versus Issue</h2>
+  <p>The single most useful distinction to carry through this course is between a <strong>Finding</strong> and an <strong>Issue</strong>. They sound similar and mean quite different things, and the platform keeps them apart on purpose.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Finding</p><p>An observation. CloudSignals checked a resource and it failed a control. A finding is true or false, and it is produced by a machine. Nobody has yet decided it matters.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Issue</p><p>A decision. A person has looked at one or more findings and judged that they represent a risk worth tracking, owning and treating. An issue has a human behind it.</p></div>
+  </div>
+  <p>The journey of this course is the journey from the first to the second: from a machine's observation to a person's accountable decision. Thousands of findings may collapse into a handful of issues, because many findings are symptoms of one underlying problem, or are accepted, or do not apply. Confusing the two is how teams end up either ignoring a real risk because it looked like just another finding, or drowning because they treated every finding as an issue to project-manage.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">From finding to closed issue</title>
+      <desc id="fig1-d">Left to right: many findings from CloudSignals funnel into a judgement, becoming a smaller number of owned issues, which get a treatment and are tracked to closed.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="10" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="85" y="82">Many findings</text><text x="85" y="100" font-size="11" fill="#b6bfce">observations</text>
+        <rect x="200" y="60" width="140" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="270" y="82">A person judges</text><text x="270" y="100" font-size="11" fill="#b6bfce">worth tracking?</text>
+        <rect x="380" y="60" width="150" height="54" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="455" y="82">Owned issues</text><text x="455" y="100" font-size="11" fill="#b6bfce">decisions</text>
+        <rect x="570" y="60" width="180" height="54" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="660" y="82">Treated &amp; closed</text><text x="660" y="100" font-size="11" fill="#b6bfce">evidenced</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M160 87 L198 87" marker-end="url(#fig1-a)"/>
+          <path d="M340 87 L378 87" marker-end="url(#fig1-a)"/>
+          <path d="M530 87 L568 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Many machine findings become a few human-owned issues, each treated and tracked to a close.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="where">
+  <h2><span class="lx-n">3</span>Where RiskOps runs</h2>
+  <p>It helps to be clear about the product picture, because the naming can confuse. RiskOps is both a capability that runs today inside CloudSignals, as the RiskOps group of pages, and the name of a dedicated application the platform is building to be the one decision engine every app feeds. This course teaches the capability as it ships now: the registers, treatments, projects and third-party risk you reach from inside CloudSignals. The workflow you learn here is the workflow that carries forward, whichever surface it is presented on.</p>
+  <p>On a white-label provider deployment, the RiskOps capability is often off by default and switched on per client, so if you do not see the RiskOps pages, that is an entitlement, not a missing feature. The permissions also matter: the risk work is gated, so seeing the registers and making decisions in them depends on the access your role carries.</p>
+  <p>It is worth holding both pictures in mind at once. Today, the operation you are learning is reached from inside CloudSignals, and for most learners that is simply where RiskOps is. As the platform matures toward a dedicated decision engine that every app feeds, the surface may move, but the objects and the workflow, the registers, the treatments, the acceptances, the projects and the POA&amp;M, are the stable part. Learn the operation, not the pixels, and the knowledge carries across whichever door you walk in through. Everything that follows in this course is about that operation: what the registers hold, how a risk is assessed and treated, and how the work is tracked to a defensible close.</p>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">4</span>Who decides, and who approves</h2>
+  <p>Because RiskOps is about decisions, roles are central. The platform separates the people who do the risk work from the people who have the authority to accept risk on the organization's behalf, and it does so with governance roles layered over the base permissions.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Analyst</p><p>Identifies and assesses risks, drafts treatments, and keeps the registers current. Does the work, proposes the decision.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Risk owner</p><p>The named person accountable for a specific risk, who owns its treatment and its outcome.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Approver</p><p>Holds the authority to approve an acceptance or an exception, the decisions that commit the organization to carrying a risk.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Auditor</p><p>Reads the record to confirm that decisions were made and evidenced properly, without changing them.</p></div>
+  </div>
+  <p>Keeping these apart is what lets an analyst move quickly on the day-to-day while the decisions that really matter, accepting a risk above appetite, granting an exception to a standard, still require someone with the authority to carry that weight.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: trace a decision</h2>
+  <p>Spend about thirty minutes in a workspace where the RiskOps pages are available.</p>
+  <ol class="lx-steps">
+    <li><strong>Find the boundary.</strong> Pick one finding and say what would have to be true for it to become an issue worth tracking.</li>
+    <li><strong>Name the record.</strong> Open the risk register and confirm it, not the findings list, is where decisions live.</li>
+    <li><strong>Read your authority.</strong> Check your own role and say whether you could accept a risk, or only propose one.</li>
+    <li><strong>Spot the collapse.</strong> Find a case where many findings would become one issue, and say why.</li>
+    <li><strong>Place it in the platform.</strong> Say which stage produced the finding and which stage will report the decision.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>RiskOps</dt><dd>The platform's decision system of record for risk.</dd></div>
+    <div><dt>Finding</dt><dd>A machine observation: a check that failed on a resource, not yet a decision.</dd></div>
+    <div><dt>Issue</dt><dd>A human decision that one or more findings represent a risk worth tracking and owning.</dd></div>
+    <div><dt>System of record</dt><dd>The authoritative home of an object; for risk, that is RiskOps.</dd></div>
+    <div><dt>Risk owner</dt><dd>The named person accountable for a specific risk and its treatment.</dd></div>
+    <div><dt>Approver</dt><dd>The role with authority to approve an acceptance or an exception.</dd></div>
+    <div><dt>Entitlement</dt><dd>Whether the RiskOps capability is switched on for a workspace or client.</dd></div>
+    <div><dt>Analyst</dt><dd>The role that identifies, assesses and proposes, but does not accept risk alone.</dd></div>
+  </dl>
+</section>

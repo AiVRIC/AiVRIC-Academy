@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Choose and record one of the four treatments for an assessed risk",
+    "Run an acceptance with justification, approver, compensating control and expiry",
+    "Raise a security exception and tell it from an acceptance",
+    "Read a pattern of exceptions as a signal about a standard"
+  ],
+  "checks": [
+    {
+      "q": "An assessed risk sits in the register with no treatment decision recorded. Why is that the worst outcome?",
+      "options": [
+        "It is fine; undecided risks are automatically accepted",
+        "It carries the exposure of acceptance without the accountability of a decision",
+        "It will be deleted at the next scan",
+        "It counts as mitigated until proven otherwise"
+      ],
+      "answer": 1,
+      "why": "A risk with no treatment is being carried without anyone deciding to. That is the exposure of acceptance with none of the ownership, justification or expiry that make acceptance defensible."
+    },
+    {
+      "q": "What makes the expiry the quiet hero of the acceptance workflow?",
+      "options": [
+        "It deletes the risk automatically",
+        "It forces the question \"is this still the right call\" back onto the table on a date, as the world changes",
+        "It hides the risk until the expiry passes",
+        "It transfers the risk to insurance"
+      ],
+      "answer": 1,
+      "why": "The world changes: controls lapse, exposure grows, threats get easier. An expiry makes an accepted risk be revisited rather than becoming permanent by neglect."
+    },
+    {
+      "q": "A team cannot meet an encryption standard for one quarter during a migration. What is the right instrument?",
+      "options": [
+        "Weaken the standard for everyone",
+        "Quietly breach it and hope no one notices",
+        "Request a security exception: an approved, time-limited, compensated deviation from the standard",
+        "Accept the risk permanently"
+      ],
+      "answer": 2,
+      "why": "An exception is the controlled way to deviate from a standard for a bounded time, with compensating controls and an expiry, rather than weakening the standard or breaching it silently."
+    },
+    {
+      "q": "What is the key difference between an acceptance and a security exception?",
+      "options": [
+        "There is none; the terms are interchangeable",
+        "An acceptance is against a risk; an exception is against a standard or control",
+        "An acceptance never expires; an exception always does",
+        "An exception needs no approval"
+      ],
+      "answer": 1,
+      "why": "Both are approved, compensated and expiring. The distinction is what they are about: a risk for an acceptance, a standard or control for an exception, and they answer to different owners."
+    },
+    {
+      "q": "Five exceptions pile up against the same standard. What does that pattern most likely signal?",
+      "options": [
+        "The team is highly compliant",
+        "The standard may be wrong, or the organization is not ready for it, which is a different conversation",
+        "The exceptions should be deleted",
+        "Nothing; exceptions are unrelated to each other"
+      ],
+      "answer": 1,
+      "why": "A cluster of exceptions against one standard suggests the standard itself, or the organization's readiness for it, needs attention, rather than being handled one exception at a time."
+    }
+  ]
+}

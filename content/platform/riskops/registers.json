@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Write a risk register entry at the right level, distinct from a finding",
+    "Assess a risk by inherent and residual risk and explain the gap",
+    "Link active threats to the risks they affect",
+    "Use scenarios and business-process mapping to assess impact in business terms"
+  ],
+  "checks": [
+    {
+      "q": "Which of these belongs in the risk register as an entry, rather than as a finding that feeds one?",
+      "options": [
+        "Check 4.1.3 failed on resource i-0abc",
+        "An internet-facing database holding customer records is unencrypted",
+        "Port 22 is open on one instance",
+        "A TLS certificate expires in 30 days"
+      ],
+      "answer": 1,
+      "why": "A register entry is phrased at the level a leader would recognize, as a real risk to the organization. The others are machine findings that might feed such an entry."
+    },
+    {
+      "q": "A risk has a severe inherent rating but strong controls already in place. What should a decision be made against?",
+      "options": [
+        "The inherent risk, because it is the worst case",
+        "The residual risk, what remains after the controls you actually have",
+        "Neither; only the likelihood matters",
+        "Whichever number is higher, to be safe"
+      ],
+      "answer": 1,
+      "why": "The residual risk is what actually remains and what a decision is made against. Recording both inherent and residual shows the value the controls provide."
+    },
+    {
+      "q": "A newly exploited vulnerability appears in the news. How does the threat register help without rewriting your risks?",
+      "options": [
+        "It replaces the affected risk with the threat",
+        "It deletes the related risk",
+        "It tracks the threat and links it to the risks it affects, updating their urgency",
+        "It does nothing until the next scan"
+      ],
+      "answer": 2,
+      "why": "Threats and risks are separate but linked. A fast-moving threat links to a standing risk and raises its urgency, without the stable risk itself having to be rewritten."
+    },
+    {
+      "q": "Why start a risk assessment from the scenario library when a matching scenario exists?",
+      "options": [
+        "To skip the assessment entirely",
+        "To make assessments consistent across analysts, starting from a shared, tested structure",
+        "Because custom assessments are not allowed",
+        "To hide the real likelihood and impact"
+      ],
+      "answer": 1,
+      "why": "A scenario gives a tested structure, the likely paths, impacts and controls, so two analysts assessing the same kind of risk begin from the same picture."
+    },
+    {
+      "q": "Why does an unmapped business process inflate risk?",
+      "options": [
+        "Because unmapped processes automatically fail compliance",
+        "Because its importance is unwritten, so a risk against it is easy to under-rate until it bites",
+        "Because mapping is required by every framework",
+        "It does not; process mapping is cosmetic"
+      ],
+      "answer": 1,
+      "why": "Mapping processes lets impact be assessed in business terms. An unmapped process has no recorded importance, so a risk against it tends to be under-rated."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "tldr": [
+    { "section": "risk-register", "text": "The risk register is the central record of RiskOps. It is the list of risks the organization knows about, each identified, assessed, owned and carried to a decision, written at the level a leader would recognize. A register is not a dumping ground for findings; an unencrypted internet-facing customer database is an entry, a failed check is a finding that might feed one." },
+    { "section": "assess", "text": "The register earns its keep by assessing each risk so they can be ranked. RiskOps uses likelihood by impact on a common scale. Inherent risk is how bad it is before controls; residual risk is what remains after the controls you have. A decision is made against the residual, and recording both shows the value the controls provide." },
+    { "section": "threats", "text": "A risk is what could go wrong for you; a threat is what is active in the world. The threat register tracks watched threats, especially actively exploited ones, triaged against what you run and linked from the CloudSignals threats view. Linking lets a fast-moving threat raise the urgency of a standing risk without rewriting the risk itself." },
+    { "section": "scenarios", "text": "The scenario library holds reusable risk scenarios, the recognizable shapes of how things go wrong, like ransomware or a third-party breach. Starting from a scenario gives a tested structure of likely paths, impacts and controls, and makes assessments more consistent, because two analysts begin from the same shared picture." },
+    { "section": "processes", "text": "A technical risk matters because of the business it threatens. The business processes record maps what the organization runs, so a risk is tied to what it would disrupt. The same failure is minor against an unused tool and a crisis against billing. An unmapped process inflates risk, because its importance is unwritten and easy to under-rate." },
+    { "section": "check", "text": "Next, sort register entries from findings and put the assessment flow in order, then take the knowledge check. The spine of the lesson: the register holds real, assessed, owned risks, and good assessment reads residual risk against the business the risk would actually hurt." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "assess",
+      "title": "Assess a risk in order",
+      "prompt": "Put the steps of assessing a register entry in order.",
+      "steps": [
+        "Identify a real risk from a cluster of related findings",
+        "Rate its inherent risk, before any controls",
+        "Account for the controls you actually have",
+        "Record the residual risk that remains",
+        "Tie the impact to the business process at stake",
+        "Carry the residual risk to a treatment decision"
+      ],
+      "why": "Each step builds on the last: you cannot judge residual risk without first stating inherent risk and the controls, and you cannot rate impact fairly without knowing which business process is threatened."
+    },
+    {
+      "type": "sort",
+      "after": "risk-register",
+      "title": "Register entry or finding?",
+      "prompt": "Sort each into whether it belongs in the risk register or is a finding that feeds one.",
+      "buckets": [
+        { "id": "entry", "label": "Register entry" },
+        { "id": "finding", "label": "Finding" }
+      ],
+      "items": [
+        { "text": "Customer data could be exposed because production storage is public", "bucket": "entry", "why": "A leader-level risk statement belongs in the register." },
+        { "text": "Bucket cs-prod-04 has public-read enabled", "bucket": "finding", "why": "A specific failed check on one resource is a finding." },
+        { "text": "A ransomware outbreak could halt order processing", "bucket": "entry", "why": "A business-level risk is a register entry." },
+        { "text": "MFA is not enforced on the admin group in one account", "bucket": "finding", "why": "A single control failure is a finding, though it may feed a risk." },
+        { "text": "Loss of the billing process would stop revenue for days", "bucket": "entry", "why": "An impact to a business process stated as a risk is a register entry." }
+      ]
+    }
+  ]
+}

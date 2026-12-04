@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Treatments, acceptances and exceptions — RiskOps | AiVRIC Learning</title>
+    <meta name="description" content="Record the four treatments, run the acceptance workflow with compensating controls and expiry, and use security exceptions to make a deviation visible and bounded." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/riskops/treatments/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Treatments, acceptances and exceptions — RiskOps | AiVRIC Learning" />
+    <meta property="og:description" content="Record the four treatments, run the acceptance workflow with compensating controls and expiry, and use security exceptions to make a deviation visible and bounded." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/riskops/treatments/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · RiskOps</small><b>RiskOps: Risk Operations</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="riskops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-riskops-is/" data-course="riskops" data-lesson="what-riskops-is"><span class="lx-rail-n"><span>1</span></span><span>What RiskOps is: the decision system of record</span></a></li><li><a href="../registers/" data-course="riskops" data-lesson="registers"><span class="lx-rail-n"><span>2</span></span><span>The registers: risk, threat and scenario</span></a></li><li><a href="../treatments/" data-course="riskops" data-lesson="treatments" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Treatments, acceptances and exceptions</span></a></li><li><a href="../quantification/" data-course="riskops" data-lesson="quantification"><span class="lx-rail-n"><span>4</span></span><span>Quantification and portfolio analytics</span></a></li><li><a href="../projects-poam/" data-course="riskops" data-lesson="projects-poam"><span class="lx-rail-n"><span>5</span></span><span>Risk operations: projects, POA&amp;M and the Request Hub</span></a></li><li><a href="../third-party-and-signals/" data-course="riskops" data-lesson="third-party-and-signals"><span class="lx-rail-n"><span>6</span></span><span>Third-party risk, and how the signals arrive</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#four">The four ways to treat a risk</a><a href="#acceptance">The acceptance workflow</a><a href="#exceptions">Security exceptions</a><a href="#practice">In practice: treat three risks</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">RiskOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 6 · 45 min</p>
+            <h1>Treatments, acceptances and exceptions</h1>
+            <p class="sx-lede">Record the four treatments, run the acceptance workflow with compensating controls and expiry, and use security exceptions to make a deviation visible and bounded.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Choose and record one of the four treatments for an assessed risk</li><li>Run an acceptance with justification, approver, compensating control and expiry</li><li>Raise a security exception and tell it from an acceptance</li><li>Read a pattern of exceptions as a signal about a standard</li></ul></div>
+          </header>
+<section class="lx-sec" id="four">
+  <h2><span class="lx-n">1</span>The four ways to treat a risk</h2>
+  <p>Once a risk is assessed, someone has to decide what to do about it, and there are only four honest answers. RiskOps records each as a <strong>treatment</strong> decision against the risk, with an owner and a reason, so the choice is on the record rather than in someone's head.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Mitigate</p><p>Reduce the risk by adding or strengthening a control. This is the default for most risks, and in RiskOps a mitigate decision leads to tracked remediation work: a project or a Plan of Action and Milestones item with an owner and a date.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Accept</p><p>Decide to carry the risk as it is, because treating it would cost more than the risk is worth. Acceptance is a real decision with a justification, an approver and usually an expiry, not a shrug.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Transfer</p><p>Move the financial consequence elsewhere, through insurance or a contractual term. The risk is still yours to watch; only the loss is shared.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Avoid</p><p>Stop doing the activity that creates the risk. The cleanest option when the activity has little value.</p></div>
+  </div>
+  <p>The discipline is that every assessed risk ends in one of these, chosen deliberately and recorded. A risk with no treatment decision is an open question the organization is carrying without having decided to, which is the worst of both worlds: the exposure of acceptance without the accountability. This lesson follows Harbor Group making and recording these calls.</p>
+  <p>It is worth noticing how often the right answer is not the heroic one. Teams reach for mitigate by reflex, because doing something feels responsible, but mitigating a trivial risk at great cost is a worse decision than accepting it with eyes open, and the budget spent on it is budget not spent on the risk that actually matters. The four options exist precisely so that "we will fix everything" is not the only language available. A mature program uses all four, and can explain for any given risk why this one is being carried, that one transferred, and another one simply stopped. Recording the choice, with its reason, is what turns a scattered set of reactions into a coherent strategy that a leader can read and stand behind.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Pick the treatment: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="acceptance">
+  <h2><span class="lx-n">2</span>The acceptance workflow</h2>
+  <p>Acceptance is the treatment that most needs a workflow, because it is the one where the organization chooses to live with exposure. Done casually, it becomes a way to make risks disappear from a dashboard; done properly, it is a defensible, bounded decision. RiskOps supports the proper version.</p>
+  <ul class="lx-list">
+    <li>An acceptance records a <strong>justification</strong>: why carrying the risk is the right call.</li>
+    <li>It is approved by someone with the <strong>authority</strong> to accept risk at that level, not by whoever found it.</li>
+    <li>It can require <strong>compensating controls</strong>: the things you will do to keep the accepted risk from getting worse.</li>
+    <li>It carries an <strong>expiry</strong>, so the acceptance is revisited rather than becoming permanent by neglect.</li>
+  </ul>
+  <p>The expiry is the quiet hero of the workflow. A risk accepted forever is a risk nobody looks at again, and the world changes: the compensating control lapses, the business grows into the exposure, the threat gets easier. An expiry forces the question "is this still the right call" back onto the table on a date, which is how an accepted risk stays a decision rather than becoming an accident.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Choosing a treatment</title>
+      <desc id="fig1-d">A decision flow: from an assessed risk, can you reduce it cost-effectively leads to Mitigate; can you stop the activity leads to Avoid; can you shift the loss leads to Transfer; otherwise Accept with a justification and expiry.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="40" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="380" y="37">Assessed risk</text>
+        <rect x="20" y="120" width="150" height="46" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="95" y="140">Mitigate</text><text x="95" y="157" font-size="10.5" fill="#b6bfce">reduce it</text>
+        <rect x="200" y="120" width="150" height="46" rx="9" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="275" y="140">Avoid</text><text x="275" y="157" font-size="10.5" fill="#b6bfce">stop the activity</text>
+        <rect x="400" y="120" width="150" height="46" rx="9" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="475" y="140">Transfer</text><text x="475" y="157" font-size="10.5" fill="#b6bfce">share the loss</text>
+        <rect x="585" y="120" width="160" height="46" rx="9" fill="rgba(255,107,107,.1)" stroke="#ff6b6b"/><text x="665" y="140">Accept</text><text x="665" y="157" font-size="10.5" fill="#b6bfce">justify &amp; set expiry</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".75">
+          <path d="M340 52 C 200 70, 120 90, 95 118" marker-end="url(#fig1-a)"/>
+          <path d="M360 52 C 320 80, 290 95, 278 118" marker-end="url(#fig1-a)"/>
+          <path d="M400 52 C 440 80, 470 95, 478 118" marker-end="url(#fig1-a)"/>
+          <path d="M420 52 C 560 70, 640 90, 665 118" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every assessed risk ends in a recorded treatment: mitigate, avoid, transfer, or a justified, expiring acceptance.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="exceptions">
+  <h2><span class="lx-n">3</span>Security exceptions</h2>
+  <p>Close to acceptance, but not the same, is the <strong>security exception</strong>. Where an acceptance says "we will carry this risk", an exception says "we cannot meet this standard right now, and here is our approved, time-limited plan to deviate from it". A team migrating a system might not be able to meet an encryption standard for a quarter; rather than quietly breaching the standard or weakening it for everyone, they request an exception.</p>
+  <p>An exception, like an acceptance, carries compensating controls and an expiry, and needs approval. The difference is what it is about: an acceptance is against a <strong>risk</strong>, an exception is against a <strong>standard or control</strong>. Keeping them distinct matters because they answer to different owners and show up in different places: a growing pile of exceptions against one standard is a signal that the standard may be wrong or the organization is not ready for it, which is a different conversation from a list of accepted risks.</p>
+  <p>The compensating control is what keeps an exception honest. Saying "we cannot encrypt this data store this quarter" is not the end of the sentence; the exception has to say what you will do instead to keep the risk from growing while the standard is unmet, perhaps restricting network access, adding monitoring, or shortening retention. Without that, an exception is just a permission slip to be insecure. With it, the organization has made a bounded, defensible trade: a temporary gap in one control, held in check by others, with a date to close it. That is a decision an auditor can accept, where a bare "we will get to it" is not.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Neither an acceptance nor an exception should ever be the quiet default for work you simply have not done. They are deliberate, approved, expiring decisions. If something is being accepted or excepted only to clear a dashboard, the dashboard is now lying.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Acceptance or exception?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">4</span>In practice: treat three risks</h2>
+  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Choose treatments.</strong> For three assessed risks, pick mitigate, accept, transfer or avoid, and record a one-line reason for each.</li>
+    <li><strong>Run an acceptance.</strong> Take one risk through the acceptance workflow: justification, approver, a compensating control and an expiry date.</li>
+    <li><strong>Request an exception.</strong> Write one security exception against a standard you cannot meet this quarter, with its compensating control and expiry.</li>
+    <li><strong>Tell them apart.</strong> State, for your acceptance and your exception, which is against a risk and which is against a standard.</li>
+    <li><strong>Find the signal.</strong> Imagine five exceptions against one standard, and say what that pattern would tell you.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">5</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Treatment</dt><dd>The recorded decision on a risk: mitigate, accept, transfer or avoid.</dd></div>
+    <div><dt>Mitigate</dt><dd>Reduce a risk with a control; in RiskOps it leads to tracked remediation.</dd></div>
+    <div><dt>Accept</dt><dd>Decide to carry a risk, with a justification, an approver and an expiry.</dd></div>
+    <div><dt>Transfer</dt><dd>Move the financial loss elsewhere, keeping ownership of the risk.</dd></div>
+    <div><dt>Avoid</dt><dd>Stop the activity that creates the risk.</dd></div>
+    <div><dt>Compensating control</dt><dd>What you do to keep an accepted risk or exception from getting worse.</dd></div>
+    <div><dt>Expiry</dt><dd>The date an acceptance or exception is revisited, so it stays a decision.</dd></div>
+    <div><dt>Security exception</dt><dd>An approved, time-limited deviation from a standard or control.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>An assessed risk sits in the register with no treatment decision recorded. Why is that the worst outcome?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It is fine; undecided risks are automatically accepted</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It carries the exposure of acceptance without the accountability of a decision</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It will be deleted at the next scan</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It counts as mitigated until proven otherwise</span></button></div>
+              <p class="lx-why" data-why="A risk with no treatment is being carried without anyone deciding to. That is the exposure of acceptance with none of the ownership, justification or expiry that make acceptance defensible." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>What makes the expiry the quiet hero of the acceptance workflow?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It deletes the risk automatically</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It forces the question &quot;is this still the right call&quot; back onto the table on a date, as the world changes</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It hides the risk until the expiry passes</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It transfers the risk to insurance</span></button></div>
+              <p class="lx-why" data-why="The world changes: controls lapse, exposure grows, threats get easier. An expiry makes an accepted risk be revisited rather than becoming permanent by neglect." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A team cannot meet an encryption standard for one quarter during a migration. What is the right instrument?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Weaken the standard for everyone</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Quietly breach it and hope no one notices</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Request a security exception: an approved, time-limited, compensated deviation from the standard</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Accept the risk permanently</span></button></div>
+              <p class="lx-why" data-why="An exception is the controlled way to deviate from a standard for a bounded time, with compensating controls and an expiry, rather than weakening the standard or breaching it silently." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is the key difference between an acceptance and a security exception?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>There is none; the terms are interchangeable</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>An acceptance is against a risk; an exception is against a standard or control</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>An acceptance never expires; an exception always does</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>An exception needs no approval</span></button></div>
+              <p class="lx-why" data-why="Both are approved, compensated and expiring. The distinction is what they are about: a risk for an acceptance, a standard or control for an exception, and they answer to different owners." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Five exceptions pile up against the same standard. What does that pattern most likely signal?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The team is highly compliant</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The standard may be wrong, or the organization is not ready for it, which is a different conversation</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The exceptions should be deleted</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Nothing; exceptions are unrelated to each other</span></button></div>
+              <p class="lx-why" data-why="A cluster of exceptions against one standard suggests the standard itself, or the organization's readiness for it, needs attention, rather than being handled one exception at a time." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../registers/"><small>← Previous</small><b>The registers: risk, threat and scenario</b></a>
+            <a class="is-next" href="../quantification/"><small>Next lesson →</small><b>Quantification and portfolio analytics</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"riskops","lesson":"treatments","title":"Treatments, acceptances and exceptions","checks":[{"answer":1},{"answer":1},{"answer":2},{"answer":1},{"answer":1}],"tldr":[{"section":"four","text":"Once a risk is assessed, there are only four honest answers, and RiskOps records each as a treatment with an owner and a reason. Mitigate reduces it and leads to tracked work. Accept carries it with a justification and expiry. Transfer shares the loss but not the ownership. Avoid stops the activity. A risk with no treatment is carried without anyone deciding to."},{"section":"acceptance","text":"Acceptance most needs a workflow, because it is where the organization chooses to live with exposure. Properly done it records a justification, is approved by someone with the authority, can require compensating controls, and carries an expiry. The expiry is the quiet hero: it forces the question is this still right back onto the table before an accepted risk becomes an accident."},{"section":"exceptions","text":"A security exception is close to acceptance but not the same. An acceptance is against a risk; an exception is against a standard or control, a time-limited, approved, compensated deviation. Keeping them distinct matters: a pile of exceptions against one standard signals the standard may be wrong or the organization is not ready for it."},{"section":"check","text":"Next, choose the right treatment for each situation and sort acceptances from exceptions, then take the knowledge check. The discipline to carry: every assessed risk ends in a deliberate, recorded treatment, and acceptances and exceptions are bounded, expiring decisions, never a quiet way to clear a dashboard."}],"activities":[{"type":"choose","after":"four","title":"Pick the treatment","prompt":"For each situation, choose the fitting treatment.","pairs":[{"a":"A cheap, effective control would close an exposure above appetite: mitigate","b":"The same exposure: accept it to save the effort","better":"a","why":"When a fix is cheap and effective and the risk is over the line, mitigate; acceptance is for when treating costs more than carrying it."},{"a":"A rarely used feature creates ongoing risk with little value: avoid it by turning it off","b":"The same feature: buy insurance and keep running it","better":"a","why":"When the activity has little value, avoiding the risk by stopping it beats paying to transfer a loss you need not incur."},{"a":"A residual risk is small and treating it is disproportionate: accept it with a justification and expiry","b":"The same small risk: leave it in the register with no decision","better":"a","why":"A deliberate, expiring acceptance is accountable; leaving it undecided carries the exposure without the decision."}]},{"type":"sort","after":"exceptions","title":"Acceptance or exception?","prompt":"Sort each decision into acceptance or security exception.","buckets":[{"id":"accept","label":"Acceptance"},{"id":"except","label":"Security exception"}],"items":[{"text":"We will carry the residual risk of this legacy system for a year","bucket":"accept","why":"Choosing to carry a risk is an acceptance."},{"text":"We cannot meet the logging standard on this service until Q3","bucket":"except","why":"A time-limited deviation from a standard is an exception."},{"text":"The cost of fixing this outweighs the risk, so we will live with it","bucket":"accept","why":"A decision about a risk is an acceptance."},{"text":"This control cannot be applied during the migration; here is our interim plan","bucket":"except","why":"A deviation from a control with an interim plan is an exception."},{"text":"Leadership signs off on carrying this reputational risk, with an expiry","bucket":"accept","why":"An approved decision to carry a risk is an acceptance."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"RiskOps: Risk Operations","item":"https://academy.aivric.com/platform/riskops/"},{"@type":"ListItem","position":4,"name":"Treatments, acceptances and exceptions","item":"https://academy.aivric.com/platform/riskops/treatments/"}]},{"@type":"LearningResource","name":"Treatments, acceptances and exceptions","description":"Record the four treatments, run the acceptance workflow with compensating controls and expiry, and use security exceptions to make a deviation visible and bounded.","url":"https://academy.aivric.com/platform/riskops/treatments/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"RiskOps: Risk Operations","url":"https://academy.aivric.com/platform/riskops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

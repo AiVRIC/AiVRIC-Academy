@@ -1,0 +1,76 @@
+<section class="lx-sec" id="from-decision">
+  <h2><span class="lx-n">1</span>From a decision to tracked work</h2>
+  <p>A decision to mitigate is a promise, and a promise with no tracking is a wish. The <strong>Risk Operations</strong> side of RiskOps is where decisions become work that is owned, scheduled and carried to a close. When a risk is treated by mitigation, it turns into a project or a <strong>Plan of Action and Milestones</strong> item: a unit of remediation with an owner, a due date and a state you can read at any moment. This is the difference between a risk program that decides things and one that actually changes the estate.</p>
+  <p>The two sides of RiskOps mirror the two questions a program must answer. Risk Governance, the registers and treatments you have met, answers "what do we know and what have we decided". Risk Operations answers "and what are we actually doing about it, right now". A healthy program keeps both honest: decisions that never become work are theatre, and work that traces to no decision is activity without direction. This lesson follows Harbor Group turning its treatment decisions into tracked, on-time remediation.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>POA&amp;M item</strong> is an owned unit of remediation with a reference, a due date and a lifecycle state, carried from a decision to a close.</p></aside>
+</section>
+
+<section class="lx-sec" id="projects">
+  <h2><span class="lx-n">2</span>Projects and the POA&amp;M</h2>
+  <p>Remediation is organized as projects and the items within them. A larger piece of work, hardening an account, rolling out a control across the estate, is a <strong>project</strong> with milestones; a single fix is a POA&amp;M item. Each item moves through a lifecycle from first raised, through assigned and in progress, to validated and closed, so its state is never a guess. Items carry their class and their inherent risk, and many detections of the same underlying problem roll up under one item, so the work list reflects real problems rather than duplicate noise.</p>
+  <p>The value of the lifecycle is that it makes "done" mean something. An item is not closed because someone believes it is fixed; it is closed because the fix was made and, where it matters, checked. The closed states are specific, remediated, descoped, found to be in error, or kept for audit information, so a later reader can tell why something is no longer open rather than assuming it was fixed.</p>
+</section>
+
+<section class="lx-sec" id="sla">
+  <h2><span class="lx-n">3</span>SLA policies: making dates bite</h2>
+  <p>A due date that nothing enforces is a suggestion. <strong>SLA policies</strong> set how long work of a given severity may stay open before it is overdue, and the system tracks every item against its policy, so aging and breaches surface on their own. This is what stops a critical finding from quietly sitting for ninety days: the policy says a critical item has a short clock, the clock runs, and an overdue critical item is visible to everyone rather than lost in a long list.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Intake to closed, on an SLA clock</title>
+      <desc id="fig1-d">Work enters through the Request Hub or a treatment decision, becomes a POA&M item with an SLA clock, moves through in-progress and validation, and reaches closed. The SLA clock flags it if it ages past its policy.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="62" width="150" height="48" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="87" y="82">Intake</text><text x="87" y="99" font-size="10.5" fill="#b6bfce">decision or Request Hub</text>
+        <rect x="200" y="62" width="150" height="48" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="275" y="82">POA&amp;M item</text><text x="275" y="99" font-size="10.5" fill="#b6bfce">owner, due date</text>
+        <rect x="388" y="62" width="150" height="48" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="463" y="82">In progress</text><text x="463" y="99" font-size="10.5" fill="#b6bfce">SLA clock running</text>
+        <rect x="576" y="62" width="172" height="48" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="662" y="82">Validated &amp; closed</text>
+        <text x="463" y="145" text-anchor="middle" font-size="12" fill="#ff6b6b">If it ages past its SLA policy, it surfaces as overdue</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 86 L198 86" marker-end="url(#fig1-a)"/>
+          <path d="M350 86 L386 86" marker-end="url(#fig1-a)"/>
+          <path d="M538 86 L574 86" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Work flows from intake to a closed, validated item, and an SLA policy makes a stalled item impossible to ignore.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="request-hub">
+  <h2><span class="lx-n">4</span>The Request Hub</h2>
+  <p>Not all work starts from a finding. Someone needs a risk assessed for a new vendor, a team wants a security review before a launch, an auditor asks for evidence. The <strong>Request Hub</strong> is the front door for that work: a structured intake so requests arrive with the information needed to act, rather than as a vague message in a chat. Crucially, it reaches beyond platform users, there is an external request portal, so a colleague without a RiskOps account can raise a request through a simple form and track it, which keeps the shadow queue of emailed asks from forming in the first place.</p>
+  <p>Routing intake through one hub does two things. It means nothing is lost or forgotten, because every request is a tracked item from the moment it is made. And it lets the team see demand: a Request Hub full of the same kind of ask is a signal to build a self-service answer or a standing control, rather than handling the tenth identical request by hand.</p>
+</section>
+
+<section class="lx-sec" id="recurring">
+  <h2><span class="lx-n">5</span>Recurring work and task templates</h2>
+  <p>Much of a security program is not one-off; it is the same work on a cadence: the quarterly access review, the monthly patch cycle, the annual policy refresh. <strong>Recurring projects</strong> and <strong>task templates</strong> let that work be defined once and generated on schedule, so it never depends on someone remembering. A template also makes the work consistent: everyone who runs the quarterly review runs the same steps, which is both more reliable and far easier to evidence to an auditor than a process that lives in one person's habits.</p>
+  <p>There is a compounding benefit worth naming. Every time a template is improved, because a step was unclear or a check was missing, that improvement reaches every future run at once, rather than having to be retaught to each person who does the work. Over a year, a program that captures its recurring work in templates gets steadily better at it, while one that relies on individual memory stays exactly as good as the person who happens to be doing it that quarter, and loses all of it when they leave. The templates become a quiet record of how the organization has learned to do its own routine work well.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Recurring work that nobody ever closes is as bad as work nobody does. A template generates the task; a person still has to complete it, and an SLA policy still applies, so a pile of overdue recurring tasks is a real signal, not background noise.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: run the work</h2>
+  <p>Spend about forty-five minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Turn a decision into work.</strong> Take one mitigate decision and raise a POA&amp;M item with an owner and a due date.</li>
+    <li><strong>Read an SLA.</strong> Find the SLA policy for a critical item and note when it would show as overdue.</li>
+    <li><strong>Take in a request.</strong> Raise a request through the Request Hub as if you were a colleague without an account.</li>
+    <li><strong>Define recurring work.</strong> Set up, or read, a recurring task for a quarterly review from a template.</li>
+    <li><strong>Find the signal.</strong> Imagine the Request Hub full of the same ask, and say what standing answer you would build.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk Operations</dt><dd>The side of RiskOps where decisions become tracked, owned work.</dd></div>
+    <div><dt>Project</dt><dd>A larger piece of remediation with milestones.</dd></div>
+    <div><dt>POA&amp;M item</dt><dd>A single unit of remediation with an owner, due date and lifecycle state.</dd></div>
+    <div><dt>SLA policy</dt><dd>The rule for how long work of a given severity may stay open before it is overdue.</dd></div>
+    <div><dt>Request Hub</dt><dd>The structured front door for intake, including an external request portal.</dd></div>
+    <div><dt>Recurring project</dt><dd>Work defined once and generated on a schedule.</dd></div>
+    <div><dt>Task template</dt><dd>A reusable definition that makes repeated work consistent and evidenceable.</dd></div>
+    <div><dt>Overdue</dt><dd>An item that has aged past its SLA policy and surfaces for attention.</dd></div>
+  </dl>
+</section>

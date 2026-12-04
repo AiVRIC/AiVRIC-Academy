@@ -1,0 +1,77 @@
+<section class="lx-sec" id="tprm">
+  <h2><span class="lx-n">1</span>Third-party risk</h2>
+  <p>Most organizations now run more of their critical work through other companies than through their own systems: the payment processor, the cloud provider, the dozen software vendors a product depends on. A weakness in any of them can hurt you as surely as one of your own, and you have far less visibility into it. <strong>Third-party risk management</strong>, the TPRM side of RiskOps, is how a program keeps track of the risk its vendors carry on its behalf.</p>
+  <p>The <strong>third-party register</strong> is the vendor equivalent of the risk register: the list of the companies you depend on, each assessed, rated and watched. It answers the question that becomes urgent the moment a vendor is in the news for a breach, "do we use them, for what, and how exposed are we", without a scramble to reconstruct the answer. This lesson covers managing that register and then closes the course by showing how the findings that drive all of RiskOps actually arrive from the Signals apps.</p>
+  <p>Third-party risk also has a lifecycle, not just a moment. A vendor is assessed before it is onboarded, when you have the most leverage to ask for evidence and set terms. It is then watched while it is in use, because a vendor that was solid two years ago may have let things slip since. And it is reassessed on a cadence, and especially when something changes, a new data flow, an acquisition, a public incident. Treating vendor risk as a one-time onboarding checkbox is how organizations end up depending on a company whose security quietly decayed years ago. The register, with its ratings and audit history in one place, is what makes the ongoing part practical rather than aspirational.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>third-party register</strong> is the list of the organization's vendors, each assessed, rated and monitored for the risk it carries on the organization's behalf.</p></aside>
+</section>
+
+<section class="lx-sec" id="ratings">
+  <h2><span class="lx-n">2</span>Rating and watching vendors</h2>
+  <p>You cannot scan a vendor's cloud the way you scan your own, so third-party risk leans on external ratings. RiskOps brings in vendor security ratings, through a ratings provider, so each vendor carries a graded view of its security posture without you having to audit it directly.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">A grade and score</p><p>An overall rating and a cyber score, so vendors can be compared and the weakest surfaced.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Specific exposures</p><p>Signals such as susceptibility to ransomware and an estimate of the probable loss a breach could cause.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Elevated vendors</p><p>The ones whose rating or role puts them above the line, surfaced so attention goes to them first.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Vendor audits</p><p>The record of assessments and questionnaires you have run, so a vendor's history is in one place.</p></div>
+  </div>
+  <p>The point is the same as everywhere in RiskOps: a rating is an input to a decision, not the decision. A low-rated vendor you barely use may matter less than a well-rated one your whole business runs through, which is why the register tracks not just the rating but what the vendor does for you.</p>
+</section>
+
+<section class="lx-sec" id="signals">
+  <h2><span class="lx-n">3</span>How the signals arrive</h2>
+  <p>Everything in this course has started from findings, and it is worth closing the loop on where they come from. RiskOps does not scan anything itself; the Signals apps publish into it. CloudSignals publishes cloud findings; AISignals publishes the AI systems it discovers and the risks it detects. They do not reach into the RiskOps database, and RiskOps does not reach into theirs. Instead each app sends <strong>signed events</strong> to RiskOps, which it receives and turns into things to decide.</p>
+  <p>Connecting a source is a deliberate act with a key. A RiskOps workspace issues a <strong>connection key</strong> on its Sources page, and the Signals app is configured with it, so the flow is authenticated and intentional: you know which sources feed your decisions, and you can stop one. This is the same pattern throughout the platform, apps integrate through signed contracts and a gateway, never by sharing a database, which is what lets each app be replaced or scaled without breaking the others.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Signals publish into RiskOps</title>
+      <desc id="fig1-d">CloudSignals and AISignals on the left send signed events through a gateway into the RiskOps inbox, where they become findings and assets to decide; a connection key authorizes each source.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="40" width="140" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="82" y="62">CloudSignals</text>
+        <rect x="12" y="96" width="140" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="82" y="118">AISignals</text>
+        <rect x="300" y="68" width="130" height="38" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="365" y="92">Signed events</text>
+        <rect x="560" y="62" width="180" height="50" rx="10" fill="rgba(46,229,157,.1)" stroke="#2ee59d" stroke-width="2"/><text x="650" y="84">RiskOps inbox</text><text x="650" y="101" font-size="10.5" fill="#b6bfce">decide what to do</text>
+        <text x="365" y="130" text-anchor="middle" font-size="10.5" fill="#b6bfce">authorized by a connection key</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M152 57 C 230 57, 230 83, 298 83" marker-end="url(#fig1-a)"/>
+          <path d="M152 113 C 230 113, 230 91, 298 91" marker-end="url(#fig1-a)"/>
+          <path d="M430 87 L 558 87" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Signals apps publish signed events into the RiskOps inbox, authorized by a connection key, to become decisions.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="decide-stage">
+  <h2><span class="lx-n">4</span>RiskOps as the platform's decide stage</h2>
+  <p>Putting it together: RiskOps sits at the center of the platform as the place decisions are made and kept. The Signals apps feed it findings and discovered assets; it turns those into owned risks, treatments, exceptions and tracked remediation; and the Vision apps read from it to report the program. When the platform acts on a decision through governed remediation, and when that remediation is independently validated, those outcomes flow back to RiskOps as evidence, so a remediation item can close on proof rather than assertion. Learning RiskOps is, in a real sense, learning how the whole platform turns observation into accountable action.</p>
+  <p>This is also why the distinction from the first lesson matters so much in practice. A Signals app can tell you a thousand true things about your estate, but none of them is a decision until a person in RiskOps makes it one. The platform is deliberately built so that the machine's job ends at the observation and the human's job begins at the judgement, with a clean, authenticated handoff between them. Everything you have learned in this course, the registers, the treatments, the quantification, the projects and the vendor tracking, is the human side of that handoff: the discipline of turning a flood of observations into a short list of owned, defensible decisions that the rest of the platform can act on and report. That discipline is what a program is, and the tool is only as good as the judgement poured into it.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: vendors and sources</h2>
+  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the register.</strong> Open the third-party register and find your most critical vendor and its rating.</li>
+    <li><strong>Weigh rating against role.</strong> Find a low-rated vendor you barely use and a well-rated one you depend on, and say which worries you more and why.</li>
+    <li><strong>Check elevated vendors.</strong> Look at the elevated vendors and say what put each above the line.</li>
+    <li><strong>Trace a source.</strong> On the Sources page, see how a signal source is connected with a key, and say how you would stop one.</li>
+    <li><strong>Close the loop.</strong> For one finding, name the Signals app that published it and the decision it became.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Third-party risk management</dt><dd>Tracking the risk an organization's vendors carry on its behalf.</dd></div>
+    <div><dt>Third-party register</dt><dd>The list of vendors, each assessed, rated and monitored.</dd></div>
+    <div><dt>Vendor rating</dt><dd>An external grade and score of a vendor's security posture.</dd></div>
+    <div><dt>Elevated vendor</dt><dd>A vendor whose rating or role puts it above the line for attention.</dd></div>
+    <div><dt>Vendor audit</dt><dd>The record of assessments and questionnaires run against a vendor.</dd></div>
+    <div><dt>Signed event</dt><dd>The authenticated message a Signals app sends to publish into RiskOps.</dd></div>
+    <div><dt>Connection key</dt><dd>The key a RiskOps workspace issues to authorize a signal source.</dd></div>
+    <div><dt>Decide stage</dt><dd>RiskOps' role: turning observations into owned, accountable decisions.</dd></div>
+  </dl>
+</section>

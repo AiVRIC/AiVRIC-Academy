@@ -1,0 +1,53 @@
+{
+  "tldr": [
+    { "section": "four", "text": "Once a risk is assessed, there are only four honest answers, and RiskOps records each as a treatment with an owner and a reason. Mitigate reduces it and leads to tracked work. Accept carries it with a justification and expiry. Transfer shares the loss but not the ownership. Avoid stops the activity. A risk with no treatment is carried without anyone deciding to." },
+    { "section": "acceptance", "text": "Acceptance most needs a workflow, because it is where the organization chooses to live with exposure. Properly done it records a justification, is approved by someone with the authority, can require compensating controls, and carries an expiry. The expiry is the quiet hero: it forces the question is this still right back onto the table before an accepted risk becomes an accident." },
+    { "section": "exceptions", "text": "A security exception is close to acceptance but not the same. An acceptance is against a risk; an exception is against a standard or control, a time-limited, approved, compensated deviation. Keeping them distinct matters: a pile of exceptions against one standard signals the standard may be wrong or the organization is not ready for it." },
+    { "section": "check", "text": "Next, choose the right treatment for each situation and sort acceptances from exceptions, then take the knowledge check. The discipline to carry: every assessed risk ends in a deliberate, recorded treatment, and acceptances and exceptions are bounded, expiring decisions, never a quiet way to clear a dashboard." }
+  ],
+  "activities": [
+    {
+      "type": "choose",
+      "after": "four",
+      "title": "Pick the treatment",
+      "prompt": "For each situation, choose the fitting treatment.",
+      "pairs": [
+        {
+          "a": "A cheap, effective control would close an exposure above appetite: mitigate",
+          "b": "The same exposure: accept it to save the effort",
+          "better": "a",
+          "why": "When a fix is cheap and effective and the risk is over the line, mitigate; acceptance is for when treating costs more than carrying it."
+        },
+        {
+          "a": "A rarely used feature creates ongoing risk with little value: avoid it by turning it off",
+          "b": "The same feature: buy insurance and keep running it",
+          "better": "a",
+          "why": "When the activity has little value, avoiding the risk by stopping it beats paying to transfer a loss you need not incur."
+        },
+        {
+          "a": "A residual risk is small and treating it is disproportionate: accept it with a justification and expiry",
+          "b": "The same small risk: leave it in the register with no decision",
+          "better": "a",
+          "why": "A deliberate, expiring acceptance is accountable; leaving it undecided carries the exposure without the decision."
+        }
+      ]
+    },
+    {
+      "type": "sort",
+      "after": "exceptions",
+      "title": "Acceptance or exception?",
+      "prompt": "Sort each decision into acceptance or security exception.",
+      "buckets": [
+        { "id": "accept", "label": "Acceptance" },
+        { "id": "except", "label": "Security exception" }
+      ],
+      "items": [
+        { "text": "We will carry the residual risk of this legacy system for a year", "bucket": "accept", "why": "Choosing to carry a risk is an acceptance." },
+        { "text": "We cannot meet the logging standard on this service until Q3", "bucket": "except", "why": "A time-limited deviation from a standard is an exception." },
+        { "text": "The cost of fixing this outweighs the risk, so we will live with it", "bucket": "accept", "why": "A decision about a risk is an acceptance." },
+        { "text": "This control cannot be applied during the migration; here is our interim plan", "bucket": "except", "why": "A deviation from a control with an interim plan is an exception." },
+        { "text": "Leadership signs off on carrying this reputational risk, with an expiry", "bucket": "accept", "why": "An approved decision to carry a risk is an acceptance." }
+      ]
+    }
+  ]
+}

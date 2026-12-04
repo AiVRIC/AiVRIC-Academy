@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The registers: risk, threat and scenario — RiskOps | AiVRIC Learning</title>
+    <meta name="description" content="Identify and assess risk in the risk register, track exploited threats, build scenarios, and map the business processes that give a risk its impact." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/riskops/registers/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The registers: risk, threat and scenario — RiskOps | AiVRIC Learning" />
+    <meta property="og:description" content="Identify and assess risk in the risk register, track exploited threats, build scenarios, and map the business processes that give a risk its impact." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/riskops/registers/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · RiskOps</small><b>RiskOps: Risk Operations</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="riskops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-riskops-is/" data-course="riskops" data-lesson="what-riskops-is"><span class="lx-rail-n"><span>1</span></span><span>What RiskOps is: the decision system of record</span></a></li><li><a href="../registers/" data-course="riskops" data-lesson="registers" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>The registers: risk, threat and scenario</span></a></li><li><a href="../treatments/" data-course="riskops" data-lesson="treatments"><span class="lx-rail-n"><span>3</span></span><span>Treatments, acceptances and exceptions</span></a></li><li><a href="../quantification/" data-course="riskops" data-lesson="quantification"><span class="lx-rail-n"><span>4</span></span><span>Quantification and portfolio analytics</span></a></li><li><a href="../projects-poam/" data-course="riskops" data-lesson="projects-poam"><span class="lx-rail-n"><span>5</span></span><span>Risk operations: projects, POA&amp;M and the Request Hub</span></a></li><li><a href="../third-party-and-signals/" data-course="riskops" data-lesson="third-party-and-signals"><span class="lx-rail-n"><span>6</span></span><span>Third-party risk, and how the signals arrive</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#risk-register">The risk register: the spine of the operation</a><a href="#assess">Assessing a risk</a><a href="#threats">The threat register</a><a href="#scenarios">The scenario library</a><a href="#processes">Business processes: where impact becomes real</a><a href="#practice">In practice: build a register entry</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">RiskOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 6 · 45 min</p>
+            <h1>The registers: risk, threat and scenario</h1>
+            <p class="sx-lede">Identify and assess risk in the risk register, track exploited threats, build scenarios, and map the business processes that give a risk its impact.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Write a risk register entry at the right level, distinct from a finding</li><li>Assess a risk by inherent and residual risk and explain the gap</li><li>Link active threats to the risks they affect</li><li>Use scenarios and business-process mapping to assess impact in business terms</li></ul></div>
+          </header>
+<section class="lx-sec" id="risk-register">
+  <h2><span class="lx-n">1</span>The risk register: the spine of the operation</h2>
+  <p>The <strong>risk register</strong> is the central record of RiskOps, and everything else in this course hangs off it. It is the list of the risks the organization knows about, each one identified, assessed, assigned an owner and carried toward a decision. A register is not a dumping ground for findings; it is a considered list of the things that could actually hurt the organization, written at the level a leader would recognize. "An internet-facing database holding customer records is unencrypted" is a register entry. "Check 4.1.3 failed" is not; it is a finding that might feed one.</p>
+  <p>Each entry captures the same core: what the risk is, who owns it, how likely it is and how much it would hurt, what is being done about it, and the evidence behind all of that. Keeping the register honest, current and owned is the daily work of a risk analyst, and it is what lets the organization answer, at any moment, "what are our top risks and what are we doing about them" without assembling the answer from scratch. This lesson follows Harbor Group building out its register from the findings its scans produce.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>risk register</strong> is the authoritative list of an organization's known risks, each identified, assessed, owned and tracked to a decision.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Register entry or finding?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="assess">
+  <h2><span class="lx-n">2</span>Assessing a risk</h2>
+  <p>Identifying a risk is only the start; the register earns its keep by <strong>assessing</strong> each one so they can be compared and ranked. RiskOps uses the likelihood-by-impact approach the GRC course taught: how likely is this to happen, and how bad would it be if it did, combined into a single rating that places the risk on a common scale. That common scale is what lets a leader look at twenty risks and know which three to worry about first, without having to be an expert in each.</p>
+  <p>Two refinements matter in practice. <strong>Inherent risk</strong> is how bad the risk is before any controls; <strong>residual risk</strong> is what remains after the controls you actually have. The gap between them is the value your controls provide, and the residual is what a decision is really made against. A risk with terrifying inherent severity but strong controls may be a lower priority than a dull-sounding one with nothing in place. Recording both, rather than a single number, is what keeps the register from flattering or frightening the reader.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Identify, assess, decide</title>
+      <desc id="fig1-d">A risk register entry flows through three stages: identify the risk, assess it by inherent then residual risk, then carry it to a decision. Threat register, scenarios and business processes feed the assessment.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="66" width="140" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="90" y="88">Identify</text><text x="90" y="105" font-size="11" fill="#b6bfce">a real risk</text>
+        <rect x="200" y="66" width="160" height="50" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="280" y="88">Assess</text><text x="280" y="105" font-size="11" fill="#b6bfce">inherent, then residual</text>
+        <rect x="400" y="66" width="150" height="50" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="475" y="88">Decide</text><text x="475" y="105" font-size="11" fill="#b6bfce">treat or accept</text>
+        <rect x="590" y="40" width="160" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="#a78bfa"/><text x="670" y="59" font-size="11">Threats &amp; scenarios</text>
+        <rect x="590" y="110" width="160" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="#a78bfa"/><text x="670" y="129" font-size="11">Business processes</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M160 91 L198 91" marker-end="url(#fig1-a)"/>
+          <path d="M360 91 L398 91" marker-end="url(#fig1-a)"/>
+          <path d="M590 55 C 420 55, 360 70, 300 70" marker-end="url(#fig1-a)"/>
+          <path d="M590 125 C 420 125, 360 112, 300 112" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A register entry is identified, assessed by inherent then residual risk, and carried to a decision, informed by threats, scenarios and the processes at stake.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Assess a risk in order: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">3</span>The threat register</h2>
+  <p>A risk is about what could go wrong for you; a <strong>threat</strong> is about what is active in the world. The <strong>threat register</strong> tracks the threats the organization is watching, especially those that are being actively exploited, drawn from intelligence feeds and triaged against what you run. It connects directly to the threats view in CloudSignals: an item judged relevant there can become a tracked threat here, linked to the risks it bears on. That link is what turns "there is a new exploited vulnerability in the news" into "this threat raises the likelihood of our database-exposure risk, so we are watching it and may need to act."</p>
+  <p>Keeping threats and risks as separate but linked records matters because they move at different speeds. Your risks are relatively stable; the threat landscape changes weekly. Linking them lets a fast-moving threat update the urgency of a standing risk without rewriting the risk itself.</p>
+</section>
+
+<section class="lx-sec" id="scenarios">
+  <h2><span class="lx-n">4</span>The scenario library</h2>
+  <p>Not every risk assessment starts from a blank page. The <strong>scenario library</strong> holds reusable risk scenarios, the recognizable shapes of how things go wrong, such as a ransomware outbreak, a third-party breach or an insider exfiltration. Starting an assessment from a scenario gives you a tested structure: the likely paths, the usual impacts, the controls that matter. It makes assessments more consistent across analysts, because two people assessing the same kind of risk begin from the same shared picture rather than each inventing their own.</p>
+  <p>Scenarios also help a team think about risks it has not suffered yet. It is easy to assess the fire you have already had and miss the one you have not, so a library of scenarios is a prompt to ask "what if this happened to us" about shapes of failure the organization has been lucky enough to avoid so far. Used that way, the library is not just a time-saver but a guard against the blind spots that come from assessing only what is already in front of you.</p>
+</section>
+
+<section class="lx-sec" id="processes">
+  <h2><span class="lx-n">5</span>Business processes: where impact becomes real</h2>
+  <p>A technical risk only matters because of the business it threatens. The <strong>business processes</strong> record maps the processes the organization runs, so a risk can be tied to what it would actually disrupt. The same technical failure is a minor annoyance against a rarely used internal tool and a crisis against the process that bills customers or ships orders. Mapping processes is what lets RiskOps assess impact in business terms rather than technical ones, and it is why a gap in that map inflates risk: an unmapped process is one whose importance nobody has written down, so a risk against it is easy to under-rate until it bites.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>An impressive-looking register that assesses impact purely in technical terms, with no link to business processes, will mis-rank its own risks. The question is never only "how broken is this" but "what does it break".</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: build a register entry</h2>
+  <p>Spend about forty-five minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Write one entry.</strong> Turn a cluster of related findings into a single risk register entry phrased at a level a leader would recognize.</li>
+    <li><strong>Assess it twice.</strong> Record its inherent risk, then its residual risk given the controls you actually have, and note the gap.</li>
+    <li><strong>Link a threat.</strong> From the threat register or the CloudSignals threats view, link one active threat to the risk it affects.</li>
+    <li><strong>Start from a scenario.</strong> Pick a scenario from the library and say how it would shape the assessment of a similar risk.</li>
+    <li><strong>Tie it to a process.</strong> Connect your risk to one business process and say how that changes its impact rating.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk register</dt><dd>The authoritative list of known risks, each assessed, owned and tracked.</dd></div>
+    <div><dt>Inherent risk</dt><dd>How bad a risk is before any controls are applied.</dd></div>
+    <div><dt>Residual risk</dt><dd>What remains after the controls you actually have; what a decision is made against.</dd></div>
+    <div><dt>Threat register</dt><dd>The record of active threats being watched, linked to the risks they affect.</dd></div>
+    <div><dt>Scenario library</dt><dd>Reusable risk scenarios that give an assessment a tested structure.</dd></div>
+    <div><dt>Business processes</dt><dd>The map of what the organization does, so impact is assessed in business terms.</dd></div>
+    <div><dt>Likelihood and impact</dt><dd>The two dimensions combined into a risk rating on a common scale.</dd></div>
+    <div><dt>Risk owner</dt><dd>The named person accountable for a register entry.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Which of these belongs in the risk register as an entry, rather than as a finding that feeds one?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Check 4.1.3 failed on resource i-0abc</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>An internet-facing database holding customer records is unencrypted</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Port 22 is open on one instance</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A TLS certificate expires in 30 days</span></button></div>
+              <p class="lx-why" data-why="A register entry is phrased at the level a leader would recognize, as a real risk to the organization. The others are machine findings that might feed such an entry." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A risk has a severe inherent rating but strong controls already in place. What should a decision be made against?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The inherent risk, because it is the worst case</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The residual risk, what remains after the controls you actually have</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Neither; only the likelihood matters</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Whichever number is higher, to be safe</span></button></div>
+              <p class="lx-why" data-why="The residual risk is what actually remains and what a decision is made against. Recording both inherent and residual shows the value the controls provide." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A newly exploited vulnerability appears in the news. How does the threat register help without rewriting your risks?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It replaces the affected risk with the threat</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It deletes the related risk</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It tracks the threat and links it to the risks it affects, updating their urgency</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It does nothing until the next scan</span></button></div>
+              <p class="lx-why" data-why="Threats and risks are separate but linked. A fast-moving threat links to a standing risk and raises its urgency, without the stable risk itself having to be rewritten." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Why start a risk assessment from the scenario library when a matching scenario exists?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To skip the assessment entirely</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To make assessments consistent across analysts, starting from a shared, tested structure</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because custom assessments are not allowed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To hide the real likelihood and impact</span></button></div>
+              <p class="lx-why" data-why="A scenario gives a tested structure, the likely paths, impacts and controls, so two analysts assessing the same kind of risk begin from the same picture." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why does an unmapped business process inflate risk?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because unmapped processes automatically fail compliance</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because its importance is unwritten, so a risk against it is easy to under-rate until it bites</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because mapping is required by every framework</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It does not; process mapping is cosmetic</span></button></div>
+              <p class="lx-why" data-why="Mapping processes lets impact be assessed in business terms. An unmapped process has no recorded importance, so a risk against it tends to be under-rated." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../what-riskops-is/"><small>← Previous</small><b>What RiskOps is: the decision system of record</b></a>
+            <a class="is-next" href="../treatments/"><small>Next lesson →</small><b>Treatments, acceptances and exceptions</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"riskops","lesson":"registers","title":"The registers: risk, threat and scenario","checks":[{"answer":1},{"answer":1},{"answer":2},{"answer":1},{"answer":1}],"tldr":[{"section":"risk-register","text":"The risk register is the central record of RiskOps. It is the list of risks the organization knows about, each identified, assessed, owned and carried to a decision, written at the level a leader would recognize. A register is not a dumping ground for findings; an unencrypted internet-facing customer database is an entry, a failed check is a finding that might feed one."},{"section":"assess","text":"The register earns its keep by assessing each risk so they can be ranked. RiskOps uses likelihood by impact on a common scale. Inherent risk is how bad it is before controls; residual risk is what remains after the controls you have. A decision is made against the residual, and recording both shows the value the controls provide."},{"section":"threats","text":"A risk is what could go wrong for you; a threat is what is active in the world. The threat register tracks watched threats, especially actively exploited ones, triaged against what you run and linked from the CloudSignals threats view. Linking lets a fast-moving threat raise the urgency of a standing risk without rewriting the risk itself."},{"section":"scenarios","text":"The scenario library holds reusable risk scenarios, the recognizable shapes of how things go wrong, like ransomware or a third-party breach. Starting from a scenario gives a tested structure of likely paths, impacts and controls, and makes assessments more consistent, because two analysts begin from the same shared picture."},{"section":"processes","text":"A technical risk matters because of the business it threatens. The business processes record maps what the organization runs, so a risk is tied to what it would disrupt. The same failure is minor against an unused tool and a crisis against billing. An unmapped process inflates risk, because its importance is unwritten and easy to under-rate."},{"section":"check","text":"Next, sort register entries from findings and put the assessment flow in order, then take the knowledge check. The spine of the lesson: the register holds real, assessed, owned risks, and good assessment reads residual risk against the business the risk would actually hurt."}],"activities":[{"type":"sequence","after":"assess","title":"Assess a risk in order","prompt":"Put the steps of assessing a register entry in order.","steps":["Identify a real risk from a cluster of related findings","Rate its inherent risk, before any controls","Account for the controls you actually have","Record the residual risk that remains","Tie the impact to the business process at stake","Carry the residual risk to a treatment decision"],"why":"Each step builds on the last: you cannot judge residual risk without first stating inherent risk and the controls, and you cannot rate impact fairly without knowing which business process is threatened."},{"type":"sort","after":"risk-register","title":"Register entry or finding?","prompt":"Sort each into whether it belongs in the risk register or is a finding that feeds one.","buckets":[{"id":"entry","label":"Register entry"},{"id":"finding","label":"Finding"}],"items":[{"text":"Customer data could be exposed because production storage is public","bucket":"entry","why":"A leader-level risk statement belongs in the register."},{"text":"Bucket cs-prod-04 has public-read enabled","bucket":"finding","why":"A specific failed check on one resource is a finding."},{"text":"A ransomware outbreak could halt order processing","bucket":"entry","why":"A business-level risk is a register entry."},{"text":"MFA is not enforced on the admin group in one account","bucket":"finding","why":"A single control failure is a finding, though it may feed a risk."},{"text":"Loss of the billing process would stop revenue for days","bucket":"entry","why":"An impact to a business process stated as a risk is a register entry."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"RiskOps: Risk Operations","item":"https://academy.aivric.com/platform/riskops/"},{"@type":"ListItem","position":4,"name":"The registers: risk, threat and scenario","item":"https://academy.aivric.com/platform/riskops/registers/"}]},{"@type":"LearningResource","name":"The registers: risk, threat and scenario","description":"Identify and assess risk in the risk register, track exploited threats, build scenarios, and map the business processes that give a risk its impact.","url":"https://academy.aivric.com/platform/riskops/registers/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"RiskOps: Risk Operations","url":"https://academy.aivric.com/platform/riskops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

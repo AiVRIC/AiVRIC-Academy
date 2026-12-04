@@ -1,0 +1,55 @@
+{
+  "tldr": [
+    { "section": "decide", "text": "The platform is built so each stage does one job. Signals sense and publish, Vision reports, and in between sits RiskOps, where decisions are made and kept. A finding from CloudSignals is an observation, not a decision; RiskOps is where someone decides what to do about it, records it with an owner, and tracks it to a close. It is the system of record for risk." },
+    { "section": "finding-issue", "text": "The key distinction is Finding versus Issue. A finding is a machine observation: a check failed on a resource. An issue is a human decision that one or more findings represent a risk worth tracking and owning. The course is the journey from the first to the second, and thousands of findings often collapse into a handful of issues." },
+    { "section": "where", "text": "RiskOps is both a capability running today inside CloudSignals, as the RiskOps group of pages, and the name of a dedicated app the platform is building. This course teaches the capability as it ships now. On provider deployments it is often off by default and switched on per client, and the risk work is gated by permissions." },
+    { "section": "roles", "text": "Because RiskOps is about decisions, roles are central. An analyst identifies, assesses and proposes. A risk owner is accountable for a specific risk. An approver has the authority to accept a risk or grant an exception. An auditor reads the record without changing it. Keeping these apart lets analysts move fast while the weighty decisions need real authority." },
+    { "section": "check", "text": "Next, sort observations from decisions and choose who may do what, then take the knowledge check. The one idea to carry through the course: a finding is a machine's observation, an issue is a person's accountable decision, and RiskOps is where the second is made and kept." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "finding-issue",
+      "title": "Finding or Issue?",
+      "prompt": "Sort each item into whether it is a finding or an issue.",
+      "buckets": [
+        { "id": "finding", "label": "Finding" },
+        { "id": "issue", "label": "Issue" }
+      ],
+      "items": [
+        { "text": "A scan reports an open security group on one instance", "bucket": "finding", "why": "A machine observation of a failed check is a finding." },
+        { "text": "A risk owner has accepted a tracked risk with a justification", "bucket": "issue", "why": "A human decision that is tracked and owned is an issue." },
+        { "text": "A check failed on a storage bucket", "bucket": "finding", "why": "A failed check is an observation, not yet a decision." },
+        { "text": "The team has decided a recurring misconfiguration is a risk to remediate", "bucket": "issue", "why": "A judged, owned risk worth tracking is an issue." },
+        { "text": "Three hundred resources each fail the same encryption check", "bucket": "finding", "why": "These are observations until someone decides they form a risk to track." },
+        { "text": "A deviation from a standard has been approved with an expiry", "bucket": "issue", "why": "An approved, recorded decision is an issue, not an observation." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "roles",
+      "title": "Who does what?",
+      "prompt": "For each action, choose who is the right person.",
+      "pairs": [
+        {
+          "a": "Accepting a risk above appetite: an approver with that authority",
+          "b": "Accepting a risk above appetite: any analyst who found it",
+          "better": "a",
+          "why": "Accepting a risk commits the organization, so it is an approver's decision, not an analyst's."
+        },
+        {
+          "a": "Keeping the risk register current and drafting treatments: an analyst",
+          "b": "Keeping the register current: only an approver may touch it",
+          "better": "a",
+          "why": "Analysts do the day-to-day identification, assessment and drafting; reserving all of that for approvers would grind the work to a halt."
+        },
+        {
+          "a": "Confirming decisions were made and evidenced properly: an auditor who reads but does not change",
+          "b": "Confirming decisions: the same analyst who made them edits the record to tidy it",
+          "better": "a",
+          "why": "An auditor's independence comes from reading the record without changing it; letting the author tidy their own decisions defeats the check."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Risk operations: projects, POA&amp;M and the Request Hub — RiskOps | AiVRIC Learning</title>
+    <meta name="description" content="Run remediation as projects and a POA&amp;M on SLA policies, take in work through the Request Hub, and keep recurring work on a cadence with task templates." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/riskops/projects-poam/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Risk operations: projects, POA&amp;M and the Request Hub — RiskOps | AiVRIC Learning" />
+    <meta property="og:description" content="Run remediation as projects and a POA&amp;M on SLA policies, take in work through the Request Hub, and keep recurring work on a cadence with task templates." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/riskops/projects-poam/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · RiskOps</small><b>RiskOps: Risk Operations</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="riskops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../what-riskops-is/" data-course="riskops" data-lesson="what-riskops-is"><span class="lx-rail-n"><span>1</span></span><span>What RiskOps is: the decision system of record</span></a></li><li><a href="../registers/" data-course="riskops" data-lesson="registers"><span class="lx-rail-n"><span>2</span></span><span>The registers: risk, threat and scenario</span></a></li><li><a href="../treatments/" data-course="riskops" data-lesson="treatments"><span class="lx-rail-n"><span>3</span></span><span>Treatments, acceptances and exceptions</span></a></li><li><a href="../quantification/" data-course="riskops" data-lesson="quantification"><span class="lx-rail-n"><span>4</span></span><span>Quantification and portfolio analytics</span></a></li><li><a href="../projects-poam/" data-course="riskops" data-lesson="projects-poam" aria-current="page"><span class="lx-rail-n"><span>5</span></span><span>Risk operations: projects, POA&amp;M and the Request Hub</span></a></li><li><a href="../third-party-and-signals/" data-course="riskops" data-lesson="third-party-and-signals"><span class="lx-rail-n"><span>6</span></span><span>Third-party risk, and how the signals arrive</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#from-decision">From a decision to tracked work</a><a href="#projects">Projects and the POA&amp;amp;M</a><a href="#sla">SLA policies: making dates bite</a><a href="#request-hub">The Request Hub</a><a href="#recurring">Recurring work and task templates</a><a href="#practice">In practice: run the work</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">RiskOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 5 of 6 · 45 min</p>
+            <h1>Risk operations: projects, POA&amp;M and the Request Hub</h1>
+            <p class="sx-lede">Run remediation as projects and a POA&amp;M on SLA policies, take in work through the Request Hub, and keep recurring work on a cadence with task templates.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Turn a mitigate decision into an owned POA&amp;M item or project</li><li>Explain how the lifecycle makes closed mean something</li><li>Use SLA policies so stalled work surfaces on its own</li><li>Use the Request Hub and recurring templates to manage intake and cadence</li></ul></div>
+          </header>
+<section class="lx-sec" id="from-decision">
+  <h2><span class="lx-n">1</span>From a decision to tracked work</h2>
+  <p>A decision to mitigate is a promise, and a promise with no tracking is a wish. The <strong>Risk Operations</strong> side of RiskOps is where decisions become work that is owned, scheduled and carried to a close. When a risk is treated by mitigation, it turns into a project or a <strong>Plan of Action and Milestones</strong> item: a unit of remediation with an owner, a due date and a state you can read at any moment. This is the difference between a risk program that decides things and one that actually changes the estate.</p>
+  <p>The two sides of RiskOps mirror the two questions a program must answer. Risk Governance, the registers and treatments you have met, answers "what do we know and what have we decided". Risk Operations answers "and what are we actually doing about it, right now". A healthy program keeps both honest: decisions that never become work are theatre, and work that traces to no decision is activity without direction. This lesson follows Harbor Group turning its treatment decisions into tracked, on-time remediation.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>POA&amp;M item</strong> is an owned unit of remediation with a reference, a due date and a lifecycle state, carried from a decision to a close.</p></aside>
+</section>
+
+<section class="lx-sec" id="projects">
+  <h2><span class="lx-n">2</span>Projects and the POA&amp;M</h2>
+  <p>Remediation is organized as projects and the items within them. A larger piece of work, hardening an account, rolling out a control across the estate, is a <strong>project</strong> with milestones; a single fix is a POA&amp;M item. Each item moves through a lifecycle from first raised, through assigned and in progress, to validated and closed, so its state is never a guess. Items carry their class and their inherent risk, and many detections of the same underlying problem roll up under one item, so the work list reflects real problems rather than duplicate noise.</p>
+  <p>The value of the lifecycle is that it makes "done" mean something. An item is not closed because someone believes it is fixed; it is closed because the fix was made and, where it matters, checked. The closed states are specific, remediated, descoped, found to be in error, or kept for audit information, so a later reader can tell why something is no longer open rather than assuming it was fixed.</p>
+</section>
+
+<section class="lx-sec" id="sla">
+  <h2><span class="lx-n">3</span>SLA policies: making dates bite</h2>
+  <p>A due date that nothing enforces is a suggestion. <strong>SLA policies</strong> set how long work of a given severity may stay open before it is overdue, and the system tracks every item against its policy, so aging and breaches surface on their own. This is what stops a critical finding from quietly sitting for ninety days: the policy says a critical item has a short clock, the clock runs, and an overdue critical item is visible to everyone rather than lost in a long list.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Intake to closed, on an SLA clock</title>
+      <desc id="fig1-d">Work enters through the Request Hub or a treatment decision, becomes a POA&M item with an SLA clock, moves through in-progress and validation, and reaches closed. The SLA clock flags it if it ages past its policy.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="62" width="150" height="48" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="87" y="82">Intake</text><text x="87" y="99" font-size="10.5" fill="#b6bfce">decision or Request Hub</text>
+        <rect x="200" y="62" width="150" height="48" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="275" y="82">POA&amp;M item</text><text x="275" y="99" font-size="10.5" fill="#b6bfce">owner, due date</text>
+        <rect x="388" y="62" width="150" height="48" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="463" y="82">In progress</text><text x="463" y="99" font-size="10.5" fill="#b6bfce">SLA clock running</text>
+        <rect x="576" y="62" width="172" height="48" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="662" y="82">Validated &amp; closed</text>
+        <text x="463" y="145" text-anchor="middle" font-size="12" fill="#ff6b6b">If it ages past its SLA policy, it surfaces as overdue</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M162 86 L198 86" marker-end="url(#fig1-a)"/>
+          <path d="M350 86 L386 86" marker-end="url(#fig1-a)"/>
+          <path d="M538 86 L574 86" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Work flows from intake to a closed, validated item, and an SLA policy makes a stalled item impossible to ignore.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>From decision to closed: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="request-hub">
+  <h2><span class="lx-n">4</span>The Request Hub</h2>
+  <p>Not all work starts from a finding. Someone needs a risk assessed for a new vendor, a team wants a security review before a launch, an auditor asks for evidence. The <strong>Request Hub</strong> is the front door for that work: a structured intake so requests arrive with the information needed to act, rather than as a vague message in a chat. Crucially, it reaches beyond platform users, there is an external request portal, so a colleague without a RiskOps account can raise a request through a simple form and track it, which keeps the shadow queue of emailed asks from forming in the first place.</p>
+  <p>Routing intake through one hub does two things. It means nothing is lost or forgotten, because every request is a tracked item from the moment it is made. And it lets the team see demand: a Request Hub full of the same kind of ask is a signal to build a self-service answer or a standing control, rather than handling the tenth identical request by hand.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Keep the work honest: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="recurring">
+  <h2><span class="lx-n">5</span>Recurring work and task templates</h2>
+  <p>Much of a security program is not one-off; it is the same work on a cadence: the quarterly access review, the monthly patch cycle, the annual policy refresh. <strong>Recurring projects</strong> and <strong>task templates</strong> let that work be defined once and generated on schedule, so it never depends on someone remembering. A template also makes the work consistent: everyone who runs the quarterly review runs the same steps, which is both more reliable and far easier to evidence to an auditor than a process that lives in one person's habits.</p>
+  <p>There is a compounding benefit worth naming. Every time a template is improved, because a step was unclear or a check was missing, that improvement reaches every future run at once, rather than having to be retaught to each person who does the work. Over a year, a program that captures its recurring work in templates gets steadily better at it, while one that relies on individual memory stays exactly as good as the person who happens to be doing it that quarter, and loses all of it when they leave. The templates become a quiet record of how the organization has learned to do its own routine work well.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Recurring work that nobody ever closes is as bad as work nobody does. A template generates the task; a person still has to complete it, and an SLA policy still applies, so a pile of overdue recurring tasks is a real signal, not background noise.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: run the work</h2>
+  <p>Spend about forty-five minutes in a workspace with the RiskOps pages.</p>
+  <ol class="lx-steps">
+    <li><strong>Turn a decision into work.</strong> Take one mitigate decision and raise a POA&amp;M item with an owner and a due date.</li>
+    <li><strong>Read an SLA.</strong> Find the SLA policy for a critical item and note when it would show as overdue.</li>
+    <li><strong>Take in a request.</strong> Raise a request through the Request Hub as if you were a colleague without an account.</li>
+    <li><strong>Define recurring work.</strong> Set up, or read, a recurring task for a quarterly review from a template.</li>
+    <li><strong>Find the signal.</strong> Imagine the Request Hub full of the same ask, and say what standing answer you would build.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Risk Operations</dt><dd>The side of RiskOps where decisions become tracked, owned work.</dd></div>
+    <div><dt>Project</dt><dd>A larger piece of remediation with milestones.</dd></div>
+    <div><dt>POA&amp;M item</dt><dd>A single unit of remediation with an owner, due date and lifecycle state.</dd></div>
+    <div><dt>SLA policy</dt><dd>The rule for how long work of a given severity may stay open before it is overdue.</dd></div>
+    <div><dt>Request Hub</dt><dd>The structured front door for intake, including an external request portal.</dd></div>
+    <div><dt>Recurring project</dt><dd>Work defined once and generated on a schedule.</dd></div>
+    <div><dt>Task template</dt><dd>A reusable definition that makes repeated work consistent and evidenceable.</dd></div>
+    <div><dt>Overdue</dt><dd>An item that has aged past its SLA policy and surfaces for attention.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What distinguishes a risk program that decides things from one that changes the estate?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The number of findings it produces</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>That mitigate decisions become owned, scheduled work tracked to a close</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The size of its risk register</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>How many frameworks it maps</span></button></div>
+              <p class="lx-why" data-why="Risk Operations turns a decision into a POA&amp;M item or project with an owner and a due date. Decisions that never become tracked work are theatre." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why are the closed states specific, such as remediated, descoped, in error or information for audit?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the product look complex</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>So a later reader can tell why an item is no longer open, rather than assuming it was fixed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because closed items are deleted</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To slow down closing items</span></button></div>
+              <p class="lx-why" data-why="Specific closed states record why an item left the open list. Collapsing them to a single Closed would hide the difference between fixed, descoped and error." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A critical item has sat open for ninety days. What is supposed to prevent that from going unnoticed?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A weekly email everyone ignores</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>An SLA policy that gives critical work a short clock, so an overdue item surfaces on its own</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Deleting old items automatically</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Nothing; aging is not tracked</span></button></div>
+              <p class="lx-why" data-why="SLA policies set how long work of a given severity may stay open. The clock runs and an overdue critical item becomes visible rather than lost in a long list." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A colleague without a RiskOps account needs a security review before a launch. How does the Request Hub help?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It blocks anyone without an account from asking</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>An external request portal lets them raise and track a structured request, avoiding a shadow email queue</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It forwards the request to the mutelist</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It requires them to be made an approver first</span></button></div>
+              <p class="lx-why" data-why="The Request Hub has an external portal, so a non-platform colleague can raise a tracked request through a form, which keeps asks from scattering into email." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why define a quarterly access review as a recurring task from a template?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>So it is generated on schedule and run the same way every time, which is reliable and easy to evidence</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To avoid ever having to do it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because one-off tasks are not allowed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>So it can be closed without being done</span></button></div>
+              <p class="lx-why" data-why="A template generates the recurring work on schedule and makes everyone run the same steps, which is more reliable and far easier to evidence than a habit in one person's head." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../quantification/"><small>← Previous</small><b>Quantification and portfolio analytics</b></a>
+            <a class="is-next" href="../third-party-and-signals/"><small>Next lesson →</small><b>Third-party risk, and how the signals arrive</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"riskops","lesson":"projects-poam","title":"Risk operations: projects, POA&M and the Request Hub","checks":[{"answer":1},{"answer":1},{"answer":1},{"answer":1},{"answer":0}],"tldr":[{"section":"from-decision","text":"A decision to mitigate is a promise, and a promise with no tracking is a wish. Risk Operations is where decisions become owned, scheduled work. A mitigate decision turns into a project or a POA&M item with an owner, a due date and a readable state. Risk Governance answers what we have decided; Risk Operations answers what we are actually doing about it.","say":"A mitigate decision turns into a project or a poe-am item with an owner, a due date and a readable state."},{"section":"projects","text":"Remediation is organized as projects and the items within them: a larger rollout is a project with milestones, a single fix is a POA&M item. Each moves through a lifecycle from raised to validated and closed. The closed states are specific, remediated, descoped, in error or information for audit, so closed actually means something and a reader knows why."},{"section":"sla","text":"A due date that nothing enforces is a suggestion. SLA policies set how long work of a given severity may stay open before it is overdue, and the system tracks every item against its policy. That is what stops a critical finding sitting for ninety days: the clock runs and an overdue critical item surfaces for everyone to see."},{"section":"request-hub","text":"Not all work starts from a finding. The Request Hub is the structured front door for intake, and it reaches beyond platform users with an external portal, so a colleague without an account can raise and track a request. Routing intake through one hub means nothing is lost, and a hub full of the same ask is a signal to build a standing answer."},{"section":"recurring","text":"Much of a program is the same work on a cadence: the quarterly access review, the monthly patch cycle. Recurring projects and task templates define that work once and generate it on schedule, so it never depends on someone remembering, and it runs the same way every time, which is reliable and easy to evidence. But a template generates the task; a person still closes it."},{"section":"check","text":"Next, put the work flow in order and choose the practice that keeps work honest, then take the knowledge check. The spine: decisions become owned work, SLA clocks make dates bite, intake runs through one hub, and recurring work is defined once and still has to be finished."}],"activities":[{"type":"sequence","after":"sla","title":"From decision to closed","prompt":"Put the steps of remediation in order.","steps":["A risk is treated with a mitigate decision","A POA&M item is raised with an owner and a due date","An SLA policy sets the clock for its severity","The owner works it from assigned to in progress","The fix is validated by someone other than the owner","The item closes as remediated"],"why":"Each step depends on the last: the decision raises the item, the SLA sets the clock, and only an independent validation lets it close, which is what makes a closed item trustworthy."},{"type":"choose","after":"request-hub","title":"Keep the work honest","prompt":"For each case, choose the better practice.","pairs":[{"a":"Critical remediation: an SLA policy with a short clock so overdue items surface","b":"Critical remediation: a due date nobody tracks","better":"a","why":"An enforced SLA makes a stalled critical item visible; an untracked date is just a suggestion."},{"a":"A colleague's ad-hoc ask: raise it through the Request Hub as a tracked item","b":"A colleague's ask: handle it from a chat message and hope to remember","better":"a","why":"The hub makes every request a tracked item so nothing is lost, and reveals repeated demand; a chat message forms a shadow queue."},{"a":"The quarterly review: a recurring template that generates it and is actually closed each time","b":"The quarterly review: a recurring template whose tasks pile up overdue and ignored","better":"a","why":"A template generates the work, but a person must complete it; unclosed recurring tasks are a real signal, not background noise."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"RiskOps: Risk Operations","item":"https://academy.aivric.com/platform/riskops/"},{"@type":"ListItem","position":4,"name":"Risk operations: projects, POA&M and the Request Hub","item":"https://academy.aivric.com/platform/riskops/projects-poam/"}]},{"@type":"LearningResource","name":"Risk operations: projects, POA&M and the Request Hub","description":"Run remediation as projects and a POA&M on SLA policies, take in work through the Request Hub, and keep recurring work on a cadence with task templates.","url":"https://academy.aivric.com/platform/riskops/projects-poam/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"RiskOps: Risk Operations","url":"https://academy.aivric.com/platform/riskops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "tldr": [
+    { "section": "from-decision", "text": "A decision to mitigate is a promise, and a promise with no tracking is a wish. Risk Operations is where decisions become owned, scheduled work. A mitigate decision turns into a project or a POA&M item with an owner, a due date and a readable state. Risk Governance answers what we have decided; Risk Operations answers what we are actually doing about it.", "say": "A mitigate decision turns into a project or a poe-am item with an owner, a due date and a readable state." },
+    { "section": "projects", "text": "Remediation is organized as projects and the items within them: a larger rollout is a project with milestones, a single fix is a POA&M item. Each moves through a lifecycle from raised to validated and closed. The closed states are specific, remediated, descoped, in error or information for audit, so closed actually means something and a reader knows why." },
+    { "section": "sla", "text": "A due date that nothing enforces is a suggestion. SLA policies set how long work of a given severity may stay open before it is overdue, and the system tracks every item against its policy. That is what stops a critical finding sitting for ninety days: the clock runs and an overdue critical item surfaces for everyone to see." },
+    { "section": "request-hub", "text": "Not all work starts from a finding. The Request Hub is the structured front door for intake, and it reaches beyond platform users with an external portal, so a colleague without an account can raise and track a request. Routing intake through one hub means nothing is lost, and a hub full of the same ask is a signal to build a standing answer." },
+    { "section": "recurring", "text": "Much of a program is the same work on a cadence: the quarterly access review, the monthly patch cycle. Recurring projects and task templates define that work once and generate it on schedule, so it never depends on someone remembering, and it runs the same way every time, which is reliable and easy to evidence. But a template generates the task; a person still closes it." },
+    { "section": "check", "text": "Next, put the work flow in order and choose the practice that keeps work honest, then take the knowledge check. The spine: decisions become owned work, SLA clocks make dates bite, intake runs through one hub, and recurring work is defined once and still has to be finished." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "sla",
+      "title": "From decision to closed",
+      "prompt": "Put the steps of remediation in order.",
+      "steps": [
+        "A risk is treated with a mitigate decision",
+        "A POA&M item is raised with an owner and a due date",
+        "An SLA policy sets the clock for its severity",
+        "The owner works it from assigned to in progress",
+        "The fix is validated by someone other than the owner",
+        "The item closes as remediated"
+      ],
+      "why": "Each step depends on the last: the decision raises the item, the SLA sets the clock, and only an independent validation lets it close, which is what makes a closed item trustworthy."
+    },
+    {
+      "type": "choose",
+      "after": "request-hub",
+      "title": "Keep the work honest",
+      "prompt": "For each case, choose the better practice.",
+      "pairs": [
+        {
+          "a": "Critical remediation: an SLA policy with a short clock so overdue items surface",
+          "b": "Critical remediation: a due date nobody tracks",
+          "better": "a",
+          "why": "An enforced SLA makes a stalled critical item visible; an untracked date is just a suggestion."
+        },
+        {
+          "a": "A colleague's ad-hoc ask: raise it through the Request Hub as a tracked item",
+          "b": "A colleague's ask: handle it from a chat message and hope to remember",
+          "better": "a",
+          "why": "The hub makes every request a tracked item so nothing is lost, and reveals repeated demand; a chat message forms a shadow queue."
+        },
+        {
+          "a": "The quarterly review: a recurring template that generates it and is actually closed each time",
+          "b": "The quarterly review: a recurring template whose tasks pile up overdue and ignored",
+          "better": "a",
+          "why": "A template generates the work, but a person must complete it; unclosed recurring tasks are a real signal, not background noise."
+        }
+      ]
+    }
+  ]
+}

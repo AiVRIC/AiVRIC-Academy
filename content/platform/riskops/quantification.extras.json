@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "why", "text": "A five-by-five rating tells you a risk is High, not whether High means a bad week or a bankrupt quarter. Quantification expresses a risk in money, how much loss, how often, as a range. Then two risks can be compared honestly and a control's cost weighed against the loss it prevents. Done well it is explicit about uncertainty, not a magic number." },
+    { "section": "studio", "text": "The Quantification Studio models a risk by breaking it into how often a loss event happens and how much it costs, each entered as a range. From those it produces not a single number but a distribution: the spread of outcomes from the common mild case to the rare severe one. That distribution is the honest answer a leader needs to size spending." },
+    { "section": "reading", "text": "The output is used two ways: to compare risks, ranking them by expected loss and worst-case tail, and to justify a control, by weighing its known annual cost against its expected loss reduction. Treat the number as an argument, not a verdict: write the assumptions, show the ranges, and invite challenge." },
+    { "section": "portfolio", "text": "Quantifying one risk is useful; Portfolio Analytics reads across the whole register to show where exposure concentrates, how it trends, and which few risks dominate the total. It answers where the next pound and hour should go. But it is only as honest as the assessments beneath it, so quantify what matters carefully and label the rough ones rough." },
+    { "section": "check", "text": "Next, put the quantification flow in order and choose the trustworthy way to present it, then take the knowledge check. The idea to hold: ranges in, a distribution out, compared in one currency, and always presented as a challengeable argument rather than a false-precise verdict." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "studio",
+      "title": "Quantify a risk",
+      "prompt": "Put the steps of quantifying a risk in order.",
+      "steps": [
+        "Pick one of your top risks to model",
+        "Enter a loss event frequency as a range",
+        "Enter a loss magnitude as a range",
+        "Read the loss distribution the model produces",
+        "Weigh a proposed control's cost against its expected loss reduction",
+        "Rank it among the register in Portfolio Analytics"
+      ],
+      "why": "Each step depends on the last: no ranges, no distribution; no distribution, no basis to weigh a control; and only quantified risks can be ranked meaningfully across the portfolio."
+    },
+    {
+      "type": "choose",
+      "after": "reading",
+      "title": "Honest or false precision?",
+      "prompt": "For each pair, choose the more honest practice.",
+      "pairs": [
+        {
+          "a": "Report the risk as a loss distribution with assumptions shown",
+          "b": "Report the risk as a single confident figure",
+          "better": "a",
+          "why": "A distribution with visible assumptions is honest about uncertainty; a single confident figure is false precision."
+        },
+        {
+          "a": "Justify a control by comparing its annual cost to expected loss reduction",
+          "b": "Buy a control because any reduction sounds good",
+          "better": "a",
+          "why": "Weighing cost against expected reduction is the point of quantifying; spending without that check can cost more than it saves."
+        },
+        {
+          "a": "Quantify the top risks carefully and label the rough ones as rough",
+          "b": "Build a polished portfolio chart on guessed inputs and present it as fact",
+          "better": "a",
+          "why": "Portfolio analytics is only as honest as the assessments beneath it; a polished chart on guesses misleads."
+        }
+      ]
+    }
+  ]
+}
