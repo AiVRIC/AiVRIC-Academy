@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what a trace is and how an application is instrumented to produce one",
+    "Read token, cost and latency metrics and judge a feature's viability",
+    "Follow a stitched multi-step agent trace",
+    "Use session replay to find the real cause of a bad answer"
+  ],
+  "checks": [
+    {
+      "q": "What is the unit of visibility AISignals is built around?",
+      "options": [
+        "A monthly billing report",
+        "A trace: the recorded inputs, steps and outputs of one AI interaction",
+        "A firewall log",
+        "A single dashboard screenshot"
+      ],
+      "answer": 1,
+      "why": "The trace is the atom. Evaluation scores a trace, a security test produces a trace, and the governance record is told in traces."
+    },
+    {
+      "q": "Why does AISignals surface cost and latency per trace and per feature?",
+      "options": [
+        "To make the UI busier",
+        "Only engineers care about these",
+        "So an unaffordable or reliably slow AI feature is caught while it is still a prototype, not after it ships",
+        "Because models are free"
+      ],
+      "answer": 2,
+      "why": "A feature that costs more than it returns is a business risk and a slow one is reputational. Visible cost and latency catch both early."
+    },
+    {
+      "q": "Why does AISignals stitch an agent's steps into one trace?",
+      "options": [
+        "To hide the individual steps",
+        "Because agents only ever make one call",
+        "To increase token usage",
+        "So a multi-step agent run reads as one connected story you can follow and audit"
+      ],
+      "answer": 3,
+      "why": "An agent plans, calls tools and loops; seen as scattered calls it is impossible to follow. Stitching makes the whole reasoning auditable."
+    },
+    {
+      "q": "A customer reports a wrong answer. How does session replay help find the cause?",
+      "options": [
+        "It steps back through the real inputs, responses and tool calls, turning a vague report into a concrete case",
+        "It deletes the bad answer",
+        "It guesses at the prompt",
+        "It blocks the customer"
+      ],
+      "answer": 0,
+      "why": "Replay reconstructs exactly what happened, so Harbor Group can see, for example, that a tool returned stale data, and fix the real cause rather than guessing."
+    },
+    {
+      "q": "Session replay can show real customer data. How does AISignals reconcile that with privacy?",
+      "options": [
+        "It does not; you must choose observability or privacy",
+        "Access is controlled and sensitive content is redacted, so you get both",
+        "It makes all traces public",
+        "It stores no data at all"
+      ],
+      "answer": 1,
+      "why": "Observability and privacy are not opposites here: access controls and redaction let a team see what happened without exposing sensitive content."
+    }
+  ]
+}

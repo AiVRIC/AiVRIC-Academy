@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What AISignals is, and why AI needs its own signal — AISignals | AiVRIC Learning</title>
+    <meta name="description" content="The AI-security Signal app built on an open-source observability engine, what it senses and publishes, who uses it, and how it is kept secure with single sign-on." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aisignals/what-aisignals-is/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="What AISignals is, and why AI needs its own signal — AISignals | AiVRIC Learning" />
+    <meta property="og:description" content="The AI-security Signal app built on an open-source observability engine, what it senses and publishes, who uses it, and how it is kept secure with single sign-on." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aisignals/what-aisignals-is/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · AISignals</small><b>AISignals: AI Security &amp; Observability</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aisignals" data-total="5"><span></span></div></a>
+          <ol><li><a href="../what-aisignals-is/" data-course="aisignals" data-lesson="what-aisignals-is" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>What AISignals is, and why AI needs its own signal</span></a></li><li><a href="../observability/" data-course="aisignals" data-lesson="observability"><span class="lx-rail-n"><span>2</span></span><span>Observability: tracing models and agents</span></a></li><li><a href="../prompts-and-evaluation/" data-course="aisignals" data-lesson="prompts-and-evaluation"><span class="lx-rail-n"><span>3</span></span><span>Prompt management and evaluation</span></a></li><li><a href="../ai-security/" data-course="aisignals" data-lesson="ai-security"><span class="lx-rail-n"><span>4</span></span><span>AI security checks and MCP governance</span></a></li><li><a href="../ai-governance/" data-course="aisignals" data-lesson="ai-governance"><span class="lx-rail-n"><span>5</span></span><span>The AI System Register and governance evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#what-it-is">Why AI needs its own signal</a><a href="#what-it-does">What it does, in one picture</a><a href="#who">Who uses it, and why that is unusual</a><a href="#access">Getting in: one sign-on</a><a href="#practice">In practice: place AISignals</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AISignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 5 · 35 min</p>
+            <h1>What AISignals is, and why AI needs its own signal</h1>
+            <p class="sx-lede">The AI-security Signal app built on an open-source observability engine, what it senses and publishes, who uses it, and how it is kept secure with single sign-on.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why AI needs a dedicated signal and what AISignals senses</li><li>Place AISignals at the Signal stage alongside CloudSignals</li><li>Describe the two audiences it serves and why that matters</li><li>State how access is controlled and why traces are sensitive</li></ul></div>
+          </header>
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>Why AI needs its own signal</h2>
+  <p>When an organization runs a model in production, it has created a new kind of system that its existing tools cannot see. A cloud posture scanner can tell you the server is patched; it cannot tell you that the model on it leaks its system prompt when asked nicely, or that an agent can be talked into calling a tool it should not. <strong>AISignals</strong> is the platform's answer to that gap: the signal that watches the AI an organization runs, and tests it against the specific ways AI goes wrong.</p>
+  <p>In the platform's four stages, AISignals is a <strong>Signal</strong> app, a sibling to CloudSignals. Where CloudSignals senses clouds, AISignals senses AI: it observes models and agents in production, evaluates them, detects AI-specific risk, and publishes what it finds. Like every Signal app, it stops at detection; the deciding happens in RiskOps and the reporting in the Vision apps. It is built on a well-known open-source engine for language-model observability, extended with security testing and governance, so the tracing foundation is mature and familiar to engineers who have used it before. This course follows a team at Harbor Group putting its new customer-support assistant under AISignals. The assistant is a good example of why the gap is real: it reads from a knowledge base, calls a tool to look up orders, and talks to customers in their own words. Each of those is a place something can go wrong in a way no server scanner would ever notice, and each is exactly what AISignals is built to watch.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>AISignals</strong> is the platform's AI-security Signal app: it observes, evaluates and tests the AI systems an organization runs, and publishes the findings.</p></aside>
+</section>
+
+<section class="lx-sec" id="what-it-does">
+  <h2><span class="lx-n">2</span>What it does, in one picture</h2>
+  <p>AISignals brings together things that are often scattered across separate tools, so that the team building an AI system and the team securing it are looking at the same place.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Observe</p><p>Trace every model and agent call, with cost, latency and the ability to replay a session step by step.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Manage prompts</p><p>Version prompts, gate changes behind approval, and roll back, so a prompt is treated like the production code it is.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Evaluate</p><p>Score outputs with a model as judge, with human annotation and regression runs, so quality is measured, not guessed.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Test for security</p><p>Red-team the AI, scan model artifacts, and probe the tools and servers an agent uses, against the known classes of AI risk.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Govern</p><p>Keep an inventory of every AI system and produce the evidence an AI governance program needs.</p></div>
+  </div>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">AISignals at the Signal stage</title>
+      <desc id="fig1-d">AI systems (models, agents, RAG) feed AISignals, which observes, evaluates, tests and inventories them, then publishes findings and assets to RiskOps and the Vision apps.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="56" width="140" height="58" rx="10" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="82" y="80">Models, agents,</text><text x="82" y="98">RAG, MCP</text>
+        <rect x="300" y="50" width="160" height="70" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/><text x="380" y="78" font-weight="700">AISignals</text><text x="380" y="98" font-size="10.5" fill="#b6bfce">observe, test, inventory</text>
+        <rect x="610" y="46" width="140" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="680" y="66">RiskOps</text>
+        <rect x="610" y="92" width="140" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="680" y="112">Vision apps</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M152 85 C 220 85, 220 85, 298 85" marker-end="url(#fig1-a)"/>
+          <path d="M460 78 C 540 78, 540 61, 608 61" marker-end="url(#fig1-a)"/>
+          <path d="M460 92 C 540 92, 540 107, 608 107" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>AISignals observes, tests and inventories the AI you run, then publishes findings and assets for the rest of the platform.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Which part of AISignals?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="who">
+  <h2><span class="lx-n">3</span>Who uses it, and why that is unusual</h2>
+  <p>AISignals sits at a meeting point that most security tools do not: it is useful to the <strong>engineers</strong> who build the AI and to the <strong>security and governance</strong> people who have to answer for it. An engineer uses the tracing and evaluation to build a better, cheaper, more reliable system. A security engineer uses the red-teaming and the register to know what AI is running and whether it is safe. A compliance owner uses the evidence to show a regulator or a customer that the organization's AI is governed. The same traces that help an engineer debug a slow agent are the raw material for the governance record. This is unusual and worth dwelling on: in most of security, the people who create risk and the people who manage it use entirely different tools and rarely meet, which is how gaps open. A product that both groups open daily, for their own reasons, closes that gap by default rather than by meetings. When the builder and the defender share a screen, security stops being a thing that happens to a project and becomes a property of how the project is built.</p>
+  <p>That shared value is deliberate, and it is how AI security actually gets done. AI risk cannot be bolted on by a separate team after the fact, because the risks live in the prompts, the model choices and the agent designs that engineers make daily. A tool that engineers already want to use for their own reasons, and that happens to produce the security and governance signal as a by-product, is far more likely to be used honestly than one imposed from outside. The alternative, a security review that happens once, late, in a document nobody updates, is how organizations end up with a confident compliance posture and an AI system that none of its own security people have actually looked at. AISignals is designed so that looking is the default, because looking is what engineers do with it anyway.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Why it works: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="access">
+  <h2><span class="lx-n">4</span>Getting in: one sign-on</h2>
+  <p>Because AISignals can hold sensitive traces of what your AI systems do, access is controlled through the platform's single identity. Sign-in is through the shared identity provider, the same one the other apps federate to, so there is one place that governs who can reach your AI observability data. Local password sign-in and open self-registration are turned off: you get in through your organization's identity, not a standalone account, which keeps access to a product full of sensitive AI data tied to your real joiners-and-leavers process.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Treat AISignals traces as sensitive. They can contain the prompts, inputs and outputs of your AI systems, which may include customer data or your own intellectual property. The redaction and access controls in this course exist because this data matters.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: place AISignals</h2>
+  <p>Spend about thirty minutes exploring AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the gap.</strong> Write down one AI risk your cloud posture tool cannot see, that AISignals is built to.</li>
+    <li><strong>Place the stage.</strong> Say what AISignals senses, what it publishes, and which stages consume it.</li>
+    <li><strong>Find the two audiences.</strong> For one feature, say how an engineer would use it and how a security owner would.</li>
+    <li><strong>Check the sign-in.</strong> Confirm access is through the shared identity provider and that self-registration is off.</li>
+    <li><strong>Respect the data.</strong> Note one reason AISignals traces should be treated as sensitive.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AISignals</dt><dd>The platform's AI-security Signal app, observing, evaluating and testing the AI you run.</dd></div>
+    <div><dt>Signal stage</dt><dd>The sensing layer; AISignals senses AI as CloudSignals senses clouds.</dd></div>
+    <div><dt>Observability engine</dt><dd>The open-source language-model observability base AISignals is built on.</dd></div>
+    <div><dt>Trace</dt><dd>A recorded model or agent call, the raw material for both debugging and governance.</dd></div>
+    <div><dt>Red-team</dt><dd>Testing an AI system against the ways it can be made to misbehave.</dd></div>
+    <div><dt>AI System Register</dt><dd>The inventory of every AI system an organization runs.</dd></div>
+    <div><dt>Single sign-on</dt><dd>Access through the shared identity provider, with local passwords and self-registration off.</dd></div>
+    <div><dt>Redaction</dt><dd>Removing sensitive content from traces and evidence.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What can AISignals see that a cloud posture scanner cannot?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Whether the server is patched</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Whether the firewall is configured</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>That a model leaks its system prompt or an agent can be talked into misusing a tool</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The cloud account's billing</span></button></div>
+              <p class="lx-why" data-why="A posture scanner checks infrastructure. AISignals sees AI-specific risk, such as prompt leakage or an agent being manipulated into misusing a tool." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>In the platform's four stages, what is AISignals?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A Signal app that senses AI and publishes findings, leaving decisions downstream</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The decision system of record</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The remediation engine</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The board reporting app</span></button></div>
+              <p class="lx-why" data-why="AISignals is a Signal app, a sibling to CloudSignals. It observes, evaluates and tests AI and publishes; deciding is RiskOps and reporting is the Vision apps." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Why is it valuable that AISignals serves both engineers and security or governance people?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It lets security work be skipped</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It duplicates data for each team</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It has no real benefit; the audiences conflict</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>AI risk lives in the prompts and designs engineers make daily, so a tool they want to use produces honest security signal as a by-product</span></button></div>
+              <p class="lx-why" data-why="AI risk cannot be bolted on later; it lives in daily engineering choices. A tool engineers use for their own reasons produces the security and governance signal naturally." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>How do you get into AISignals?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>By creating a standalone local account</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Through the shared identity provider; local passwords and self-registration are off</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>By sharing one team password</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Through the cloud provider's console</span></button></div>
+              <p class="lx-why" data-why="Access is through the platform's single identity, tying it to the organization's real joiners-and-leavers process; local password sign-in and self-registration are disabled." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why should AISignals traces be treated as sensitive?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>They are always public anyway</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>They are only metadata with no content</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>They can contain prompts, inputs and outputs that may include customer data or intellectual property</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>They contain nothing of value</span></button></div>
+              <p class="lx-why" data-why="Traces record what your AI systems actually did, including prompts, inputs and outputs, which may carry customer data or your own IP, so they are sensitive." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>AISignals: AI Security &amp; Observability</b></a>
+            <a class="is-next" href="../observability/"><small>Next lesson →</small><b>Observability: tracing models and agents</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aisignals","lesson":"what-aisignals-is","title":"What AISignals is, and why AI needs its own signal","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":1},{"answer":2}],"tldr":[{"section":"what-it-is","text":"When an organization runs a model in production, it creates a system its existing tools cannot see. A posture scanner can tell you the server is patched, not that the model leaks its prompt or an agent can be talked into misusing a tool. AISignals is the platform's answer: the Signal app that watches the AI you run and tests it against the ways AI goes wrong."},{"section":"what-it-does","text":"AISignals brings together what is usually scattered: observe every model and agent call with cost and session replay; manage prompts with versioning, approval and rollback; evaluate outputs with a model as judge and human annotation; test for security by red-teaming and scanning; and govern by inventorying every AI system and producing evidence. One place for building and securing AI."},{"section":"who","text":"AISignals serves two audiences most security tools do not reach at once: the engineers who build the AI and the security and governance people who answer for it. The same traces that help an engineer debug a slow agent are the raw material for the governance record. A tool engineers want to use, that produces security signal as a by-product, gets used honestly."},{"section":"access","text":"Because AISignals holds sensitive traces of what your AI does, access is through the platform's single identity, the same provider the other apps federate to. Local passwords and open self-registration are off, so access is tied to your real joiners-and-leavers process. Treat traces as sensitive: they can contain prompts, inputs and outputs, including customer data or IP."},{"section":"check","text":"Next, sort what AISignals does into its areas and choose the accurate statements, then take the knowledge check. The frame to carry: AISignals senses AI the way CloudSignals senses clouds, serves builders and defenders at once, and its traces are sensitive data to protect."}],"activities":[{"type":"sort","after":"what-it-does","title":"Which part of AISignals?","prompt":"Sort each capability into what it is for.","buckets":[{"id":"observe","label":"Observe"},{"id":"prompts","label":"Manage prompts"},{"id":"evaluate","label":"Evaluate"},{"id":"secure","label":"Test for security"}],"items":[{"text":"Replay a session to see each step an agent took","bucket":"observe","why":"Session replay is part of observability."},{"text":"Roll back a prompt change that made answers worse","bucket":"prompts","why":"Versioning and rollback are prompt management."},{"text":"Score outputs for hallucination with a model as judge","bucket":"evaluate","why":"Model-as-judge scoring is evaluation."},{"text":"Try to make the assistant reveal its system prompt","bucket":"secure","why":"That is red-teaming, a security test."},{"text":"Track the cost and latency of every model call","bucket":"observe","why":"Cost and latency are observability metrics."},{"text":"Gate a prompt change behind an approval before production","bucket":"prompts","why":"Approval gates are part of prompt management."}]},{"type":"choose","after":"who","title":"Why it works","prompt":"For each statement, choose the accurate one.","pairs":[{"a":"AI risk is best handled by a tool engineers want to use, producing security signal as a by-product","b":"AI risk is best bolted on by a separate team after the system ships","better":"a","why":"AI risk lives in daily engineering choices; a tool used for engineering reasons produces honest security and governance signal."},{"a":"Access to AISignals is through the shared identity provider","b":"Access is through a standalone local account anyone can register","better":"a","why":"Single sign-on ties access to the organization's real identity; self-registration and local passwords are off."},{"a":"Traces are sensitive because they contain prompts, inputs and outputs","b":"Traces are harmless metadata with no content worth protecting","better":"a","why":"Traces record what the AI actually did, including content that may be customer data or IP, so they are sensitive."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AISignals: AI Security & Observability","item":"https://academy.aivric.com/platform/aisignals/"},{"@type":"ListItem","position":4,"name":"What AISignals is, and why AI needs its own signal","item":"https://academy.aivric.com/platform/aisignals/what-aisignals-is/"}]},{"@type":"LearningResource","name":"What AISignals is, and why AI needs its own signal","description":"The AI-security Signal app built on an open-source observability engine, what it senses and publishes, who uses it, and how it is kept secure with single sign-on.","url":"https://academy.aivric.com/platform/aisignals/what-aisignals-is/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AISignals: AI Security & Observability","url":"https://academy.aivric.com/platform/aisignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

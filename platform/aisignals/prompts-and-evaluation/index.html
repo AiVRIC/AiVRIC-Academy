@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt management and evaluation — AISignals | AiVRIC Learning</title>
+    <meta name="description" content="Version prompts with approval gates and rollback, experiment in the playground, and evaluate quality with a model as judge, human annotation and dataset regression runs." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aisignals/prompts-and-evaluation/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prompt management and evaluation — AISignals | AiVRIC Learning" />
+    <meta property="og:description" content="Version prompts with approval gates and rollback, experiment in the playground, and evaluate quality with a model as judge, human annotation and dataset regression runs." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aisignals/prompts-and-evaluation/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · AISignals</small><b>AISignals: AI Security &amp; Observability</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aisignals" data-total="5"><span></span></div></a>
+          <ol><li><a href="../what-aisignals-is/" data-course="aisignals" data-lesson="what-aisignals-is"><span class="lx-rail-n"><span>1</span></span><span>What AISignals is, and why AI needs its own signal</span></a></li><li><a href="../observability/" data-course="aisignals" data-lesson="observability"><span class="lx-rail-n"><span>2</span></span><span>Observability: tracing models and agents</span></a></li><li><a href="../prompts-and-evaluation/" data-course="aisignals" data-lesson="prompts-and-evaluation" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Prompt management and evaluation</span></a></li><li><a href="../ai-security/" data-course="aisignals" data-lesson="ai-security"><span class="lx-rail-n"><span>4</span></span><span>AI security checks and MCP governance</span></a></li><li><a href="../ai-governance/" data-course="aisignals" data-lesson="ai-governance"><span class="lx-rail-n"><span>5</span></span><span>The AI System Register and governance evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#prompts-are-code">A prompt is production code</a><a href="#change-control">Approval, rollback and the playground</a><a href="#evaluate">Measuring quality</a><a href="#regression">Regression and comparison</a><a href="#practice">In practice: change and measure</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AISignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 5 · 45 min</p>
+            <h1>Prompt management and evaluation</h1>
+            <p class="sx-lede">Version prompts with approval gates and rollback, experiment in the playground, and evaluate quality with a model as judge, human annotation and dataset regression runs.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why a prompt is production code and what versioning gives you</li><li>Use approval gates, rollback and the playground for safe change control</li><li>Measure quality with a model judge and human annotation</li><li>Catch regressions and compare models with dataset runs</li></ul></div>
+          </header>
+<section class="lx-sec" id="prompts-are-code">
+  <h2><span class="lx-n">1</span>A prompt is production code</h2>
+  <p>In many teams the prompt that drives an AI feature lives in a string somewhere, edited in place, with no history of who changed it or why. That is a problem, because a prompt is one of the most powerful levers over how the system behaves: a small wording change can fix a bug or quietly break a hundred things. AISignals treats a prompt as what it is, <strong>production code</strong>, and gives it <strong>versioning</strong>: every change is a new version, with a record of what changed, so you can see the history and compare versions.</p>
+  <p>Once prompts are versioned, the vague worry "did someone change the prompt" becomes a question you can answer. When Harbor Group's assistant starts giving odd answers, the first thing the team checks is the prompt history, and they can see exactly which version is live and what changed in it. This lesson is about managing prompts safely and then measuring whether a change actually made things better. Both halves matter, and teams tend to be weak at the second. It is tempting to change a prompt, see one good answer, and declare victory, but a single example proves almost nothing about a system that handles thousands of varied inputs. The habit this lesson builds is to treat a prompt change like any other change to production: controlled on the way in, and measured on the way out.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Prompt management</strong> treats prompts as versioned production code, with history, approval before release, and the ability to roll back.</p></aside>
+</section>
+
+<section class="lx-sec" id="change-control">
+  <h2><span class="lx-n">2</span>Approval, rollback and the playground</h2>
+  <p>Versioning is the record; change control is what you do with it. AISignals lets a prompt change go through an <strong>approval gate</strong> before it reaches production, so a change is reviewed rather than shipped on a whim, and it supports <strong>rollback</strong>, so if a new version misbehaves you can return to the last good one in moments rather than scrambling to reconstruct it.</p>
+  <p>Before any of that, the <strong>playground</strong> is where you experiment. You can try a prompt change against real examples and see the results, with the runs linked back to traces, so you are testing against what actually happens rather than a hopeful example. The discipline this adds is the same discipline that made software deployments safe: experiment in a safe place, review before release, and keep the ability to undo. A prompt that can be rolled back is a prompt you can change boldly, because a mistake is recoverable. That boldness matters more than it sounds: teams that cannot safely change a prompt tend to stop improving it, leaving a mediocre system in place because touching it feels dangerous. Safe change control is what keeps an AI system getting better instead of freezing in fear of its own prompt. The confidence to improve is itself a feature, and it is one the tooling, not willpower, provides.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The prompt change loop</title>
+      <desc id="fig1-d">A cycle: experiment in the playground, submit for approval, release a new version to production, and if it misbehaves roll back to the last good version.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="20" y="66" width="150" height="46" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="95" y="86">Playground</text><text x="95" y="103" font-size="10.5" fill="#b6bfce">experiment</text>
+        <rect x="210" y="66" width="150" height="46" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="86">Approval gate</text><text x="285" y="103" font-size="10.5" fill="#b6bfce">review</text>
+        <rect x="400" y="66" width="150" height="46" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="475" y="86">Release version</text>
+        <rect x="590" y="66" width="150" height="46" rx="10" fill="rgba(255,107,107,.08)" stroke="#ff6b6b"/><text x="665" y="86">Rollback</text><text x="665" y="103" font-size="10.5" fill="#b6bfce">if it misbehaves</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".8">
+          <path d="M170 89 L208 89" marker-end="url(#fig1-a)"/>
+          <path d="M360 89 L398 89" marker-end="url(#fig1-a)"/>
+          <path d="M550 89 L588 89" marker-end="url(#fig1-a)"/>
+          <path d="M665 112 C 665 146, 475 146, 475 114" stroke="#ff6b6b" stroke-dasharray="4 4" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Experiment, review, release, and roll back if needed: the change control that makes a prompt safe to improve.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Change a prompt safely: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="evaluate">
+  <h2><span class="lx-n">3</span>Measuring quality</h2>
+  <p>The hard part of AI is not changing a prompt; it is knowing whether the change helped. Human judgement of "is this answer good" does not scale to the thousands of interactions a real system handles, so AISignals offers <strong>evaluation</strong> to measure quality systematically.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Model as judge</p><p>A separate model scores outputs against criteria you set, such as whether an answer is grounded, relevant or free of a particular failure. It scales to volumes a human cannot, and it is consistent.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Human annotation</p><p>People review a queue of outputs and label them, which is the ground truth a model judge is checked against and the source of the hardest, most valuable judgements.</p></div>
+  </div>
+  <p>Used together, the two cover each other's weaknesses: the model judge scores everything quickly, humans calibrate it and handle the cases that need real judgement, and over time you build a trustworthy, scalable measure of quality rather than a gut feeling.</p>
+</section>
+
+<section class="lx-sec" id="regression">
+  <h2><span class="lx-n">4</span>Regression and comparison</h2>
+  <p>With a way to measure quality, two powerful workflows open up. A <strong>dataset regression run</strong> takes a fixed set of representative examples and scores a change against all of them, so you catch the case where fixing one thing quietly broke another, the regression that is otherwise found only by a complaining customer. And <strong>model comparison</strong> runs the same examples through different models, so a decision to switch models is made on evidence, your examples, your criteria, rather than on a benchmark that may have nothing to do with your use case.</p>
+  <p>This is what turns AI development from guesswork into engineering. "The new prompt feels better" becomes "the new prompt scores higher on our regression set and costs less", which is a claim a team can act on and defend. For Harbor Group, every change to the assistant now runs against a regression set before release, so improvements are confirmed and regressions are caught before customers meet them. The regression set grows over time, too: every real failure the team finds becomes a new example in it, so the same mistake can never ship twice. That is how an AI system gets steadily more reliable rather than drifting, with each fix permanently encoded as a test the next change has to pass.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A model judge is itself a model and can be wrong. Calibrate it against human annotation, and treat an evaluation score as strong evidence to confirm, not an infallible verdict, the same discipline the whole platform asks of AI output.</p></aside>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Guesswork or engineering?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: change and measure</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the history.</strong> Open a prompt's version history and say what changed between two versions.</li>
+    <li><strong>Experiment safely.</strong> Try a change in the playground against real examples before considering release.</li>
+    <li><strong>Set a judge.</strong> Define one evaluation criterion a model judge could score, such as groundedness.</li>
+    <li><strong>Run a regression.</strong> Score a change against a dataset and find one example where it did worse.</li>
+    <li><strong>Compare models.</strong> Run the same examples through two models and say which you would choose and why.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Prompt management</dt><dd>Treating prompts as versioned production code with history and control.</dd></div>
+    <div><dt>Version</dt><dd>One recorded state of a prompt, comparable with others.</dd></div>
+    <div><dt>Approval gate</dt><dd>A review a prompt change passes before reaching production.</dd></div>
+    <div><dt>Rollback</dt><dd>Returning to a previous prompt version quickly.</dd></div>
+    <div><dt>Playground</dt><dd>Where a prompt change is tried against real examples before release.</dd></div>
+    <div><dt>Model as judge</dt><dd>A model that scores outputs against set criteria at scale.</dd></div>
+    <div><dt>Human annotation</dt><dd>People labeling outputs, the ground truth a judge is calibrated against.</dd></div>
+    <div><dt>Dataset regression run</dt><dd>Scoring a change against a fixed example set to catch regressions.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why does AISignals treat a prompt as production code with versioning?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because prompts never change</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>To make editing harder</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Because a small wording change can fix or quietly break the system, so history and comparison matter</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only to save storage</span></button></div>
+              <p class="lx-why" data-why="A prompt is a powerful lever over behavior. Versioning records who changed what, so the vague worry did someone change the prompt becomes an answerable question." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>What does rollback let a team do that makes prompt changes safer to attempt?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Return to the last good version in moments if a change misbehaves, so mistakes are recoverable</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Prevent any change from ever being made</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Skip the approval gate</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Delete the prompt history</span></button></div>
+              <p class="lx-why" data-why="A prompt that can be rolled back can be changed boldly, because a mistake is recoverable rather than a scramble to reconstruct the previous version." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Why pair a model judge with human annotation rather than using either alone?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Because humans cannot label anything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because the model judge is always right</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To double the cost on purpose</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The judge scores everything at scale while humans calibrate it and handle the cases needing real judgement</span></button></div>
+              <p class="lx-why" data-why="Human judgement does not scale and a model judge can be wrong. Together, the judge scores volume and humans provide ground truth and the hardest calls." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A prompt change fixes one problem but quietly breaks another. What catches that before customers do?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A dataset regression run that scores the change against a fixed set of representative examples</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Hoping a customer reports it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Rolling back every change by default</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Turning off evaluation</span></button></div>
+              <p class="lx-why" data-why="A regression run scores a change against representative examples, so the case where fixing one thing broke another is caught in testing, not in production." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>How should an evaluation score from a model judge be treated?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>As an infallible verdict needing no check</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>As strong evidence to confirm, calibrated against human annotation, since the judge is itself a model</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>As irrelevant to decisions</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>As a reason to never change prompts</span></button></div>
+              <p class="lx-why" data-why="A model judge can be wrong, so its score is strong evidence to confirm, calibrated against humans, the same discipline the platform asks of all AI output." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../observability/"><small>← Previous</small><b>Observability: tracing models and agents</b></a>
+            <a class="is-next" href="../ai-security/"><small>Next lesson →</small><b>AI security checks and MCP governance</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aisignals","lesson":"prompts-and-evaluation","title":"Prompt management and evaluation","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":0},{"answer":1}],"tldr":[{"section":"prompts-are-code","text":"In many teams the prompt driving an AI feature lives in a string, edited in place, with no history. That is a problem, because a small wording change can fix a bug or quietly break a hundred things. AISignals treats a prompt as production code and versions it: every change is a new version with a record, so you can see history and compare."},{"section":"change-control","text":"Versioning is the record; change control is what you do with it. A prompt change passes an approval gate before production, and rollback returns you to the last good version in moments. The playground is where you experiment against real examples first, linked to traces. A prompt you can roll back is one you can change boldly, because a mistake is recoverable."},{"section":"evaluate","text":"The hard part is knowing whether a change helped. Human judgement does not scale to thousands of interactions, so evaluation measures quality systematically. A model as judge scores outputs against your criteria at volume; human annotation provides the ground truth it is calibrated against. Together they build a trustworthy, scalable measure rather than a gut feeling."},{"section":"regression","text":"With a quality measure, two workflows open up. A dataset regression run scores a change against fixed representative examples, catching the case where a fix quietly broke something else. Model comparison runs the same examples through different models, so a model switch is decided on your evidence, not a generic benchmark. This turns AI development from guesswork into engineering."},{"section":"check","text":"Next, put the prompt change loop in order and choose the disciplined practice, then take the knowledge check. The spine: prompts are versioned code, changed through review and rollback, and every change is measured against a regression set before it reaches a customer."}],"activities":[{"type":"sequence","after":"change-control","title":"Change a prompt safely","prompt":"Put the steps of a safe prompt change in order.","steps":["Experiment with the change in the playground against real examples","Run it against the dataset regression set","Submit the change through the approval gate","Release the new version to production","Watch its evaluation scores and traces","Roll back to the last good version if it misbehaves"],"why":"Each step guards the next: experiment and regression-test before review, review before release, and keep rollback ready so a bad release is recoverable in moments."},{"type":"choose","after":"regression","title":"Guesswork or engineering?","prompt":"For each pair, choose the disciplined practice.","pairs":[{"a":"\"The new prompt scores higher on our regression set and costs less\"","b":"\"The new prompt feels better\"","better":"a","why":"A measured claim against your own examples is actionable and defensible; a feeling is neither."},{"a":"Calibrate the model judge against human annotation and treat scores as strong evidence","b":"Trust the model judge as an infallible verdict","better":"a","why":"The judge is itself a model and can be wrong, so it is calibrated and its scores confirmed, not taken as infallible."},{"a":"Choose a model by running your own examples through each","b":"Choose a model from a generic public benchmark alone","better":"a","why":"A benchmark may have nothing to do with your use case; your examples and criteria are the evidence that matters."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AISignals: AI Security & Observability","item":"https://academy.aivric.com/platform/aisignals/"},{"@type":"ListItem","position":4,"name":"Prompt management and evaluation","item":"https://academy.aivric.com/platform/aisignals/prompts-and-evaluation/"}]},{"@type":"LearningResource","name":"Prompt management and evaluation","description":"Version prompts with approval gates and rollback, experiment in the playground, and evaluate quality with a model as judge, human annotation and dataset regression runs.","url":"https://academy.aivric.com/platform/aisignals/prompts-and-evaluation/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AISignals: AI Security & Observability","url":"https://academy.aivric.com/platform/aisignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

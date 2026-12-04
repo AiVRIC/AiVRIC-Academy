@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Observability: tracing models and agents — AISignals | AiVRIC Learning</title>
+    <meta name="description" content="Ingest traces of every model and agent call, read token use, latency and cost, stitch multi-step agent traces together, and replay a session to see what happened." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aisignals/observability/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Observability: tracing models and agents — AISignals | AiVRIC Learning" />
+    <meta property="og:description" content="Ingest traces of every model and agent call, read token use, latency and cost, stitch multi-step agent traces together, and replay a session to see what happened." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aisignals/observability/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · AISignals</small><b>AISignals: AI Security &amp; Observability</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aisignals" data-total="5"><span></span></div></a>
+          <ol><li><a href="../what-aisignals-is/" data-course="aisignals" data-lesson="what-aisignals-is"><span class="lx-rail-n"><span>1</span></span><span>What AISignals is, and why AI needs its own signal</span></a></li><li><a href="../observability/" data-course="aisignals" data-lesson="observability" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>Observability: tracing models and agents</span></a></li><li><a href="../prompts-and-evaluation/" data-course="aisignals" data-lesson="prompts-and-evaluation"><span class="lx-rail-n"><span>3</span></span><span>Prompt management and evaluation</span></a></li><li><a href="../ai-security/" data-course="aisignals" data-lesson="ai-security"><span class="lx-rail-n"><span>4</span></span><span>AI security checks and MCP governance</span></a></li><li><a href="../ai-governance/" data-course="aisignals" data-lesson="ai-governance"><span class="lx-rail-n"><span>5</span></span><span>The AI System Register and governance evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#trace">The trace: seeing one call</a><a href="#metrics">Cost, latency and tokens</a><a href="#agents">Stitching an agent together</a><a href="#replay">Session replay</a><a href="#practice">In practice: read your AI</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AISignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 5 · 45 min</p>
+            <h1>Observability: tracing models and agents</h1>
+            <p class="sx-lede">Ingest traces of every model and agent call, read token use, latency and cost, stitch multi-step agent traces together, and replay a session to see what happened.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what a trace is and how an application is instrumented to produce one</li><li>Read token, cost and latency metrics and judge a feature's viability</li><li>Follow a stitched multi-step agent trace</li><li>Use session replay to find the real cause of a bad answer</li></ul></div>
+          </header>
+<section class="lx-sec" id="trace">
+  <h2><span class="lx-n">1</span>The trace: seeing one call</h2>
+  <p>You cannot secure or improve what you cannot see, and the first thing AISignals gives you is sight. The unit of visibility is the <strong>trace</strong>: a record of one interaction with your AI, capturing what went in, what the model did, and what came out. To produce traces, you <strong>instrument</strong> your application with the AISignals SDK, available for common languages and framed around the libraries teams already use, so adding observability is a small change rather than a rewrite. Traces arrive over the standard open telemetry protocol, so if you already emit traces, AISignals can receive them.</p>
+  <p>A trace is the atom everything else is built on. Evaluation scores a trace; a security test produces a trace; the governance record is, in the end, a story told in traces. Harbor Group's support assistant, once instrumented, produces a trace for every customer question it answers, and from the first one the team can finally see what their assistant is actually doing in production rather than hoping it behaves as it did in testing. The gap between how a model behaves in a tidy test and how it behaves against real, messy, adversarial user input is where most AI incidents live, and traces are the only way to see across it. A system that looks flawless in a demo can be failing a fraction of real interactions in ways that never surface until a trace makes them visible.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>trace</strong> is the recorded detail of one interaction with an AI system: the inputs, the steps the model or agent took, and the outputs.</p></aside>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">2</span>Cost, latency and tokens</h2>
+  <p>Every trace carries the numbers that decide whether an AI feature is viable in production. AISignals surfaces them so they are not a surprise on the monthly bill.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Tokens</p><p>How much text went in and came out of each call, the fundamental unit models are measured and billed in.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Cost</p><p>What each call and each feature actually costs, tracked across models, so an expensive prompt is visible before it scales.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Latency</p><p>How long calls take, at the typical case and at the slow tail, because a model that is usually fast but sometimes very slow is a real user problem.</p></div>
+  </div>
+  <p>These are not only engineering concerns. A feature whose cost per interaction is higher than the value it returns is a business risk, and one that is reliably slow is a reputational one. By making cost and latency visible per trace, per feature and over time, AISignals lets a team catch an unaffordable or unusable AI feature while it is still a prototype rather than after it is in front of customers.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>What does the trace tell you?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="agents">
+  <h2><span class="lx-n">3</span>Stitching an agent together</h2>
+  <p>A single model call is easy to understand. A modern AI <strong>agent</strong> is not: it may plan, call a tool, read the result, call another model, and loop, all to answer one request. Seen as a scatter of separate calls, that is impossible to follow. AISignals <strong>stitches</strong> the steps of one agent run into a single trace, so you can see the whole reasoning as one connected story: what the agent decided, which tools it used, what each returned, and how it arrived at its answer.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">One agent run, stitched into one trace</title>
+      <desc id="fig1-d">A tree: a user request at the top branches into a plan step, two tool calls and a final model call, all under one trace, with each step timed and costed.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="32" rx="8" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="380" y="33">User request</text>
+        <rect x="300" y="64" width="160" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="380" y="84">Plan step</text>
+        <rect x="120" y="120" width="160" height="30" rx="7" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="200" y="140">Tool: search docs</text>
+        <rect x="300" y="120" width="160" height="30" rx="7" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="380" y="140">Tool: look up order</text>
+        <rect x="480" y="120" width="160" height="30" rx="7" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="560" y="140">Model: final answer</text>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".7">
+          <path d="M380 44 L380 62"/>
+          <path d="M340 94 C 260 104, 220 108, 200 118"/>
+          <path d="M380 94 L380 118"/>
+          <path d="M420 94 C 500 104, 540 108, 560 118"/>
+        </g>
+        <text x="380" y="172" text-anchor="middle" font-size="10.5" fill="#b6bfce">one trace, each step timed and costed</text>
+      </g>
+    </svg>
+    <figcaption>An agent's plan, tool calls and final answer are stitched into one trace, so the whole run reads as a single story.</figcaption>
+  </figure>
+  <p>This matters for security as much as for debugging. Many of the worst AI failures happen inside an agent's reasoning, a tool called with the wrong arguments, a result that should have been refused, and you cannot catch what you cannot see as a whole. A stitched trace is what makes an agent's behavior auditable. Without it, an agent is a black box that occasionally does something alarming, and the team is left arguing about whether it really happened. With it, the alarming moment is a specific step in a specific trace, with the inputs that caused it and the output it produced, which is the difference between a rumor and a bug report you can act on.</p>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>From blind to auditable: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="replay">
+  <h2><span class="lx-n">4</span>Session replay</h2>
+  <p>When something goes wrong, "it gave a bad answer" is not enough to fix it. <strong>Session replay</strong> lets you step back through exactly what happened: the real inputs, the actual model responses, the tools called, in order. It turns a vague report into a concrete case you can examine, reproduce and build a test from. For Harbor Group, a customer complaint about a wrong answer stops being a mystery; the team replays the session, sees that a tool returned stale data, and fixes the real cause rather than guessing at the prompt.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Because replay shows real inputs and outputs, it can show real customer data. This is exactly why access is controlled and sensitive content is redacted. Observability and privacy are not opposites here; the product is built to give you both. The right mental model is a flight recorder: you want a complete record of what happened for when something goes wrong, and you want strict control over who can open it and what they see. Getting that balance right is what lets a team keep rich traces in good conscience, rather than being forced to choose between seeing nothing and seeing too much. A team that is afraid of its own logs keeps too few of them, and then cannot answer the question that matters when an incident finally comes.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: read your AI</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Find a trace.</strong> Open one trace and read its inputs, steps and outputs.</li>
+    <li><strong>Read the numbers.</strong> Note its token use, cost and latency, and say whether the feature looks affordable at scale.</li>
+    <li><strong>Follow an agent.</strong> Find a multi-step agent trace and name each tool it called and why.</li>
+    <li><strong>Replay a session.</strong> Step through one session and identify where an answer went wrong.</li>
+    <li><strong>Protect it.</strong> Note where real customer data could appear in a replay, and how redaction and access control address it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Trace</dt><dd>The recorded detail of one interaction with an AI system.</dd></div>
+    <div><dt>Instrument</dt><dd>Adding the AISignals SDK to an application so it emits traces.</dd></div>
+    <div><dt>Open telemetry protocol</dt><dd>The standard AISignals receives traces over.</dd></div>
+    <div><dt>Tokens</dt><dd>The text units models are measured and billed in.</dd></div>
+    <div><dt>Latency tail</dt><dd>The slow end of the response-time distribution, where real user problems hide.</dd></div>
+    <div><dt>Agent</dt><dd>An AI system that plans and calls tools across multiple steps to answer a request.</dd></div>
+    <div><dt>Trace stitching</dt><dd>Joining an agent's steps into one connected trace.</dd></div>
+    <div><dt>Session replay</dt><dd>Stepping back through exactly what happened in a real interaction.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>What is the unit of visibility AISignals is built around?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A monthly billing report</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A trace: the recorded inputs, steps and outputs of one AI interaction</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A firewall log</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A single dashboard screenshot</span></button></div>
+              <p class="lx-why" data-why="The trace is the atom. Evaluation scores a trace, a security test produces a trace, and the governance record is told in traces." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does AISignals surface cost and latency per trace and per feature?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To make the UI busier</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Only engineers care about these</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>So an unaffordable or reliably slow AI feature is caught while it is still a prototype, not after it ships</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Because models are free</span></button></div>
+              <p class="lx-why" data-why="A feature that costs more than it returns is a business risk and a slow one is reputational. Visible cost and latency catch both early." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Why does AISignals stitch an agent's steps into one trace?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To hide the individual steps</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because agents only ever make one call</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To increase token usage</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>So a multi-step agent run reads as one connected story you can follow and audit</span></button></div>
+              <p class="lx-why" data-why="An agent plans, calls tools and loops; seen as scattered calls it is impossible to follow. Stitching makes the whole reasoning auditable." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A customer reports a wrong answer. How does session replay help find the cause?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It steps back through the real inputs, responses and tool calls, turning a vague report into a concrete case</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It deletes the bad answer</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It guesses at the prompt</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It blocks the customer</span></button></div>
+              <p class="lx-why" data-why="Replay reconstructs exactly what happened, so Harbor Group can see, for example, that a tool returned stale data, and fix the real cause rather than guessing." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Session replay can show real customer data. How does AISignals reconcile that with privacy?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It does not; you must choose observability or privacy</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Access is controlled and sensitive content is redacted, so you get both</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It makes all traces public</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It stores no data at all</span></button></div>
+              <p class="lx-why" data-why="Observability and privacy are not opposites here: access controls and redaction let a team see what happened without exposing sensitive content." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../what-aisignals-is/"><small>← Previous</small><b>What AISignals is, and why AI needs its own signal</b></a>
+            <a class="is-next" href="../prompts-and-evaluation/"><small>Next lesson →</small><b>Prompt management and evaluation</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aisignals","lesson":"observability","title":"Observability: tracing models and agents","checks":[{"answer":1},{"answer":2},{"answer":3},{"answer":0},{"answer":1}],"tldr":[{"section":"trace","text":"You cannot secure what you cannot see, and the first thing AISignals gives you is sight. The unit is the trace: a record of one AI interaction, what went in, what the model did, what came out. You instrument your app with the SDK, and traces arrive over the standard open telemetry protocol. A trace is the atom everything else is built on."},{"section":"metrics","text":"Every trace carries the numbers that decide whether an AI feature is viable: tokens in and out, the cost per call and per feature across models, and latency at the typical case and the slow tail. These are business concerns, not just engineering: a feature that costs more than it returns, or is reliably slow, is caught while still a prototype."},{"section":"agents","text":"A single model call is easy to understand; an agent that plans, calls tools and loops is not. AISignals stitches the steps of one agent run into a single trace, so you see the whole reasoning as one connected story. This matters for security too: many of the worst AI failures happen inside an agent's reasoning, and a stitched trace makes that behavior auditable."},{"section":"replay","text":"When something goes wrong, it gave a bad answer is not enough to fix it. Session replay steps back through exactly what happened: the real inputs, actual responses and tools called, in order. It turns a vague report into a concrete case to examine and build a test from. Because it shows real data, access is controlled and sensitive content redacted."},{"section":"check","text":"Next, put the observability concepts in order and choose the accurate statements, then take the knowledge check. The theme: the trace is the atom, its numbers decide viability, stitching makes agents auditable, and replay turns a mystery into a fixable case, all without sacrificing privacy."}],"activities":[{"type":"sequence","after":"agents","title":"From blind to auditable","prompt":"Put the steps of gaining visibility into an AI system in order.","steps":["Instrument the application with the AISignals SDK","Each AI interaction emits a trace over the open telemetry protocol","The trace carries its tokens, cost and latency","An agent's multi-step run is stitched into one trace","A bad interaction is reconstructed with session replay","The real cause is found and a test is built from it"],"why":"Each step enables the next: no instrumentation, no traces; no stitched trace, no auditable agent; and only a replayable session turns a complaint into a fixable, testable case."},{"type":"sort","after":"metrics","title":"What does the trace tell you?","prompt":"Sort each question into what part of a trace answers it.","buckets":[{"id":"cost","label":"Cost & tokens"},{"id":"latency","label":"Latency"},{"id":"agent","label":"Agent steps"},{"id":"replay","label":"Session replay"}],"items":[{"text":"Is this feature affordable at a million calls a month?","bucket":"cost","why":"Cost and token metrics answer affordability."},{"text":"Why does this feature feel slow sometimes?","bucket":"latency","why":"The latency tail shows occasional slowness."},{"text":"Which tools did the agent call to answer this?","bucket":"agent","why":"The stitched agent trace shows the tool calls."},{"text":"Exactly what went wrong in this customer's interaction?","bucket":"replay","why":"Session replay reconstructs the real interaction."},{"text":"How many tokens did this prompt consume?","bucket":"cost","why":"Tokens are the billed unit, part of cost."}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AISignals: AI Security & Observability","item":"https://academy.aivric.com/platform/aisignals/"},{"@type":"ListItem","position":4,"name":"Observability: tracing models and agents","item":"https://academy.aivric.com/platform/aisignals/observability/"}]},{"@type":"LearningResource","name":"Observability: tracing models and agents","description":"Ingest traces of every model and agent call, read token use, latency and cost, stitch multi-step agent traces together, and replay a session to see what happened.","url":"https://academy.aivric.com/platform/aisignals/observability/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AISignals: AI Security & Observability","url":"https://academy.aivric.com/platform/aisignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

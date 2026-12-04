@@ -1,0 +1,52 @@
+{
+  "tldr": [
+    { "section": "prompts-are-code", "text": "In many teams the prompt driving an AI feature lives in a string, edited in place, with no history. That is a problem, because a small wording change can fix a bug or quietly break a hundred things. AISignals treats a prompt as production code and versions it: every change is a new version with a record, so you can see history and compare." },
+    { "section": "change-control", "text": "Versioning is the record; change control is what you do with it. A prompt change passes an approval gate before production, and rollback returns you to the last good version in moments. The playground is where you experiment against real examples first, linked to traces. A prompt you can roll back is one you can change boldly, because a mistake is recoverable." },
+    { "section": "evaluate", "text": "The hard part is knowing whether a change helped. Human judgement does not scale to thousands of interactions, so evaluation measures quality systematically. A model as judge scores outputs against your criteria at volume; human annotation provides the ground truth it is calibrated against. Together they build a trustworthy, scalable measure rather than a gut feeling." },
+    { "section": "regression", "text": "With a quality measure, two workflows open up. A dataset regression run scores a change against fixed representative examples, catching the case where a fix quietly broke something else. Model comparison runs the same examples through different models, so a model switch is decided on your evidence, not a generic benchmark. This turns AI development from guesswork into engineering." },
+    { "section": "check", "text": "Next, put the prompt change loop in order and choose the disciplined practice, then take the knowledge check. The spine: prompts are versioned code, changed through review and rollback, and every change is measured against a regression set before it reaches a customer." }
+  ],
+  "activities": [
+    {
+      "type": "sequence",
+      "after": "change-control",
+      "title": "Change a prompt safely",
+      "prompt": "Put the steps of a safe prompt change in order.",
+      "steps": [
+        "Experiment with the change in the playground against real examples",
+        "Run it against the dataset regression set",
+        "Submit the change through the approval gate",
+        "Release the new version to production",
+        "Watch its evaluation scores and traces",
+        "Roll back to the last good version if it misbehaves"
+      ],
+      "why": "Each step guards the next: experiment and regression-test before review, review before release, and keep rollback ready so a bad release is recoverable in moments."
+    },
+    {
+      "type": "choose",
+      "after": "regression",
+      "title": "Guesswork or engineering?",
+      "prompt": "For each pair, choose the disciplined practice.",
+      "pairs": [
+        {
+          "a": "\"The new prompt scores higher on our regression set and costs less\"",
+          "b": "\"The new prompt feels better\"",
+          "better": "a",
+          "why": "A measured claim against your own examples is actionable and defensible; a feeling is neither."
+        },
+        {
+          "a": "Calibrate the model judge against human annotation and treat scores as strong evidence",
+          "b": "Trust the model judge as an infallible verdict",
+          "better": "a",
+          "why": "The judge is itself a model and can be wrong, so it is calibrated and its scores confirmed, not taken as infallible."
+        },
+        {
+          "a": "Choose a model by running your own examples through each",
+          "b": "Choose a model from a generic public benchmark alone",
+          "better": "a",
+          "why": "A benchmark may have nothing to do with your use case; your examples and criteria are the evidence that matters."
+        }
+      ]
+    }
+  ]
+}

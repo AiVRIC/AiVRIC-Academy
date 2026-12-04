@@ -1,0 +1,102 @@
+<section class="lx-sec" id="ways-wrong">
+  <h2><span class="lx-n">1</span>The ways AI goes wrong</h2>
+  <p>AI systems fail in ways traditional software does not. A model can be talked out of its instructions by a cleverly worded input. An agent can be steered into calling a tool it should not. A system that reads documents can be poisoned by a document that contains hidden instructions. A model file downloaded from the internet can carry malicious code. These are not bugs in the ordinary sense; they are a new class of weakness, and the security community has organized the most important ones into a shared map, the <strong>OWASP Top 10 for large language model applications</strong>. AISignals tests your AI against those classes of risk.</p>
+  <p>This is the heart of what makes AISignals a security product and not just an observability one. Seeing what your AI does is necessary but not sufficient; you also have to actively probe it for the ways it can be made to misbehave, the same way a penetration test probes a network. This lesson covers how AISignals runs those tests and how it governs one of the newest risk surfaces, the servers that give agents their tools.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>OWASP LLM Top 10</strong> is the security community's shared list of the most important classes of weakness in large-language-model applications.</p></aside>
+</section>
+
+<section class="lx-sec" id="runs">
+  <h2><span class="lx-n">2</span>The security runs</h2>
+  <p>AISignals tests AI through <strong>runs</strong>, each a kind of test aimed at a kind of target. Understanding the run types is the fastest way to know what the product can check.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Run type</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Red-team</td><td>Adversarial probing: tries to make the AI misbehave, leak or be manipulated</td></tr>
+        <tr><td>Static analysis</td><td>Examines the code and configuration of an AI system for weaknesses</td></tr>
+        <tr><td>Model scan</td><td>Inspects a model artifact for malicious or unsafe content, without executing it</td></tr>
+        <tr><td>MCP test</td><td>Probes a Model Context Protocol server and the tools it exposes to agents</td></tr>
+        <tr><td>Compare</td><td>Runs the same tests across options to compare their security</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The targets are the things these runs point at: an agent, a retrieval-augmented system, a prompt, a model, a code repository, or an MCP server. A crucial property is that the runs execute on <strong>your own runners</strong>: the testing happens in your environment, so your models, prompts and data do not have to leave it to be tested. For a security product handling sensitive AI systems, that is the difference between a tool a security team can approve and one it cannot.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Run types against targets, on your runners</title>
+      <desc id="fig1-d">Run types (red-team, static, model-scan, MCP test, compare) on the left point at targets (agent, RAG, prompt, model, repository, MCP server) on the right, with a band noting the runs execute on the customer's own runners.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <text x="140" y="24" font-size="11" letter-spacing="1.5" fill="#7f8a9d">RUN TYPES</text>
+        <text x="620" y="24" font-size="11" letter-spacing="1.5" fill="#7f8a9d">TARGETS</text>
+        <g font-size="11.5">
+          <rect x="60" y="40" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="58">Red-team</text>
+          <rect x="60" y="72" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="90">Static analysis</text>
+          <rect x="60" y="104" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="122">Model scan</text>
+          <rect x="60" y="136" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="154">MCP test</text>
+          <rect x="540" y="48" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="64">Agent &amp; RAG</text>
+          <rect x="540" y="80" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="96">Prompt &amp; model</text>
+          <rect x="540" y="112" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="128">Repository</text>
+          <rect x="540" y="144" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="160">MCP server</text>
+        </g>
+        <text x="380" y="100" text-anchor="middle" fill="#a78bfa" font-size="12">on your own runners</text>
+        <g stroke="#b6bfce" stroke-width="1.1" fill="none" opacity=".45">
+          <path d="M220 90 L 538 90"/>
+          <path d="M220 110 L 538 124"/>
+          <path d="M220 149 L 538 156"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Runs of several types point at several targets, and execute on your own runners, so sensitive AI stays in your environment.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="coverage">
+  <h2><span class="lx-n">3</span>What the checks cover</h2>
+  <p>Within the runs, AISignals ships a library of AI security checks, on the order of thirty, spread across the surfaces where AI risk lives.</p>
+  <ul class="lx-list">
+    <li>Prompts and outputs: injection, jailbreaks, and leaking the system prompt or sensitive data.</li>
+    <li>Retrieval systems: poisoning through the documents a system reads.</li>
+    <li>Agents and tools: being manipulated into misusing the tools it can call.</li>
+    <li>MCP servers: the tools an agent is given, and whether they can be abused.</li>
+    <li>Privacy: sensitive data appearing where it should not.</li>
+    <li>Supply chain: unsafe model artifacts and dependencies.</li>
+  </ul>
+  <p>The value of a curated library is that it encodes what the field has learned about how AI breaks, so a team does not have to discover each failure mode the hard way. New risks appear constantly in AI, so a check library is never finished, but starting from a maintained set is far better than starting from a blank page and your own imagination. It also means a smaller team gets the benefit of the whole community's hard-won knowledge: an organization without its own AI red team can still test against the attacks that red teams elsewhere have discovered, simply by running the library. Security that would otherwise require rare, expensive expertise becomes something a competent engineer can run as part of their normal work. And because the library is maintained centrally, a check added in response to a new attack reaches every team at once, so the whole user base gets safer together rather than each organization learning the same painful lesson separately. In a field that moves as fast as AI security, that shared, current defense is worth more than any one clever test a single team could write.</p>
+</section>
+
+<section class="lx-sec" id="mcp-gov">
+  <h2><span class="lx-n">4</span>Governing the tools agents use</h2>
+  <p>One risk surface is new enough to deserve its own treatment: the <strong>MCP servers</strong> that give agents their tools. An agent is only as safe as the tools it can call, and an MCP server can expose powerful tools to a model that can be manipulated. AISignals offers <strong>MCP governance</strong>: a registry of the MCP servers in use, and policy over them with three modes.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item"><p class="lx-trio-k">Monitor</p><p class="lx-trio-q">Watch only</p><p>Record what tools are called, without blocking anything. The safe way to start, so you learn what normal looks like.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Audit</p><p class="lx-trio-q">Flag concerns</p><p>Surface tool calls that break policy for review, without stopping them yet.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Block</p><p class="lx-trio-q">Enforce</p><p>Stop tool calls that policy disallows, with rules that allow or deny specific tools.</p></div>
+  </div>
+  <p>The progression from monitor to audit to block is the same safe path good security always takes: understand before you enforce, so you do not break legitimate work on day one. A team can watch its agents' tool use, learn what is normal, write policy that reflects it, and only then turn on blocking, confident it will stop abuse rather than the business.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: test an AI system</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Map a risk.</strong> Pick one OWASP LLM Top 10 class and say how it could affect Harbor Group's assistant.</li>
+    <li><strong>Pick a run.</strong> Choose the run type and target you would use to test for that risk.</li>
+    <li><strong>Note the runner.</strong> Confirm the test would run on your own infrastructure and say why that matters.</li>
+    <li><strong>Read the coverage.</strong> Find one check in each of two different surfaces, such as prompts and supply chain.</li>
+    <li><strong>Stage MCP policy.</strong> Describe how you would move an MCP server from monitor to audit to block.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>OWASP LLM Top 10</dt><dd>The shared map of the main classes of large-language-model weakness.</dd></div>
+    <div><dt>Run</dt><dd>A security test of a given type aimed at a given target.</dd></div>
+    <div><dt>Red-team run</dt><dd>Adversarial probing to make an AI misbehave or leak.</dd></div>
+    <div><dt>Model scan</dt><dd>Inspecting a model artifact for unsafe content without executing it.</dd></div>
+    <div><dt>Target</dt><dd>What a run points at: an agent, RAG system, prompt, model, repository or MCP server.</dd></div>
+    <div><dt>Own runners</dt><dd>Running tests in your environment, so sensitive AI stays with you.</dd></div>
+    <div><dt>MCP governance</dt><dd>A registry of MCP servers with policy over the tools they expose.</dd></div>
+    <div><dt>Monitor, audit, block</dt><dd>The three MCP policy modes, from watch-only to enforcement.</dd></div>
+  </dl>
+</section>

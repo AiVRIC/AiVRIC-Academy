@@ -1,0 +1,75 @@
+<section class="lx-sec" id="what-it-is">
+  <h2><span class="lx-n">1</span>Why AI needs its own signal</h2>
+  <p>When an organization runs a model in production, it has created a new kind of system that its existing tools cannot see. A cloud posture scanner can tell you the server is patched; it cannot tell you that the model on it leaks its system prompt when asked nicely, or that an agent can be talked into calling a tool it should not. <strong>AISignals</strong> is the platform's answer to that gap: the signal that watches the AI an organization runs, and tests it against the specific ways AI goes wrong.</p>
+  <p>In the platform's four stages, AISignals is a <strong>Signal</strong> app, a sibling to CloudSignals. Where CloudSignals senses clouds, AISignals senses AI: it observes models and agents in production, evaluates them, detects AI-specific risk, and publishes what it finds. Like every Signal app, it stops at detection; the deciding happens in RiskOps and the reporting in the Vision apps. It is built on a well-known open-source engine for language-model observability, extended with security testing and governance, so the tracing foundation is mature and familiar to engineers who have used it before. This course follows a team at Harbor Group putting its new customer-support assistant under AISignals. The assistant is a good example of why the gap is real: it reads from a knowledge base, calls a tool to look up orders, and talks to customers in their own words. Each of those is a place something can go wrong in a way no server scanner would ever notice, and each is exactly what AISignals is built to watch.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>AISignals</strong> is the platform's AI-security Signal app: it observes, evaluates and tests the AI systems an organization runs, and publishes the findings.</p></aside>
+</section>
+
+<section class="lx-sec" id="what-it-does">
+  <h2><span class="lx-n">2</span>What it does, in one picture</h2>
+  <p>AISignals brings together things that are often scattered across separate tools, so that the team building an AI system and the team securing it are looking at the same place.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Observe</p><p>Trace every model and agent call, with cost, latency and the ability to replay a session step by step.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Manage prompts</p><p>Version prompts, gate changes behind approval, and roll back, so a prompt is treated like the production code it is.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Evaluate</p><p>Score outputs with a model as judge, with human annotation and regression runs, so quality is measured, not guessed.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Test for security</p><p>Red-team the AI, scan model artifacts, and probe the tools and servers an agent uses, against the known classes of AI risk.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Govern</p><p>Keep an inventory of every AI system and produce the evidence an AI governance program needs.</p></div>
+  </div>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">AISignals at the Signal stage</title>
+      <desc id="fig1-d">AI systems (models, agents, RAG) feed AISignals, which observes, evaluates, tests and inventories them, then publishes findings and assets to RiskOps and the Vision apps.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
+        <rect x="12" y="56" width="140" height="58" rx="10" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="82" y="80">Models, agents,</text><text x="82" y="98">RAG, MCP</text>
+        <rect x="300" y="50" width="160" height="70" rx="10" fill="rgba(0,209,255,.12)" stroke="#00d1ff" stroke-width="2"/><text x="380" y="78" font-weight="700">AISignals</text><text x="380" y="98" font-size="10.5" fill="#b6bfce">observe, test, inventory</text>
+        <rect x="610" y="46" width="140" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="680" y="66">RiskOps</text>
+        <rect x="610" y="92" width="140" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="680" y="112">Vision apps</text>
+        <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
+        <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
+          <path d="M152 85 C 220 85, 220 85, 298 85" marker-end="url(#fig1-a)"/>
+          <path d="M460 78 C 540 78, 540 61, 608 61" marker-end="url(#fig1-a)"/>
+          <path d="M460 92 C 540 92, 540 107, 608 107" marker-end="url(#fig1-a)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>AISignals observes, tests and inventories the AI you run, then publishes findings and assets for the rest of the platform.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="who">
+  <h2><span class="lx-n">3</span>Who uses it, and why that is unusual</h2>
+  <p>AISignals sits at a meeting point that most security tools do not: it is useful to the <strong>engineers</strong> who build the AI and to the <strong>security and governance</strong> people who have to answer for it. An engineer uses the tracing and evaluation to build a better, cheaper, more reliable system. A security engineer uses the red-teaming and the register to know what AI is running and whether it is safe. A compliance owner uses the evidence to show a regulator or a customer that the organization's AI is governed. The same traces that help an engineer debug a slow agent are the raw material for the governance record. This is unusual and worth dwelling on: in most of security, the people who create risk and the people who manage it use entirely different tools and rarely meet, which is how gaps open. A product that both groups open daily, for their own reasons, closes that gap by default rather than by meetings. When the builder and the defender share a screen, security stops being a thing that happens to a project and becomes a property of how the project is built.</p>
+  <p>That shared value is deliberate, and it is how AI security actually gets done. AI risk cannot be bolted on by a separate team after the fact, because the risks live in the prompts, the model choices and the agent designs that engineers make daily. A tool that engineers already want to use for their own reasons, and that happens to produce the security and governance signal as a by-product, is far more likely to be used honestly than one imposed from outside. The alternative, a security review that happens once, late, in a document nobody updates, is how organizations end up with a confident compliance posture and an AI system that none of its own security people have actually looked at. AISignals is designed so that looking is the default, because looking is what engineers do with it anyway.</p>
+</section>
+
+<section class="lx-sec" id="access">
+  <h2><span class="lx-n">4</span>Getting in: one sign-on</h2>
+  <p>Because AISignals can hold sensitive traces of what your AI systems do, access is controlled through the platform's single identity. Sign-in is through the shared identity provider, the same one the other apps federate to, so there is one place that governs who can reach your AI observability data. Local password sign-in and open self-registration are turned off: you get in through your organization's identity, not a standalone account, which keeps access to a product full of sensitive AI data tied to your real joiners-and-leavers process.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Treat AISignals traces as sensitive. They can contain the prompts, inputs and outputs of your AI systems, which may include customer data or your own intellectual property. The redaction and access controls in this course exist because this data matters.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: place AISignals</h2>
+  <p>Spend about thirty minutes exploring AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the gap.</strong> Write down one AI risk your cloud posture tool cannot see, that AISignals is built to.</li>
+    <li><strong>Place the stage.</strong> Say what AISignals senses, what it publishes, and which stages consume it.</li>
+    <li><strong>Find the two audiences.</strong> For one feature, say how an engineer would use it and how a security owner would.</li>
+    <li><strong>Check the sign-in.</strong> Confirm access is through the shared identity provider and that self-registration is off.</li>
+    <li><strong>Respect the data.</strong> Note one reason AISignals traces should be treated as sensitive.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AISignals</dt><dd>The platform's AI-security Signal app, observing, evaluating and testing the AI you run.</dd></div>
+    <div><dt>Signal stage</dt><dd>The sensing layer; AISignals senses AI as CloudSignals senses clouds.</dd></div>
+    <div><dt>Observability engine</dt><dd>The open-source language-model observability base AISignals is built on.</dd></div>
+    <div><dt>Trace</dt><dd>A recorded model or agent call, the raw material for both debugging and governance.</dd></div>
+    <div><dt>Red-team</dt><dd>Testing an AI system against the ways it can be made to misbehave.</dd></div>
+    <div><dt>AI System Register</dt><dd>The inventory of every AI system an organization runs.</dd></div>
+    <div><dt>Single sign-on</dt><dd>Access through the shared identity provider, with local passwords and self-registration off.</dd></div>
+    <div><dt>Redaction</dt><dd>Removing sensitive content from traces and evidence.</dd></div>
+  </dl>
+</section>

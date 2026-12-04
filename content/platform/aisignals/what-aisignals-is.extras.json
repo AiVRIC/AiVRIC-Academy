@@ -1,0 +1,57 @@
+{
+  "tldr": [
+    { "section": "what-it-is", "text": "When an organization runs a model in production, it creates a system its existing tools cannot see. A posture scanner can tell you the server is patched, not that the model leaks its prompt or an agent can be talked into misusing a tool. AISignals is the platform's answer: the Signal app that watches the AI you run and tests it against the ways AI goes wrong." },
+    { "section": "what-it-does", "text": "AISignals brings together what is usually scattered: observe every model and agent call with cost and session replay; manage prompts with versioning, approval and rollback; evaluate outputs with a model as judge and human annotation; test for security by red-teaming and scanning; and govern by inventorying every AI system and producing evidence. One place for building and securing AI." },
+    { "section": "who", "text": "AISignals serves two audiences most security tools do not reach at once: the engineers who build the AI and the security and governance people who answer for it. The same traces that help an engineer debug a slow agent are the raw material for the governance record. A tool engineers want to use, that produces security signal as a by-product, gets used honestly." },
+    { "section": "access", "text": "Because AISignals holds sensitive traces of what your AI does, access is through the platform's single identity, the same provider the other apps federate to. Local passwords and open self-registration are off, so access is tied to your real joiners-and-leavers process. Treat traces as sensitive: they can contain prompts, inputs and outputs, including customer data or IP." },
+    { "section": "check", "text": "Next, sort what AISignals does into its areas and choose the accurate statements, then take the knowledge check. The frame to carry: AISignals senses AI the way CloudSignals senses clouds, serves builders and defenders at once, and its traces are sensitive data to protect." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "what-it-does",
+      "title": "Which part of AISignals?",
+      "prompt": "Sort each capability into what it is for.",
+      "buckets": [
+        { "id": "observe", "label": "Observe" },
+        { "id": "prompts", "label": "Manage prompts" },
+        { "id": "evaluate", "label": "Evaluate" },
+        { "id": "secure", "label": "Test for security" }
+      ],
+      "items": [
+        { "text": "Replay a session to see each step an agent took", "bucket": "observe", "why": "Session replay is part of observability." },
+        { "text": "Roll back a prompt change that made answers worse", "bucket": "prompts", "why": "Versioning and rollback are prompt management." },
+        { "text": "Score outputs for hallucination with a model as judge", "bucket": "evaluate", "why": "Model-as-judge scoring is evaluation." },
+        { "text": "Try to make the assistant reveal its system prompt", "bucket": "secure", "why": "That is red-teaming, a security test." },
+        { "text": "Track the cost and latency of every model call", "bucket": "observe", "why": "Cost and latency are observability metrics." },
+        { "text": "Gate a prompt change behind an approval before production", "bucket": "prompts", "why": "Approval gates are part of prompt management." }
+      ]
+    },
+    {
+      "type": "choose",
+      "after": "who",
+      "title": "Why it works",
+      "prompt": "For each statement, choose the accurate one.",
+      "pairs": [
+        {
+          "a": "AI risk is best handled by a tool engineers want to use, producing security signal as a by-product",
+          "b": "AI risk is best bolted on by a separate team after the system ships",
+          "better": "a",
+          "why": "AI risk lives in daily engineering choices; a tool used for engineering reasons produces honest security and governance signal."
+        },
+        {
+          "a": "Access to AISignals is through the shared identity provider",
+          "b": "Access is through a standalone local account anyone can register",
+          "better": "a",
+          "why": "Single sign-on ties access to the organization's real identity; self-registration and local passwords are off."
+        },
+        {
+          "a": "Traces are sensitive because they contain prompts, inputs and outputs",
+          "b": "Traces are harmless metadata with no content worth protecting",
+          "better": "a",
+          "why": "Traces record what the AI actually did, including content that may be customer data or IP, so they are sensitive."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "tldr": [
+    { "section": "ways-wrong", "text": "AI fails in ways traditional software does not: a model talked out of its instructions, an agent steered into misusing a tool, a document that poisons a retrieval system, a model file carrying malicious code. The security community organized the main ones into the OWASP Top 10 for large-language-model applications, and AISignals tests your AI against those classes of risk." },
+    { "section": "runs", "text": "AISignals tests through runs, each a kind of test aimed at a kind of target. Red-team probes adversarially, static analysis examines code, model scan inspects an artifact without running it, MCP test probes an agent's tools, and compare runs tests across options. Targets include agents, RAG, prompts, models, repositories and MCP servers, and runs execute on your own runners." },
+    { "section": "coverage", "text": "AISignals ships a library of around thirty AI security checks across the surfaces where risk lives: prompts and outputs like injection and prompt leakage, retrieval poisoning, agents misusing tools, MCP servers, privacy, and supply chain. A curated library encodes what the field has learned about how AI breaks, so a team does not rediscover each failure the hard way." },
+    { "section": "mcp-gov", "text": "One risk surface is new enough for its own treatment: the MCP servers that give agents their tools. An agent is only as safe as the tools it can call. AISignals offers MCP governance: a registry of servers in use and policy with three modes, monitor to watch, audit to flag, block to enforce with allow and deny rules. Understand before you enforce." },
+    { "section": "check", "text": "Next, sort runs from targets and put the MCP policy staging in order, then take the knowledge check. The theme: AI needs active testing against known failure classes, run on your own infrastructure, and the newest surface, an agent's tools, is governed from watch toward enforcement." }
+  ],
+  "activities": [
+    {
+      "type": "sort",
+      "after": "runs",
+      "title": "Run type or target?",
+      "prompt": "Sort each into whether it is a run type or a target of a run.",
+      "buckets": [
+        { "id": "run", "label": "Run type" },
+        { "id": "target", "label": "Target" }
+      ],
+      "items": [
+        { "text": "Red-team", "bucket": "run", "why": "Adversarial probing is a run type." },
+        { "text": "An MCP server", "bucket": "target", "why": "A server exposing tools is a target." },
+        { "text": "Model scan", "bucket": "run", "why": "Inspecting an artifact is a run type." },
+        { "text": "A retrieval-augmented system", "bucket": "target", "why": "A RAG system is a target of runs." },
+        { "text": "Static analysis", "bucket": "run", "why": "Examining code and config is a run type." },
+        { "text": "A code repository", "bucket": "target", "why": "A repository is a target a run can point at." }
+      ]
+    },
+    {
+      "type": "sequence",
+      "after": "mcp-gov",
+      "title": "Stage MCP governance",
+      "prompt": "Put the MCP governance stages in the safe order.",
+      "steps": [
+        "Register the MCP servers your agents use",
+        "Set them to monitor, recording tool calls without blocking",
+        "Learn what normal tool use looks like",
+        "Switch to audit, flagging policy-breaking calls for review",
+        "Write allow and deny rules that reflect real needs",
+        "Switch to block, enforcing the rules"
+      ],
+      "why": "Understanding precedes enforcement: watch to learn normal, audit to test the policy, and only block once you are confident it stops abuse rather than legitimate work."
+    }
+  ]
+}

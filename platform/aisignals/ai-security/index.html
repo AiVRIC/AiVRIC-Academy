@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI security checks and MCP governance — AISignals | AiVRIC Learning</title>
+    <meta name="description" content="Run red-team, static, model-scan and MCP tests against your AI targets on your own runners, across the OWASP LLM Top 10, and govern the MCP servers your agents use." />
+    <link rel="canonical" href="https://academy.aivric.com/platform/aisignals/ai-security/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI security checks and MCP governance — AISignals | AiVRIC Learning" />
+    <meta property="og:description" content="Run red-team, static, model-scan and MCP tests against your AI targets on your own runners, across the OWASP LLM Top 10, and govern the MCP servers your agents use." />
+    <meta property="og:url" content="https://academy.aivric.com/platform/aisignals/ai-security/" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Practitioner · AISignals</small><b>AISignals: AI Security &amp; Observability</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="aisignals" data-total="5"><span></span></div></a>
+          <ol><li><a href="../what-aisignals-is/" data-course="aisignals" data-lesson="what-aisignals-is"><span class="lx-rail-n"><span>1</span></span><span>What AISignals is, and why AI needs its own signal</span></a></li><li><a href="../observability/" data-course="aisignals" data-lesson="observability"><span class="lx-rail-n"><span>2</span></span><span>Observability: tracing models and agents</span></a></li><li><a href="../prompts-and-evaluation/" data-course="aisignals" data-lesson="prompts-and-evaluation"><span class="lx-rail-n"><span>3</span></span><span>Prompt management and evaluation</span></a></li><li><a href="../ai-security/" data-course="aisignals" data-lesson="ai-security" aria-current="page"><span class="lx-rail-n"><span>4</span></span><span>AI security checks and MCP governance</span></a></li><li><a href="../ai-governance/" data-course="aisignals" data-lesson="ai-governance"><span class="lx-rail-n"><span>5</span></span><span>The AI System Register and governance evidence</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#ways-wrong">The ways AI goes wrong</a><a href="#runs">The security runs</a><a href="#coverage">What the checks cover</a><a href="#mcp-gov">Governing the tools agents use</a><a href="#practice">In practice: test an AI system</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../platform/">AiVRIC Platform</a></li><li><a href="../">AISignals</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 4 of 5 · 45 min</p>
+            <h1>AI security checks and MCP governance</h1>
+            <p class="sx-lede">Run red-team, static, model-scan and MCP tests against your AI targets on your own runners, across the OWASP LLM Top 10, and govern the MCP servers your agents use.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              <button type="button" class="lx-tool is-main" data-tool="listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Listen to the TLDR <small>2 min</small></button>
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              <a class="lx-tool" href="#activity-1">Practice: 2 activities</a>
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why AI needs its own security testing and the role of the OWASP LLM Top 10</li><li>Match run types to targets and explain why runs use your own runners</li><li>Describe the surfaces the check library covers</li><li>Stage MCP governance from monitor to audit to block</li></ul></div>
+          </header>
+<section class="lx-sec" id="ways-wrong">
+  <h2><span class="lx-n">1</span>The ways AI goes wrong</h2>
+  <p>AI systems fail in ways traditional software does not. A model can be talked out of its instructions by a cleverly worded input. An agent can be steered into calling a tool it should not. A system that reads documents can be poisoned by a document that contains hidden instructions. A model file downloaded from the internet can carry malicious code. These are not bugs in the ordinary sense; they are a new class of weakness, and the security community has organized the most important ones into a shared map, the <strong>OWASP Top 10 for large language model applications</strong>. AISignals tests your AI against those classes of risk.</p>
+  <p>This is the heart of what makes AISignals a security product and not just an observability one. Seeing what your AI does is necessary but not sufficient; you also have to actively probe it for the ways it can be made to misbehave, the same way a penetration test probes a network. This lesson covers how AISignals runs those tests and how it governs one of the newest risk surfaces, the servers that give agents their tools.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>OWASP LLM Top 10</strong> is the security community's shared list of the most important classes of weakness in large-language-model applications.</p></aside>
+</section>
+
+<section class="lx-sec" id="runs">
+  <h2><span class="lx-n">2</span>The security runs</h2>
+  <p>AISignals tests AI through <strong>runs</strong>, each a kind of test aimed at a kind of target. Understanding the run types is the fastest way to know what the product can check.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Run type</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Red-team</td><td>Adversarial probing: tries to make the AI misbehave, leak or be manipulated</td></tr>
+        <tr><td>Static analysis</td><td>Examines the code and configuration of an AI system for weaknesses</td></tr>
+        <tr><td>Model scan</td><td>Inspects a model artifact for malicious or unsafe content, without executing it</td></tr>
+        <tr><td>MCP test</td><td>Probes a Model Context Protocol server and the tools it exposes to agents</td></tr>
+        <tr><td>Compare</td><td>Runs the same tests across options to compare their security</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The targets are the things these runs point at: an agent, a retrieval-augmented system, a prompt, a model, a code repository, or an MCP server. A crucial property is that the runs execute on <strong>your own runners</strong>: the testing happens in your environment, so your models, prompts and data do not have to leave it to be tested. For a security product handling sensitive AI systems, that is the difference between a tool a security team can approve and one it cannot.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">Run types against targets, on your runners</title>
+      <desc id="fig1-d">Run types (red-team, static, model-scan, MCP test, compare) on the left point at targets (agent, RAG, prompt, model, repository, MCP server) on the right, with a band noting the runs execute on the customer's own runners.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <text x="140" y="24" font-size="11" letter-spacing="1.5" fill="#7f8a9d">RUN TYPES</text>
+        <text x="620" y="24" font-size="11" letter-spacing="1.5" fill="#7f8a9d">TARGETS</text>
+        <g font-size="11.5">
+          <rect x="60" y="40" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="58">Red-team</text>
+          <rect x="60" y="72" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="90">Static analysis</text>
+          <rect x="60" y="104" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="122">Model scan</text>
+          <rect x="60" y="136" width="160" height="26" rx="6" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/><text x="140" y="154">MCP test</text>
+          <rect x="540" y="48" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="64">Agent &amp; RAG</text>
+          <rect x="540" y="80" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="96">Prompt &amp; model</text>
+          <rect x="540" y="112" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="128">Repository</text>
+          <rect x="540" y="144" width="160" height="24" rx="6" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="620" y="160">MCP server</text>
+        </g>
+        <text x="380" y="100" text-anchor="middle" fill="#a78bfa" font-size="12">on your own runners</text>
+        <g stroke="#b6bfce" stroke-width="1.1" fill="none" opacity=".45">
+          <path d="M220 90 L 538 90"/>
+          <path d="M220 110 L 538 124"/>
+          <path d="M220 149 L 538 156"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Runs of several types point at several targets, and execute on your own runners, so sensitive AI stays in your environment.</figcaption>
+  </figure>
+</section>
+<div class="lx-act" data-act="0" id="activity-1"><noscript><p>Run type or target?: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec" id="coverage">
+  <h2><span class="lx-n">3</span>What the checks cover</h2>
+  <p>Within the runs, AISignals ships a library of AI security checks, on the order of thirty, spread across the surfaces where AI risk lives.</p>
+  <ul class="lx-list">
+    <li>Prompts and outputs: injection, jailbreaks, and leaking the system prompt or sensitive data.</li>
+    <li>Retrieval systems: poisoning through the documents a system reads.</li>
+    <li>Agents and tools: being manipulated into misusing the tools it can call.</li>
+    <li>MCP servers: the tools an agent is given, and whether they can be abused.</li>
+    <li>Privacy: sensitive data appearing where it should not.</li>
+    <li>Supply chain: unsafe model artifacts and dependencies.</li>
+  </ul>
+  <p>The value of a curated library is that it encodes what the field has learned about how AI breaks, so a team does not have to discover each failure mode the hard way. New risks appear constantly in AI, so a check library is never finished, but starting from a maintained set is far better than starting from a blank page and your own imagination. It also means a smaller team gets the benefit of the whole community's hard-won knowledge: an organization without its own AI red team can still test against the attacks that red teams elsewhere have discovered, simply by running the library. Security that would otherwise require rare, expensive expertise becomes something a competent engineer can run as part of their normal work. And because the library is maintained centrally, a check added in response to a new attack reaches every team at once, so the whole user base gets safer together rather than each organization learning the same painful lesson separately. In a field that moves as fast as AI security, that shared, current defense is worth more than any one clever test a single team could write.</p>
+</section>
+
+<section class="lx-sec" id="mcp-gov">
+  <h2><span class="lx-n">4</span>Governing the tools agents use</h2>
+  <p>One risk surface is new enough to deserve its own treatment: the <strong>MCP servers</strong> that give agents their tools. An agent is only as safe as the tools it can call, and an MCP server can expose powerful tools to a model that can be manipulated. AISignals offers <strong>MCP governance</strong>: a registry of the MCP servers in use, and policy over them with three modes.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item"><p class="lx-trio-k">Monitor</p><p class="lx-trio-q">Watch only</p><p>Record what tools are called, without blocking anything. The safe way to start, so you learn what normal looks like.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Audit</p><p class="lx-trio-q">Flag concerns</p><p>Surface tool calls that break policy for review, without stopping them yet.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Block</p><p class="lx-trio-q">Enforce</p><p>Stop tool calls that policy disallows, with rules that allow or deny specific tools.</p></div>
+  </div>
+  <p>The progression from monitor to audit to block is the same safe path good security always takes: understand before you enforce, so you do not break legitimate work on day one. A team can watch its agents' tool use, learn what is normal, write policy that reflects it, and only then turn on blocking, confident it will stop abuse rather than the business.</p>
+</section>
+<div class="lx-act" data-act="1" id="activity-2"><noscript><p>Stage MCP governance: this activity needs JavaScript.</p></noscript></div>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: test an AI system</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Map a risk.</strong> Pick one OWASP LLM Top 10 class and say how it could affect Harbor Group's assistant.</li>
+    <li><strong>Pick a run.</strong> Choose the run type and target you would use to test for that risk.</li>
+    <li><strong>Note the runner.</strong> Confirm the test would run on your own infrastructure and say why that matters.</li>
+    <li><strong>Read the coverage.</strong> Find one check in each of two different surfaces, such as prompts and supply chain.</li>
+    <li><strong>Stage MCP policy.</strong> Describe how you would move an MCP server from monitor to audit to block.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>OWASP LLM Top 10</dt><dd>The shared map of the main classes of large-language-model weakness.</dd></div>
+    <div><dt>Run</dt><dd>A security test of a given type aimed at a given target.</dd></div>
+    <div><dt>Red-team run</dt><dd>Adversarial probing to make an AI misbehave or leak.</dd></div>
+    <div><dt>Model scan</dt><dd>Inspecting a model artifact for unsafe content without executing it.</dd></div>
+    <div><dt>Target</dt><dd>What a run points at: an agent, RAG system, prompt, model, repository or MCP server.</dd></div>
+    <div><dt>Own runners</dt><dd>Running tests in your environment, so sensitive AI stays with you.</dd></div>
+    <div><dt>MCP governance</dt><dd>A registry of MCP servers with policy over the tools they expose.</dd></div>
+    <div><dt>Monitor, audit, block</dt><dd>The three MCP policy modes, from watch-only to enforcement.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Why is active security testing needed on top of observability for AI?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Observability alone fixes all AI risk</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Seeing what AI does is necessary but not sufficient; you must probe for how it can be made to misbehave</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>AI cannot be made to misbehave</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Testing replaces the need to see anything</span></button></div>
+              <p class="lx-why" data-why="Observability shows what the AI does; security testing actively probes for the ways it can be manipulated, leak or be poisoned, like a penetration test." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Why does it matter that AISignals security runs execute on your own runners?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It makes tests slower</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It has no security benefit</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It is only for billing</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Your models, prompts and data stay in your environment, which is what lets a security team approve the tool</span></button></div>
+              <p class="lx-why" data-why="Running tests in your environment means sensitive AI does not have to leave it to be tested, which is the difference between a tool security can approve and one it cannot." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A model scan inspects a model artifact for malicious content. What is notable about how it does so?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It inspects the artifact without executing it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It runs the model to see what happens</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It only checks the file name</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It requires the model to be in production</span></button></div>
+              <p class="lx-why" data-why="A model scan inspects the artifact for unsafe or malicious content without executing it, so a poisoned model file is caught before it is ever run." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>What is the benefit of starting from AISignals' curated library of AI security checks?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>It is the complete, final list of all AI risks forever</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>It replaces the need for any human judgement</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>It encodes what the field has learned about how AI breaks, so teams do not discover each failure mode the hard way</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It only checks prompts</span></button></div>
+              <p class="lx-why" data-why="A maintained library captures known failure modes across surfaces, so a team starts from accumulated knowledge rather than a blank page, even though new risks keep appearing." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Why move an MCP server through monitor, then audit, then block rather than enforcing immediately?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>To delay security indefinitely</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Because blocking never works</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>To avoid keeping any policy</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>To understand normal tool use before enforcing, so you stop abuse rather than breaking legitimate work</span></button></div>
+              <p class="lx-why" data-why="Monitor-then-audit-then-block is the safe path: learn what normal looks like and write policy to match before enforcing, so blocking catches abuse, not the business." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../prompts-and-evaluation/"><small>← Previous</small><b>Prompt management and evaluation</b></a>
+            <a class="is-next" href="../ai-governance/"><small>Next lesson →</small><b>The AI System Register and governance evidence</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"aisignals","lesson":"ai-security","title":"AI security checks and MCP governance","checks":[{"answer":1},{"answer":3},{"answer":0},{"answer":2},{"answer":3}],"tldr":[{"section":"ways-wrong","text":"AI fails in ways traditional software does not: a model talked out of its instructions, an agent steered into misusing a tool, a document that poisons a retrieval system, a model file carrying malicious code. The security community organized the main ones into the OWASP Top 10 for large-language-model applications, and AISignals tests your AI against those classes of risk."},{"section":"runs","text":"AISignals tests through runs, each a kind of test aimed at a kind of target. Red-team probes adversarially, static analysis examines code, model scan inspects an artifact without running it, MCP test probes an agent's tools, and compare runs tests across options. Targets include agents, RAG, prompts, models, repositories and MCP servers, and runs execute on your own runners."},{"section":"coverage","text":"AISignals ships a library of around thirty AI security checks across the surfaces where risk lives: prompts and outputs like injection and prompt leakage, retrieval poisoning, agents misusing tools, MCP servers, privacy, and supply chain. A curated library encodes what the field has learned about how AI breaks, so a team does not rediscover each failure the hard way."},{"section":"mcp-gov","text":"One risk surface is new enough for its own treatment: the MCP servers that give agents their tools. An agent is only as safe as the tools it can call. AISignals offers MCP governance: a registry of servers in use and policy with three modes, monitor to watch, audit to flag, block to enforce with allow and deny rules. Understand before you enforce."},{"section":"check","text":"Next, sort runs from targets and put the MCP policy staging in order, then take the knowledge check. The theme: AI needs active testing against known failure classes, run on your own infrastructure, and the newest surface, an agent's tools, is governed from watch toward enforcement."}],"activities":[{"type":"sort","after":"runs","title":"Run type or target?","prompt":"Sort each into whether it is a run type or a target of a run.","buckets":[{"id":"run","label":"Run type"},{"id":"target","label":"Target"}],"items":[{"text":"Red-team","bucket":"run","why":"Adversarial probing is a run type."},{"text":"An MCP server","bucket":"target","why":"A server exposing tools is a target."},{"text":"Model scan","bucket":"run","why":"Inspecting an artifact is a run type."},{"text":"A retrieval-augmented system","bucket":"target","why":"A RAG system is a target of runs."},{"text":"Static analysis","bucket":"run","why":"Examining code and config is a run type."},{"text":"A code repository","bucket":"target","why":"A repository is a target a run can point at."}]},{"type":"sequence","after":"mcp-gov","title":"Stage MCP governance","prompt":"Put the MCP governance stages in the safe order.","steps":["Register the MCP servers your agents use","Set them to monitor, recording tool calls without blocking","Learn what normal tool use looks like","Switch to audit, flagging policy-breaking calls for review","Write allow and deny rules that reflect real needs","Switch to block, enforcing the rules"],"why":"Understanding precedes enforcement: watch to learn normal, audit to test the policy, and only block once you are confident it stops abuse rather than legitimate work."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AISignals: AI Security & Observability","item":"https://academy.aivric.com/platform/aisignals/"},{"@type":"ListItem","position":4,"name":"AI security checks and MCP governance","item":"https://academy.aivric.com/platform/aisignals/ai-security/"}]},{"@type":"LearningResource","name":"AI security checks and MCP governance","description":"Run red-team, static, model-scan and MCP tests against your AI targets on your own runners, across the OWASP LLM Top 10, and govern the MCP servers your agents use.","url":"https://academy.aivric.com/platform/aisignals/ai-security/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AISignals: AI Security & Observability","url":"https://academy.aivric.com/platform/aisignals/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+    <script defer src="../../../assets/learn/activities.js"></script>
+  </body>
+</html>

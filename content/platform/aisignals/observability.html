@@ -1,0 +1,76 @@
+<section class="lx-sec" id="trace">
+  <h2><span class="lx-n">1</span>The trace: seeing one call</h2>
+  <p>You cannot secure or improve what you cannot see, and the first thing AISignals gives you is sight. The unit of visibility is the <strong>trace</strong>: a record of one interaction with your AI, capturing what went in, what the model did, and what came out. To produce traces, you <strong>instrument</strong> your application with the AISignals SDK, available for common languages and framed around the libraries teams already use, so adding observability is a small change rather than a rewrite. Traces arrive over the standard open telemetry protocol, so if you already emit traces, AISignals can receive them.</p>
+  <p>A trace is the atom everything else is built on. Evaluation scores a trace; a security test produces a trace; the governance record is, in the end, a story told in traces. Harbor Group's support assistant, once instrumented, produces a trace for every customer question it answers, and from the first one the team can finally see what their assistant is actually doing in production rather than hoping it behaves as it did in testing. The gap between how a model behaves in a tidy test and how it behaves against real, messy, adversarial user input is where most AI incidents live, and traces are the only way to see across it. A system that looks flawless in a demo can be failing a fraction of real interactions in ways that never surface until a trace makes them visible.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>trace</strong> is the recorded detail of one interaction with an AI system: the inputs, the steps the model or agent took, and the outputs.</p></aside>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">2</span>Cost, latency and tokens</h2>
+  <p>Every trace carries the numbers that decide whether an AI feature is viable in production. AISignals surfaces them so they are not a surprise on the monthly bill.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Tokens</p><p>How much text went in and came out of each call, the fundamental unit models are measured and billed in.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Cost</p><p>What each call and each feature actually costs, tracked across models, so an expensive prompt is visible before it scales.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Latency</p><p>How long calls take, at the typical case and at the slow tail, because a model that is usually fast but sometimes very slow is a real user problem.</p></div>
+  </div>
+  <p>These are not only engineering concerns. A feature whose cost per interaction is higher than the value it returns is a business risk, and one that is reliably slow is a reputational one. By making cost and latency visible per trace, per feature and over time, AISignals lets a team catch an unaffordable or unusable AI feature while it is still a prototype rather than after it is in front of customers.</p>
+</section>
+
+<section class="lx-sec" id="agents">
+  <h2><span class="lx-n">3</span>Stitching an agent together</h2>
+  <p>A single model call is easy to understand. A modern AI <strong>agent</strong> is not: it may plan, call a tool, read the result, call another model, and loop, all to answer one request. Seen as a scatter of separate calls, that is impossible to follow. AISignals <strong>stitches</strong> the steps of one agent run into a single trace, so you can see the whole reasoning as one connected story: what the agent decided, which tools it used, what each returned, and how it arrived at its answer.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">One agent run, stitched into one trace</title>
+      <desc id="fig1-d">A tree: a user request at the top branches into a plan step, two tool calls and a final model call, all under one trace, with each step timed and costed.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#eef2f8" text-anchor="middle">
+        <rect x="300" y="12" width="160" height="32" rx="8" fill="rgba(0,209,255,.1)" stroke="#00d1ff"/><text x="380" y="33">User request</text>
+        <rect x="300" y="64" width="160" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="380" y="84">Plan step</text>
+        <rect x="120" y="120" width="160" height="30" rx="7" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="200" y="140">Tool: search docs</text>
+        <rect x="300" y="120" width="160" height="30" rx="7" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="380" y="140">Tool: look up order</text>
+        <rect x="480" y="120" width="160" height="30" rx="7" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/><text x="560" y="140">Model: final answer</text>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none" opacity=".7">
+          <path d="M380 44 L380 62"/>
+          <path d="M340 94 C 260 104, 220 108, 200 118"/>
+          <path d="M380 94 L380 118"/>
+          <path d="M420 94 C 500 104, 540 108, 560 118"/>
+        </g>
+        <text x="380" y="172" text-anchor="middle" font-size="10.5" fill="#b6bfce">one trace, each step timed and costed</text>
+      </g>
+    </svg>
+    <figcaption>An agent's plan, tool calls and final answer are stitched into one trace, so the whole run reads as a single story.</figcaption>
+  </figure>
+  <p>This matters for security as much as for debugging. Many of the worst AI failures happen inside an agent's reasoning, a tool called with the wrong arguments, a result that should have been refused, and you cannot catch what you cannot see as a whole. A stitched trace is what makes an agent's behavior auditable. Without it, an agent is a black box that occasionally does something alarming, and the team is left arguing about whether it really happened. With it, the alarming moment is a specific step in a specific trace, with the inputs that caused it and the output it produced, which is the difference between a rumor and a bug report you can act on.</p>
+</section>
+
+<section class="lx-sec" id="replay">
+  <h2><span class="lx-n">4</span>Session replay</h2>
+  <p>When something goes wrong, "it gave a bad answer" is not enough to fix it. <strong>Session replay</strong> lets you step back through exactly what happened: the real inputs, the actual model responses, the tools called, in order. It turns a vague report into a concrete case you can examine, reproduce and build a test from. For Harbor Group, a customer complaint about a wrong answer stops being a mystery; the team replays the session, sees that a tool returned stale data, and fixes the real cause rather than guessing at the prompt.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Because replay shows real inputs and outputs, it can show real customer data. This is exactly why access is controlled and sensitive content is redacted. Observability and privacy are not opposites here; the product is built to give you both. The right mental model is a flight recorder: you want a complete record of what happened for when something goes wrong, and you want strict control over who can open it and what they see. Getting that balance right is what lets a team keep rich traces in good conscience, rather than being forced to choose between seeing nothing and seeing too much. A team that is afraid of its own logs keeps too few of them, and then cannot answer the question that matters when an incident finally comes.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: read your AI</h2>
+  <p>Spend about forty-five minutes with AISignals, in a demo or your own workspace.</p>
+  <ol class="lx-steps">
+    <li><strong>Find a trace.</strong> Open one trace and read its inputs, steps and outputs.</li>
+    <li><strong>Read the numbers.</strong> Note its token use, cost and latency, and say whether the feature looks affordable at scale.</li>
+    <li><strong>Follow an agent.</strong> Find a multi-step agent trace and name each tool it called and why.</li>
+    <li><strong>Replay a session.</strong> Step through one session and identify where an answer went wrong.</li>
+    <li><strong>Protect it.</strong> Note where real customer data could appear in a replay, and how redaction and access control address it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Trace</dt><dd>The recorded detail of one interaction with an AI system.</dd></div>
+    <div><dt>Instrument</dt><dd>Adding the AISignals SDK to an application so it emits traces.</dd></div>
+    <div><dt>Open telemetry protocol</dt><dd>The standard AISignals receives traces over.</dd></div>
+    <div><dt>Tokens</dt><dd>The text units models are measured and billed in.</dd></div>
+    <div><dt>Latency tail</dt><dd>The slow end of the response-time distribution, where real user problems hide.</dd></div>
+    <div><dt>Agent</dt><dd>An AI system that plans and calls tools across multiple steps to answer a request.</dd></div>
+    <div><dt>Trace stitching</dt><dd>Joining an agent's steps into one connected trace.</dd></div>
+    <div><dt>Session replay</dt><dd>Stepping back through exactly what happened in a real interaction.</dd></div>
+  </dl>
+</section>
