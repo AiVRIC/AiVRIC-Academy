@@ -1,14 +1,19 @@
-/* AiVRIC Learning: progress kept in this browser (no account yet), the knowledge checks, the lesson outline and the
-   reading bar. The pages carry their data as attributes and one JSON block; this file never fetches anything.
+/* AiVRIC Learning: progress kept in this browser (and synced to a learner account by account.js when signed in),
+   the knowledge checks, the lesson outline and the reading bar. The pages carry their data as attributes and one JSON block; this file never fetches anything.
    Storage: localStorage "aivric.learn.v1" = { courses: { <slug>: { done: [lesson], last: lesson, answers: { lesson: [i] } } } }.
-   If storage is blocked, everything still works for the visit; it just isn't remembered. */
+   If storage is blocked, everything still works for the visit; it just isn't remembered.
+   Every change fires `lx:progress` on document ({ course, lesson } or { course, reset: true }); window.AivricLearn
+   exposes the store so account.js can merge an account's progress in and repaint. */
 (function () {
   'use strict';
   var KEY = 'aivric.learn.v1';
   var mem = { courses: {} };
   // read once: every course() hands back the same live object, so a change made anywhere is the one save() writes
   try { var s0 = JSON.parse(localStorage.getItem(KEY)); if (s0 && s0.courses) mem = s0; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  function save(detail) {
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+    if (detail) document.dispatchEvent(new CustomEvent('lx:progress', { detail: detail }));
+  }
   function course(slug) { var c = mem.courses[slug] || (mem.courses[slug] = { done: [], last: null, answers: {} }); c.done = c.done || []; c.answers = c.answers || {}; return c; }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -111,12 +116,12 @@
           b.addEventListener('click', function () {
             var a = c.answers[lesson] || (c.answers[lesson] = []);
             if (a[i] != null) return;
-            a[i] = j; save(); reveal(qEl, i, j); tally();
+            a[i] = j; save({ course: slug, lesson: lesson }); reveal(qEl, i, j); tally();
           });
         });
       });
       $('[data-retry]', box) && $('[data-retry]', box).addEventListener('click', function () {
-        c.answers[lesson] = []; save();
+        c.answers[lesson] = []; save({ course: slug, lesson: lesson });
         $$('.lx-q', box).forEach(function (qEl) {
           qEl.classList.remove('is-answered');
           $$('.lx-opt', qEl).forEach(function (b) { b.disabled = false; b.classList.remove('is-right', 'is-wrong'); b.removeAttribute('aria-pressed'); });
@@ -125,7 +130,7 @@
       });
       doneBtn && doneBtn.addEventListener('click', function () {
         if (c.done.indexOf(lesson) < 0) c.done.push(lesson);
-        c.t = Date.now(); save(); tally(); paint();
+        c.t = Date.now(); save({ course: slug, lesson: lesson }); tally(); paint();
         var next = $('.lx-pager .is-next'); if (next) next.focus();
       });
       tally();
@@ -136,10 +141,14 @@
   $$('[data-reset]').forEach(function (b) {
     b.addEventListener('click', function () {
       var s = b.getAttribute('data-reset');
-      if (!confirm('Clear your progress in this course on this browser?')) return;
-      delete mem.courses[s]; save(); location.reload();
+      var acct = window.AivricAccount && window.AivricAccount.signedIn();
+      if (!confirm(acct ? 'Clear your progress in this course, on this browser and in your account?' : 'Clear your progress in this course on this browser?')) return;
+      delete mem.courses[s]; save({ course: s, reset: true });
+      // give the account a moment to clear its copy before the page reloads
+      Promise.resolve(window.AivricAccount && window.AivricAccount.flush && window.AivricAccount.flush()).then(function () { location.reload(); }, function () { location.reload(); });
     });
   });
 
+  window.AivricLearn = { mem: mem, course: course, save: save, paint: paint, data: data };
   paint();
 })();
