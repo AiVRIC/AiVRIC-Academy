@@ -7,6 +7,7 @@
 // A lesson listed in course.json without its .html is shown as "in writing" and not linked.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createRequire } from 'node:module';
 
 const here = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 const repo = join(here, '..');
@@ -16,6 +17,7 @@ const json = (p) => JSON.parse(read(p));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const HEADER = read('partials/header.html'), FOOTER = read('partials/footer.html');
 const catalog = json('content/catalog.json');
+const BADGES = createRequire(import.meta.url)('../assets/learn/badges.js');
 let written = 0;
 
 function course(slug) {
@@ -31,7 +33,7 @@ const COURSES = Object.keys(catalog.courses).map(course);
 const bySlug = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
 const schoolOf = (c) => catalog.schools.find((s) => s.key === c.school) || { key: c.school, name: c.school };
 
-function page({ path, title, desc, body, data, ld, crumbs }) {
+function page({ path, title, desc, body, data, ld, crumbs, image, noindex }) {
   const depth = path.split('/').length - 1;
   const root = '../'.repeat(depth);
   const canonical = SITE + path.replace(/index\.html$/, '');
@@ -49,7 +51,15 @@ function page({ path, title, desc, body, data, ld, crumbs }) {
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta name="theme-color" content="#050c18" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="${SITE}assets/og/${image || 'default'}.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(desc)}" />
+    <meta name="twitter:image" content="${SITE}assets/og/${image || 'default'}.jpg" />
+${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name="theme-color" content="#050c18" />
     <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="${root}assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="${root}assets/brand/apple-touch-icon.png" />
@@ -103,6 +113,30 @@ const continueCard = `<a class="lx-continue" data-continue href="#">
               <span><small>Continue learning</small><b data-continue-course></b><br /><span data-continue-lesson></span></span>
             </a>`;
 const orgLd = { '@type': 'EducationalOrganization', name: 'AiVRIC Learning', url: SITE, parentOrganization: { '@type': 'Organization', name: 'AiVRIC', url: 'https://aivric.com/' } };
+
+function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
+  return `
+      <section class="sx-hero lx-share-hero" aria-labelledby="lx-h1">
+        <div class="sx-wrap lx-share">
+          <div class="lx-share-art" data-reveal>${art}</div>
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" data-reveal>${esc(eyebrow)}</p>
+            <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">${esc(title)}</h1>
+            <p class="sx-lede" data-reveal style="--d:.16s">${esc(lede)}</p>
+            <div class="lx-meta" data-reveal style="--d:.2s">${facts.filter(Boolean).map((f) => `<span class="lx-chip">${esc(f)}</span>`).join('')}</div>
+            <div class="sx-actions" data-reveal style="--d:.24s"><a class="sx-btn sx-btn-primary" href="../../../${cta[0]}" data-keep-ref>${esc(cta[1])} <span class="sx-arrow" aria-hidden="true">→</span></a>
+              <a class="sx-btn sx-btn-ghost" href="../../../account/" data-keep-ref>Create your free profile</a></div>
+            <div data-share-landing hidden aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      ${outcomes.length ? `<section class="sx-section" style="padding-top:0"><div class="sx-wrap"><p class="sx-eyebrow">What you'll be able to do</p><ul class="lx-outcomes">${outcomes.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div></section>` : ''}
+      <section class="sx-section sx-close"><div class="sx-wrap" data-reveal>
+        <h2 class="sx-h">Learn the work. <span class="sx-grad">Then prove it.</span></h2>
+        <p class="sx-lede">Free, practitioner-written courses in governance, risk, compliance and AI assurance. Knowledge checks in every lesson, badges as you go, and a certificate anyone can verify when you finish.</p>
+        <div class="sx-actions"><a class="sx-btn sx-btn-primary" href="../../../" data-keep-ref>Explore AiVRIC Learning <span class="sx-arrow" aria-hidden="true">→</span></a></div>
+      </div></section>`;
+}
 
 /* ================================== home ================================== */
 {
@@ -411,19 +445,19 @@ ${lessonBody}
   // what the account page needs to show progress and scores: every certifiable course, its lessons and answer keys
   const certifiable = COURSES.filter((c) => c.status === 'live' && c.lessons.length && c.lessons.every((l) => l.ready));
   const keys = Object.fromEntries(certifiable.map((c) => [c.slug, {
-    title: c.title, url: c.url, pass: pass(c),
+    title: c.title, url: c.url, pass: pass(c), summary: c.summary, hours: c.hours,
     lessons: c.lessons.map((l) => ({ slug: l.slug, title: l.title, key: (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).map((q) => q.answer) })),
   }]));
   const acctData = { ...catalogData(), keys };
 
   page({
     path: 'account/index.html',
-    title: 'Your learning — AiVRIC Learning',
-    desc: 'Sign in to AiVRIC Learning to keep your progress on every device and claim course certificates anyone can verify.',
+    title: 'Your profile — AiVRIC Learning',
+    desc: 'Sign in to AiVRIC Learning: your profile, progress on every device, badges, and course certificates anyone can verify.', noindex: true,
     data: acctData,
     crumbs: [['AiVRIC Learning', ''], ['Your learning', 'account/']],
     body: `
-      <section class="sx-hero" aria-labelledby="lx-h1">
+      <section class="sx-hero" aria-labelledby="lx-h1" data-account-hero>
         <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="../">AiVRIC Learning</a></li><li><span aria-current="page">Your learning</span></li></ol></nav>
         <div class="sx-wrap">
           <div class="sx-hero-inner">
@@ -433,12 +467,8 @@ ${lessonBody}
           </div>
         </div>
       </section>
-      <section class="sx-section" style="padding-top:0">
-        <div class="sx-wrap">
-          <div class="lx-acct" data-account aria-live="polite"><p class="lx-acct-sub">Loading your account…</p>
-            <noscript><p>Signing in needs JavaScript. Every lesson is still open to read.</p></noscript></div>
-        </div>
-      </section>`,
+      <div class="lx-acct lx-acct-host" data-account aria-live="polite"><p class="lx-acct-sub">Loading your account…</p>
+        <noscript><p>Signing in needs JavaScript. Every lesson is still open to read.</p></noscript></div>`,
   });
 
   page({
@@ -455,6 +485,48 @@ ${lessonBody}
       </section>`,
   });
 
+  // public learner profiles: /u/?<username>
+  page({
+    path: 'u/index.html',
+    title: 'Learner profile — AiVRIC Learning',
+    desc: 'A learner’s certificates, badges and progress on AiVRIC Learning: free courses in governance, risk, compliance and AI assurance.',
+    image: 'profile', data: { keys: Object.fromEntries(Object.entries(keys).map(([k, v]) => [k, { title: v.title, url: v.url, summary: v.summary, hours: v.hours }])) },
+    body: `
+      <div data-public-profile aria-live="polite"><div class="pf-wrap" style="padding:180px 0 120px;text-align:center;color:var(--sx-ink-3)">Loading profile…</div>
+        <noscript><p style="padding:160px 20px;text-align:center">Profiles need JavaScript.</p></noscript></div>`,
+  });
+
+  // share landing pages: a designed social preview per certificate and badge, and an invitation to start
+  const lite = Object.fromEntries(Object.entries(keys).map(([k, v]) => [k, { title: v.title, url: v.url, summary: v.summary, hours: v.hours }]));
+  for (const c of certifiable) {
+    const nq = c.lessons.reduce((n, l) => n + (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).length, 0);
+    page({
+      path: `share/certificate/${c.slug}/index.html`,
+      title: `${c.title} certificate — AiVRIC Learning`,
+      desc: `Earned on AiVRIC Learning: ${c.summary} Free course, ${c.lessons.length} lessons, certificate anyone can verify.`,
+      image: `cert-${c.slug}`, data: { share: { kind: 'certificate', course: c.slug, courseUrl: c.url }, keys: lite },
+      body: shareBody({
+        art: BADGES.svg({ id: 'cert', title: 'Certificate', tier: 'gold', icon: 'medal' }, { size: 220, uid: 'hero' }),
+        eyebrow: 'AiVRIC Learning certificate', title: c.title, lede: c.lede || c.summary,
+        facts: [`${c.lessons.length} lessons`, c.hours, `${nq} knowledge-check questions`, `${pass(c)}% to certify`, 'Free'],
+        outcomes: c.outcomes || [], cta: [c.url, 'Start the course, free'],
+      }),
+    });
+  }
+  for (const b of BADGES.BADGES) {
+    page({
+      path: `share/badge/${b.id}/index.html`,
+      title: `${b.title} badge — AiVRIC Learning`,
+      desc: `${b.what} A ${BADGES.TIERS[b.tier].name.toLowerCase()} badge on AiVRIC Learning: free courses in governance, risk, compliance and AI assurance.`,
+      image: `badge-${b.id}`, data: { share: { kind: 'badge', badge: b.id }, keys: lite },
+      body: shareBody({
+        art: BADGES.svg(b, { size: 220, uid: 'hero' }),
+        eyebrow: `${BADGES.TIERS[b.tier].name} badge · +${b.xp} XP`, title: b.title, lede: `${b.what} ${b.how}`,
+        facts: ['17 badges to collect', 'XP and levels', 'Learning streaks', 'Free courses', 'Verifiable certificates'],
+        outcomes: [], cta: ['platform/', 'Start learning, free'],
+      }),
+    });
+  }
   // the answer keys for the database, which scores certificates on the server (re-run after lessons change)
   const q = (v) => `'${String(v).replace(/'/g, "''")}'`;
   const slugs = certifiable.map((c) => q(c.slug)).join(', ');

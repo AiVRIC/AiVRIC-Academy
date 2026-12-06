@@ -5,8 +5,11 @@
    - /account/: sign in (email link, Google, Microsoft), the name printed on certificates, progress by course,
      and claiming a certificate. Certificates are scored and issued by the database (issue_learn_certificate).
    - /certificate/?id=: a public, printable certificate, looked up by credential ID (get_learn_certificate).
-   The Supabase SDK is loaded only when there is a session, a sign-in callback, or the account page: readers who never
-   sign in download nothing extra. Schema: supabase/migrations/20261206_learner_accounts.sql. */
+   - Profiles: on /account/ (signed in) and /u/?<username> the profile app (profile.js) takes over; badges are checked
+     after lessons are completed and celebrated (share.js); a ?ref=<username> on any link is credited once the visitor
+     signs up (claim_referral).
+   The Supabase SDK is loaded only when there is a session, a sign-in callback, or an account/profile page: readers who
+   never sign in download nothing extra. Schema: supabase/migrations/20261206_learner_accounts.sql and later. */
 (function () {
   'use strict';
   // Public project URL and anon key (the same ones js/academy-config.js uses). Row-level security protects the data.
@@ -22,7 +25,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var learn = window.AivricLearn;
   var data = (learn && learn.data) || {};
-  var acctBox = $('[data-account]'), certBox = $('[data-cert]');
+  var acctBox = $('[data-account]'), certBox = $('[data-cert]'), pubBox = $('[data-public-profile]'), shareBox = $('[data-share-landing]');
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function stored() {
@@ -39,14 +42,25 @@
   var authError = hashq.get('error_description') || searchq.get('error_description');
 
   /* ---- header link --------------------------------------------------------------------------------- */
+  // lx-me: { name, avatar, username } cached by the profile so the header can show it without a network call
+  function cachedMe() { try { return JSON.parse(localStorage.getItem('lx-me')) || {}; } catch (e) { return {}; } }
   function paintHeader(user) {
+    var cm = cachedMe();
     $$('[data-acct]').forEach(function (a) {
       if (user) {
-        var first = (nameOf(user) || 'My learning').split(/\s+/)[0];
-        a.textContent = first; a.title = 'Your learning: ' + (user.email || first); a.classList.add('is-in');
+        var name = cm.name || nameOf(user) || 'My learning', first = name.split(/\s+/)[0];
+        var ini = name.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+        a.innerHTML = '<span class="lx-acct-av" aria-hidden="true">' + (cm.avatar && cm.uid === user.id ? '<img src="' + esc(cm.avatar) + '" alt="" />' : esc(ini)) + '</span><span>' + esc(first) + '</span>';
+        a.title = 'Your profile'; a.classList.add('is-in');
       } else { a.textContent = 'Sign in'; a.title = 'Sign in to save progress and earn certificates'; a.classList.remove('is-in'); }
     });
   }
+  // remember who invited this visitor (credited after sign-up)
+  (function () {
+    var ref = (searchq_ref() || '').toLowerCase();
+    if (/^[a-z0-9][a-z0-9_]{1,22}[a-z0-9]$/.test(ref)) try { localStorage.setItem('lx-ref', JSON.stringify({ u: ref, t: Date.now() })); } catch (e) {}
+    function searchq_ref() { return new URLSearchParams(location.search).get('ref'); }
+  })();
   var s0 = stored();
   paintHeader(s0 && s0.user);
 
@@ -66,6 +80,43 @@
   }
   function session() {
     return client().then(function (sb) { return sb.auth.getSession().then(function (r) { return { sb: sb, session: r.data && r.data.session }; }); });
+  }
+
+  /* ---- extra modules, loaded on demand ------------------------------------------------------------- */
+  var loaded = {};
+  function need(names) {
+    return names.reduce(function (p, n) {
+      return p.then(function () {
+        if (loaded[n]) return loaded[n];
+        return (loaded[n] = new Promise(function (ok, fail) {
+          var sc = document.createElement('script'); sc.src = ROOT + 'assets/learn/' + n + '.js'; sc.async = true;
+          sc.onload = function () { ok(); }; sc.onerror = function () { delete loaded[n]; fail(new Error('Could not load ' + n)); };
+          document.head.appendChild(sc);
+        }));
+      });
+    }, Promise.resolve());
+  }
+  function needCss() {
+    if ($('link[data-lx-profile-css]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'assets/learn/profile.css'; l.setAttribute('data-lx-profile-css', '');
+    document.head.appendChild(l);
+  }
+  // check for newly earned badges and celebrate them
+  var awarding = null;
+  function award() {
+    if (!user || !sbc) return Promise.resolve([]);
+    if (awarding) return awarding;
+    awarding = inflight.then(function () { return sbc.rpc('award_badges'); }).then(function (r) {
+      awarding = null;
+      if (r.error || !r.data || !r.data.length) return [];
+      needCss();
+      return need(['badges', 'share']).then(function () {
+        window.AivricShare.celebrate(r.data.map(function (b) { return { kind: 'badge', id: b.badge_id, earned_at: b.earned_at }; }));
+        document.dispatchEvent(new CustomEvent('lx:badges', { detail: r.data }));
+        return r.data;
+      });
+    }, function () { awarding = null; return []; });
+    return awarding;
   }
 
   /* ---- progress sync ------------------------------------------------------------------------------- */
@@ -98,7 +149,8 @@
     }
     if (!d.course || !d.lesson) return;
     queue[d.course + '/' + d.lesson] = rowFor(d.course, d.lesson);
-    clearTimeout(timer); timer = setTimeout(flush, 700);
+    var finished = learn.course(d.course).done.indexOf(d.lesson) >= 0;
+    clearTimeout(timer); timer = setTimeout(function () { flush().then(function () { if (finished) award(); }); }, 700);
   }
   document.addEventListener('lx:progress', onChange);
   addEventListener('pagehide', function () { if (timer) flush(); });
@@ -136,8 +188,8 @@
 
   function start() {
     if (!learn) return Promise.resolve(null);
-    var need = !!(stored() || isCallback || acctBox);
-    if (!need) return Promise.resolve(null);
+    var wanted = !!(stored() || isCallback || acctBox);
+    if (!wanted) return Promise.resolve(null);
     return session().then(function (r) {
       sbc = r.sb;
       user = r.session ? r.session.user : null;
@@ -152,6 +204,7 @@
       if (isCallback && !acctBox && (user || authError)) { location.replace(ACCOUNT_URL + (authError ? location.hash || location.search : '')); return null; }
       if (isCallback) history.replaceState(null, '', location.pathname);
       if (!user) return null;
+      claimReferral();
       return pull().then(function (hereChanged) {
         var flag = 'lx-acct-reloaded';
         if (hereChanged && !sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, '1'); location.reload(); }
@@ -161,9 +214,34 @@
     }).catch(function (e) { console.warn('AiVRIC Learning:', e); if (acctBox) acctError(e); return null; });
   }
 
+  function claimReferral() {
+    var r; try { r = JSON.parse(localStorage.getItem('lx-ref')); } catch (e) {}
+    if (!r || !r.u || Date.now() - r.t > 30 * 864e5) return;
+    sbc.rpc('claim_referral', { p_username: r.u }).then(function (res) { if (!res.error) try { localStorage.removeItem('lx-ref'); } catch (e) {} });
+  }
+  // a public client for pages that only read public data (public profiles, share pages)
+  var anonP = null;
+  function anonClient() {
+    if (sbc) return Promise.resolve(sbc);
+    return anonP || (anonP = client());
+  }
+
   window.AivricAccount = {
     signedIn: function () { return !!(user || (stored() && stored().user)); },
     flush: function () { return user ? flush() : Promise.resolve(); },
+    user: function () { return user; },
+    client: function () { return sbc; },
+    anonClient: anonClient,
+    award: award, need: need, needCss: needCss, root: ROOT, esc: esc, paintHeader: function () { paintHeader(user); },
+    rpcAnon: function (fn, args) {
+      return fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) })
+        .then(function (r) { if (!r.ok) throw new Error('lookup failed (' + r.status + ')'); return r.json(); });
+    },
+    signOut: function () {
+      return flush().then(function () { return sbc.auth.signOut(); }).then(function () {
+        user = null; try { localStorage.removeItem('lx-me'); } catch (e) {} paintHeader(null);
+      });
+    },
   };
 
   /* ---- account page -------------------------------------------------------------------------------- */
@@ -296,7 +374,11 @@
 
   function renderAccount() {
     if (!acctBox) return;
-    if (user) renderSignedIn(); else renderSignedOut();
+    if (!user) return renderSignedOut();
+    needCss();
+    need(['badges', 'share', 'profile']).then(function () {
+      return window.AivricProfile.mount(acctBox, { sb: sbc, user: user, keys: keys, learn: learn });
+    }).catch(function (e) { console.warn('AiVRIC Learning: profile unavailable, showing the basic view', e); renderSignedIn(); });
   }
 
   /* ---- certificate page ---------------------------------------------------------------------------- */
@@ -328,11 +410,20 @@
         '<dl class="lx-cert-meta"><div><dt>Issued</dt><dd>' + esc(when) + '</dd></div><div><dt>Knowledge-check score</dt><dd>' + c.score_pct + '%</dd></div>' +
         '<div><dt>Credential ID</dt><dd>' + esc(c.credential_id) + '</dd></div></dl>' +
         '<p class="lx-cert-verify">Verify at academy.aivric.com/verify.html?id=' + esc(c.credential_id) + '</p></div>' +
-        '<div class="lx-cert-tools"><button type="button" class="sx-btn sx-btn-primary" data-print>Print or save as PDF</button>' +
+        '<div class="lx-cert-tools"><button type="button" class="sx-btn sx-btn-primary" data-cert-share>Share</button><button type="button" class="sx-btn sx-btn-ghost" data-print>Print or save as PDF</button>' +
         '<button type="button" class="sx-btn sx-btn-ghost" data-copy>Copy link</button>' +
         '<a class="sx-btn sx-btn-ghost" href="' + esc(li) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
         (keys[c.course_slug] ? '<a class="sx-btn sx-btn-ghost" href="' + ROOT + keys[c.course_slug].url + '">See the course</a>' : '') + '</div>';
       $('[data-print]', certBox).addEventListener('click', function () { print(); });
+      $('[data-cert-share]', certBox).addEventListener('click', function () {
+        needCss();
+        need(['badges', 'share']).then(function () {
+          var cm = cachedMe(), mine = user && cm.uid === user.id;
+          window.AivricShare.open({ kind: 'certificate', owner: !!mine,
+            cert: { id: c.credential_id, title: c.course_title, course: c.course_slug, score: c.score_pct, issued_at: c.issued_at, name: c.learner_name },
+            profile: mine ? { display_name: cm.name, username: cm.username, avatar_url: cm.avatar } : { display_name: c.learner_name } });
+        });
+      });
       $('[data-copy]', certBox).addEventListener('click', function (e) {
         var b = e.currentTarget;
         (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { b.textContent = 'Link copied'; }, function () { prompt('Copy this link', link); });
@@ -342,5 +433,18 @@
 
   /* ---- go ------------------------------------------------------------------------------------------ */
   if (certBox) renderCert();
-  start().then(function () { if (acctBox) renderAccount(); });
+  if (pubBox || shareBox) {
+    needCss();
+    need(['badges', 'share', 'profile']).then(function () {
+      if (pubBox) window.AivricProfile.mountPublic(pubBox, { keys: keys });
+      if (shareBox) window.AivricProfile.mountLanding(shareBox, { keys: keys, data: data });
+    });
+  }
+  start().then(function () {
+    if (acctBox) return renderAccount();
+    if (!user) return;
+    // catch up on badges now and then (lesson completions check straight away)
+    var last = +(sessionStorage.getItem('lx-award') || 0);
+    if (Date.now() - last > 10 * 60 * 1000) { try { sessionStorage.setItem('lx-award', String(Date.now())); } catch (e) {} award(); }
+  });
 })();
