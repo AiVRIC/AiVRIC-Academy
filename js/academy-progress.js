@@ -241,19 +241,8 @@
     certs[courseId] = { issuedAt: new Date().toISOString(), credentialId: credId, title: title };
     saveCerts(certs);
 
-    /* Persist to Supabase */
-    var client = sb();
-    var userId = await getUserId();
-    if (client && userId) {
-      try {
-        await client.from('certifications').upsert({
-          user_id:       userId,
-          course_id:     courseId,
-          course_title:  title,
-          credential_id: credId,
-        }, { onConflict: 'user_id,course_id' });
-      } catch(e) {}
-    }
+    // Legacy: user_badges and certifications are read-only for learners (supabase/migrations/20261206b_lock_legacy_credentials.sql).
+    // Course certificates are issued on the server by issue_learn_certificate() (assets/learn/account.js); nothing is written here.
 
     /* Also award a badge via the new badge system if available */
     if (window.AcademyBadges) {

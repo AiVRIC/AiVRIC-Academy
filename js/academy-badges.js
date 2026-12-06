@@ -108,20 +108,8 @@
     store[courseId] = badge;
     _save(store);
 
-    // Persist to Supabase
-    try {
-      var sb = AcademyAuth.init();
-      await sb.from('user_badges').upsert({
-        user_id:      user.id,
-        course_id:    courseId,
-        badge_type:   'course_complete',
-        badge_level:  meta.level.toLowerCase(),
-        credential_id: cid,
-        course_title: meta.label,
-        quiz_score:   score,
-        learner_name: name
-      }, { onConflict: 'user_id,course_id,badge_type' });
-    } catch (e) { /* offline — local record is sufficient */ }
+    // Legacy: user_badges and certifications are read-only for learners (supabase/migrations/20261206b_lock_legacy_credentials.sql).
+    // Course certificates are issued on the server by issue_learn_certificate() (assets/learn/account.js); nothing is written here.
 
     document.dispatchEvent(new CustomEvent('academy:badge-earned', {
       detail: { courseId: courseId, badge: badge }
@@ -183,19 +171,8 @@
     store.__paths     = pathCerts;
     _save(store);
 
-    try {
-      var sb = AcademyAuth.init();
-      await sb.from('certifications').upsert({
-        user_id:      user.id,
-        course_id:    pathId,
-        course_title: cert.title,
-        credential_id: cid,
-        cert_type:    'path',
-        path_id:      pathId,
-        learner_name: name,
-        expires_at:   cert.expiresAt
-      }, { onConflict: 'user_id,course_id' });
-    } catch (e) {}
+    // Legacy: user_badges and certifications are read-only for learners (supabase/migrations/20261206b_lock_legacy_credentials.sql).
+    // Course certificates are issued on the server by issue_learn_certificate() (assets/learn/account.js); nothing is written here.
 
     document.dispatchEvent(new CustomEvent('academy:certification-earned', {
       detail: { pathId: pathId, cert: cert }
