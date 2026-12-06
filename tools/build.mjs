@@ -66,7 +66,9 @@ function page({ path, title, desc, body, data, ld, crumbs }) {
   </head>
   <body class="is-nav-solid">
     <script src="${root}assets/kit/preloader.js" data-aivric-preloader></script>
-    ${HEADER.replace(/\{\{ROOT\}\}/g, root || './')}
+    ${HEADER.replace(/\{\{ROOT\}\}/g, root || './')
+      .replace('<div class="mnav-actions">', `<div class="mnav-actions">\n          <a class="mnav-login lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)
+      .replace('<div class="mnav-sheet-cta">', `<div class="mnav-sheet-cta"><a class="mnav-login-btn lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)}
     <main id="main" class="sx-page lx-page">
 ${body}
     </main>
@@ -74,6 +76,7 @@ ${body}
 ${data ? `    <script type="application/json" id="lx-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${graph.length ? `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : ''}    <script defer src="${root}assets/kit/mnav.js"></script>
     <script defer src="${root}assets/kit/site.js"></script>
     <script defer src="${root}assets/learn/learn.js"></script>
+    <script defer src="${root}assets/learn/account.js"></script>
     <script defer src="${root}assets/learn/tools.js"></script>
 ${data && data.activities && data.activities.length ? `    <script defer src="${root}assets/learn/activities.js"></script>
 ` : ''}  </body>
@@ -84,6 +87,7 @@ ${data && data.activities && data.activities.length ? `    <script defer src="${
   written++;
 }
 
+const pass = (c) => (c.assessment && c.assessment.pass) || 80;
 const chips = (c) => `<span class="lx-chip"><b>${esc(c.level)}</b></span><span class="lx-chip">${esc(c.hours)}</span>` +
   (c.status === 'live' ? `<span class="lx-chip">${c.lessons.length} lessons</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>` : `<span class="lx-chip is-soon"><span class="lx-dot"></span>In writing</span>`);
 const card = (c, root) => `<a class="lx-course sx-card" href="${root}${c.url}" data-reveal>
@@ -176,8 +180,8 @@ const orgLd = { '@type': 'EducationalOrganization', name: 'AiVRIC Learning', url
           </div>
           <div class="lx-how" data-reveal>
             <div><p class="lx-how-n">01 · LEARN</p><h3>Every lesson is open</h3><p>No sign-up to read. Lessons are written by practitioners, cite the frameworks they draw on, and end with something to try on your own program.</p></div>
-            <div><p class="lx-how-n">02 · CHECK</p><h3>Knowledge checks as you go</h3><p>A short check closes each lesson, with the reasoning behind every answer. Your progress is saved in this browser, so you can pick up where you left off.</p></div>
-            <div><p class="lx-how-n">03 · CERTIFY</p><h3>Certification is coming</h3><p>Course assessments and AiVRIC platform certification return with learner accounts, with credentials anyone can verify.</p></div>
+            <div><p class="lx-how-n">02 · CHECK</p><h3>Knowledge checks as you go</h3><p>A short check closes each lesson, with the reasoning behind every answer. Progress is saved in this browser, and to your account on every device once you <a href="account/">sign in</a>.</p></div>
+            <div><p class="lx-how-n">03 · CERTIFY</p><h3>Earn a certificate</h3><p>Finish every lesson in a course with 80% across its knowledge checks, then <a href="account/">sign in</a> and claim a certificate with an ID anyone can verify.</p></div>
           </div>
         </div>
       </section>
@@ -253,7 +257,9 @@ for (const c of COURSES) {
     const inner = `<span class="lx-mod-n"><span>${String(i + 1).padStart(2, '0')}</span></span><span><h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p></span><span class="lx-mod-t">${l.ready ? `${l.minutes} min` : 'In writing'}</span>`;
     return l.ready ? `<a class="lx-mod" href="${l.slug}/" data-course="${c.slug}" data-lesson="${l.slug}">${inner}</a>` : `<div class="lx-mod is-locked">${inner}</div>`;
   }).join('\n            ');
-  const assess = c.assessment ? `\n            <div class="lx-mod is-final is-locked"><span class="lx-mod-n"><span>✦</span></span><span><h3>Course assessment</h3><p>${c.assessment.questions} questions across the whole course; ${c.assessment.pass}% to pass. Opens with learner accounts, alongside the course certificate.</p></span><span class="lx-mod-t">Coming</span></div>` : '';
+  const certifiable = c.status === 'live' && c.lessons.length && c.lessons.every((l) => l.ready);
+  const nq = certifiable ? c.lessons.reduce((n, l) => n + (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).length, 0) : 0;
+  const assess = certifiable ? `\n            <a class="lx-mod is-final" href="${root}account/"><span class="lx-mod-n"><span>✦</span></span><span><h3>Course certificate</h3><p>Complete all ${c.lessons.length} lessons and score ${pass(c)}% across their ${nq} knowledge-check questions, then sign in to claim a certificate with an ID anyone can verify.</p></span><span class="lx-mod-t">Sign in to claim</span></a>` : '';
   page({
     path: `${c.url}index.html`,
     title: `${c.title} — AiVRIC Learning`,
@@ -289,7 +295,7 @@ for (const c of COURSES) {
             ${c.audience ? `<h3>Who it's for</h3><ul>${c.audience.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
             <button type="button" class="lx-tool" data-tool="notebook" style="justify-content:center">Your notebook <span data-nb-count></span></button>
             <h3>How it works</h3>
-            <ul><li>Free and open: no sign-up to read</li><li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook, flashcards and progress saved in this browser</li><li>Certificate with learner accounts (coming)</li></ul>
+            <ul><li>Free and open: no sign-up to read</li><li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook and flashcards saved in this browser</li><li>Progress saved here, and on every device when you <a href="${root}account/">sign in</a></li>${certifiable ? `<li>A verifiable certificate when you finish</li>` : ''}</ul>
             ${first ? `<a class="sx-btn sx-btn-primary" href="${first}/">Start lesson 1 <span class="sx-arrow" aria-hidden="true">→</span></a>` : ''}
             ${order.length ? `<button type="button" class="sx-btn sx-btn-ghost" data-reset="${c.slug}" style="justify-content:center;cursor:pointer;font:inherit">Clear my progress</button>` : ''}
           </aside>
@@ -374,7 +380,7 @@ ${lessonBody}
               <p class="lx-why" data-why="${esc(q.why)}" aria-live="polite"></p>
             </div>`).join('\n            ')}
             <div class="lx-check-foot">
-              <p>Answer every question to complete the lesson. Your answers stay in this browser.</p>
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="${root}account/">signed in</a>.</p>
               <span>
                 <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
                 <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
@@ -399,5 +405,81 @@ ${lessonBody}
       </div>`,
     });
   });
+}
+/* ===================== learner accounts: account, certificate, answer keys ===================== */
+{
+  // what the account page needs to show progress and scores: every certifiable course, its lessons and answer keys
+  const certifiable = COURSES.filter((c) => c.status === 'live' && c.lessons.length && c.lessons.every((l) => l.ready));
+  const keys = Object.fromEntries(certifiable.map((c) => [c.slug, {
+    title: c.title, url: c.url, pass: pass(c),
+    lessons: c.lessons.map((l) => ({ slug: l.slug, title: l.title, key: (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).map((q) => q.answer) })),
+  }]));
+  const acctData = { ...catalogData(), keys };
+
+  page({
+    path: 'account/index.html',
+    title: 'Your learning — AiVRIC Learning',
+    desc: 'Sign in to AiVRIC Learning to keep your progress on every device and claim course certificates anyone can verify.',
+    data: acctData,
+    crumbs: [['AiVRIC Learning', ''], ['Your learning', 'account/']],
+    body: `
+      <section class="sx-hero" aria-labelledby="lx-h1">
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="../">AiVRIC Learning</a></li><li><span aria-current="page">Your learning</span></li></ol></nav>
+        <div class="sx-wrap">
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" data-reveal>Learner account</p>
+            <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">Your learning</h1>
+            <p class="sx-lede" data-reveal style="--d:.16s">Progress on every device, and a certificate for every course you finish.</p>
+          </div>
+        </div>
+      </section>
+      <section class="sx-section" style="padding-top:0">
+        <div class="sx-wrap">
+          <div class="lx-acct" data-account aria-live="polite"><p class="lx-acct-sub">Loading your account…</p>
+            <noscript><p>Signing in needs JavaScript. Every lesson is still open to read.</p></noscript></div>
+        </div>
+      </section>`,
+  });
+
+  page({
+    path: 'certificate/index.html',
+    title: 'Certificate — AiVRIC Learning',
+    desc: 'An AiVRIC Learning course certificate. Look it up by credential ID to confirm who earned it and when.',
+    data: { keys: Object.fromEntries(Object.entries(keys).map(([k, v]) => [k, { title: v.title, url: v.url }])) },
+    body: `
+      <section class="sx-section lx-cert-page">
+        <div class="sx-wrap">
+          <div data-cert aria-live="polite"><p class="lx-acct-sub" style="text-align:center">Looking up the certificate…</p>
+            <noscript><p>Showing a certificate needs JavaScript. You can also check the ID at <a href="../verify.html">academy.aivric.com/verify.html</a>.</p></noscript></div>
+        </div>
+      </section>`,
+  });
+
+  // the answer keys for the database, which scores certificates on the server (re-run after lessons change)
+  const q = (v) => `'${String(v).replace(/'/g, "''")}'`;
+  const slugs = certifiable.map((c) => q(c.slug)).join(', ');
+  const sql = `-- GENERATED by tools/build.mjs from content/ — do not edit by hand.
+-- Run in Supabase → SQL Editor after supabase/migrations/20261206_learner_accounts.sql,
+-- and again whenever lessons or their knowledge checks change.
+BEGIN;
+
+INSERT INTO public.learn_courses (course_slug, title, pass_pct, certifiable, updated_at) VALUES
+${certifiable.map((c) => `  (${q(c.slug)}, ${q(c.title)}, ${pass(c)}, TRUE, NOW())`).join(',\n')}
+ON CONFLICT (course_slug) DO UPDATE
+  SET title = EXCLUDED.title, pass_pct = EXCLUDED.pass_pct, certifiable = TRUE, updated_at = NOW();
+
+UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
+  WHERE course_slug NOT IN (${slugs});
+
+DELETE FROM public.learn_lessons WHERE course_slug IN (${slugs});
+
+INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
+${certifiable.flatMap((c) => keys[c.slug].lessons.map((l, i) => `  (${q(c.slug)}, ${q(l.slug)}, ${i + 1}, ${q(l.title)}, '{${l.key.join(',')}}')`)).join(',\n')};
+
+COMMIT;
+`;
+  mkdirSync(join(repo, 'supabase'), { recursive: true });
+  writeFileSync(join(repo, 'supabase/learn-catalog.sql'), sql);
+  console.log(`answer keys: ${certifiable.length} courses, ${Object.values(keys).reduce((n, k) => n + k.lessons.length, 0)} lessons -> supabase/learn-catalog.sql`);
 }
 console.log(`built ${written} pages`);
