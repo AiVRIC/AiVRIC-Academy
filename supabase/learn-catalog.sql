@@ -13,7 +13,7 @@ INSERT INTO public.learn_courses (course_slug, title, pass_pct, certifiable, upd
   ('enterprise-vision-admin', 'Enterprise Vision Administration', 80, TRUE, NOW()),
   ('control-panel', 'Platform Administration: Control Panel', 80, TRUE, NOW()),
   ('aire', 'AIRE Agentic Mesh: Governed Remediation', 80, TRUE, NOW()),
-  ('signals-layer', 'The Signals Layer: OT and World', 80, TRUE, NOW())
+  ('signals-layer', 'The Signals Layer', 80, TRUE, NOW())
 ON CONFLICT (course_slug) DO UPDATE
   SET title = EXCLUDED.title, pass_pct = EXCLUDED.pass_pct, certifiable = TRUE, updated_at = NOW();
 
@@ -71,6 +71,6 @@ INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, ans
   ('aire', 'the-trust-ladder', 2, 'The trust ladder and the hard floors', '{1,2,3,1}'),
   ('aire', 'approval-and-evidence', 3, 'Approval, rollout and evidence', '{1,2,3,0}'),
   ('signals-layer', 'the-signals-model', 1, 'The Signals model and how it grows', '{1,2,0,3}'),
-  ('signals-layer', 'ot-and-world', 2, 'OTSignals and WorldSignals', '{1,3,0,1}');
+  ('signals-layer', 'ot-and-world', 2, 'OTSignals: in build', '{1,0,2,3}');
 
 COMMIT;

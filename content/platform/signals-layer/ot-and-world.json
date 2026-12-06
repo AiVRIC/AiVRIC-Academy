@@ -1,54 +1,54 @@
 {
   "objectives": [
-    "Describe what OTSignals would cover and why OT needs its own signal",
-    "Describe what WorldSignals would cover",
-    "Explain how either would fit the platform through the Signals model",
-    "State honestly that these are coming, not live, and what that means"
+    "Explain why operational technology is watched differently from IT",
+    "Describe what OTSignals is designed to do and how it is designed to fit the platform",
+    "State honestly that OTSignals is in build, not available today",
+    "Plan how to manage an OT coverage gap until it is available"
   ],
   "checks": [
     {
-      "q": "Why is OT security a separate signal rather than part of CloudSignals?",
+      "q": "Why is operational technology a separate signal rather than part of CloudSignals?",
       "options": [
-        "Because OT is identical to cloud and needs no special handling",
-        "Because OT devices are often old and fragile and cannot tolerate the active scanning IT takes for granted, so they need an approach built for that world",
-        "Because OT has no security risk",
-        "Because CloudSignals already covers factories"
+        "Because OT devices behave just like cloud services and only need a separate menu in the console",
+        "Because OT devices are often old and fragile and cannot tolerate the active scanning IT takes for granted",
+        "Because OT carries no security risk of its own and is only watched for regulatory reasons",
+        "Because CloudSignals already covers factory equipment and a second signal would duplicate it"
       ],
       "answer": 1,
-      "why": "Operational technology is genuinely different, often fragile and intolerant of active scanning, so covering it safely needs its own approach, which is why it is its own signal."
+      "why": "Operational technology is genuinely different: often fragile and intolerant of active scanning, so covering it safely needs an approach built for that world."
     },
     {
-      "q": "What does WorldSignals look at, compared with the existing signals?",
+      "q": "How is OTSignals designed to fit the platform?",
       "options": [
-        "The same cloud configuration as CloudSignals",
-        "Nothing new",
-        "The organization's internal AI only",
-        "External risk: threats, exposures and intelligence originating outside the organization's systems"
-      ],
-      "answer": 3,
-      "why": "Where existing signals watch what an organization runs, WorldSignals looks outward at external risk, so a program can weigh outside pressure and inside posture together."
-    },
-    {
-      "q": "If OTSignals and WorldSignals arrive, how would they fit the platform?",
-      "options": [
-        "Each would publish into RiskOps through the same contract, becoming owned decisions and reported in Vision, new coverage not new tools",
-        "Each would be a standalone product with no connection",
-        "They would replace CloudSignals and AISignals",
-        "They would require rebuilding RiskOps"
+        "By publishing into RiskOps through the same contract, so OT findings become owned decisions reported in Vision",
+        "As a standalone product with its own console and no connection to RiskOps or Vision",
+        "By replacing CloudSignals and AISignals with one combined signal for every domain",
+        "By requiring RiskOps and the Vision apps to be rebuilt before OT can be added"
       ],
       "answer": 0,
-      "why": "The Signals model means a new signal publishes through the same contract, so its findings become decisions and reports in the program already running, adding coverage not tools."
+      "why": "The Signals model means a new signal publishes through the same contract, so its findings become decisions and reports in the program already running, adding coverage, not tools."
     },
     {
-      "q": "What is the honest status of OTSignals and WorldSignals today?",
+      "q": "What is the honest status of OTSignals today?",
       "options": [
-        "They are fully live and should be relied on now",
-        "They are coming, not connected today; direction to plan toward, not current capability",
-        "They have been cancelled",
-        "They are the same as CloudSignals"
+        "It is available and should be relied on for OT coverage now",
+        "It has been withdrawn and is no longer part of the platform's direction",
+        "It is in build: direction to plan toward, not current capability",
+        "It is the same app as CloudSignals under a different name"
       ],
-      "answer": 1,
-      "why": "These are coming signals. Knowing they are on the way helps planning, but it would be wrong to count on coverage that is not yet live; it is a gap to manage for now."
+      "answer": 2,
+      "why": "OTSignals is in build. Knowing that helps planning, but it would be wrong to count on coverage that is not yet available; for now OT is a gap to manage by other means."
+    },
+    {
+      "q": "Your organization runs a plant with industrial controllers. What should your plan say today?",
+      "options": [
+        "Point the cloud scanner at the plant network so the controllers show up as assets now",
+        "Leave OT out of the risk register entirely until OTSignals is available",
+        "Count OTSignals as current coverage because it is in build and will arrive soon",
+        "Record OT as a coverage gap, manage it by other means, and revisit when OTSignals is available"
+      ],
+      "answer": 3,
+      "why": "An in-build capability is not coverage. The honest plan records the gap, manages it safely by other means, and sets a point to revisit; scanning fragile controllers like cloud assets risks real disruption."
     }
   ]
 }

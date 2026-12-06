@@ -1,53 +1,91 @@
 {
   "tldr": [
-    { "section": "ot", "text": "Most of this school is about information technology, but many organizations also run operational technology: the systems that control physical processes, machines, sensors, controllers. OT fails differently, a breach can stop a line or endanger people. OTSignals is the planned Signal app for it. It is separate from CloudSignals because OT devices are often old and fragile and cannot tolerate the active scanning IT takes for granted." },
-    { "section": "world", "text": "The other coming signal looks outward. Where existing signals watch what an organization runs, WorldSignals is the planned Signal app for external risk: threats, exposures and intelligence from outside the organization's systems. Much of real risk is not inside the estate at all. Bringing that external view in as a signal lets a program weigh outside pressure and inside posture together, in one place." },
-    { "section": "status", "text": "If these signals arrive, they fit exactly as the model predicts: each publishes into RiskOps through the same contract, becoming owned decisions reported in Vision, new coverage not new tools. But the honest part is timing: OTSignals and WorldSignals are coming, not connected today. Hold them as direction, not current capability, useful for planning but not to count on as live coverage." },
-    { "section": "check", "text": "Next, choose the accurate statements about the two coming signals, then take the knowledge check, and with it this short course and the Platform school. The frame: OTSignals for operational technology, WorldSignals for external risk, both fitting the Signals model, both coming rather than live today." }
+    {
+      "section": "ot",
+      "text": "Most of this school is about information technology, but many organizations also run operational technology: the systems that control physical processes, like machines, sensors and controllers. OT fails differently, because a breach can stop a line or endanger people, and its fragile devices cannot take the active scanning IT is used to."
+    },
+    {
+      "section": "status",
+      "text": "OTSignals is the Signal app AiVRIC has in build for this domain. It is designed to watch OT safely and publish into RiskOps through the same contract as the live signals, so OT findings become owned decisions reported in Vision. It is not available today, so plan toward it rather than count on it.",
+      "say": "O T Signals is the signal app AiVRIC has in build for this domain. It is designed to watch O T safely and publish into RiskOps through the same contract as the live signals, so O T findings become owned decisions reported in Vision. It is not available today, so plan toward it rather than count on it."
+    },
+    {
+      "section": "check",
+      "text": "Next, sort what is live from what is in build, then take the knowledge check to finish this short course. The frame to keep: operational technology needs its own careful approach, OTSignals is designed to bring it into the same program, and until it is available, OT is a gap you manage on purpose."
+    }
   ],
   "activities": [
     {
       "type": "sort",
-      "after": "world",
-      "title": "Which signal would cover it?",
-      "prompt": "Sort each concern into the signal that would cover it.",
+      "after": "status",
+      "title": "Live today or in build?",
+      "prompt": "Sort each kind of coverage by its status today.",
       "buckets": [
-        { "id": "ot", "label": "OTSignals" },
-        { "id": "world", "label": "WorldSignals" },
-        { "id": "live", "label": "A live signal today" }
+        {
+          "id": "live",
+          "label": "Live today"
+        },
+        {
+          "id": "build",
+          "label": "In build"
+        }
       ],
       "items": [
-        { "text": "A controller on a factory floor", "bucket": "ot", "why": "Operational technology is OTSignals' domain." },
-        { "text": "What attackers are actively doing in the wider world", "bucket": "world", "why": "External threat intelligence is WorldSignals' domain." },
-        { "text": "A misconfigured cloud storage bucket", "bucket": "live", "why": "Cloud posture is CloudSignals, live today." },
-        { "text": "A utility's physical sensors and equipment", "bucket": "ot", "why": "Physical-process systems are operational technology." },
-        { "text": "Risky behavior in a production language model", "bucket": "live", "why": "AI behavior is AISignals, live today." },
-        { "text": "Something exposed about the organization online", "bucket": "world", "why": "External exposure is WorldSignals' domain." }
+        {
+          "text": "Misconfiguration checks on a cloud storage bucket",
+          "bucket": "live",
+          "why": "Cloud posture is CloudSignals, available today."
+        },
+        {
+          "text": "Risky behavior in a production language model",
+          "bucket": "live",
+          "why": "AI behavior is AISignals, available today."
+        },
+        {
+          "text": "Watching the controllers on a factory floor",
+          "bucket": "build",
+          "why": "Operational technology is OTSignals' domain, and OTSignals is in build."
+        },
+        {
+          "text": "An inventory of the AI systems an organization runs",
+          "bucket": "live",
+          "why": "AISignals keeps an AI system inventory today."
+        },
+        {
+          "text": "A utility's physical sensors and equipment",
+          "bucket": "build",
+          "why": "Physical-process systems are operational technology, which OTSignals is designed to cover once available."
+        },
+        {
+          "text": "Cloud compliance findings mapped to frameworks",
+          "bucket": "live",
+          "why": "Framework-mapped cloud findings come from CloudSignals today."
+        }
       ]
     },
     {
       "type": "choose",
-      "after": "status",
+      "after": "practice",
       "title": "Direction versus today",
-      "prompt": "For each statement, choose the accurate one.",
+      "prompt": "For each pair, choose the accurate statement.",
       "pairs": [
         {
-          "a": "OTSignals and WorldSignals are coming, to plan toward",
-          "b": "OTSignals and WorldSignals are live and should be relied on now",
-          "better": "a",
-          "why": "They are coming signals; useful as direction, but not to count on as current coverage."
+          "a": "OTSignals is live and can be relied on for plant coverage now",
+          "b": "OTSignals is in build, so plan toward it and manage the gap today",
+          "better": "b",
+          "why": "An in-build capability is direction, not coverage; the gap needs managing by other means until it is available."
         },
         {
-          "a": "A new signal would add coverage to the program you already run",
-          "b": "A new signal would be a separate product to learn from scratch",
+          "a": "A new signal is designed to add coverage to the program you already run",
+          "b": "A new signal arrives as a separate product to learn from scratch",
           "better": "a",
-          "why": "The Signals model means a new signal feeds the same RiskOps and Vision, adding coverage rather than a new tool."
+          "why": "The Signals model means a new signal feeds the same RiskOps and Vision, adding coverage rather than another tool."
         },
         {
-          "a": "OT needs its own signal because its devices are fragile and scan-intolerant",
-          "b": "OT can be fully covered by cloud scanning",
-          "better": "a",
-          "why": "Operational technology is genuinely different and needs an approach built for it, which is why it is a separate signal."
+          "a": "OT can be covered by pointing the cloud scanner at the plant",
+          "b": "OT needs its own careful approach because its devices are fragile",
+          "better": "b",
+          "why": "Active scanning that IT tolerates can disrupt fragile controllers and halt physical processes."
         }
       ]
     }
