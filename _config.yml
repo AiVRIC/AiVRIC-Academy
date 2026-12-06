@@ -1,0 +1,16 @@
+# GitHub Pages publishes main through Jekyll (legacy build, source "/"). Everything listed here stays in the repository
+# but is left out of the published site: the build's sources (content/, partials/, tools/), the database setup
+# (supabase/, supabase-setup.sql, whose catalog holds the knowledge-check answer keys) and the screenshot tooling
+# (capture/). No page loads any of them. Files starting with "_" or "." are already skipped by Jekyll.
+exclude:
+  - capture
+  - tools
+  - content
+  - partials
+  - supabase
+  - supabase-setup.sql
+  - node_modules
+  - package.json
+  - package-lock.json
+  - "*.md"
+  - "*.MD"

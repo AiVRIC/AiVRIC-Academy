@@ -11,22 +11,17 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs   = require('fs');
 
-const PROVIDER_URL = 'https://3hue.cloudsignals.aivric.com';
-const MAIN_URL     = 'https://gcp-dev-defense.aivric.com';
+const PROVIDER_URL = process.env.CS_PROVIDER_URL;  // the provider portal to capture, set in the environment
+const MAIN_URL     = process.env.CS_MAIN_URL;          // the app to capture, set in the environment
 const EMAIL        = process.env.CS_EMAIL;
 const PASSWORD     = process.env.CS_PASS;
 const OUT          = path.join(__dirname, '..', 'screenshots');
 const VIEWPORT     = { width: 1440, height: 900 };
 
-const TEXT_REPLACEMENTS = [
-  ['aramirez@3hue.net', 'admin@acme-corp.com'],
-  ['aramirez@aivric.com', 'admin@acme-corp.com'],
-  ['Andrew Ramirez', 'Alex Rivera'],
-  ['Andrew', 'Alex'],
-  ['Ramirez', 'Rivera'],
-  ['aramirez', 'admin'],
-  ['3hue', 'Acme Corp'],
-];
+// What to hide in screenshots comes from the environment, so no real names, addresses or client hostnames live in
+// this repo: CS_REDACT="real text=replacement;other text=replacement" (longest first), e.g. "Jane Doe=Alex Rivera".
+const REDACT_PAIRS = (process.env.CS_REDACT || '').split(';').map((p) => p.split('=')).filter((p) => p.length === 2 && p[0]);
+const TEXT_REPLACEMENTS = REDACT_PAIRS;
 
 const ANON_CSS = `
   [class*="avatar"]:not([class*="step"]):not([class*="mod"]):not([class*="ip-"]):not(.acad-) { filter: blur(10px) !important; }
