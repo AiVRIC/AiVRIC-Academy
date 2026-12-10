@@ -19,6 +19,10 @@ const HEADER = read('partials/header.html'), FOOTER = read('partials/footer.html
 const catalog = json('content/catalog.json');
 const BADGES = createRequire(import.meta.url)('../assets/learn/badges.js');
 let written = 0;
+// the light/dark switch (assets/learn/theme.js wires it; the moon shows in dark mode, the sun in light)
+const THEME_BTN = '<button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">' +
+  '<svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>' +
+  '<svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>';
 
 function course(slug) {
   const meta = catalog.courses[slug];
@@ -44,6 +48,7 @@ function page({ path, title, desc, body, data, ld, crumbs, image, noindex }) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}" />
     <link rel="canonical" href="${canonical}" />
@@ -71,20 +76,22 @@ ${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name
     <link rel="stylesheet" href="${root}assets/kit/site.css" />
     <link rel="stylesheet" href="${root}assets/learn/learn.css" />
     <link rel="stylesheet" href="${root}assets/learn/tools.css" />
+    <link rel="stylesheet" href="${root}assets/learn/theme.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
   </head>
   <body class="is-nav-solid">
     <script src="${root}assets/kit/preloader.js" data-aivric-preloader></script>
     ${HEADER.replace(/\{\{ROOT\}\}/g, root || './')
-      .replace('<div class="mnav-actions">', `<div class="mnav-actions">\n          <a class="mnav-login lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)
-      .replace('<div class="mnav-sheet-cta">', `<div class="mnav-sheet-cta"><a class="mnav-login-btn lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)}
+      .replace('<div class="mnav-actions">', `<div class="mnav-actions">\n          ${THEME_BTN}\n          <a class="mnav-login lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)
+      .replace('<div class="mnav-sheet-cta">', `<div class="mnav-sheet-cta">${THEME_BTN.replace('</button>', '<span></span></button>')}<a class="mnav-login-btn lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)}
     <main id="main" class="sx-page lx-page">
 ${body}
     </main>
     ${FOOTER.replace(/\{\{ROOT\}\}/g, root || './')}
 ${data ? `    <script type="application/json" id="lx-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${graph.length ? `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : ''}    <script defer src="${root}assets/kit/mnav.js"></script>
     <script defer src="${root}assets/kit/site.js"></script>
+    <script defer src="${root}assets/learn/theme.js"></script>
     <script defer src="${root}assets/learn/learn.js"></script>
     <script defer src="${root}assets/learn/account.js"></script>
     <script defer src="${root}assets/learn/tools.js"></script>
