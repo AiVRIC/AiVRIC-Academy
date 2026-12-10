@@ -6,6 +6,7 @@
 // brand images are served from this repo. {{ROOT}} in the partials is the way back to this repo's root.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { tokenize } from './theme-tokens.mjs';
 
 const here = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 const repo = join(here, '..');
@@ -32,6 +33,8 @@ for (const [from, to] of Object.entries(COPY)) {
   mkdirSync(dirname(join(repo, to)), { recursive: true });
   copyFileSync(join(kit, from), join(repo, to));
 }
+// the page kit's fixed colours become theme variables, so light mode (assets/learn/theme.css) reaches it
+writeFileSync(join(repo, 'assets/kit/site.css'), tokenize(readFileSync(join(repo, 'assets/kit/site.css'), 'utf8')));
 
 // the header (bar + phone sheet) and the footer, from the compliance hub (one folder down on aivric.com)
 function block(html, from, tag) {

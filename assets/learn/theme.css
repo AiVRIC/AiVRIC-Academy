@@ -1,0 +1,116 @@
+/* AiVRIC Learning: light and dark themes.
+   The site is dark by design; html[data-theme="light"] switches the variables every stylesheet now uses (see
+   tools/theme-tokens.mjs, which turned the fixed colours into these). The header and footer are aivric.com's
+   brand chrome and stay dark in both themes. Lesson figures, certificates and medallion art are "dark islands":
+   they keep the dark palette in light mode, like a code block. The switch itself: assets/learn/theme.js. */
+
+/* ---- dark (default) ---- */
+/* the page kit defines --sx-* on .sx-page; drawers and dialogs attached to <body> need them too */
+:root {
+  --sx-bg: #050c18; --sx-bg-2: #071327; --sx-panel: rgba(255, 255, 255, 0.035); --sx-panel-2: rgba(255, 255, 255, 0.06);
+  --sx-line: rgba(175, 178, 206, 0.16); --sx-line-2: rgba(175, 178, 206, 0.28);
+  --sx-ink: #eef2f8; --sx-ink-2: #b6bfce; --sx-ink-3: #7f8a9d;
+  --sx-cyan: #00d1ff; --sx-cyan-2: #7ce8ff; --sx-green: #2ee59d; --sx-amber: #ffc46b; --sx-violet: #a78bfa;
+  --sx-display: "Jost", "Inter", "Segoe UI", system-ui, sans-serif; --sx-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --sx-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; --sx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lx-fg: 255, 255, 255;       /* washes, panels and borders are drawn in this colour at low alpha */
+  --lx-mute: 175, 178, 206;     /* hairlines */
+  --lx-bg-rgb: 5, 12, 24;       /* the page colour, for translucent overlays */
+  --lx-strong: #ffffff;         /* text that should be the strongest on the page */
+  --lx-surface: #0a1428;        /* raised surfaces: dialogs, cards on cards */
+  --lx-surface-2: #13284a;      /* avatar wells, chips on surfaces */
+  /* text shades: accents and states as text */
+  --lx-cyan-ink: #00d1ff; --lx-green-ink: #2ee59d; --lx-amber-ink: #ffc46b; --lx-violet-ink: #a78bfa;
+  --lx-lede: #c9d2e0; --lx-danger: #ff8a8a; --lx-gold-ink: #ffd772; --lx-warn-ink: #ffdca6; --lx-flame: #ff9f5a;
+  color-scheme: dark;
+}
+
+/* ---- light ---- */
+html[data-theme="light"] {
+  --lx-fg: 14, 28, 56;
+  --lx-mute: 64, 78, 108;
+  --lx-bg-rgb: 246, 248, 251;
+  --lx-strong: #050c18;
+  --lx-surface: #ffffff;
+  --lx-surface-2: #e8eef7;
+  --lx-cyan-ink: #0071a8; --lx-green-ink: #067352; --lx-amber-ink: #935700; --lx-violet-ink: #5b3cc4;
+  --lx-lede: #3b4759; --lx-danger: #c0262d; --lx-gold-ink: #845500; --lx-warn-ink: #7a4a00; --lx-flame: #c4520f;
+  color-scheme: light;
+}
+html[data-theme="light"], html[data-theme="light"] .sx-page {
+  --sx-bg: #f6f8fb;
+  --sx-bg-2: #edf2f8;
+  --sx-panel: rgba(14, 28, 56, 0.035);
+  --sx-panel-2: rgba(14, 28, 56, 0.06);
+  --sx-line: rgba(64, 78, 108, 0.17);
+  --sx-line-2: rgba(64, 78, 108, 0.3);
+  --sx-ink: #0b1426;
+  --sx-ink-2: #3b4759;
+  --sx-ink-3: #5b687d;
+  --sx-cyan: #00c2ec;           /* fills (buttons, dots): stays bright, carries dark text */
+  --sx-cyan-2: #0071a8;         /* text accents: eyebrows, links */
+  --sx-green: #0e9f6e;
+  --sx-amber: #a86400;
+  --sx-violet: #6a4bd6;
+}
+html[data-theme="light"] body { background: #f6f8fb; }
+/* gradient headline text started at white */
+html[data-theme="light"] .sx-page .sx-grad { background-image: linear-gradient(100deg, #0b1426 0%, #0071a8 45%, #0a8f62 100%); }
+/* soft shadows instead of glows on light */
+html[data-theme="light"] .sx-page :is(.sx-card, .lx-course, .lx-school, .lx-feature, .lx-mod, .pf-card, .pf-stat, .pf-course, .pf-badge, .pf-cert, .lx-acct-card) {
+  box-shadow: inset 0 0 0 1px var(--sx-line), 0 1px 2px rgba(14, 28, 56, 0.04), 0 8px 24px -16px rgba(14, 28, 56, 0.18);
+}
+/* the decorative hero scenes are drawn dark on a canvas: invert them, keeping the hues */
+html[data-theme="light"] .sx-page canvas.sx-scene { filter: invert(1) hue-rotate(180deg) saturate(1.3); opacity: 0.55; }
+/* light page, light reading-progress glow */
+html[data-theme="light"] .lx-progress span { box-shadow: 0 0 10px rgba(0, 150, 214, 0.45); }
+/* profile banner fades into the light page */
+html[data-theme="light"] .pf-aurora { opacity: 0.5; }
+html[data-theme="light"] .pf-av-face, html[data-theme="light"] .pf-av-lvl { box-shadow: 0 0 0 5px var(--sx-bg); }
+html[data-theme="light"] .pf-tabs { background: rgba(255, 255, 255, 0.86); }
+html[data-theme="light"] .pf-savebar { background: rgba(255, 255, 255, 0.92); }
+html[data-theme="light"] .sh-backdrop { background: rgba(14, 28, 56, 0.45); }
+html[data-theme="light"] .pf-av-ini, html[data-theme="light"] .sh-post-av { color: var(--sx-ink); }
+
+/* ---- dark islands: keep the dark palette inside these in light mode ---- */
+html[data-theme="light"] :is(.lx-fig, .lx-cert, .pf-cert-face, .lx-island) {
+  --lx-fg: 255, 255, 255; --lx-mute: 175, 178, 206; --lx-bg-rgb: 5, 12, 24; --lx-strong: #ffffff;
+  --lx-surface: #0a1428; --lx-surface-2: #13284a;
+  --lx-cyan-ink: #00d1ff; --lx-green-ink: #2ee59d; --lx-amber-ink: #ffc46b; --lx-violet-ink: #a78bfa;
+  --lx-lede: #c9d2e0; --lx-danger: #ff8a8a; --lx-gold-ink: #ffd772; --lx-warn-ink: #ffdca6; --lx-flame: #ff9f5a;
+  --sx-bg: #050c18; --sx-bg-2: #071327; --sx-panel: rgba(255, 255, 255, 0.035); --sx-panel-2: rgba(255, 255, 255, 0.06);
+  --sx-line: rgba(175, 178, 206, 0.16); --sx-line-2: rgba(175, 178, 206, 0.28);
+  --sx-ink: #eef2f8; --sx-ink-2: #b6bfce; --sx-ink-3: #7f8a9d; --sx-cyan: #00d1ff; --sx-cyan-2: #7ce8ff; --sx-green: #2ee59d;
+  color: var(--sx-ink); color-scheme: dark;
+}
+/* a lesson figure sits on a dark panel in light mode */
+html[data-theme="light"] .sx-page .lx-fig { background: #050c18; border-radius: 18px; padding: 18px 18px 14px; box-shadow: 0 10px 30px -18px rgba(14, 28, 56, 0.45); }
+
+/* ---- the switch (header and phone menu) ---- */
+.lx-theme-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: #ededf3; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(175, 178, 206, 0.28); transition: background 0.2s, box-shadow 0.2s, transform 0.2s; }
+.lx-theme-btn:hover { background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px rgba(124, 232, 255, 0.6); }
+.lx-theme-btn:focus-visible { outline: 2px solid #00d1ff; outline-offset: 3px; }
+.lx-theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s; }
+.lx-theme-btn .lx-sun { display: none; }
+html[data-theme="light"] .lx-theme-btn .lx-sun { display: block; }
+html[data-theme="light"] .lx-theme-btn .lx-moon { display: none; }
+.lx-theme-btn.is-spin svg { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+.mnav-sheet-cta .lx-theme-btn { width: auto; height: 46px; border-radius: 999px; padding: 0 18px; gap: 10px; grid-auto-flow: column; font: 600 15px/1 Inter, system-ui, sans-serif; }
+.mnav-sheet-cta .lx-theme-btn span::after { content: "Dark mode"; }
+html[data-theme="light"] .mnav-sheet-cta .lx-theme-btn span::after { content: "Light mode"; }
+/* smooth the change, but not on first paint */
+html.lx-theme-anim, html.lx-theme-anim *, html.lx-theme-anim *::before, html.lx-theme-anim *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, fill 0.35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { html.lx-theme-anim * { transition: none !important; } .lx-theme-btn svg { transition: none; } }
+
+/* printing a certificate always uses its dark design */
+@media print { html[data-theme="light"] .lx-cert { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* light: deeper label tones where bright accents were used as text */
+html[data-theme="light"] .lx-trio-item:nth-child(1) { --t: #0071a8; }
+html[data-theme="light"] .lx-trio-item:nth-child(2) { --t: #935700; }
+html[data-theme="light"] .lx-trio-item:nth-child(3) { --t: #067352; }
+/* school pages tint their eyebrow with the school colour inline; use the readable accent instead */
+html[data-theme="light"] .sx-page .sx-eyebrow[style*="color"] { color: var(--lx-cyan-ink) !important; }
