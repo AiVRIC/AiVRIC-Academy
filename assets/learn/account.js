@@ -398,7 +398,7 @@
       var issued = new Date(c.issued_at), when = issued.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       var link = location.origin + location.pathname + '?id=' + encodeURIComponent(c.credential_id);
       var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(c.course_title) +
-        '&organizationName=AiVRIC&issueYear=' + issued.getFullYear() + '&issueMonth=' + (issued.getMonth() + 1) +
+        '&organizationId=109254024&issueYear=' + issued.getFullYear() + '&issueMonth=' + (issued.getMonth() + 1) +
         '&certUrl=' + encodeURIComponent(link) + '&certId=' + encodeURIComponent(c.credential_id);
       document.title = c.course_title + ' certificate — ' + c.learner_name + ' | AiVRIC Learning';
       certBox.innerHTML = '<div class="lx-cert" role="document" aria-label="Certificate of completion">' +
