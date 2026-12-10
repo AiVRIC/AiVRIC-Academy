@@ -1,0 +1,85 @@
+# Keep the database's answer keys in step with the lessons.
+#
+# Certificates are scored on the server against public.learn_lessons (see supabase/README.md). Lesson pages mark
+# answers against their own content, so if a knowledge check changes and the database is not updated, learners are
+# marked right on the page and wrong on their profile. This job removes that manual step: on every push to main that
+# touches lesson content (or the generator), it rebuilds supabase/learn-catalog.sql from the content, loads it into
+# Supabase, then reads the keys back and fails if any lesson differs. It never touches learner progress or certificates.
+#
+# Setup (once): add a repository secret SUPABASE_ACCESS_TOKEN, a Supabase personal access token with access to the
+# academy project (Settings → Secrets and variables → Actions → New repository secret).
+name: Sync answer keys to Supabase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'supabase/learn-catalog.sql'
+      - 'tools/build.mjs'
+      - 'tools/check-answer-keys.mjs'
+      - '.github/workflows/sync-answer-keys.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-answer-keys
+  cancel-in-progress: false
+
+env:
+  SUPABASE_PROJECT_REF: mvabdxypurmwunzhrlxm
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check the token is configured
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::Add the SUPABASE_ACCESS_TOKEN repository secret (see the comment at the top of this workflow)."
+            exit 1
+          fi
+
+      - name: Rebuild the answer keys from the lessons
+        run: |
+          cp supabase/learn-catalog.sql /tmp/committed-catalog.sql
+          node tools/build.mjs
+          if ! diff -q /tmp/committed-catalog.sql supabase/learn-catalog.sql >/dev/null; then
+            echo "::warning file=supabase/learn-catalog.sql::The committed answer keys were out of date with the lessons. Loading the keys rebuilt from content; run 'node tools/build.mjs' and commit to bring the file up to date."
+          fi
+
+      - name: Load the answer keys into Supabase
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          jq -Rs '{query: .}' supabase/learn-catalog.sql > /tmp/load.json
+          curl --silent --show-error --fail-with-body \
+            -X POST "https://api.supabase.com/v1/projects/${SUPABASE_PROJECT_REF}/database/query" \
+            -H "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data @/tmp/load.json
+          echo
+          echo "Loaded supabase/learn-catalog.sql"
+
+      - name: Verify every lesson matches the database
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          jq -n '{query: "select course_slug, lesson_slug, answer_key::text as k from public.learn_lessons"}' > /tmp/read.json
+          curl --silent --show-error --fail-with-body \
+            -X POST "https://api.supabase.com/v1/projects/${SUPABASE_PROJECT_REF}/database/query" \
+            -H "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data @/tmp/read.json > /tmp/rows.json
+          node tools/check-answer-keys.mjs < /tmp/rows.json

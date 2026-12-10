@@ -551,6 +551,7 @@ UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
   WHERE course_slug NOT IN (${slugs});
 
 DELETE FROM public.learn_lessons WHERE course_slug IN (${slugs});
+DELETE FROM public.learn_lessons WHERE course_slug NOT IN (${slugs});
 
 INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
 ${certifiable.flatMap((c) => keys[c.slug].lessons.map((l, i) => `  (${q(c.slug)}, ${q(l.slug)}, ${i + 1}, ${q(l.title)}, '{${l.key.join(',')}}')`)).join(',\n')};
