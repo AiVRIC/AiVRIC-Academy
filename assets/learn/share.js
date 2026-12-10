@@ -99,7 +99,7 @@
   function linkedInCertUrl(c) {
     var d = new Date(c.issued_at);
     return 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(c.title + ' Certificate') +
-      '&organizationName=AiVRIC&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
+      '&organizationId=109254024&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
       '&certUrl=' + encodeURIComponent(ROOT + 'certificate/?id=' + c.id) + '&certId=' + encodeURIComponent(c.id);
   }
 

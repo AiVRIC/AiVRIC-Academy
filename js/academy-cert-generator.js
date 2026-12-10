@@ -131,7 +131,7 @@
     var params = {
       startTask:       'CERTIFICATION_NAME',
       name:            opts.title || 'AiVRIC Academy Certification',
-      organizationId:  '103393036',           // AiVRIC LinkedIn org ID placeholder
+      organizationId:  '109254024',           // AiVRIC's LinkedIn company page (shows the logo on the certification)
       issueYear:       new Date(opts.earnedAt || Date.now()).getFullYear(),
       issueMonth:      new Date(opts.earnedAt || Date.now()).getMonth() + 1,
       certUrl:         opts.verifyUrl || '',
