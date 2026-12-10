@@ -21,6 +21,7 @@ UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
   WHERE course_slug NOT IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
 DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
 INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
   ('grc-management', 'what-grc-is', 1, 'What GRC is, and why it exists', '{1,2,2,1}'),
