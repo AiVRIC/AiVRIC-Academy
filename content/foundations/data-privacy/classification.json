@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Design a classification scheme defined by harm, with examples and handling rules for each level",
+    "Assign owner, steward and custodian roles so classification decisions have someone accountable",
+    "Combine interviews and automated discovery into a maintained data inventory",
+    "Use labels, data loss prevention and retention schedules to make classification change behavior"
+  ],
+  "checks": [
+    {
+      "q": "A finance analyst builds a spreadsheet of internal budget figures and adds a tab with each employee's bank account details for a payroll check. How should the file be classified?",
+      "options": [
+        "Internal, because most of the workbook contains internal budget figures only.",
+        "Confidential, as a midpoint between the budget figures and the bank details.",
+        "It depends on how many employees appear on the tab with the bank details.",
+        "Restricted, because a file takes the level of its most sensitive element."
+      ],
+      "answer": 3,
+      "why": "A file is classified by the most sensitive data it contains. Averaging or going by the majority leaves the bank details under-protected wherever the file travels."
+    },
+    {
+      "q": "A security team has written a classification policy and asks engineering to classify every database. Six months later almost nothing is classified. What is the most likely missing piece?",
+      "options": [
+        "Named business owners accountable for deciding each dataset's classification",
+        "A fifth classification level so engineers can express finer distinctions",
+        "A DLP tool configured to block all outbound email with attachments",
+        "A requirement that every engineer complete annual privacy training"
+      ],
+      "answer": 0,
+      "why": "Classification is a business decision about harm, and engineers running the systems are custodians, not owners. Without accountable owners nobody has the authority or context to decide, so the work stalls."
+    },
+    {
+      "q": "A company's records of processing were built from interviews with process owners. An automated scan then finds customer data in dozens of locations not mentioned in any interview. What does this show?",
+      "options": [
+        "The interviews were wasted effort and should be replaced entirely by automated scanning.",
+        "The scan is unreliable, because owners know their own data better than any scanning tool.",
+        "Both are needed: interviews give purpose and context, scans find copies nobody mentioned.",
+        "The undocumented copies can be ignored, as long as the primary systems are well protected."
+      ],
+      "answer": 2,
+      "why": "Top-down interviews capture why data is processed, which scanners cannot infer, while bottom-up scanning finds the extracts and copies people forget. Undocumented copies carry the same obligations and are often less protected."
+    },
+    {
+      "q": "A team switches on data loss prevention with dozens of broad rules in blocking mode on day one. Within a week, staff complain that routine work is blocked and the security team is ignoring alerts. What should they have done instead?",
+      "options": [
+        "Turned on even more rules, so that the true incidents stand out from the noise",
+        "Started in monitor mode with a few high-value rules, tuned, then blocked selectively",
+        "Skipped DLP entirely and relied on annual training to stop sensitive data leaving",
+        "Applied the blocking rules only to new starters, who are most likely to make mistakes"
+      ],
+      "answer": 1,
+      "why": "Broad blocking rules on day one produce false positives that disrupt work and train people to ignore alerts. Monitoring first shows real data flows, so rules can be tuned before the few that matter most are enforced."
+    },
+    {
+      "q": "A retention schedule says customer support tickets are deleted two years after closure. An audit finds tickets from five years ago still in the system and in backups. What is the most important fix?",
+      "options": [
+        "Extend the retention period to five years so the schedule matches what is actually kept",
+        "Add a disclaimer to the privacy notice saying records may be kept longer than stated",
+        "Mark the old tickets as archived so they no longer appear in normal user searches",
+        "Implement automated deletion in the system, let backups age out, and record each run"
+      ],
+      "answer": 3,
+      "why": "A retention schedule only works if deletion actually runs, including in backups as they expire, with a record that it happened. Changing the period to match bad practice, or hiding records, leaves data kept past its purpose."
+    }
+  ]
+}

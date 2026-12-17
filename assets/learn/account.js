@@ -304,7 +304,7 @@
 
   function localSummary() {
     var started = Object.keys(keys).filter(function (s) { var c = learn.course(s); return c.done.length || Object.keys(c.answers).length; });
-    if (!started.length) return '<div class="lx-acct-card lx-acct-aside"><h3>New here?</h3><p>Start with <a href="' + ROOT + 'foundations/grc-management/">GRC Management Fundamentals</a> or browse the <a href="' + ROOT + 'platform/">AiVRIC Platform school</a>. Sign in whenever you like: progress you make first comes with you.</p></div>';
+    if (!started.length) return '<div class="lx-acct-card lx-acct-aside"><h3>New here?</h3><p>Start with a <a href="' + ROOT + 'foundations/">Foundations course</a> such as GRC Management or AI Governance, or browse the <a href="' + ROOT + 'platform/">AiVRIC Platform school</a>. Sign in whenever you like: progress you make first comes with you.</p></div>';
     return '<div class="lx-acct-card lx-acct-aside"><h3>On this browser</h3><p>You have progress in ' + started.length + ' course' + (started.length > 1 ? 's' : '') +
       '. Sign in and it is saved to your account.</p><ul>' + started.map(function (s) { var st = courseState(s); return '<li>' + esc(st.k.title) + ' <small>' + st.done + ' of ' + st.lessons + '</small></li>'; }).join('') + '</ul></div>';
   }

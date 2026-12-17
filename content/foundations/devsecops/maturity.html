@@ -1,0 +1,123 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why measure maturity</h2>
+  <p>The first five lessons describe practices. This one is about running them as a program: knowing where you stand, deciding what to improve next, and showing leadership that the investment is working. Without that, DevSecOps tends to become a collection of tools bought in the year someone was worried, each half adopted.</p>
+  <p>A <strong>maturity model</strong> gives a structured view of how well an organization performs a set of practices, usually on a small number of levels. Two kinds are in common use for software security:</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Prescriptive: OWASP SAMM</p><p>Describes what good looks like at each level and how to get there. Open, free and adaptable to any organization's size and delivery model. Best for setting targets and planning improvements.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Descriptive: BSIMM</p><p>Records which activities a large set of real organizations actually perform, updated through regular studies. Best for comparing yourself with peers in the same industry, not for deciding what you should do.</p></div>
+  </div>
+  <p>Many organizations use SAMM to plan and assess, and look at BSIMM data when leadership asks how they compare. Either way, the model is a means to an end. A higher score is only worth having if it reflects fewer and less severe vulnerabilities reaching customers.</p>
+</section>
+
+<section class="lx-sec" id="samm">
+  <h2><span class="lx-n">2</span>OWASP SAMM</h2>
+  <p>The <strong>Software Assurance Maturity Model (SAMM)</strong>, in its second version, organizes software security into five business functions, each with three security practices. Every practice has two streams of activity and three maturity levels, and the model includes a questionnaire to score each one.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Business function</th><th>Security practices</th><th>Where this course covers it</th></tr></thead>
+      <tbody>
+        <tr><td>Governance</td><td>Strategy and Metrics; Policy and Compliance; Education and Guidance</td><td>This lesson; champions in lesson 1</td></tr>
+        <tr><td>Design</td><td>Threat Assessment; Security Requirements; Security Architecture</td><td>Lesson 2</td></tr>
+        <tr><td>Implementation</td><td>Secure Build; Secure Deployment; Defect Management</td><td>Lessons 3, 4 and 5</td></tr>
+        <tr><td>Verification</td><td>Architecture Assessment; Requirements-driven Testing; Security Testing</td><td>Lessons 2 and 3</td></tr>
+        <tr><td>Operations</td><td>Incident Management; Environment Management; Operational Management</td><td>Lesson 5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Level 1 usually means the practice happens, at least informally or for some applications. Level 2 means it is defined, repeatable and covers most of the portfolio. Level 3 means it is measured, optimized and built into how the organization works. Few organizations need level 3 everywhere; the point is to choose targets that match their risk.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A self-assessment done by the security team alone almost always scores too high. Interview the people who do the work, ask for evidence of each answer, and assess a sample of real teams rather than the best one.</p></aside>
+</section>
+
+<section class="lx-sec" id="policy-as-code">
+  <h2><span class="lx-n">3</span>Policy as code</h2>
+  <p>A security standard written in a document is read once and forgotten. The same rule written as code, checked automatically in the pipeline or at admission, is applied on every change. <strong>Policy as code</strong> means expressing security and configuration rules in a machine-readable language, keeping them in version control, testing them, and enforcing them through automation.</p>
+  <ul class="lx-list">
+    <li><strong>In the pipeline.</strong> Rules for what must pass before merge or release: no new critical findings, an SBOM present, the artifact signed.</li>
+    <li><strong>On infrastructure as code.</strong> Rules that reject public storage buckets, unencrypted databases or open administrative ports before they are created.</li>
+    <li><strong>At admission.</strong> Rules in the cluster that reject unsigned images, privileged pods or workloads without an owner label (lesson 5).</li>
+    <li><strong>For exceptions.</strong> An approved exception is itself a reviewed change in the policy repository, with an owner, a reason and an expiry date that the automation enforces.</li>
+  </ul>
+  <p>Policy as code also helps governance. The policy repository shows exactly which rules were in force on any past date, who approved each change, and every exception granted. That is strong evidence for an auditor, collected as a side effect of doing the work.</p>
+</section>
+
+<section class="lx-sec" id="champions">
+  <h2><span class="lx-n">4</span>Running a security champions program</h2>
+  <p>No security team can review every change made by hundreds of developers. Security champions extend its reach. A program that works has a few features in common:</p>
+  <ul class="lx-checklist">
+    <li><strong>Volunteers, not conscripts.</strong> Champions are developers with an interest in security, nominated with their manager's support.</li>
+    <li><strong>Protected time.</strong> A set amount of each sprint for security work, agreed with engineering leadership and visible in planning.</li>
+    <li><strong>Real training.</strong> A structured curriculum covering threat modeling, the organization's tools and the most common flaws in its own code.</li>
+    <li><strong>A community.</strong> Regular meetings to share findings and techniques, and a direct line to the security team.</li>
+    <li><strong>Recognition.</strong> Champion work counts in performance reviews and career progression, not just as goodwill.</li>
+  </ul>
+  <p>Measure the program by its effects: how many threat models champions lead, how quickly their teams fix findings, and whether their teams' severe findings decline over time.</p>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">5</span>Metrics that drive decisions</h2>
+  <p>Good metrics answer a question someone will act on. Counting findings tells you how busy the scanners are; it says little about risk. The measures below are more useful, as long as each has an owner and a target.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Metric</th><th>Answers</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Coverage: services with each required control in their pipeline</td><td>Is the paved road actually used?</td><td>Pipelines that skip checks on some branches or emergency paths</td></tr>
+        <tr><td>Mean time to remediate, by severity</td><td>How fast do we fix what matters?</td><td>Averages hiding a long tail; report the oldest open items too</td></tr>
+        <tr><td>Open critical findings past their due date</td><td>Where are we outside our agreed tolerance?</td><td>Findings downgraded to meet the date</td></tr>
+        <tr><td>Vulnerabilities found in production versus before release</td><td>Is shifting left working?</td><td>Fewer production findings because less testing happens there</td></tr>
+        <tr><td>Active exceptions and their age</td><td>How much accepted risk are we carrying?</td><td>Exceptions renewed without review</td></tr>
+        <tr><td>SAMM score per practice, yearly</td><td>Is the program maturing where we planned?</td><td>Scores that rise without any change in outcomes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Report detail to teams, trends and exceptions to engineering leadership, and a short view of risk against tolerance to executives. Tie the program's measures to the organization's risk register, so a missed fix time becomes a risk decision someone owns.</p>
+</section>
+
+<section class="lx-sec" id="ai-governance">
+  <h2><span class="lx-n">6</span>Governing AI in the delivery process</h2>
+  <p>AI now touches software delivery in two ways, and a DevSecOps program needs a position on both.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">AI that helps build software</p><p>Coding assistants and agents that write code, tests and pipeline configuration. Their output is code like any other: it goes through the same review, the same scans and the same gates. Approve which tools may be used and with which repositories, and never let them receive secrets or customer data the tool's terms do not cover.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AI inside the product</p><p>Features that call models or let them act. They need the threat modeling from lesson 2, testing against the OWASP Top 10 for LLM Applications, and an inventory of the models, providers and datasets in use, which CycloneDX can record alongside software components.</p></div>
+  </div>
+  <p>One new supply chain risk links the two. Coding assistants sometimes suggest packages that do not exist, and attackers register those invented names with malicious code. Composition analysis, lockfiles and a controlled package registry catch this, which is one more reason they matter.</p>
+  <p>These controls should sit inside the organization's wider AI governance, not beside it. The NIST AI Risk Management Framework and ISO/IEC 42001, the management system standard for AI, give that wider structure; NIST SP 800-218A supplies the development practices within it. The DevSecOps program's job is to make sure the delivery process enforces what AI governance decides.</p>
+</section>
+
+<section class="lx-sec" id="roadmap">
+  <h2><span class="lx-n">7</span>Building the roadmap</h2>
+  <p>A roadmap turns an assessment into a sequence of work that leadership can fund and track.</p>
+  <ol class="lx-list">
+    <li><strong>Assess.</strong> Score current maturity per SAMM practice, with evidence, across a sample of teams.</li>
+    <li><strong>Set targets.</strong> Pick a target level per practice for the next twelve to eighteen months, based on risk, customer expectations and obligations such as SSDF attestation.</li>
+    <li><strong>Prioritize.</strong> Favor changes to the paved road, which reach every team at once, and practices that address the organization's most frequent severe findings.</li>
+    <li><strong>Plan by quarter.</strong> Break the work into quarterly milestones with owners, and fund it as engineering work rather than as a side project.</li>
+    <li><strong>Reassess.</strong> Score again each year and compare with outcome metrics, not just the previous score.</li>
+  </ol>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's first SAMM assessment showed strong Security Testing but almost no Threat Assessment, and its severe findings were mostly access-control flaws. The roadmap put threat modeling for all new internet-facing features first, backed by champions training, and deferred a new dynamic scanner to the following year.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: assess and plan</h2>
+  <p>Set aside two hours over a week, with a security lead and two engineering managers.</p>
+  <ol class="lx-steps">
+    <li><strong>Score three practices.</strong> Use the SAMM questionnaire for Threat Assessment, Secure Build and Defect Management, interviewing two different teams and noting the evidence for each answer.</li>
+    <li><strong>Write one policy as code.</strong> Take one rule from a written standard and express it as an automated pipeline or admission check, with a test and an exception route.</li>
+    <li><strong>Pick four metrics.</strong> Choose four measures from this lesson, name an owner and a target for each, and find where the data will come from.</li>
+    <li><strong>Check AI use.</strong> List the coding assistants and AI features in use, and confirm each is approved, inventoried and covered by review and testing.</li>
+    <li><strong>Draft the roadmap.</strong> Set a twelve-month target for each scored practice and the first quarter's milestones to get there.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Maturity model</dt><dd>A structured description of how well an organization performs a set of practices, usually in levels.</dd></div>
+    <div><dt>OWASP SAMM</dt><dd>The Software Assurance Maturity Model: five business functions, fifteen practices and three maturity levels.</dd></div>
+    <div><dt>BSIMM</dt><dd>A descriptive model built from studies of the software security activities real organizations perform.</dd></div>
+    <div><dt>Policy as code</dt><dd>Security and configuration rules written in a machine-readable form, version-controlled and enforced by automation.</dd></div>
+    <div><dt>Mean time to remediate</dt><dd>The average time from finding a vulnerability to fixing it, usually reported by severity.</dd></div>
+    <div><dt>Exception</dt><dd>An approved, time-limited departure from a security rule, with an owner and a reason.</dd></div>
+    <div><dt>ISO/IEC 42001</dt><dd>The international management system standard for organizations that develop or use AI systems.</dd></div>
+    <div><dt>Roadmap</dt><dd>A prioritized, time-bound plan of improvements from current to target maturity.</dd></div>
+  </dl>
+</section>

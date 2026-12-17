@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Choose metrics that inform a named decision and avoid vanity metrics",
+    "Define and report time-based metrics with clear start and stop events, using medians and percentiles",
+    "Pair speed metrics with coverage and quality metrics",
+    "Assess maturity with a recognized model and report to each audience at the right cadence"
+  ],
+  "checks": [
+    {
+      "q": "A SOC reports a mean time to contain of 30 hours. Most incidents are contained within 5 hours, but one took three weeks. What is the better way to report this?",
+      "options": [
+        "Report only the mean, since it already includes every incident in the period",
+        "Remove the three-week incident from the data as an outlier and recalculate",
+        "Report the fastest incident, since it shows what the team is capable of",
+        "Report the median and a high percentile, and explain the long incident"
+      ],
+      "answer": 3,
+      "why": "One long incident drags the mean far from the typical case. The median shows what usually happens, a high percentile shows the tail, and the tail is often what leadership needs to see."
+    },
+    {
+      "q": "A SOC manager sets a target to acknowledge every alert within five minutes. Six months later the target is met, but two incidents were missed in alerts closed as benign. What went wrong?",
+      "options": [
+        "A speed target with no paired quality measure encouraged hasty closures",
+        "Five minutes is too slow, so the target should have been one minute",
+        "Acknowledgement time is not a recognized SecOps metric at all",
+        "The SOC should have reported the mean instead of meeting a fixed target"
+      ],
+      "answer": 0,
+      "why": "When a metric becomes a target, people optimize the number. Pairing time to acknowledge with a quality measure, such as reopened or missed incidents, guards against this."
+    },
+    {
+      "q": "Which of these is a vanity metric for a board report?",
+      "options": [
+        "Internet-facing KEV findings past their remediation deadline",
+        "Priority ATT&CK techniques with a detection tested this quarter",
+        "Total security events processed by the SIEM this quarter",
+        "Incidents found by outside parties rather than by internal detection"
+      ],
+      "answer": 2,
+      "why": "Event volume rises with log sources and attacker noise and does not inform any decision. The others are tied to risk tolerance, detection coverage or detection effectiveness."
+    },
+    {
+      "q": "Over a year, the share of incidents first reported by customers and partners rises from 1 in 20 to 1 in 5, while time to contain improves. What does this most likely indicate?",
+      "options": [
+        "The SOC is performing better, because faster containment outweighs everything else",
+        "Detection coverage is weakening, because outsiders are finding more of the incidents",
+        "Customers have become better at reporting, so the metric should be ignored",
+        "Incident severity ratings are too low and should be reset to a higher baseline"
+      ],
+      "answer": 1,
+      "why": "Source of detection shows whether your own controls find attacks. A rising share found by outsiders signals detection gaps, however quickly the response runs once someone notices."
+    },
+    {
+      "q": "A company finishes a SOC-CMM self-assessment and the CISO proposes reaching the top maturity level in every domain within a year. What is the better approach?",
+      "options": [
+        "Agree, because the highest level in every domain is the only defensible goal",
+        "Skip maturity targets and focus only on reducing mean time to respond",
+        "Use the CSF 2.0 Implementation Tiers instead, since SOC-CMM is not recognized",
+        "Set a target level for each domain based on risk, and record evidence for each score"
+      ],
+      "answer": 3,
+      "why": "Higher maturity is not always better value. Targets should reflect the risk in each area, and recorded evidence lets the next assessment be compared fairly."
+    }
+  ]
+}

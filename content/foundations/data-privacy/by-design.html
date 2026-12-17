@@ -1,0 +1,135 @@
+<section class="lx-sec" id="pbd">
+  <h2><span class="lx-n">1</span>Privacy by design and by default</h2>
+  <p>Most privacy failures are designed in. A form that asks for a date of birth nobody needs, a log that records full request bodies, an analytics pipeline that keeps raw identifiers forever: each was a choice someone made, usually without noticing it was a privacy decision. Privacy by design moves those decisions to the start, when they are cheap to change.</p>
+  <p>The idea comes from Ann Cavoukian, who developed it in the 1990s and set it out as seven foundational principles in 2009: be proactive rather than reactive, make privacy the default setting, embed it into the design, aim for full functionality without false trade-offs, protect data end to end across its lifecycle, keep processing visible and transparent, and keep the system centered on the user. Article 25 of the GDPR turned the idea into law, and ISO 31700-1:2023 sets out requirements for privacy by design in consumer goods and services.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">By design</p><p>Build in measures, such as pseudonymization and minimization, that put the data protection principles into effect, taking account of the state of the art, cost, and the risks to people.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">By default</p><p>Out of the box, process only the data needed for each specific purpose: the amount collected, the extent of processing, how long it is kept, and who can see it. Personal data should not be made public by default.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's recipient tracking page used to show the full delivery address to anyone with the tracking link. By default it now shows only the town and delivery window; the full address appears only to the logged-in recipient. Nothing about the feature's usefulness changed.</p></aside>
+</section>
+
+<section class="lx-sec" id="engineering">
+  <h2><span class="lx-n">2</span>Turning principles into engineering</h2>
+  <p>Principles become real when they turn into requirements an engineer can build and a reviewer can test. A short set of design strategies covers most of it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Strategy</th><th>Design question</th><th>Example requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Minimize</td><td>Do we need this field at all?</td><td>Collect age range, not date of birth</td></tr>
+        <tr><td>Separate</td><td>Can identities live apart from activity?</td><td>Analytics keyed by pseudonym; lookup held by a different team</td></tr>
+        <tr><td>Aggregate</td><td>Can we work with totals rather than individuals?</td><td>Reports show counts per region, never per person</td></tr>
+        <tr><td>Hide</td><td>Who must never see this in plain form?</td><td>Field-level encryption of ID numbers; masked support screens</td></tr>
+        <tr><td>Expire</td><td>When does this stop being needed?</td><td>Raw location deleted 30 days after delivery</td></tr>
+        <tr><td>Inform and control</td><td>Does the person know, and can they choose?</td><td>Just-in-time notice and a working opt-out</td></tr>
+        <tr><td>Demonstrate</td><td>Could we prove all of the above?</td><td>Design decisions recorded in the DPIA and architecture review</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Put these questions into gates that already exist: the product requirements template, the architecture review and the release checklist. A privacy review that sits outside the delivery process gets skipped when deadlines tighten.</p>
+</section>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">3</span>Privacy threat modeling</h2>
+  <p>Security threat modeling asks how an attacker could break a system. Privacy threat modeling also asks how the system, working exactly as designed, could harm the people in it. <strong>LINDDUN</strong> is the most widely used method. It walks a data flow diagram through seven threat types.</p>
+  <ul class="lx-list">
+    <li><strong>Linking</strong> separate data about the same person to learn more than either reveals.</li>
+    <li><strong>Identifying</strong> a person from data meant to be anonymous or pseudonymous.</li>
+    <li><strong>Non-repudiation</strong> that leaves people unable to deny an action when deniability matters, such as anonymous whistleblowing.</li>
+    <li><strong>Detecting</strong> that a person is in a dataset or used a service, from side effects alone.</li>
+    <li><strong>Data disclosure</strong> beyond what the purpose needs.</li>
+    <li><strong>Unawareness and unintervenability</strong>: people do not know what happens, or cannot do anything about it.</li>
+    <li><strong>Non-compliance</strong> with law, policy or the organization's own promises.</li>
+  </ul>
+  <p>Run it alongside the DPIA from lesson 5. The DPIA asks whether processing is justified and what the risks are; the threat model finds specific design flaws that create them.</p>
+</section>
+
+<section class="lx-sec" id="processors">
+  <h2><span class="lx-n">4</span>Processors and the contracts that bind them</h2>
+  <p>A controller stays accountable for personal data it hands to a processor. Under Article 28 of the GDPR, it may use only processors that give sufficient guarantees, and the relationship must be governed by a contract, usually called a <strong>data processing agreement</strong> (DPA). The contract must require the processor to:</p>
+  <ul class="lx-checklist">
+    <li>Process only on the controller's documented instructions</li>
+    <li>Bind its staff to confidentiality</li>
+    <li>Apply the security measures Article 32 requires</li>
+    <li>Use sub-processors only with the controller's authorization, under the same terms</li>
+    <li>Help the controller meet rights requests, breach duties and DPIAs</li>
+    <li>Delete or return all personal data at the end of the service</li>
+    <li>Provide the information needed to show it meets these duties, and allow audits</li>
+  </ul>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 200" role="img" aria-labelledby="fig6-t fig6-d">
+      <title id="fig6-t">Obligations flow down the processing chain</title>
+      <desc id="fig6-d">Three boxes in a row: controller, processor and sub-processor. Arrows from left to right carry instructions and the same contract terms. Arrows from right to left carry breach notices and evidence. Accountability stays with the controller.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="40" width="190" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="115" y="70" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Controller</text>
+        <text x="115" y="90" text-anchor="middle">stays accountable</text>
+        <rect x="285" y="40" width="190" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="70" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Processor</text>
+        <text x="380" y="90" text-anchor="middle">acts on instructions</text>
+        <rect x="550" y="40" width="190" height="70" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="645" y="70" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Sub-processor</text>
+        <text x="645" y="90" text-anchor="middle">same terms flow down</text>
+        <g fill="none" stroke-width="1.4">
+          <path d="M210 60 L283 60" stroke="#a78bfa"/><path d="M475 60 L548 60" stroke="#a78bfa"/>
+          <path d="M283 92 L210 92" stroke="#ffc46b" stroke-dasharray="4 4"/><path d="M548 92 L475 92" stroke="#ffc46b" stroke-dasharray="4 4"/>
+        </g>
+        <text x="380" y="150" text-anchor="middle" fill="#a78bfa">instructions and contract terms flow right</text>
+        <text x="380" y="172" text-anchor="middle" fill="#ffc46b">breach notices and evidence flow back</text>
+      </g>
+    </svg>
+    <figcaption>Each link in the chain carries the same duties. A gap anywhere is the controller's problem.</figcaption>
+  </figure>
+  <p>US laws have their own versions. California requires specific contract terms with service providers and contractors, and other state laws require processor contracts with similar content. HIPAA requires a <strong>business associate agreement</strong> before a vendor handles protected health information for a covered entity.</p>
+</section>
+
+<section class="lx-sec" id="transfers">
+  <h2><span class="lx-n">5</span>International transfers</h2>
+  <p>The GDPR restricts transfers of personal data outside the European Economic Area unless one of a set of mechanisms applies, so that the protection travels with the data.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Adequacy decisions</p><p>The European Commission has found certain countries' protection adequate, so data can flow as within the EU. For the US, the EU–US Data Privacy Framework, adopted in July 2023, covers only organizations that self-certify to it. The EU General Court rejected a challenge to it in 2025; further appeals are possible, so keep a fallback ready.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Standard contractual clauses</p><p>Commission-approved clauses, in their 2021 form, signed between exporter and importer. Since the Schrems II judgment in 2020, they must be backed by a transfer impact assessment of the destination's laws and supplementary measures where needed.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Binding corporate rules</p><p>Approved internal rules for transfers within a multinational group. Strong but slow to obtain.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Derogations</p><p>Narrow exceptions under Article 49, such as explicit consent for an occasional transfer. Not a basis for routine flows.</p></div>
+  </div>
+  <p>The UK runs its own transfer regime, and other countries, including China and India, have their own rules. Transfers are also restricted in the other direction: a US Department of Justice rule in force since 2025 limits transfers of bulk sensitive personal data to certain countries of concern.</p>
+</section>
+
+<section class="lx-sec" id="vendors">
+  <h2><span class="lx-n">6</span>Managing vendors, including AI services</h2>
+  <p>Third-party privacy risk is managed across the vendor's whole life, not only at signing. Before contract, assess the vendor's security, the data it will receive, where it will process it and which sub-processors it uses. At contract, put the DPA and transfer terms in place. During the relationship, review changes to sub-processors and reassess on a cycle set by the vendor's risk. At exit, get written confirmation that data was deleted or returned.</p>
+  <p>AI services need extra questions, because the data they receive can be retained, used for training or exposed through outputs:</p>
+  <ul class="lx-list">
+    <li>Are prompts, files and outputs used to train the vendor's models, and can that be switched off by contract?</li>
+    <li>How long are inputs retained, and where are they processed?</li>
+    <li>Which classification levels from lesson 3 may be sent to this service?</li>
+    <li>Does any use involve automated decisions about people that trigger a DPIA or California's ADMT rules?</li>
+  </ul>
+  <p>Treat this as part of AI governance: an approved list of AI services, an acceptable-use rule tied to classification, and an inventory of AI systems that use personal data. ISO/IEC 42001 and the NIST AI Risk Management Framework give that program a structure.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: review one feature and one vendor</h2>
+  <p>Set aside ninety minutes with a product lead and the vendor owner.</p>
+  <ol class="lx-steps">
+    <li><strong>Pick a feature</strong> that collects personal data and list every field it collects, with the purpose of each.</li>
+    <li><strong>Apply the strategies.</strong> For each field, ask whether it can be removed, separated, aggregated, hidden or expired sooner.</li>
+    <li><strong>Check the defaults.</strong> Confirm that sharing and visibility settings start at the most private option.</li>
+    <li><strong>Pick a vendor</strong> that receives personal data and confirm a DPA, transfer mechanism and current sub-processor list are on file.</li>
+    <li><strong>Ask the AI questions</strong> of any AI service in use, and record the answers against the vendor.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Privacy by design</dt><dd>Building data protection into systems and processes from the start, rather than adding it afterwards.</dd></div>
+    <div><dt>Privacy by default</dt><dd>Processing only the data needed for each purpose unless the person chooses otherwise.</dd></div>
+    <div><dt>LINDDUN</dt><dd>A privacy threat modeling method covering linking, identifying, non-repudiation, detecting, data disclosure, unawareness and non-compliance.</dd></div>
+    <div><dt>Data processing agreement</dt><dd>The contract that binds a processor to the terms GDPR Article 28 requires.</dd></div>
+    <div><dt>Sub-processor</dt><dd>A processor engaged by another processor to help with the controller's processing.</dd></div>
+    <div><dt>Adequacy decision</dt><dd>A European Commission finding that a country or framework protects personal data to an equivalent standard.</dd></div>
+    <div><dt>Transfer impact assessment</dt><dd>An assessment of whether a destination country's laws undermine the protection that transfer clauses promise.</dd></div>
+    <div><dt>Business associate agreement</dt><dd>The contract HIPAA requires before a vendor handles protected health information.</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why CI/CD pipelines are a prime target and where they can be attacked",
+    "Apply least privilege, short-lived credentials and secret handling to pipeline jobs",
+    "Protect source and dependencies with branch protection, pinning and lockfiles",
+    "Use SLSA build levels, SBOMs, signing and verification to prove what was deployed"
+  ],
+  "checks": [
+    {
+      "q": "A pipeline stores a long-lived cloud access key with administrator rights as a pipeline variable, used by every job. What is the strongest improvement?",
+      "options": [
+        "Rotate the key every ninety days and restrict which developers can view pipeline variables.",
+        "Use short-lived federated credentials, scoped per job and environment to only what each needs.",
+        "Move the key into the repository in an encrypted file that the build decrypts at runtime.",
+        "Keep the key but add an alert that fires whenever it is used outside business hours."
+      ],
+      "answer": 1,
+      "why": "Federated, short-lived credentials remove the long-lived secret entirely, and scoping them per job limits what a compromised job can do. Rotation and alerting help but leave a broad, reusable key in place."
+    },
+    {
+      "q": "A workflow references a third-party action as \"build-helper@v3\". Why do pipeline hardening guides recommend changing this?",
+      "options": [
+        "Version tags are slower to resolve than commit hashes, which lengthens every build.",
+        "The v3 tag is probably out of date, and the newest major version should be used.",
+        "A tag can be moved to point at different code; a full commit hash cannot be changed.",
+        "Third-party actions should never be used, so the step should be rewritten in-house."
+      ],
+      "answer": 2,
+      "why": "Whoever controls the action's repository can repoint a tag at malicious code, and every pipeline using it will run it. Pinning to a full commit hash fixes the exact code, with updates reviewed through pull requests."
+    },
+    {
+      "q": "A pipeline runs tests on pull requests from external forks in a job that also holds registry push credentials. What is this weakness called?",
+      "options": [
+        "Poisoned pipeline execution",
+        "Dependency confusion",
+        "Typosquatting",
+        "Credential stuffing"
+      ],
+      "answer": 0,
+      "why": "Anyone who can open a pull request can make the pipeline run their code with its credentials. Fork pull requests should run without secrets or privileged runners until a maintainer approves them."
+    },
+    {
+      "q": "Builds run on a hosted build platform that generates and signs provenance, but build steps can still reach the signing key. Which SLSA Build level does this meet?",
+      "options": [
+        "Build L3, because the provenance is signed by a hosted platform.",
+        "Build L1, because provenance exists but nothing is hosted.",
+        "Build L0, because any exposure of signing material voids all levels.",
+        "Build L2, but not L3, which keeps signing material out of build steps."
+      ],
+      "answer": 3,
+      "why": "L2 requires a hosted platform that generates and signs provenance. L3 adds hardening: builds are isolated and user-defined steps cannot reach the signing secrets, which this pipeline does not yet do."
+    },
+    {
+      "q": "A critical vulnerability is announced in a widely used library. Which practice lets a team find every affected service fastest?",
+      "options": [
+        "A quarterly penetration test that includes every internet-facing service.",
+        "SBOMs generated at build time for every release and stored with each artifact.",
+        "Branch protection that requires two reviewers for every dependency change.",
+        "A policy that forbids any open-source library without security team approval."
+      ],
+      "answer": 1,
+      "why": "An SBOM per release is an inventory that can be queried as soon as an advisory lands. The other practices have value, but none answers \"where is this component running?\" quickly."
+    }
+  ]
+}

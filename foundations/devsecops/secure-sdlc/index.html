@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Secure SDLC and threat modeling — DevSecOps | AiVRIC Learning</title>
+    <meta name="description" content="The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/devsecops/secure-sdlc/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Secure SDLC and threat modeling — DevSecOps | AiVRIC Learning" />
+    <meta property="og:description" content="The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/devsecops/secure-sdlc/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Secure SDLC and threat modeling — DevSecOps | AiVRIC Learning" />
+    <meta name="twitter:description" content="The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · DevSecOps</small><b>DevSecOps Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="devsecops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../fundamentals/" data-course="devsecops" data-lesson="fundamentals"><span class="lx-rail-n"><span>1</span></span><span>DevSecOps fundamentals</span></a></li><li><a href="../secure-sdlc/" data-course="devsecops" data-lesson="secure-sdlc" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>Secure SDLC and threat modeling</span></a></li><li><a href="../testing/" data-course="devsecops" data-lesson="testing"><span class="lx-rail-n"><span>3</span></span><span>Application security testing</span></a></li><li><a href="../pipeline/" data-course="devsecops" data-lesson="pipeline"><span class="lx-rail-n"><span>4</span></span><span>CI/CD pipeline security</span></a></li><li><a href="../containers/" data-course="devsecops" data-lesson="containers"><span class="lx-rail-n"><span>5</span></span><span>Container and Kubernetes security</span></a></li><li><a href="../maturity/" data-course="devsecops" data-lesson="maturity"><span class="lx-rail-n"><span>6</span></span><span>Program maturity and governance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#ssdf">The secure SDLC and the SSDF</a><a href="#requirements">Security requirements</a><a href="#threat-modeling">Threat modeling: four questions</a><a href="#dfd">Data flow diagrams and trust boundaries</a><a href="#stride">Finding threats with STRIDE</a><a href="#ai-features">Threat modeling features that use AI</a><a href="#triggers">When to threat model</a><a href="#practice">In practice: run a first threat model</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">DevSecOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 6 · 40 min</p>
+            <h1>Secure SDLC and threat modeling</h1>
+            <p class="sx-lede">The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Describe the four practice groups of the NIST SSDF and what SP 800-218A adds for AI</li><li>Write testable security requirements and abuse cases, using ASVS as a source</li><li>Build a data flow diagram with trust boundaries and find threats with STRIDE</li><li>Extend a threat model to features that use AI models, and set triggers for when to model</li></ul></div>
+          </header>
+<section class="lx-sec" id="ssdf">
+  <h2><span class="lx-n">1</span>The secure SDLC and the SSDF</h2>
+  <p>A secure software development lifecycle (secure SDLC) is the set of security practices an organization commits to across every phase of building software. The idea is decades old; what has changed is the reference everyone now uses for it. NIST SP 800-218, the <strong>Secure Software Development Framework (SSDF)</strong>, describes outcome-based practices rather than a fixed process, so it fits agile and DevOps teams as well as slower ones. US federal agencies ask software suppliers to attest to it, and many private buyers now ask the same questions.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Practice group</th><th>Asks</th><th>Examples of practices</th></tr></thead>
+      <tbody>
+        <tr><td>Prepare the Organization (PO)</td><td>Are people, process and tooling ready?</td><td>Define security requirements for development, assign roles and training, set up toolchains, keep development environments secure</td></tr>
+        <tr><td>Protect the Software (PS)</td><td>Can the code and releases be trusted?</td><td>Protect all code from tampering, provide a way to verify release integrity, archive each release and its provenance</td></tr>
+        <tr><td>Produce Well-Secured Software (PW)</td><td>Is security designed, built and tested in?</td><td>Design to meet requirements and mitigate risk, review the design, reuse well-secured components, secure coding, code review and testing, secure default configuration</td></tr>
+        <tr><td>Respond to Vulnerabilities (RV)</td><td>What happens when a flaw is found?</td><td>Identify and confirm vulnerabilities, assess and fix them, and analyze root causes to prevent the same class recurring</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NIST extended the framework in 2024 with <strong>SP 800-218A</strong>, a community profile for generative AI and dual-use foundation models. It adds practices for the parts of AI development that ordinary code review cannot see, such as the provenance and integrity of training data, protecting model weights, and testing models for unsafe behavior. If your teams train, fine-tune or embed models, it is the place to start.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The SSDF is a framework, not a checklist to tick once. An attestation that says "we do PW.7, code review" is only as good as the evidence that reviews happen on every change to production code, including emergency fixes.</p></aside>
+</section>
+
+<section class="lx-sec" id="requirements">
+  <h2><span class="lx-n">2</span>Security requirements</h2>
+  <p>A system cannot be tested against security expectations nobody wrote down. Security requirements belong in the same backlog as functional ones, with acceptance criteria a tester can check. They are much broader than "no SQL injection".</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Identity and access</p><p>How users and services authenticate, which roles exist, and which role may read or change each kind of record. Most serious web flaws are failures here.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Data protection</p><p>Which data is sensitive, where it may be stored, how it is encrypted in transit and at rest, and what must never appear in logs or error messages.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Input and output</p><p>How the system validates what it receives, encodes what it returns, and limits request size and rate.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Logging and audit</p><p>Which security events are recorded, with what detail, where logs are kept and who can alter them.</p></div>
+  </div>
+  <p>Teams do not need to invent these from scratch. The <strong>OWASP Application Security Verification Standard (ASVS)</strong>, whose version 5.0 was released in 2025, is a catalog of testable requirements in three levels: Level 1 as a baseline for all applications, Level 2 for most applications that handle sensitive data, and Level 3 for the most critical. Choosing a level per application and pulling the matching requirements into stories is far faster than writing them from nothing.</p>
+  <p>Alongside requirements, write a few <strong>abuse cases</strong>: user stories from the attacker's side. "As a customer, I change the shipment ID in the URL to view another company's shipment" is a test case, a requirement and a threat in one sentence.</p>
+</section>
+
+<section class="lx-sec" id="threat-modeling">
+  <h2><span class="lx-n">3</span>Threat modeling: four questions</h2>
+  <p>Threat modeling means examining a design to find what could go wrong before it is built, so mitigations go into the design instead of being bolted on later. It sounds heavyweight, but at its core are four questions, popularized by the Threat Modeling Manifesto and its authors:</p>
+  <ol class="lx-list">
+    <li><strong>What are we working on?</strong> A model of the system, usually a data flow diagram.</li>
+    <li><strong>What can go wrong?</strong> Threats found by walking the model with a structured method such as STRIDE.</li>
+    <li><strong>What are we going to do about it?</strong> A mitigation, a requirement or an accepted risk for each threat.</li>
+    <li><strong>Did we do a good job?</strong> A check that the model matches what was built, and that mitigations exist and were tested.</li>
+  </ol>
+  <p>A useful threat model for a single feature can take an hour with the developer, the architect and a security champion at a whiteboard. Perfection is not the goal. A rough model that finds the missing authorization check is worth far more than a polished one that arrives after release.</p>
+</section>
+
+<section class="lx-sec" id="dfd">
+  <h2><span class="lx-n">4</span>Data flow diagrams and trust boundaries</h2>
+  <p>A <strong>data flow diagram (DFD)</strong> needs only four kinds of element: external entities (users and outside systems), processes (code that runs), data stores, and the flows of data between them. On top of those, draw <strong>trust boundaries</strong>: lines where the level of trust changes, such as between the internet and your API, or between a service and the database it calls. Most threats sit on flows that cross a boundary.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">Data flow diagram for a shipment tracking feature</title>
+      <desc id="fig2-d">A customer browser and a carrier webhook sit outside the first trust boundary. Both send data to an API gateway, which calls a tracking service inside a second boundary. The tracking service reads and writes a shipment database and sends prompts to an external AI model provider across a third boundary. Flows that cross a boundary are marked as the places to look for threats first.</desc>
+      <defs>
+        <marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="50" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="85" y="80" text-anchor="middle" fill="#eef2f8" font-weight="600">Customer browser</text>
+        <rect x="20" y="190" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="85" y="220" text-anchor="middle" fill="#eef2f8" font-weight="600">Carrier webhook</text>
+        <circle cx="275" cy="145" r="46" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="275" y="141" text-anchor="middle" fill="#eef2f8" font-weight="600">API</text>
+        <text x="275" y="157" text-anchor="middle" fill="#eef2f8" font-weight="600">gateway</text>
+        <circle cx="455" cy="145" r="46" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="455" y="141" text-anchor="middle" fill="#eef2f8" font-weight="600">Tracking</text>
+        <text x="455" y="157" text-anchor="middle" fill="#eef2f8" font-weight="600">service</text>
+        <path d="M590 210 L720 210 M590 250 L720 250" stroke="#2ee59d"/>
+        <text x="655" y="235" text-anchor="middle" fill="#eef2f8" font-weight="600">Shipment DB</text>
+        <rect x="610" y="45" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="675" y="75" text-anchor="middle" fill="#eef2f8" font-weight="600">AI model API</text>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none">
+          <path d="M150 80 L232 128" marker-end="url(#fig2-arrow)"/>
+          <path d="M150 212 L232 165" marker-end="url(#fig2-arrow)"/>
+          <path d="M321 145 L407 145" marker-end="url(#fig2-arrow)"/>
+          <path d="M495 170 L600 208" marker-end="url(#fig2-arrow)"/>
+          <path d="M498 125 L606 80" marker-end="url(#fig2-arrow)"/>
+        </g>
+        <g stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 5" fill="none">
+          <path d="M190 30 L190 280"/>
+          <path d="M365 30 L365 280"/>
+          <path d="M560 30 L560 280"/>
+        </g>
+        <text x="196" y="44" fill="#a78bfa" font-size="11">internet | edge</text>
+        <text x="371" y="44" fill="#a78bfa" font-size="11">edge | services</text>
+        <text x="566" y="140" fill="#a78bfa" font-size="11">services | data</text>
+        <text x="566" y="156" fill="#a78bfa" font-size="11">and third party</text>
+        <text x="20" y="290" font-size="11" fill="#7f8a9d">Dashed lines are trust boundaries. Every arrow that crosses one is a place to apply STRIDE first.</text>
+      </g>
+    </svg>
+    <figcaption>A data flow diagram for Big Venture's shipment tracking feature, which now summarizes delays using an external AI model. Five flows cross a trust boundary.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="stride">
+  <h2><span class="lx-n">5</span>Finding threats with STRIDE</h2>
+  <p><strong>STRIDE</strong>, developed at Microsoft, is the most widely used way to answer "what can go wrong?". Each letter is a category of threat, and each maps to the security property it violates. Walk each element and boundary-crossing flow in the diagram, and ask which categories apply.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Threat</th><th>Violates</th><th>Example on the tracking feature</th><th>Typical mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Spoofing</td><td>Authentication</td><td>A forged carrier webhook posts false delivery events</td><td>Signed webhooks, mutual TLS, strong authentication</td></tr>
+        <tr><td>Tampering</td><td>Integrity</td><td>A customer edits a request to change another shipment's address</td><td>Server-side authorization, input validation, integrity checks</td></tr>
+        <tr><td>Repudiation</td><td>Non-repudiation</td><td>A support agent changes a delivery status and denies it</td><td>Tamper-evident audit logs tied to individual identities</td></tr>
+        <tr><td>Information disclosure</td><td>Confidentiality</td><td>Changing the shipment ID in the URL returns another customer's data</td><td>Object-level authorization, minimal API responses</td></tr>
+        <tr><td>Denial of service</td><td>Availability</td><td>Large requests exhaust database connections</td><td>Rate limits, size limits, connection pool limits, timeouts</td></tr>
+        <tr><td>Elevation of privilege</td><td>Authorization</td><td>A customer user calls an admin-only endpoint the interface hides</td><td>Deny by default, role checks on every endpoint</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>STRIDE is not the only method. <strong>PASTA</strong> works from business objectives down to attack simulation, which suits complex systems with business stakeholders. <strong>LINDDUN</strong> does for privacy threats what STRIDE does for security. Attack trees help when one high-value goal needs deep analysis.</p>
+  <p>Once threats are found, rank them so the important ones get fixed first. You may meet <strong>DREAD</strong>, which scores damage, reproducibility, exploitability, affected users and discoverability. Microsoft itself stopped using it because scores varied too much from person to person. A simple likelihood and impact rating, consistent with the organization's risk method, is easier to defend and feeds the risk register directly.</p>
+</section>
+
+<section class="lx-sec" id="ai-features">
+  <h2><span class="lx-n">6</span>Threat modeling features that use AI</h2>
+  <p>When a feature sends data to a large language model, or lets a model take actions, the diagram gains new elements and new kinds of threat. The model's output is untrusted input, and anything placed in its context, including retrieved documents, can carry instructions. The <strong>OWASP Top 10 for LLM Applications (2025)</strong> is the standard reference list. Four entries come up in almost every threat model:</p>
+  <ul class="lx-list">
+    <li><strong>Prompt injection.</strong> Text in user input or retrieved content changes what the model does. Treat it like injection anywhere else: constrain what the model can reach, and never rely on the prompt alone to enforce rules.</li>
+    <li><strong>Sensitive information disclosure.</strong> Customer data in the context window can leak in output or to the provider. Send only what the task needs, and check the provider's data handling terms.</li>
+    <li><strong>Improper output handling.</strong> Model output rendered in a page or passed to a database or shell can carry injection. Encode and validate it like any other input.</li>
+    <li><strong>Excessive agency.</strong> A model given broad tools and permissions can be steered into harmful actions. Give it the narrowest tools, least privilege, and human approval for consequential steps.</li>
+  </ul>
+  <p>The rest of the list covers supply chain risk in models and plugins, data and model poisoning, system prompt leakage, weaknesses in vector stores used for retrieval, misinformation, and unbounded consumption of compute and cost. Add AI-specific elements to the DFD, and the four questions still apply unchanged.</p>
+</section>
+
+<section class="lx-sec" id="triggers">
+  <h2><span class="lx-n">7</span>When to threat model</h2>
+  <p>Modeling every change is impossible; modeling nothing is negligent. Write down the triggers, so the decision does not depend on who happens to be in the design review:</p>
+  <ul class="lx-checklist">
+    <li>A new system or service with an internet-facing component.</li>
+    <li>A new data store, or an existing one taking on sensitive data for the first time.</li>
+    <li>A significant change to authentication, authorization or session handling.</li>
+    <li>A new third-party integration that receives customer or personal data.</li>
+    <li>A feature that sends data to an AI model or lets a model take actions.</li>
+    <li>An incident or penetration test finding that shows the existing model was wrong.</li>
+  </ul>
+  <p>Keep each model with the system's design documents and revisit it when the architecture changes. A model that describes last year's architecture gives false comfort.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: run a first threat model</h2>
+  <p>Book an hour with a developer and an architect for one feature currently in design.</p>
+  <ol class="lx-steps">
+    <li><strong>Draw the DFD.</strong> External entities, processes, data stores and flows, on one page. Mark every trust boundary.</li>
+    <li><strong>Walk the crossings.</strong> For each flow that crosses a boundary, and each element it touches, ask which STRIDE categories apply. Write each threat as one sentence.</li>
+    <li><strong>Decide on each threat.</strong> Note the mitigation already in the design, or create a backlog item, or record an accepted risk with its owner.</li>
+    <li><strong>Pull requirements.</strong> Choose the ASVS level for this application and add the matching requirements that the threats point to.</li>
+    <li><strong>Check later.</strong> Before release, confirm each mitigation was built and has a test. Store the model where the next team will find it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SSDF</dt><dd>NIST SP 800-218, a set of outcome-based secure development practices in four groups: PO, PS, PW and RV.</dd></div>
+    <div><dt>SP 800-218A</dt><dd>The SSDF community profile that adds practices for developing generative AI and dual-use foundation models.</dd></div>
+    <div><dt>ASVS</dt><dd>The OWASP Application Security Verification Standard, a catalog of testable security requirements in three levels.</dd></div>
+    <div><dt>Abuse case</dt><dd>A user story written from an attacker's point of view, used to derive requirements and tests.</dd></div>
+    <div><dt>Threat model</dt><dd>A structured analysis of a design to find what could go wrong and decide what to do about it.</dd></div>
+    <div><dt>Data flow diagram</dt><dd>A model of a system showing external entities, processes, data stores and the flows between them.</dd></div>
+    <div><dt>Trust boundary</dt><dd>A line in a system where the level of trust changes, and where threats concentrate.</dd></div>
+    <div><dt>STRIDE</dt><dd>Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.</dd></div>
+    <div><dt>Prompt injection</dt><dd>Input that changes an AI model's behavior against the intent of the application that calls it.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>During a STRIDE review of a REST API, the team finds that a crafted request can tie up every database connection. Which category does this threat belong in?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Tampering, because the attacker modifies the request body before sending it.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Information disclosure, because the error pages may reveal database details.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Elevation of privilege, because the attacker gains control of the connections.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Denial of service, because legitimate users can no longer be served at all.</span></button></div>
+              <p class="lx-why" data-why="The outcome is lost availability for everyone, which is denial of service. A crafted request is the means, not the effect. Mitigations include connection pool limits, rate and size limits and timeouts." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A threat model has eighteen threats. Two engineers scored the same threats with DREAD and got very different rankings. What is the better approach?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Rate each threat for likelihood and impact using the organization's own risk method.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Average the two engineers' DREAD scores and use the result as the agreed ranking.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Fix every threat in the order it was found, so no ranking decision is needed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Ask the security team to rescore every threat alone, so the method is applied once.</span></button></div>
+              <p class="lx-why" data-why="DREAD scores vary widely between people, which is why Microsoft dropped it. A likelihood and impact rating that matches the organization's risk method is more consistent and feeds the risk register directly." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A support chatbot retrieves help articles and can call a refund tool. A tester plants text in an article telling the model to issue refunds. Which control matters most?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A longer system prompt that tells the model to ignore any instructions in articles.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Narrow tool permissions and human approval before the model can issue any refund.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Encrypting the help articles at rest so attackers cannot read them in the store.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Switching to a larger model, since bigger models follow instructions more reliably.</span></button></div>
+              <p class="lx-why" data-why="This is prompt injection leading to excessive agency. Prompt wording cannot reliably enforce rules, so the defense is to limit what the model can do and require human approval for consequential actions." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A team asks which NIST SSDF practice group covers analyzing the root cause of a vulnerability so the same class of flaw does not recur. Which is it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Prepare the Organization (PO)</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Protect the Software (PS)</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Respond to Vulnerabilities (RV)</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Produce Well-Secured Software (PW)</span></button></div>
+              <p class="lx-why" data-why="Respond to Vulnerabilities covers identifying, fixing and analyzing vulnerabilities, including root cause analysis to prevent recurrence. PW covers building security in, which the root cause analysis then feeds." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A threat model was written two years ago for an internal billing service. The service now exposes a public API and calls a payment partner. What should happen?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing, as long as the original model was approved and stored with the design.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Run a penetration test instead, since a test is more reliable than a new model.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Add the new API to the backlog as a single item to review when time allows.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Revisit the model, since new external exposure and integration are both triggers.</span></button></div>
+              <p class="lx-why" data-why="A new internet-facing component and a new third-party integration both change trust boundaries. The old model describes an architecture that no longer exists, so it should be updated before or alongside testing." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../fundamentals/"><small>← Previous</small><b>DevSecOps fundamentals</b></a>
+            <a class="is-next" href="../testing/"><small>Next lesson →</small><b>Application security testing</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"devsecops","lesson":"secure-sdlc","title":"Secure SDLC and threat modeling","checks":[{"answer":3},{"answer":0},{"answer":1},{"answer":2},{"answer":3}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"DevSecOps Fundamentals","item":"https://academy.aivric.com/foundations/devsecops/"},{"@type":"ListItem","position":4,"name":"Secure SDLC and threat modeling","item":"https://academy.aivric.com/foundations/devsecops/secure-sdlc/"}]},{"@type":"LearningResource","name":"Secure SDLC and threat modeling","description":"The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE.","url":"https://academy.aivric.com/foundations/devsecops/secure-sdlc/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"DevSecOps Fundamentals","url":"https://academy.aivric.com/foundations/devsecops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

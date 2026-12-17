@@ -1,0 +1,130 @@
+<section class="lx-sec" id="target">
+  <h2><span class="lx-n">1</span>Why pipelines are a prime target</h2>
+  <p>A CI/CD pipeline has read access to all of an organization's code, holds credentials for its cloud accounts and registries, and is trusted to put software into production. Often it is also run with broad default permissions and little monitoring. To an attacker, that combination is better than a production server: compromise the pipeline once and every release carries your code, signed and delivered by the victim.</p>
+  <p>The pattern is well established. In 2020, attackers inside a network-management vendor's build system inserted a backdoor into a routine software update, which thousands of customers then installed as a trusted release. In 2024, a long social-engineering campaign gave an attacker maintainer rights on the widely used open-source xz compression library, and a backdoor was placed in its release packages; an engineer caught it by chance, investigating a small slowdown, before it reached the stable releases of major Linux distributions. In both cases the source code that reviewers looked at was not the whole story.</p>
+  <p>In 2023, CISA and NSA published joint guidance on defending CI/CD environments. Its recurring themes are the backbone of this lesson: control who and what can change the pipeline, manage pipeline secrets and identities tightly, and be able to prove that what you deployed is what you built.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 270" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">Where a delivery pipeline can be attacked</title>
+      <desc id="fig4-d">Five stages from left to right: source repository, dependencies, build runner, artifact registry and deployment. Under each is the main attack: a malicious change or stolen developer account, a poisoned or look-alike package, a compromised runner or stolen pipeline token, a swapped artifact, and deployment of an unverified image. Above the stages, the matching controls: branch protection and review, pinning and lockfiles, ephemeral runners and short-lived identity, signing and provenance, and signature verification at admission.</desc>
+      <defs>
+        <marker id="fig4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="22" font-size="11" letter-spacing="2" fill="#2ee59d">CONTROL</text>
+        <text x="20" y="252" font-size="11" letter-spacing="2" fill="#ffc46b">ATTACK</text>
+        <g text-anchor="middle">
+          <text x="85" y="48" fill="#2ee59d">branch protection</text><text x="85" y="64" fill="#2ee59d">and review</text>
+          <text x="235" y="48" fill="#2ee59d">pinning and</text><text x="235" y="64" fill="#2ee59d">lockfiles</text>
+          <text x="385" y="48" fill="#2ee59d">ephemeral runner,</text><text x="385" y="64" fill="#2ee59d">short-lived identity</text>
+          <text x="535" y="48" fill="#2ee59d">signing and</text><text x="535" y="64" fill="#2ee59d">provenance</text>
+          <text x="685" y="48" fill="#2ee59d">verify at</text><text x="685" y="64" fill="#2ee59d">admission</text>
+        </g>
+        <rect x="20" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="170" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="320" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="470" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="620" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <g text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">
+          <text x="85" y="132">Source</text><text x="235" y="132">Dependencies</text><text x="385" y="132">Build</text><text x="535" y="132">Registry</text><text x="685" y="132">Deploy</text>
+        </g>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none">
+          <path d="M150 127 L168 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M300 127 L318 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M450 127 L468 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M600 127 L618 127" marker-end="url(#fig4-arrow)"/>
+        </g>
+        <g stroke-dasharray="4 4" stroke-width="1.2">
+          <path d="M85 74 L85 93" stroke="#2ee59d"/><path d="M235 74 L235 93" stroke="#2ee59d"/><path d="M385 74 L385 93" stroke="#2ee59d"/><path d="M535 74 L535 93" stroke="#2ee59d"/><path d="M685 74 L685 93" stroke="#2ee59d"/>
+          <path d="M85 161 L85 180" stroke="#ffc46b"/><path d="M235 161 L235 180" stroke="#ffc46b"/><path d="M385 161 L385 180" stroke="#ffc46b"/><path d="M535 161 L535 180" stroke="#ffc46b"/><path d="M685 161 L685 180" stroke="#ffc46b"/>
+        </g>
+        <g text-anchor="middle" fill="#ffc46b">
+          <text x="85" y="198">malicious change,</text><text x="85" y="214">stolen account</text>
+          <text x="235" y="198">poisoned or</text><text x="235" y="214">look-alike package</text>
+          <text x="385" y="198">compromised runner,</text><text x="385" y="214">stolen token</text>
+          <text x="535" y="198">swapped</text><text x="535" y="214">artifact</text>
+          <text x="685" y="198">unverified</text><text x="685" y="214">image runs</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every stage between a commit and a running workload is a place to insert code. Each needs its own control, because a check at one stage cannot see tampering at the next.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="identity">
+  <h2><span class="lx-n">2</span>Pipeline identities and secrets</h2>
+  <p>A pipeline job usually receives a token to read the repository and, often, credentials to push images and deploy to cloud accounts. Anyone who can make the job run their code, through a malicious pull request, a compromised build tool or a poisoned dependency, inherits those credentials. Treat a pipeline compromise as an infrastructure incident, not only a code integrity event.</p>
+  <ul class="lx-checklist">
+    <li><strong>Least privilege per job.</strong> The test job needs no deploy rights. The deploy job for staging cannot touch production. Default tokens are set to read-only and widened per job only where needed.</li>
+    <li><strong>Short-lived, federated credentials.</strong> Instead of storing long-lived cloud keys in the pipeline, the job proves its identity with a signed OpenID Connect token and receives credentials that expire within the hour, scoped to that repository and branch.</li>
+    <li><strong>Secrets in a secrets manager.</strong> Never in pipeline files, Dockerfiles or the repository. Injected at runtime, masked in logs, and rotated on a schedule and after any suspected exposure.</li>
+    <li><strong>No secrets for untrusted code.</strong> Pull requests from forks and external contributors run without access to secrets or privileged runners until a maintainer approves them.</li>
+    <li><strong>Protected pipeline definitions.</strong> Changes to pipeline files and deployment configuration need review by a code owner, just like production code.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A pipeline that builds code from pull requests in the same job that holds deployment credentials lets anyone who can open a pull request run code with those credentials. This is called poisoned pipeline execution, and it is one of the most common pipeline weaknesses.</p></aside>
+</section>
+
+<section class="lx-sec" id="source">
+  <h2><span class="lx-n">3</span>Protecting source and dependencies</h2>
+  <p>Before a build starts, two inputs need to be trustworthy: the code your developers wrote, and the code you pulled in from others.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Branch protection</p><p>No direct pushes to the main or release branches. Every change goes through a pull request with at least one reviewer who is not the author, and required checks must pass before merge. Administrators follow the same rules.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Strong developer identity</p><p>Phishing-resistant multi-factor sign-in on the source platform, short-lived access tokens, and signed commits on protected branches so changes can be tied to a verified person.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Pinned pipeline components</p><p>Third-party pipeline actions and plugins referenced by full commit hash, not a version tag. A tag can be moved to point at new code; a commit hash cannot.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Locked dependencies</p><p>Lockfiles with integrity hashes committed and enforced in the build. Internal package names reserved or scoped, and the build pointed at a controlled registry, to prevent dependency confusion with look-alike public packages.</p></div>
+  </div>
+  <p>Pinning has a cost: pinned components do not update themselves. Pair it with automated update pull requests, so the team reviews each change rather than trusting whatever the upstream tag points to today.</p>
+</section>
+
+<section class="lx-sec" id="build">
+  <h2><span class="lx-n">4</span>Build integrity and SLSA</h2>
+  <p>A build should be an isolated, repeatable event. <strong>Ephemeral runners</strong> start clean for every job and are destroyed afterwards, so one build cannot leave something behind for the next. Self-hosted runners that persist between jobs, especially ones shared between public and private repositories, are a frequent weak point.</p>
+  <p><strong>SLSA</strong> (Supply-chain Levels for Software Artifacts), maintained under the OpenSSF, gives a shared vocabulary for how far an organization can trust its builds. Version 1.0, released in 2023, replaced the original four-level draft with tracks. Its Build track has these levels:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Build level</th><th>Requires</th><th>Protects against</th></tr></thead>
+      <tbody>
+        <tr><td>L0</td><td>Nothing</td><td>Nothing; the starting point</td></tr>
+        <tr><td>L1: provenance exists</td><td>The build produces provenance: a record of what was built, from which source, by which process</td><td>Mistakes, and lets consumers see how an artifact was made</td></tr>
+        <tr><td>L2: hosted build platform</td><td>Builds run on a hosted platform that generates and signs the provenance itself</td><td>Tampering with the artifact after the build</td></tr>
+        <tr><td>L3: hardened builds</td><td>The platform isolates builds from each other and keeps signing material out of reach of build steps</td><td>Tampering during the build, including by a compromised build step</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Later 1.x revisions refine the Build track and add guidance for protecting source. For most organizations, reaching Build L2 on every production artifact, with a plan for L3 on the most critical, is a realistic and valuable goal.</p>
+</section>
+
+<section class="lx-sec" id="sbom">
+  <h2><span class="lx-n">5</span>SBOMs, signing and verification</h2>
+  <p>A <strong>software bill of materials (SBOM)</strong> is a machine-readable inventory of the components in a piece of software, with versions and identifiers. Two formats dominate: <strong>SPDX</strong>, from the Linux Foundation and published as ISO/IEC 5962:2021, and <strong>CycloneDX</strong>, from OWASP and standardized as ECMA-424. Both are widely supported; pick one and generate it automatically at build time, not by hand.</p>
+  <p>Demand for SBOMs comes from several directions. US Executive Order 14028 in 2021 made them part of federal software procurement. The EU Cyber Resilience Act requires manufacturers of products with digital elements to document their components, including through an SBOM, as its obligations phase in. And customers increasingly ask for them in security reviews.</p>
+  <p>An SBOM is only useful if something reads it. Store it with the artifact, monitor it against new vulnerability advisories, and when a new critical vulnerability is announced, use it to answer "which of our services contain this?" in minutes. A <strong>VEX</strong> (Vulnerability Exploitability eXchange) statement can accompany it to record that a listed vulnerability does not affect the product, and why.</p>
+  <p>Finally, close the loop at deployment. The build signs the artifact and its provenance; the registry stores the signatures; and the deployment platform verifies both before anything runs, rejecting images that are unsigned, signed by the wrong identity, or built from an unexpected source. Lesson 5 covers how a Kubernetes cluster enforces that check.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>When a critical flaw in a common logging library was announced, Big Venture's teams spent four days searching repositories by hand. A year later, with SBOMs generated for every release and stored with each image, the same question for a new advisory took one query and twenty minutes.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: harden one pipeline</h2>
+  <p>Take an hour with the pipeline for one production service.</p>
+  <ol class="lx-steps">
+    <li><strong>List the credentials.</strong> Record every secret and token each job can reach, and what each one can do. Remove anything a job does not need.</li>
+    <li><strong>Replace long-lived keys.</strong> Move cloud deployment to short-lived federated credentials, scoped to the repository and protected branch.</li>
+    <li><strong>Pin and lock.</strong> Pin every third-party pipeline component to a full commit hash, and confirm lockfiles are enforced in the build.</li>
+    <li><strong>Check untrusted triggers.</strong> Confirm that pull requests from forks cannot reach secrets or privileged runners.</li>
+    <li><strong>Produce evidence.</strong> Add SBOM generation, artifact signing and provenance to the build, and note which SLSA Build level the pipeline now meets.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Software supply chain</dt><dd>Everything that goes into producing and delivering software: source, dependencies, build systems, registries and deployment.</dd></div>
+    <div><dt>Poisoned pipeline execution</dt><dd>An attack that makes a pipeline run attacker-controlled code with the pipeline's privileges.</dd></div>
+    <div><dt>Dependency confusion</dt><dd>Tricking a build into fetching a malicious public package that shares a name with an internal one.</dd></div>
+    <div><dt>Federated credentials</dt><dd>Short-lived credentials a pipeline obtains by presenting a signed identity token, instead of storing long-lived keys.</dd></div>
+    <div><dt>Provenance</dt><dd>Verifiable information about how, where and from what source an artifact was built.</dd></div>
+    <div><dt>SLSA</dt><dd>Supply-chain Levels for Software Artifacts, a framework of levels for build and source integrity.</dd></div>
+    <div><dt>SBOM</dt><dd>A machine-readable inventory of a software artifact's components, usually in SPDX or CycloneDX format.</dd></div>
+    <div><dt>VEX</dt><dd>A statement of whether a known vulnerability actually affects a product, used alongside an SBOM.</dd></div>
+  </dl>
+</section>

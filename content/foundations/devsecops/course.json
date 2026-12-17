@@ -1,0 +1,34 @@
+{
+  "slug": "devsecops",
+  "school": "foundations",
+  "title": "DevSecOps Fundamentals",
+  "short": "DevSecOps",
+  "level": "Foundations",
+  "hours": "About 4 hours",
+  "summary": "How teams build security into the way software is designed, written, built, shipped and run: threat modeling, testing, pipeline and container security, and the program that holds it together, taught without a product in the way.",
+  "lede": "DevSecOps is not a tool or a team. It is the decision to treat security as part of how software gets made, so that flaws are found where they are cheapest to fix and the delivery pipeline itself can be trusted. This course teaches that model the way practitioners run it, from the first threat model to the maturity roadmap.",
+  "audience": [
+    "Developers and DevOps engineers who own code and pipelines that reach production",
+    "Security engineers who work alongside product and platform teams",
+    "Platform and cloud engineers who run container workloads",
+    "GRC and audit professionals who need to assess an application security program"
+  ],
+  "outcomes": [
+    "Explain what shifting security left means in practice, and why it is a change in ownership more than in tooling",
+    "Build security requirements into design and run a threat model on a data flow diagram, including for features that use AI models",
+    "Choose between static, dynamic, composition and interactive testing, and know what each one misses",
+    "Harden a CI/CD pipeline: identities, secrets, dependencies, provenance and signed artifacts",
+    "Secure container images, Kubernetes clusters and workloads from build to runtime",
+    "Measure an application security program against a maturity model and set an improvement roadmap"
+  ],
+  "frameworks": ["NIST SP 800-218 (SSDF) and SP 800-218A", "CISA Secure by Design", "OWASP Top 10 (2025)", "OWASP Top 10 for LLM Applications (2025)", "OWASP ASVS 5.0", "OWASP SAMM v2", "SLSA v1.x", "SPDX and CycloneDX", "CIS Kubernetes Benchmark", "NIST SP 800-190", "Kubernetes Pod Security Standards"],
+  "lessons": [
+    { "slug": "fundamentals", "title": "DevSecOps fundamentals", "minutes": 35, "summary": "What DevSecOps is and is not, what shifting left really means, the people, process and technology it needs, and where security work lands at each stage of delivery." },
+    { "slug": "secure-sdlc", "title": "Secure SDLC and threat modeling", "minutes": 40, "summary": "The NIST SSDF practice groups and its generative AI profile, writing security requirements, and running a threat model with data flow diagrams, trust boundaries and STRIDE." },
+    { "slug": "testing", "title": "Application security testing", "minutes": 40, "summary": "SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable." },
+    { "slug": "pipeline", "title": "CI/CD pipeline security", "minutes": 40, "summary": "Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA." },
+    { "slug": "containers", "title": "Container and Kubernetes security", "minutes": 40, "summary": "Hardening images, securing the cluster and its workloads, Pod Security Standards, network policy and runtime detection, mapped to NIST SP 800-190 and the CIS Kubernetes Benchmark." },
+    { "slug": "maturity", "title": "Program maturity and governance", "minutes": 35, "summary": "Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap." }
+  ],
+  "assessment": { "questions": 30, "pass": 80 }
+}

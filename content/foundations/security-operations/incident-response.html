@@ -1,0 +1,125 @@
+<section class="lx-sec" id="incidents">
+  <h2><span class="lx-n">1</span>Events, incidents and severity</h2>
+  <p>A SOC sees millions of events and thousands of alerts. Only a few become incidents, and the moment one does, the work changes: more people are involved, decisions carry business consequences, and the clock may start on legal deadlines. Being clear about that moment is the first job of an incident response program.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>An <strong>event</strong> is any observable occurrence in a system. An <strong>incident</strong> is an occurrence that actually or imminently jeopardizes the confidentiality, integrity or availability of information or systems, or violates security policy. <strong>Incident response</strong> is the organized work of preparing for, detecting, containing, eradicating and recovering from incidents, and learning from them.</p></aside>
+  <p>A severity scale tells everyone how hard to respond. Keep it short, define each level by business impact, and say who must be told at each level.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Severity</th><th>Typical impact</th><th>Response</th></tr></thead>
+      <tbody>
+        <tr><td>SEV 1, critical</td><td>Confirmed compromise of sensitive data or critical systems, or a major outage caused by an attack</td><td>Incident commander named at once, executives and legal engaged, round-the-clock work</td></tr>
+        <tr><td>SEV 2, high</td><td>Confirmed compromise contained to a limited set of systems or accounts</td><td>Dedicated response team, management informed the same day</td></tr>
+        <tr><td>SEV 3, moderate</td><td>Attempted or minor compromise with no evidence of data access</td><td>Handled by the SOC in working hours</td></tr>
+        <tr><td>SEV 4, low</td><td>Policy violation or suspicious activity needing follow-up</td><td>Routine ticket</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="nist">
+  <h2><span class="lx-n">2</span>NIST SP 800-61 Rev. 3</h2>
+  <p>For two decades the reference for incident handling was NIST SP 800-61, whose Revision 2 (2012) described a four-phase lifecycle: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Many plans and training courses still use it.</p>
+  <p>In April 2025 NIST replaced it with <strong>SP 800-61 Rev. 3</strong>, <em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</em>. Rev. 3 is written as a community profile of the NIST Cybersecurity Framework (CSF) 2.0. Instead of a separate lifecycle, it places incident response inside the six CSF functions, making the point that response is part of managing cyber risk as a whole, not a standalone activity that starts when an alarm rings.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 290" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">Incident response across the CSF 2.0 functions</title>
+      <desc id="fig4-d">Govern sits across the top, spanning all work. Below it, Identify and Protect are grouped as preparation, and Detect, Respond and Recover are grouped as incident response. A dashed arrow labelled lessons learned, improvement, runs from Recover back to Identify.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="20" width="720" height="50" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="380" y="43" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Govern</text>
+        <text x="380" y="60" text-anchor="middle">strategy, roles, policy and oversight for incident response</text>
+        <text x="145" y="100" text-anchor="middle" font-size="11" letter-spacing="2" fill="#7f8a9d">PREPARATION</text>
+        <text x="510" y="100" text-anchor="middle" font-size="11" letter-spacing="2" fill="#7f8a9d">INCIDENT RESPONSE</text>
+        <rect x="20" y="112" width="120" height="90" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="80" y="150" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Identify</text>
+        <text x="80" y="170" text-anchor="middle">assets, risks</text>
+        <rect x="150" y="112" width="120" height="90" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="210" y="150" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Protect</text>
+        <text x="210" y="170" text-anchor="middle">safeguards</text>
+        <rect x="300" y="112" width="130" height="90" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="365" y="150" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Detect</text>
+        <text x="365" y="170" text-anchor="middle">monitor, analyze</text>
+        <rect x="445" y="112" width="130" height="90" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="510" y="150" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Respond</text>
+        <text x="510" y="170" text-anchor="middle">manage, contain</text>
+        <rect x="590" y="112" width="150" height="90" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="665" y="150" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Recover</text>
+        <text x="665" y="170" text-anchor="middle">restore, communicate</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.6">
+          <path d="M430 157 L441 157"/><path d="M575 157 L586 157"/>
+          <path d="M665 202 L665 245 L80 245 L80 206" stroke-dasharray="5 4"/>
+        </g>
+        <text x="372" y="268" text-anchor="middle">lessons learned feed improvement</text>
+      </g>
+    </svg>
+    <figcaption>Rev. 3 treats preparation and improvement as part of incident response, not as bookends to it.</figcaption>
+  </figure>
+  <p>The relevant CSF categories give the practical shape: Detect covers continuous monitoring and adverse event analysis; Respond covers incident management, analysis, reporting and communication, and mitigation; Recover covers executing the recovery plan and communicating about it. Lessons learned go to the Improvement category under Identify. The work you do in an incident has not changed much; Rev. 3 changes where it sits and who shares responsibility for it.</p>
+</section>
+
+<section class="lx-sec" id="prepare">
+  <h2><span class="lx-n">3</span>Prepare before you need it</h2>
+  <p>Most of the outcome of a serious incident is decided before it starts. A prepared organization has:</p>
+  <ul class="lx-checklist">
+    <li><strong>An approved plan</strong> that defines incidents, severity, roles and decision authority, including who may take a revenue-earning service offline.</li>
+    <li><strong>Named roles</strong>: an incident commander who runs the response, technical leads, a communications lead, and contacts in legal, privacy, HR and the executive team.</li>
+    <li><strong>Playbooks</strong> for the incidents you expect most, such as account takeover, ransomware, cloud credential leak and business email compromise.</li>
+    <li><strong>Out-of-band communications</strong>, because an attacker in your email or chat system can read your response.</li>
+    <li><strong>External support</strong> arranged in advance: an incident response retainer, cyber insurance contacts, outside counsel and law enforcement contacts.</li>
+    <li><strong>Practice.</strong> Tabletop exercises at least yearly with executives, and technical drills for the playbooks.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="analyze">
+  <h2><span class="lx-n">4</span>Detect and analyze</h2>
+  <p>Analysis answers four questions, and keeps answering them as new evidence arrives: what happened, how did they get in, how far did they get, and are they still here? The output is a timeline and a scope: the accounts, hosts, cloud resources and data involved.</p>
+  <p>Evidence must be collected so it can be trusted later, by your own team, insurers, regulators or a court.</p>
+  <ul class="lx-list">
+    <li><strong>Order of volatility.</strong> Capture the most short-lived evidence first: memory and live network connections before disk images, and disk images before archived logs (RFC 3227).</li>
+    <li><strong>Chain of custody.</strong> Record who collected each item, when, how, and every hand it passed through, with hashes to show it has not changed.</li>
+    <li><strong>Cloud evidence.</strong> Snapshot disks and preserve audit logs before scaling events or automated cleanup delete short-lived resources.</li>
+    <li><strong>Preserve before you fix.</strong> Rebuilding a host first destroys the evidence that shows how the attacker got in.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="contain">
+  <h2><span class="lx-n">5</span>Contain and eradicate</h2>
+  <p><strong>Containment</strong> stops the damage spreading while the investigation continues. Short-term actions are fast and reversible: isolate a host with the endpoint agent, block an address, disable an account. Longer-term containment holds the line while a proper fix is built, such as moving a system to an isolated network segment.</p>
+  <p>Because most intrusions now run on stolen identities, containment is increasingly an identity task. Resetting a password does little if the attacker holds a valid session or token. Revoke active sessions and refresh tokens, remove attacker-registered multi-factor devices, rotate exposed API keys and cloud access keys, and review any new accounts, mailbox rules or application consents the attacker created.</p>
+  <p><strong>Eradication</strong> removes the attacker's foothold: malware, persistence mechanisms, backdoor accounts and the original weakness they used. Act on the full scope at once. Removing one backdoor while others remain tells the attacker they have been found, and they will move or escalate.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Containment always costs something, from a user locked out to a service offline. The incident commander weighs that cost against the risk of waiting to learn more, and records the decision and its reasons.</p></aside>
+</section>
+
+<section class="lx-sec" id="recover">
+  <h2><span class="lx-n">6</span>Recover, report and improve</h2>
+  <p><strong>Recovery</strong> returns systems to normal operation in a known-good state. Restore from backups taken before the compromise and checked to be clean, rebuild rather than repair where trust is in doubt, and watch restored systems closely for signs of the attacker returning. Backups that are immutable or held offline are what make recovery from ransomware possible without paying.</p>
+  <p>Reporting obligations run alongside recovery, and their clocks often start at discovery or at a determination of seriousness, not at the end. Examples include personal data breach notification under the GDPR within 72 hours, early warnings and notifications under the EU NIS2 Directive, and US SEC disclosure of material incidents by public companies within four business days of determining materiality. Legal counsel should decide what applies, but the plan should list the obligations so nobody discovers them late.</p>
+  <p>The <strong>post-incident review</strong> closes the loop. Hold it within two weeks, keep it blameless, and focus on what let the attack succeed and what slowed the response. Each finding becomes an owned action: a new detection, a hardened control, an updated playbook or a risk register entry.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>A Big Venture engineer approved a fake multi-factor prompt. The SOC revoked the engineer's sessions within 40 minutes, but the review found the attacker had already created a personal access token for the source code platform, which session revocation did not cover. The fix was a playbook step to list and revoke all tokens, and a detection for token creation from unfamiliar locations.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: run a tabletop</h2>
+  <p>Allow two hours with the incident commander, a technical lead, communications, legal and one executive.</p>
+  <ol class="lx-steps">
+    <li><strong>Pick a scenario.</strong> Use one likely for your organization, such as a cloud access key published in a public code repository and used to copy customer data.</li>
+    <li><strong>Release it in stages.</strong> Reveal new facts every fifteen minutes and ask what each role does next, who decides, and how they communicate.</li>
+    <li><strong>Test the hard calls.</strong> Include one decision with a business cost, such as taking a customer-facing service offline, and one with a legal deadline.</li>
+    <li><strong>Check the plan against reality.</strong> Note every point where people did something the plan does not say, or could not find a contact, credential or playbook.</li>
+    <li><strong>Assign the fixes.</strong> Turn each gap into an action with an owner and a date, and schedule the next exercise.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Incident</dt><dd>An occurrence that actually or imminently jeopardizes information or systems, or violates security policy.</dd></div>
+    <div><dt>Incident commander</dt><dd>The person who runs the response, coordinates the roles and owns decisions until the incident closes.</dd></div>
+    <div><dt>Playbook</dt><dd>A documented, repeatable set of steps for responding to a specific type of incident.</dd></div>
+    <div><dt>Containment</dt><dd>Actions that stop an incident spreading or causing further damage while it is investigated.</dd></div>
+    <div><dt>Eradication</dt><dd>Removing the attacker's access, persistence and tools, and the weakness they exploited.</dd></div>
+    <div><dt>Chain of custody</dt><dd>The record of who collected and handled each piece of evidence, showing it has not been altered.</dd></div>
+    <div><dt>Order of volatility</dt><dd>Collecting the most short-lived evidence, such as memory, before more durable evidence.</dd></div>
+    <div><dt>Post-incident review</dt><dd>A blameless review after an incident that produces owned improvements.</dd></div>
+  </dl>
+</section>

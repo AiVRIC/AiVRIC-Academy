@@ -1,0 +1,156 @@
+<section class="lx-sec" id="different">
+  <h2><span class="lx-n">1</span>What changes in the cloud</h2>
+  <p>The goals of security operations are the same in the cloud: see what is happening, notice attacks and respond. What changes is the ground underneath. Infrastructure is created and destroyed through APIs, often by automation rather than people. Servers may live for minutes. And the thing an attacker needs most is not a foothold on a machine but a credential that can call those APIs.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">API-driven</p>
+      <p class="lx-trio-q">Everything is a call</p>
+      <p>Every change to the environment is an authenticated API call, so the control-plane audit log is the single most important record.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Ephemeral</p>
+      <p class="lx-trio-q">Nothing stays put</p>
+      <p>Containers and autoscaled instances disappear, taking local evidence with them, so collection must be central and automatic.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Identity-centric</p>
+      <p class="lx-trio-q">Credentials are the perimeter</p>
+      <p>Human users, service accounts and workloads all act through identities and permissions. Misused identity is the most common route in.</p>
+    </div>
+  </div>
+  <p>Responsibility is also shared. The provider secures the underlying facilities, hardware and virtualization; the customer always owns its identities, data and configuration. Between those, the split depends on the service.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Service model</th><th>Provider secures</th><th>Customer secures</th></tr></thead>
+      <tbody>
+        <tr><td>Infrastructure (IaaS)</td><td>Facilities, hardware, network, hypervisor</td><td>Operating systems, patching, network rules, applications, identities, data</td></tr>
+        <tr><td>Platform (PaaS)</td><td>The above, plus the operating system and runtime</td><td>Application code, configuration, identities, data</td></tr>
+        <tr><td>Software (SaaS)</td><td>Nearly all of the stack</td><td>User accounts, access settings, sharing, data and integrations</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Most cloud breaches come from the customer side of that line: a leaked access key, an over-privileged role or a storage bucket left public. The provider's security does not protect a door the customer has opened.</p></aside>
+</section>
+
+<section class="lx-sec" id="telemetry">
+  <h2><span class="lx-n">2</span>Cloud telemetry</h2>
+  <p>Cloud logs come in layers, and several important ones are off by default or kept only briefly unless you configure them.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Control plane</p><p>Audit logs of management API calls: who created a user, changed a policy, opened a firewall rule or disabled logging. Turn them on for every account and region, centrally, from the organization level.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Data plane</p><p>Access logs for storage, databases and secrets: who read which object. Often off by default and costly at volume, so enable them for sensitive data first.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Network</p><p>Flow logs, DNS query logs and load balancer logs, which show connections between workloads and out to the internet.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Workload and cluster</p><p>Runtime events from hosts and containers, and Kubernetes audit logs that record actions against the cluster's API.</p></div>
+  </div>
+  <p>Send all of it to a dedicated logging account that production administrators cannot change, with retention locks where the provider supports them. One of the first things an intruder with enough privilege tries is to stop or delete the logs.</p>
+</section>
+
+<section class="lx-sec" id="posture">
+  <h2><span class="lx-n">3</span>Posture management</h2>
+  <p>Many cloud weaknesses are visible before anyone attacks them, because configuration can be read through the same APIs that change it. A family of tools does this continuously.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Capability</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>CSPM (cloud security posture management)</td><td>Checks resource configuration against benchmarks and policies, such as public storage, unencrypted databases or logging switched off.</td></tr>
+        <tr><td>CIEM (cloud infrastructure entitlement management)</td><td>Analyzes identities and permissions to find excessive, unused or risky access, and paths to privilege escalation.</td></tr>
+        <tr><td>CWPP (cloud workload protection)</td><td>Protects running hosts, containers and serverless functions with vulnerability scanning and runtime threat detection.</td></tr>
+        <tr><td>DSPM (data security posture management)</td><td>Finds where sensitive data is stored and who can reach it.</td></tr>
+        <tr><td>CNAPP (cloud-native application protection platform)</td><td>Combines these with infrastructure-as-code and image scanning, and links findings into attack paths.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The most useful output is not a list of findings but an <strong>attack path</strong>: this internet-facing workload has a known exploited vulnerability, runs with a role that can read the customer database, and that database holds personal data. One path like that matters more than a thousand isolated medium findings.</p>
+  <p>Because cloud infrastructure is defined in code, the cheapest place to fix a misconfiguration is before it is deployed. <strong>Policy-as-code</strong> checks in the build pipeline block a public bucket or a wildcard permission at review time, and the same policies run in production to catch drift.</p>
+</section>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">4</span>How cloud attacks unfold</h2>
+  <p>Cloud intrusions follow a recognizable pattern, and each step maps to ATT&amp;CK techniques that cover cloud platforms.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">A typical cloud intrusion</title>
+      <desc id="fig5-d">Five stages left to right: credential obtained, discovery, privilege escalation, persistence and defense evasion, and impact. Under each is an example: a leaked access key, listing roles and storage, attaching an admin policy, creating new keys and disabling logs, and copying data or mining cryptocurrency.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="40" width="136" height="70" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="78" y="70" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Credential</text>
+        <text x="78" y="90" text-anchor="middle">obtained</text>
+        <rect x="161" y="40" width="136" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="229" y="80" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Discovery</text>
+        <rect x="312" y="40" width="136" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="70" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Privilege</text>
+        <text x="380" y="90" text-anchor="middle">escalation</text>
+        <rect x="463" y="40" width="136" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="531" y="70" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Persist and</text>
+        <text x="531" y="90" text-anchor="middle">evade</text>
+        <rect x="614" y="40" width="136" height="70" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="682" y="80" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Impact</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.6">
+          <path d="M146 75 L158 75"/><path d="M297 75 L309 75"/><path d="M448 75 L460 75"/><path d="M599 75 L611 75"/>
+        </g>
+        <text x="78" y="140" text-anchor="middle">leaked key in</text>
+        <text x="78" y="158" text-anchor="middle">a code repository</text>
+        <text x="229" y="140" text-anchor="middle">list roles, buckets</text>
+        <text x="229" y="158" text-anchor="middle">and secrets</text>
+        <text x="380" y="140" text-anchor="middle">attach an</text>
+        <text x="380" y="158" text-anchor="middle">admin policy</text>
+        <text x="531" y="140" text-anchor="middle">new keys and roles;</text>
+        <text x="531" y="158" text-anchor="middle">logging disabled</text>
+        <text x="682" y="140" text-anchor="middle">data copied out or</text>
+        <text x="682" y="158" text-anchor="middle">compute hijacked</text>
+        <text x="380" y="205" text-anchor="middle" fill="#7f8a9d">Every step after the first is an API call that the control-plane audit log can record.</text>
+      </g>
+    </svg>
+    <figcaption>Each stage is a chance to detect. The earlier you catch it, the less there is to clean up.</figcaption>
+  </figure>
+  <ul class="lx-list">
+    <li><strong>Getting in:</strong> unsecured credentials (T1552) such as keys in code or build logs, valid cloud accounts (T1078.004) taken by phishing or token theft, and exploited internet-facing applications.</li>
+    <li><strong>Moving up:</strong> abusing over-broad permissions to grant themselves more, or reaching an instance metadata service from a compromised workload to collect its credentials.</li>
+    <li><strong>Staying and hiding:</strong> creating additional keys or federated trust (T1098 Account Manipulation) and disabling or modifying cloud logs (T1562.008).</li>
+    <li><strong>Impact:</strong> exfiltration to an attacker-controlled storage account, data encrypted or deleted for ransom, or resource hijacking (T1496) to mine cryptocurrency.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="respond">
+  <h2><span class="lx-n">5</span>Detect and respond in the cloud</h2>
+  <p>High-value cloud detections watch for the actions an attacker cannot avoid: logging stopped or changed, a new access key created for a privileged identity, permissions widened, an identity used from a new network or country, large or unusual data reads, and resources launched in regions the organization never uses.</p>
+  <p>Response uses the cloud's own controls, and many first steps can be automated safely.</p>
+  <ul class="lx-checklist">
+    <li><strong>Disable or rotate the credential</strong>, and revoke active sessions for the identity, before anything else.</li>
+    <li><strong>Preserve evidence</strong>: snapshot affected disks, export relevant logs and tag resources as under investigation so automation does not delete them.</li>
+    <li><strong>Isolate workloads</strong> by moving them to a deny-all network rule rather than terminating them.</li>
+    <li><strong>Review everything the identity did</strong> in the audit log, including keys, roles, trust relationships and resources it created.</li>
+    <li><strong>Keep break-glass access</strong>: emergency administrator accounts, protected and monitored, so responders can act if the attacker locks others out.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>A Big Venture developer pushed a cloud access key to a public repository. Automated secret scanning raised an alert, and a SOAR playbook disabled the key within four minutes. The audit log showed two discovery calls from an unfamiliar address before the key was disabled, and nothing after. The team moved that pipeline to short-lived federated credentials so no long-lived key existed to leak.</p></aside>
+</section>
+
+<section class="lx-sec" id="nhi">
+  <h2><span class="lx-n">6</span>Non-human identities</h2>
+  <p>In most cloud estates, service accounts, workload roles, API keys and automation tokens far outnumber human users, and they are often more privileged and less watched. AI agents and integrations that act on behalf of users add more. Treat them as first-class identities: inventory them, give each an owner, grant the least privilege the job needs, prefer short-lived credentials issued through workload identity federation over long-lived keys, and alert when one behaves unlike its normal pattern.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: check your cloud basics</h2>
+  <p>Allow an hour with read access to one cloud organization.</p>
+  <ol class="lx-steps">
+    <li><strong>Confirm audit logging.</strong> Check control-plane logging is on for every account and region, delivered to a separate account, and protected from deletion.</li>
+    <li><strong>Count long-lived keys.</strong> List access keys and service account keys, their age and last use. Plan to remove unused ones and replace the rest with short-lived credentials.</li>
+    <li><strong>Find public exposure.</strong> List storage, databases and workloads reachable from the internet, and confirm each is meant to be.</li>
+    <li><strong>Trace one attack path.</strong> Pick one internet-facing workload and follow its role's permissions to the most sensitive data it could reach.</li>
+    <li><strong>Test a detection.</strong> In a non-production account, disable logging briefly and confirm an alert reaches the SOC within minutes.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Shared responsibility model</dt><dd>The division of security duties between a cloud provider and its customer, which varies by service model.</dd></div>
+    <div><dt>Control plane</dt><dd>The management APIs used to create, configure and delete cloud resources.</dd></div>
+    <div><dt>CSPM</dt><dd>Cloud security posture management: continuous checking of cloud configuration against policy.</dd></div>
+    <div><dt>CIEM</dt><dd>Cloud infrastructure entitlement management: analysis of cloud identities and permissions for excess and risk.</dd></div>
+    <div><dt>CNAPP</dt><dd>A cloud-native application protection platform that combines posture, workload and code checks and links them into attack paths.</dd></div>
+    <div><dt>Attack path</dt><dd>A chain of weaknesses that together give an attacker a route from an entry point to a valuable asset.</dd></div>
+    <div><dt>Policy-as-code</dt><dd>Security rules written as code and enforced automatically in build pipelines and running environments.</dd></div>
+    <div><dt>Non-human identity</dt><dd>A service account, workload role, key or token used by software rather than a person.</dd></div>
+  </dl>
+</section>

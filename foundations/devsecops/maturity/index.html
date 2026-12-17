@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Program maturity and governance — DevSecOps | AiVRIC Learning</title>
+    <meta name="description" content="Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/devsecops/maturity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Program maturity and governance — DevSecOps | AiVRIC Learning" />
+    <meta property="og:description" content="Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/devsecops/maturity/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Program maturity and governance — DevSecOps | AiVRIC Learning" />
+    <meta name="twitter:description" content="Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · DevSecOps</small><b>DevSecOps Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="devsecops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../fundamentals/" data-course="devsecops" data-lesson="fundamentals"><span class="lx-rail-n"><span>1</span></span><span>DevSecOps fundamentals</span></a></li><li><a href="../secure-sdlc/" data-course="devsecops" data-lesson="secure-sdlc"><span class="lx-rail-n"><span>2</span></span><span>Secure SDLC and threat modeling</span></a></li><li><a href="../testing/" data-course="devsecops" data-lesson="testing"><span class="lx-rail-n"><span>3</span></span><span>Application security testing</span></a></li><li><a href="../pipeline/" data-course="devsecops" data-lesson="pipeline"><span class="lx-rail-n"><span>4</span></span><span>CI/CD pipeline security</span></a></li><li><a href="../containers/" data-course="devsecops" data-lesson="containers"><span class="lx-rail-n"><span>5</span></span><span>Container and Kubernetes security</span></a></li><li><a href="../maturity/" data-course="devsecops" data-lesson="maturity" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>Program maturity and governance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#why">Why measure maturity</a><a href="#samm">OWASP SAMM</a><a href="#policy-as-code">Policy as code</a><a href="#champions">Running a security champions program</a><a href="#metrics">Metrics that drive decisions</a><a href="#ai-governance">Governing AI in the delivery process</a><a href="#roadmap">Building the roadmap</a><a href="#practice">In practice: assess and plan</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">DevSecOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 6 · 35 min</p>
+            <h1>Program maturity and governance</h1>
+            <p class="sx-lede">Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Distinguish prescriptive and descriptive maturity models, and assess a program with OWASP SAMM</li><li>Express security rules as policy as code, with exceptions that expire</li><li>Run a security champions program and choose metrics that drive decisions</li><li>Govern AI coding tools and AI features within the delivery process, and build a roadmap</li></ul></div>
+          </header>
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why measure maturity</h2>
+  <p>The first five lessons describe practices. This one is about running them as a program: knowing where you stand, deciding what to improve next, and showing leadership that the investment is working. Without that, DevSecOps tends to become a collection of tools bought in the year someone was worried, each half adopted.</p>
+  <p>A <strong>maturity model</strong> gives a structured view of how well an organization performs a set of practices, usually on a small number of levels. Two kinds are in common use for software security:</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Prescriptive: OWASP SAMM</p><p>Describes what good looks like at each level and how to get there. Open, free and adaptable to any organization's size and delivery model. Best for setting targets and planning improvements.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Descriptive: BSIMM</p><p>Records which activities a large set of real organizations actually perform, updated through regular studies. Best for comparing yourself with peers in the same industry, not for deciding what you should do.</p></div>
+  </div>
+  <p>Many organizations use SAMM to plan and assess, and look at BSIMM data when leadership asks how they compare. Either way, the model is a means to an end. A higher score is only worth having if it reflects fewer and less severe vulnerabilities reaching customers.</p>
+</section>
+
+<section class="lx-sec" id="samm">
+  <h2><span class="lx-n">2</span>OWASP SAMM</h2>
+  <p>The <strong>Software Assurance Maturity Model (SAMM)</strong>, in its second version, organizes software security into five business functions, each with three security practices. Every practice has two streams of activity and three maturity levels, and the model includes a questionnaire to score each one.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Business function</th><th>Security practices</th><th>Where this course covers it</th></tr></thead>
+      <tbody>
+        <tr><td>Governance</td><td>Strategy and Metrics; Policy and Compliance; Education and Guidance</td><td>This lesson; champions in lesson 1</td></tr>
+        <tr><td>Design</td><td>Threat Assessment; Security Requirements; Security Architecture</td><td>Lesson 2</td></tr>
+        <tr><td>Implementation</td><td>Secure Build; Secure Deployment; Defect Management</td><td>Lessons 3, 4 and 5</td></tr>
+        <tr><td>Verification</td><td>Architecture Assessment; Requirements-driven Testing; Security Testing</td><td>Lessons 2 and 3</td></tr>
+        <tr><td>Operations</td><td>Incident Management; Environment Management; Operational Management</td><td>Lesson 5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Level 1 usually means the practice happens, at least informally or for some applications. Level 2 means it is defined, repeatable and covers most of the portfolio. Level 3 means it is measured, optimized and built into how the organization works. Few organizations need level 3 everywhere; the point is to choose targets that match their risk.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A self-assessment done by the security team alone almost always scores too high. Interview the people who do the work, ask for evidence of each answer, and assess a sample of real teams rather than the best one.</p></aside>
+</section>
+
+<section class="lx-sec" id="policy-as-code">
+  <h2><span class="lx-n">3</span>Policy as code</h2>
+  <p>A security standard written in a document is read once and forgotten. The same rule written as code, checked automatically in the pipeline or at admission, is applied on every change. <strong>Policy as code</strong> means expressing security and configuration rules in a machine-readable language, keeping them in version control, testing them, and enforcing them through automation.</p>
+  <ul class="lx-list">
+    <li><strong>In the pipeline.</strong> Rules for what must pass before merge or release: no new critical findings, an SBOM present, the artifact signed.</li>
+    <li><strong>On infrastructure as code.</strong> Rules that reject public storage buckets, unencrypted databases or open administrative ports before they are created.</li>
+    <li><strong>At admission.</strong> Rules in the cluster that reject unsigned images, privileged pods or workloads without an owner label (lesson 5).</li>
+    <li><strong>For exceptions.</strong> An approved exception is itself a reviewed change in the policy repository, with an owner, a reason and an expiry date that the automation enforces.</li>
+  </ul>
+  <p>Policy as code also helps governance. The policy repository shows exactly which rules were in force on any past date, who approved each change, and every exception granted. That is strong evidence for an auditor, collected as a side effect of doing the work.</p>
+</section>
+
+<section class="lx-sec" id="champions">
+  <h2><span class="lx-n">4</span>Running a security champions program</h2>
+  <p>No security team can review every change made by hundreds of developers. Security champions extend its reach. A program that works has a few features in common:</p>
+  <ul class="lx-checklist">
+    <li><strong>Volunteers, not conscripts.</strong> Champions are developers with an interest in security, nominated with their manager's support.</li>
+    <li><strong>Protected time.</strong> A set amount of each sprint for security work, agreed with engineering leadership and visible in planning.</li>
+    <li><strong>Real training.</strong> A structured curriculum covering threat modeling, the organization's tools and the most common flaws in its own code.</li>
+    <li><strong>A community.</strong> Regular meetings to share findings and techniques, and a direct line to the security team.</li>
+    <li><strong>Recognition.</strong> Champion work counts in performance reviews and career progression, not just as goodwill.</li>
+  </ul>
+  <p>Measure the program by its effects: how many threat models champions lead, how quickly their teams fix findings, and whether their teams' severe findings decline over time.</p>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">5</span>Metrics that drive decisions</h2>
+  <p>Good metrics answer a question someone will act on. Counting findings tells you how busy the scanners are; it says little about risk. The measures below are more useful, as long as each has an owner and a target.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Metric</th><th>Answers</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Coverage: services with each required control in their pipeline</td><td>Is the paved road actually used?</td><td>Pipelines that skip checks on some branches or emergency paths</td></tr>
+        <tr><td>Mean time to remediate, by severity</td><td>How fast do we fix what matters?</td><td>Averages hiding a long tail; report the oldest open items too</td></tr>
+        <tr><td>Open critical findings past their due date</td><td>Where are we outside our agreed tolerance?</td><td>Findings downgraded to meet the date</td></tr>
+        <tr><td>Vulnerabilities found in production versus before release</td><td>Is shifting left working?</td><td>Fewer production findings because less testing happens there</td></tr>
+        <tr><td>Active exceptions and their age</td><td>How much accepted risk are we carrying?</td><td>Exceptions renewed without review</td></tr>
+        <tr><td>SAMM score per practice, yearly</td><td>Is the program maturing where we planned?</td><td>Scores that rise without any change in outcomes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Report detail to teams, trends and exceptions to engineering leadership, and a short view of risk against tolerance to executives. Tie the program's measures to the organization's risk register, so a missed fix time becomes a risk decision someone owns.</p>
+</section>
+
+<section class="lx-sec" id="ai-governance">
+  <h2><span class="lx-n">6</span>Governing AI in the delivery process</h2>
+  <p>AI now touches software delivery in two ways, and a DevSecOps program needs a position on both.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">AI that helps build software</p><p>Coding assistants and agents that write code, tests and pipeline configuration. Their output is code like any other: it goes through the same review, the same scans and the same gates. Approve which tools may be used and with which repositories, and never let them receive secrets or customer data the tool's terms do not cover.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AI inside the product</p><p>Features that call models or let them act. They need the threat modeling from lesson 2, testing against the OWASP Top 10 for LLM Applications, and an inventory of the models, providers and datasets in use, which CycloneDX can record alongside software components.</p></div>
+  </div>
+  <p>One new supply chain risk links the two. Coding assistants sometimes suggest packages that do not exist, and attackers register those invented names with malicious code. Composition analysis, lockfiles and a controlled package registry catch this, which is one more reason they matter.</p>
+  <p>These controls should sit inside the organization's wider AI governance, not beside it. The NIST AI Risk Management Framework and ISO/IEC 42001, the management system standard for AI, give that wider structure; NIST SP 800-218A supplies the development practices within it. The DevSecOps program's job is to make sure the delivery process enforces what AI governance decides.</p>
+</section>
+
+<section class="lx-sec" id="roadmap">
+  <h2><span class="lx-n">7</span>Building the roadmap</h2>
+  <p>A roadmap turns an assessment into a sequence of work that leadership can fund and track.</p>
+  <ol class="lx-list">
+    <li><strong>Assess.</strong> Score current maturity per SAMM practice, with evidence, across a sample of teams.</li>
+    <li><strong>Set targets.</strong> Pick a target level per practice for the next twelve to eighteen months, based on risk, customer expectations and obligations such as SSDF attestation.</li>
+    <li><strong>Prioritize.</strong> Favor changes to the paved road, which reach every team at once, and practices that address the organization's most frequent severe findings.</li>
+    <li><strong>Plan by quarter.</strong> Break the work into quarterly milestones with owners, and fund it as engineering work rather than as a side project.</li>
+    <li><strong>Reassess.</strong> Score again each year and compare with outcome metrics, not just the previous score.</li>
+  </ol>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's first SAMM assessment showed strong Security Testing but almost no Threat Assessment, and its severe findings were mostly access-control flaws. The roadmap put threat modeling for all new internet-facing features first, backed by champions training, and deferred a new dynamic scanner to the following year.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: assess and plan</h2>
+  <p>Set aside two hours over a week, with a security lead and two engineering managers.</p>
+  <ol class="lx-steps">
+    <li><strong>Score three practices.</strong> Use the SAMM questionnaire for Threat Assessment, Secure Build and Defect Management, interviewing two different teams and noting the evidence for each answer.</li>
+    <li><strong>Write one policy as code.</strong> Take one rule from a written standard and express it as an automated pipeline or admission check, with a test and an exception route.</li>
+    <li><strong>Pick four metrics.</strong> Choose four measures from this lesson, name an owner and a target for each, and find where the data will come from.</li>
+    <li><strong>Check AI use.</strong> List the coding assistants and AI features in use, and confirm each is approved, inventoried and covered by review and testing.</li>
+    <li><strong>Draft the roadmap.</strong> Set a twelve-month target for each scored practice and the first quarter's milestones to get there.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Maturity model</dt><dd>A structured description of how well an organization performs a set of practices, usually in levels.</dd></div>
+    <div><dt>OWASP SAMM</dt><dd>The Software Assurance Maturity Model: five business functions, fifteen practices and three maturity levels.</dd></div>
+    <div><dt>BSIMM</dt><dd>A descriptive model built from studies of the software security activities real organizations perform.</dd></div>
+    <div><dt>Policy as code</dt><dd>Security and configuration rules written in a machine-readable form, version-controlled and enforced by automation.</dd></div>
+    <div><dt>Mean time to remediate</dt><dd>The average time from finding a vulnerability to fixing it, usually reported by severity.</dd></div>
+    <div><dt>Exception</dt><dd>An approved, time-limited departure from a security rule, with an owner and a reason.</dd></div>
+    <div><dt>ISO/IEC 42001</dt><dd>The international management system standard for organizations that develop or use AI systems.</dd></div>
+    <div><dt>Roadmap</dt><dd>A prioritized, time-bound plan of improvements from current to target maturity.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A CISO wants to know which security activities similar companies in the same industry actually perform. Which model fits that question best?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>OWASP SAMM, because its questionnaire scores each practice on three levels.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>NIST SP 800-218, because federal suppliers attest to the same practices.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The OWASP Top 10, because it ranks risks by how common they are in practice.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>BSIMM, because it records the activities real organizations perform.</span></button></div>
+              <p class="lx-why" data-why="BSIMM is descriptive: it reports observed activities across many organizations, which suits peer comparison. SAMM is prescriptive and better for setting targets; the SSDF and Top 10 are not maturity comparisons." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A team needs a temporary exception to a pipeline rule that blocks images without a signature. How should it be handled under policy as code?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Disable the rule for that pipeline until the team is ready to turn it back on.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A reviewed change in the policy repository, with an owner, reason and enforced expiry.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>An email approval from the security lead, kept in the team's shared mailbox.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A note in the team's backlog, with the rule left enforced but bypassed manually.</span></button></div>
+              <p class="lx-why" data-why="Recording the exception as a reviewed change keeps it visible, attributable and time-limited, and the automation removes it on expiry. Disabling the rule or bypassing it manually leaves no reliable record." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Production vulnerability findings fell sharply this quarter. Before reporting this as proof that shifting left works, what should be checked?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Whether testing in production also fell, which would explain the drop.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Whether the scanners were upgraded to their latest versions this quarter.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Whether the SAMM self-assessment score rose in the same quarter.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Whether the number of developers on the platform team increased.</span></button></div>
+              <p class="lx-why" data-why="A metric can improve because less is being measured. Confirm production testing and monitoring held steady, and that findings before release rose or held, before crediting the change to shifting left." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A coding assistant suggests importing a package that the team cannot find in any documentation. Which control best protects against this?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Asking the assistant to confirm the package is safe before it is installed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Turning off the assistant for all repositories that handle customer data.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Lockfiles, composition analysis and a controlled registry that vets new packages.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Requiring developers to run the package in a test environment for a week.</span></button></div>
+              <p class="lx-why" data-why="Models sometimes invent package names, and attackers register them. Supply chain controls that vet new dependencies catch this regardless of who or what suggested the package; asking the model is not a control." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A first SAMM assessment shows strong Security Testing but weak Threat Assessment, and most severe findings are access-control flaws. What should the roadmap put first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A second dynamic scanner, to raise Security Testing to level 3 across the portfolio.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A full BSIMM comparison, before any improvement work is funded or started.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Raising every practice to level 2 at once, so no area is left behind.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Threat modeling for new internet-facing features, supported by champions training.</span></button></div>
+              <p class="lx-why" data-why="The roadmap should target the gap behind the most frequent severe findings. Access-control flaws are found mainly through design work and review, so threat assessment does more than another scanner." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../containers/"><small>← Previous</small><b>Container and Kubernetes security</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"devsecops","lesson":"maturity","title":"Program maturity and governance","checks":[{"answer":3},{"answer":1},{"answer":0},{"answer":2},{"answer":3}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"DevSecOps Fundamentals","item":"https://academy.aivric.com/foundations/devsecops/"},{"@type":"ListItem","position":4,"name":"Program maturity and governance","item":"https://academy.aivric.com/foundations/devsecops/maturity/"}]},{"@type":"LearningResource","name":"Program maturity and governance","description":"Measuring a program with OWASP SAMM, policy as code, security champions, metrics that drive decisions, governing AI in the delivery process, and building a roadmap.","url":"https://academy.aivric.com/foundations/devsecops/maturity/","isAccessibleForFree":true,"timeRequired":"PT35M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"DevSecOps Fundamentals","url":"https://academy.aivric.com/foundations/devsecops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

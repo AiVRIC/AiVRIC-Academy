@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what AI governance adds to existing IT, security and privacy governance",
+    "Identify whether an organization is a provider, deployer or both for a given AI system",
+    "Place AI responsibilities across the governing body and the three lines",
+    "Set a working scope for what the program treats as AI"
+  ],
+  "checks": [
+    {
+      "q": "A retailer licenses a vendor's AI chatbot for customer support and runs it under its own brand without changing the model. Under the EU AI Act's terms, what role does the retailer most likely play for this system?",
+      "options": [
+        "Provider, because the chatbot is shown to customers on the retailer's own website",
+        "Distributor, because it passes the vendor's system on to its own customers",
+        "Deployer, because it uses the system under its own authority in its business",
+        "Importer, because the vendor that built the chatbot is based outside the EU"
+      ],
+      "answer": 2,
+      "why": "Using a system under your own authority in a professional activity makes you a deployer. Putting your own name or trademark on a system, or substantially modifying it, can shift provider obligations to you, so the facts need checking, but simply running it for customers is deployment."
+    },
+    {
+      "q": "A security leader says: \"Our software development and security controls already cover the new credit-scoring model, so it needs no extra governance.\" What is the strongest reason this is incomplete?",
+      "options": [
+        "Credit-scoring models are always prohibited under EU law, so they need legal sign-off instead of controls.",
+        "The model's behaviour comes from data and can drift or treat groups unfairly, which code review alone does not catch.",
+        "Security controls never apply to machine learning systems, which need an entirely separate control set.",
+        "Only the board may approve a credit-scoring model, so the security team cannot rely on its own controls."
+      ],
+      "answer": 1,
+      "why": "Existing controls still apply, but AI adds risks they were not built for: learned behaviour, bias, uncertain outputs and drift. Credit scoring is typically high-risk rather than prohibited, and security controls do apply to AI."
+    },
+    {
+      "q": "An insurer licenses a claims-triage tool from one vendor and builds its own pricing model in-house. How should it record its roles?",
+      "options": [
+        "Deployer for the claims tool and provider for the pricing model, each with its own obligations",
+        "Provider for both, because it is responsible for every outcome its customers experience",
+        "Deployer for both, because the insurer does not sell either system to anyone else",
+        "One role for the organization, set by whichever system carries the most risk overall"
+      ],
+      "answer": 0,
+      "why": "Roles attach to each system. The insurer uses the vendor's tool, making it a deployer there, and develops and puts its own model into service, making it a provider of that model."
+    },
+    {
+      "q": "A bank's internal audit team is asked to approve each new AI use case before launch, as well as to audit the AI program each year. What is the problem with this design?",
+      "options": [
+        "Internal audit lacks the authority to approve anything, so launches would have no legal effect.",
+        "Approval belongs to the governing body, which must sign off every AI use case individually.",
+        "Audit would be assessing decisions it made itself, which undermines its independence as the third line.",
+        "Nothing, because audit's independence makes it the best placed function to approve AI uses."
+      ],
+      "answer": 2,
+      "why": "The third line gives independent assurance. Approving use cases is a first- or second-line decision; if audit makes those decisions, it cannot then objectively assess them."
+    },
+    {
+      "q": "A team is drafting the program's scope and asks whether to adopt the narrowest legal definition of AI to keep the inventory small. What is the better approach?",
+      "options": [
+        "Use the narrowest legal definition, since anything outside it creates no regulatory exposure at all.",
+        "Avoid any definition and let each department decide for itself what counts as AI.",
+        "Include every piece of software the organization runs, so nothing can possibly be missed.",
+        "Use a slightly broader working definition, then triage low-risk tools out at intake."
+      ],
+      "answer": 3,
+      "why": "A broader working definition makes it more likely that scoring models and vendor features are found; triage then keeps effort proportionate. Including all software makes the inventory meaningless, and no definition makes it inconsistent."
+    }
+  ]
+}

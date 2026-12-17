@@ -1,0 +1,88 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why AI vendor risk is different</h2>
+  <p>Most organizations buy far more AI than they build. They call foundation models through APIs, license AI products, and receive AI features inside software and services they bought for other reasons. Accountability does not move with the purchase. A deployer remains answerable to its customers, staff and regulators for how it uses a vendor's AI, and an organization that puts its name on a vendor's system, or substantially changes it, may take on provider obligations too.</p>
+  <p>Existing third-party risk management still applies: security questionnaires, financial checks, data processing agreements, business continuity. AI adds questions those processes were not designed to ask.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Your data as training material</p><p>Whether prompts, files and outputs are retained, reviewed by people, or used to train or improve the vendor's models, which could expose confidential information or personal data in ways your notices never covered.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Layered supply chains</p><p>The vendor you contract with often builds on another company's model, hosted by a third. Risk and change flow down that chain, and your contract reaches only the first link.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Silent change</p><p>The model behind a product can be updated or replaced without notice, changing behaviour, accuracy and bias with no change on your side.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Opacity</p><p>Vendors may not disclose training data, evaluation results or model details, which limits how far you can assess fairness, robustness and legal exposure yourself.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec" id="diligence">
+  <h2><span class="lx-n">2</span>Due diligence before you buy</h2>
+  <p>Scale diligence to the risk tier from intake. A writing assistant for internal drafts needs a short review; a vendor system that screens job applicants or prices insurance needs a full one. For higher-risk purchases, ask for evidence rather than assurances.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Area</th><th>Questions to ask</th><th>Evidence to request</th></tr></thead>
+      <tbody>
+        <tr><td>Governance</td><td>Does the vendor run an AI management system? Who is accountable for AI risk?</td><td>AI policy, ISO/IEC 42001 certificate and scope if held, audit reports</td></tr>
+        <tr><td>Models and supply chain</td><td>Which models does the product use, from whom, and where are they hosted? Can the customer choose or pin a model version?</td><td>Model and sub-processor list, hosting regions</td></tr>
+        <tr><td>Data use</td><td>Are inputs and outputs used for training? How long are they kept? Can retention be turned off?</td><td>Data processing terms, retention settings, enterprise data commitments</td></tr>
+        <tr><td>Performance and fairness</td><td>How was the system evaluated, on what data, and with what results by group?</td><td>Model cards, evaluation summaries, bias testing results</td></tr>
+        <tr><td>Security</td><td>How is the product protected against prompt injection, data leakage and misuse? Is it tested by independent parties?</td><td>Security reports, results summaries of independent testing</td></tr>
+        <tr><td>Regulatory role</td><td>Does the vendor consider itself a provider of a high-risk system? Will it supply the documentation a deployer needs?</td><td>Instructions for use, technical documentation, EU declaration of conformity where relevant</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An ISO/IEC 42001 certificate is useful evidence that a vendor runs a management system, but check its scope: it may cover a different product, a different entity or only part of the organization. It also says nothing directly about whether a particular model is fair or accurate for your use.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Consumer and enterprise tiers of the same AI product often carry very different data terms. A team that signs up with a credit card may accept consumer terms that allow training on inputs. Make sure procurement and the acceptable use policy specify the tier and terms, not just the product name.</p></aside>
+</section>
+
+<section class="lx-sec" id="contracts">
+  <h2><span class="lx-n">3</span>Contract terms that matter</h2>
+  <p>Diligence tells you where the vendor stands today. The contract is what holds it there. Legal and procurement teams should have an AI clause set, applied by risk tier, covering at least the following.</p>
+  <ul class="lx-checklist">
+    <li><strong>No training on your data</strong> without explicit, opt-in consent, including inputs, outputs, files and usage data, and the same restriction passed to the vendor's own model providers.</li>
+    <li><strong>Retention and deletion</strong> limits for prompts and outputs, with deletion on request and at the end of the contract.</li>
+    <li><strong>Notice of material change</strong> to models, sub-processors, hosting location or data handling, early enough to reassess.</li>
+    <li><strong>Transparency and documentation</strong> to support your own obligations, such as instructions for use, performance information and logs.</li>
+    <li><strong>Incident notification</strong> for AI incidents as well as security breaches, such as harmful outputs, significant errors or a model provider's incident affecting you.</li>
+    <li><strong>Audit and assessment rights</strong>, or the right to receive independent reports, proportionate to the risk.</li>
+    <li><strong>Intellectual property</strong> terms on ownership of outputs and indemnity against third-party claims about training data or outputs.</li>
+    <li><strong>Exit</strong> rights and data return if the vendor changes terms, model or ownership in a way you cannot accept.</li>
+  </ul>
+  <p>Large model providers often offer standard enterprise terms that are hard to negotiate. Where you cannot change the contract, record the gap as a risk, decide whether it is acceptable for the intended use, and compensate with your own controls, such as limiting the data sent.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>model provider</strong> is the company that develops and supplies a foundation or general-purpose model that others build products and services on.</p></aside>
+</section>
+
+<section class="lx-sec" id="ongoing">
+  <h2><span class="lx-n">4</span>After the contract: ongoing oversight</h2>
+  <p>AI vendor risk changes faster than most vendor reviews do. Three practices keep oversight current.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Watch for embedded AI</p><p>Ask existing vendors, at renewal and when release notes mention AI, whether new features use AI and on what data. Set default policy that new AI features stay off until reviewed, where the product allows it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Reassess on change</p><p>Treat notices of model changes, new sub-processors or changed data terms as triggers for a proportionate review, and update the register.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Monitor in use</p><p>Your own monitoring of outputs, overrides and complaints is often the first sign that a vendor system has changed. Do not rely only on the vendor's reports.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Report concentration</p><p>Tell the committee how many systems depend on each model provider. If one provider's outage, incident or change of terms would affect many systems, that is a risk in its own right.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual mapped its register against model providers and found that more than half of its AI systems, across six different vendors, depended on the same two foundation models. When one of those providers changed its data retention terms, Larkspur knew within a day which systems and which contracts to check, because the register recorded the underlying model for each.</p></aside>
+</section>
+
+<section class="lx-sec" id="build">
+  <h2><span class="lx-n">5</span>When you are the supplier</h2>
+  <p>Many organizations are also AI vendors to their own customers. If you sell a product with AI features, expect the same questions in reverse. Prepare a standard AI disclosure pack: which models you use and from whom, how customer data is and is not used, your evaluation and fairness testing approach, your incident process, and your regulatory role. Keep it consistent with what your contracts promise and what your engineers actually do. A disclosure that overstates your controls creates its own legal and reputational risk.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: review one AI vendor</h2>
+  <ol class="lx-steps">
+    <li><strong>Choose the vendor.</strong> Pick the AI vendor whose system has the most effect on customers or staff.</li>
+    <li><strong>Read the data terms.</strong> Find the clauses on training, retention and sub-processors in your actual contract and tier, not the vendor's marketing page.</li>
+    <li><strong>Name the model chain.</strong> Record which underlying models and hosting providers the product uses. If you cannot find out, record that as a finding.</li>
+    <li><strong>Check change notice.</strong> Confirm whether the vendor must tell you about model changes, and who receives that notice in your organization.</li>
+    <li><strong>Decide on gaps.</strong> List the clauses from section 3 the contract lacks, and for each, record a decision: negotiate, compensate with your own controls or accept.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Model provider</dt><dd>The company that develops and supplies a foundation or general-purpose model that others build on.</dd></div>
+    <div><dt>AI supply chain</dt><dd>The chain of model providers, product vendors, hosting providers and data sources behind an AI system.</dd></div>
+    <div><dt>Training on customer data</dt><dd>A vendor's use of customer inputs, outputs or files to train or improve its models.</dd></div>
+    <div><dt>Material model change</dt><dd>A change to the model or its data handling significant enough to alter a system's behaviour or risk.</dd></div>
+    <div><dt>Concentration risk</dt><dd>The exposure that arises when many systems depend on the same provider or model.</dd></div>
+    <div><dt>AI disclosure pack</dt><dd>A standard set of answers an AI supplier gives customers about its models, data use, testing and incident handling.</dd></div>
+  </dl>
+</section>

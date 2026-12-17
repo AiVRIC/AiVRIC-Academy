@@ -1,0 +1,163 @@
+<section class="lx-sec" id="ssdf">
+  <h2><span class="lx-n">1</span>The secure SDLC and the SSDF</h2>
+  <p>A secure software development lifecycle (secure SDLC) is the set of security practices an organization commits to across every phase of building software. The idea is decades old; what has changed is the reference everyone now uses for it. NIST SP 800-218, the <strong>Secure Software Development Framework (SSDF)</strong>, describes outcome-based practices rather than a fixed process, so it fits agile and DevOps teams as well as slower ones. US federal agencies ask software suppliers to attest to it, and many private buyers now ask the same questions.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Practice group</th><th>Asks</th><th>Examples of practices</th></tr></thead>
+      <tbody>
+        <tr><td>Prepare the Organization (PO)</td><td>Are people, process and tooling ready?</td><td>Define security requirements for development, assign roles and training, set up toolchains, keep development environments secure</td></tr>
+        <tr><td>Protect the Software (PS)</td><td>Can the code and releases be trusted?</td><td>Protect all code from tampering, provide a way to verify release integrity, archive each release and its provenance</td></tr>
+        <tr><td>Produce Well-Secured Software (PW)</td><td>Is security designed, built and tested in?</td><td>Design to meet requirements and mitigate risk, review the design, reuse well-secured components, secure coding, code review and testing, secure default configuration</td></tr>
+        <tr><td>Respond to Vulnerabilities (RV)</td><td>What happens when a flaw is found?</td><td>Identify and confirm vulnerabilities, assess and fix them, and analyze root causes to prevent the same class recurring</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NIST extended the framework in 2024 with <strong>SP 800-218A</strong>, a community profile for generative AI and dual-use foundation models. It adds practices for the parts of AI development that ordinary code review cannot see, such as the provenance and integrity of training data, protecting model weights, and testing models for unsafe behavior. If your teams train, fine-tune or embed models, it is the place to start.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The SSDF is a framework, not a checklist to tick once. An attestation that says "we do PW.7, code review" is only as good as the evidence that reviews happen on every change to production code, including emergency fixes.</p></aside>
+</section>
+
+<section class="lx-sec" id="requirements">
+  <h2><span class="lx-n">2</span>Security requirements</h2>
+  <p>A system cannot be tested against security expectations nobody wrote down. Security requirements belong in the same backlog as functional ones, with acceptance criteria a tester can check. They are much broader than "no SQL injection".</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Identity and access</p><p>How users and services authenticate, which roles exist, and which role may read or change each kind of record. Most serious web flaws are failures here.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Data protection</p><p>Which data is sensitive, where it may be stored, how it is encrypted in transit and at rest, and what must never appear in logs or error messages.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Input and output</p><p>How the system validates what it receives, encodes what it returns, and limits request size and rate.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Logging and audit</p><p>Which security events are recorded, with what detail, where logs are kept and who can alter them.</p></div>
+  </div>
+  <p>Teams do not need to invent these from scratch. The <strong>OWASP Application Security Verification Standard (ASVS)</strong>, whose version 5.0 was released in 2025, is a catalog of testable requirements in three levels: Level 1 as a baseline for all applications, Level 2 for most applications that handle sensitive data, and Level 3 for the most critical. Choosing a level per application and pulling the matching requirements into stories is far faster than writing them from nothing.</p>
+  <p>Alongside requirements, write a few <strong>abuse cases</strong>: user stories from the attacker's side. "As a customer, I change the shipment ID in the URL to view another company's shipment" is a test case, a requirement and a threat in one sentence.</p>
+</section>
+
+<section class="lx-sec" id="threat-modeling">
+  <h2><span class="lx-n">3</span>Threat modeling: four questions</h2>
+  <p>Threat modeling means examining a design to find what could go wrong before it is built, so mitigations go into the design instead of being bolted on later. It sounds heavyweight, but at its core are four questions, popularized by the Threat Modeling Manifesto and its authors:</p>
+  <ol class="lx-list">
+    <li><strong>What are we working on?</strong> A model of the system, usually a data flow diagram.</li>
+    <li><strong>What can go wrong?</strong> Threats found by walking the model with a structured method such as STRIDE.</li>
+    <li><strong>What are we going to do about it?</strong> A mitigation, a requirement or an accepted risk for each threat.</li>
+    <li><strong>Did we do a good job?</strong> A check that the model matches what was built, and that mitigations exist and were tested.</li>
+  </ol>
+  <p>A useful threat model for a single feature can take an hour with the developer, the architect and a security champion at a whiteboard. Perfection is not the goal. A rough model that finds the missing authorization check is worth far more than a polished one that arrives after release.</p>
+</section>
+
+<section class="lx-sec" id="dfd">
+  <h2><span class="lx-n">4</span>Data flow diagrams and trust boundaries</h2>
+  <p>A <strong>data flow diagram (DFD)</strong> needs only four kinds of element: external entities (users and outside systems), processes (code that runs), data stores, and the flows of data between them. On top of those, draw <strong>trust boundaries</strong>: lines where the level of trust changes, such as between the internet and your API, or between a service and the database it calls. Most threats sit on flows that cross a boundary.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">Data flow diagram for a shipment tracking feature</title>
+      <desc id="fig2-d">A customer browser and a carrier webhook sit outside the first trust boundary. Both send data to an API gateway, which calls a tracking service inside a second boundary. The tracking service reads and writes a shipment database and sends prompts to an external AI model provider across a third boundary. Flows that cross a boundary are marked as the places to look for threats first.</desc>
+      <defs>
+        <marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="50" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="85" y="80" text-anchor="middle" fill="#eef2f8" font-weight="600">Customer browser</text>
+        <rect x="20" y="190" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="85" y="220" text-anchor="middle" fill="#eef2f8" font-weight="600">Carrier webhook</text>
+        <circle cx="275" cy="145" r="46" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="275" y="141" text-anchor="middle" fill="#eef2f8" font-weight="600">API</text>
+        <text x="275" y="157" text-anchor="middle" fill="#eef2f8" font-weight="600">gateway</text>
+        <circle cx="455" cy="145" r="46" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="455" y="141" text-anchor="middle" fill="#eef2f8" font-weight="600">Tracking</text>
+        <text x="455" y="157" text-anchor="middle" fill="#eef2f8" font-weight="600">service</text>
+        <path d="M590 210 L720 210 M590 250 L720 250" stroke="#2ee59d"/>
+        <text x="655" y="235" text-anchor="middle" fill="#eef2f8" font-weight="600">Shipment DB</text>
+        <rect x="610" y="45" width="130" height="50" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="675" y="75" text-anchor="middle" fill="#eef2f8" font-weight="600">AI model API</text>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none">
+          <path d="M150 80 L232 128" marker-end="url(#fig2-arrow)"/>
+          <path d="M150 212 L232 165" marker-end="url(#fig2-arrow)"/>
+          <path d="M321 145 L407 145" marker-end="url(#fig2-arrow)"/>
+          <path d="M495 170 L600 208" marker-end="url(#fig2-arrow)"/>
+          <path d="M498 125 L606 80" marker-end="url(#fig2-arrow)"/>
+        </g>
+        <g stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 5" fill="none">
+          <path d="M190 30 L190 280"/>
+          <path d="M365 30 L365 280"/>
+          <path d="M560 30 L560 280"/>
+        </g>
+        <text x="196" y="44" fill="#a78bfa" font-size="11">internet | edge</text>
+        <text x="371" y="44" fill="#a78bfa" font-size="11">edge | services</text>
+        <text x="566" y="140" fill="#a78bfa" font-size="11">services | data</text>
+        <text x="566" y="156" fill="#a78bfa" font-size="11">and third party</text>
+        <text x="20" y="290" font-size="11" fill="#7f8a9d">Dashed lines are trust boundaries. Every arrow that crosses one is a place to apply STRIDE first.</text>
+      </g>
+    </svg>
+    <figcaption>A data flow diagram for Big Venture's shipment tracking feature, which now summarizes delays using an external AI model. Five flows cross a trust boundary.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="stride">
+  <h2><span class="lx-n">5</span>Finding threats with STRIDE</h2>
+  <p><strong>STRIDE</strong>, developed at Microsoft, is the most widely used way to answer "what can go wrong?". Each letter is a category of threat, and each maps to the security property it violates. Walk each element and boundary-crossing flow in the diagram, and ask which categories apply.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Threat</th><th>Violates</th><th>Example on the tracking feature</th><th>Typical mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Spoofing</td><td>Authentication</td><td>A forged carrier webhook posts false delivery events</td><td>Signed webhooks, mutual TLS, strong authentication</td></tr>
+        <tr><td>Tampering</td><td>Integrity</td><td>A customer edits a request to change another shipment's address</td><td>Server-side authorization, input validation, integrity checks</td></tr>
+        <tr><td>Repudiation</td><td>Non-repudiation</td><td>A support agent changes a delivery status and denies it</td><td>Tamper-evident audit logs tied to individual identities</td></tr>
+        <tr><td>Information disclosure</td><td>Confidentiality</td><td>Changing the shipment ID in the URL returns another customer's data</td><td>Object-level authorization, minimal API responses</td></tr>
+        <tr><td>Denial of service</td><td>Availability</td><td>Large requests exhaust database connections</td><td>Rate limits, size limits, connection pool limits, timeouts</td></tr>
+        <tr><td>Elevation of privilege</td><td>Authorization</td><td>A customer user calls an admin-only endpoint the interface hides</td><td>Deny by default, role checks on every endpoint</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>STRIDE is not the only method. <strong>PASTA</strong> works from business objectives down to attack simulation, which suits complex systems with business stakeholders. <strong>LINDDUN</strong> does for privacy threats what STRIDE does for security. Attack trees help when one high-value goal needs deep analysis.</p>
+  <p>Once threats are found, rank them so the important ones get fixed first. You may meet <strong>DREAD</strong>, which scores damage, reproducibility, exploitability, affected users and discoverability. Microsoft itself stopped using it because scores varied too much from person to person. A simple likelihood and impact rating, consistent with the organization's risk method, is easier to defend and feeds the risk register directly.</p>
+</section>
+
+<section class="lx-sec" id="ai-features">
+  <h2><span class="lx-n">6</span>Threat modeling features that use AI</h2>
+  <p>When a feature sends data to a large language model, or lets a model take actions, the diagram gains new elements and new kinds of threat. The model's output is untrusted input, and anything placed in its context, including retrieved documents, can carry instructions. The <strong>OWASP Top 10 for LLM Applications (2025)</strong> is the standard reference list. Four entries come up in almost every threat model:</p>
+  <ul class="lx-list">
+    <li><strong>Prompt injection.</strong> Text in user input or retrieved content changes what the model does. Treat it like injection anywhere else: constrain what the model can reach, and never rely on the prompt alone to enforce rules.</li>
+    <li><strong>Sensitive information disclosure.</strong> Customer data in the context window can leak in output or to the provider. Send only what the task needs, and check the provider's data handling terms.</li>
+    <li><strong>Improper output handling.</strong> Model output rendered in a page or passed to a database or shell can carry injection. Encode and validate it like any other input.</li>
+    <li><strong>Excessive agency.</strong> A model given broad tools and permissions can be steered into harmful actions. Give it the narrowest tools, least privilege, and human approval for consequential steps.</li>
+  </ul>
+  <p>The rest of the list covers supply chain risk in models and plugins, data and model poisoning, system prompt leakage, weaknesses in vector stores used for retrieval, misinformation, and unbounded consumption of compute and cost. Add AI-specific elements to the DFD, and the four questions still apply unchanged.</p>
+</section>
+
+<section class="lx-sec" id="triggers">
+  <h2><span class="lx-n">7</span>When to threat model</h2>
+  <p>Modeling every change is impossible; modeling nothing is negligent. Write down the triggers, so the decision does not depend on who happens to be in the design review:</p>
+  <ul class="lx-checklist">
+    <li>A new system or service with an internet-facing component.</li>
+    <li>A new data store, or an existing one taking on sensitive data for the first time.</li>
+    <li>A significant change to authentication, authorization or session handling.</li>
+    <li>A new third-party integration that receives customer or personal data.</li>
+    <li>A feature that sends data to an AI model or lets a model take actions.</li>
+    <li>An incident or penetration test finding that shows the existing model was wrong.</li>
+  </ul>
+  <p>Keep each model with the system's design documents and revisit it when the architecture changes. A model that describes last year's architecture gives false comfort.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: run a first threat model</h2>
+  <p>Book an hour with a developer and an architect for one feature currently in design.</p>
+  <ol class="lx-steps">
+    <li><strong>Draw the DFD.</strong> External entities, processes, data stores and flows, on one page. Mark every trust boundary.</li>
+    <li><strong>Walk the crossings.</strong> For each flow that crosses a boundary, and each element it touches, ask which STRIDE categories apply. Write each threat as one sentence.</li>
+    <li><strong>Decide on each threat.</strong> Note the mitigation already in the design, or create a backlog item, or record an accepted risk with its owner.</li>
+    <li><strong>Pull requirements.</strong> Choose the ASVS level for this application and add the matching requirements that the threats point to.</li>
+    <li><strong>Check later.</strong> Before release, confirm each mitigation was built and has a test. Store the model where the next team will find it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SSDF</dt><dd>NIST SP 800-218, a set of outcome-based secure development practices in four groups: PO, PS, PW and RV.</dd></div>
+    <div><dt>SP 800-218A</dt><dd>The SSDF community profile that adds practices for developing generative AI and dual-use foundation models.</dd></div>
+    <div><dt>ASVS</dt><dd>The OWASP Application Security Verification Standard, a catalog of testable security requirements in three levels.</dd></div>
+    <div><dt>Abuse case</dt><dd>A user story written from an attacker's point of view, used to derive requirements and tests.</dd></div>
+    <div><dt>Threat model</dt><dd>A structured analysis of a design to find what could go wrong and decide what to do about it.</dd></div>
+    <div><dt>Data flow diagram</dt><dd>A model of a system showing external entities, processes, data stores and the flows between them.</dd></div>
+    <div><dt>Trust boundary</dt><dd>A line in a system where the level of trust changes, and where threats concentrate.</dd></div>
+    <div><dt>STRIDE</dt><dd>Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.</dd></div>
+    <div><dt>Prompt injection</dt><dd>Input that changes an AI model's behavior against the intent of the application that calls it.</dd></div>
+  </dl>
+</section>

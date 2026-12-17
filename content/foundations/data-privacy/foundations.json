@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain how data security and privacy differ, and why a program needs both",
+    "Apply confidentiality, integrity and availability to data across its lifecycle",
+    "Recognize personal data, sensitive categories, and the difference between pseudonymized and anonymized data",
+    "Name the patterns behind most data breaches and the controls that address each"
+  ],
+  "checks": [
+    {
+      "q": "A retailer encrypts its customer database and enforces multi-factor authentication. Its marketing team then uses the purchase history to infer which customers are pregnant and sends them targeted offers, without having told customers their data would be used this way. What has failed?",
+      "options": [
+        "Confidentiality, because the marketing team was able to read the purchase history at all.",
+        "Privacy, because the data was used for a purpose customers were not told about.",
+        "Integrity, because inferring new facts from purchase history changes the original records.",
+        "Nothing, because no unauthorized party gained access to the encrypted database."
+      ],
+      "answer": 1,
+      "why": "The security controls held, but the processing went beyond the purpose customers were told about, and it inferred health-related information. Data can be secure and still be used unlawfully or unfairly, which is the question privacy asks."
+    },
+    {
+      "q": "An attacker gains write access to a logistics company's shipment database and quietly changes delivery addresses on high-value orders. Nothing is copied out. Which property has been attacked most directly?",
+      "options": [
+        "Availability, because customers can no longer receive their shipments on time.",
+        "Confidentiality, because the attacker could see the delivery addresses while editing.",
+        "Integrity, because records were changed through an unauthorized process.",
+        "Non-repudiation, because the company cannot prove who placed each order."
+      ],
+      "answer": 2,
+      "why": "The core harm is unauthorized change to data the business relies on, which is an integrity failure. Some confidentiality exposure is incidental, but the attack works by altering records, not by stealing them."
+    },
+    {
+      "q": "An analytics team replaces customer names with random IDs and keeps the lookup table in a separate, access-controlled system. They say the dataset is now anonymous and outside the GDPR. Are they right?",
+      "options": [
+        "No. With a lookup table that can relink it, the data is pseudonymized, so it is still personal data.",
+        "Yes. Once names are removed and stored separately, the analytics dataset is no longer personal data.",
+        "Yes, as long as the lookup table is encrypted and the analysts themselves cannot reach it.",
+        "No, but only because the GDPR treats every dataset about customers as special category data."
+      ],
+      "answer": 0,
+      "why": "Pseudonymization reduces risk but the data can still be linked back to individuals, so it remains personal data. Anonymization requires that no one can reasonably re-identify the people, which a kept lookup table rules out."
+    },
+    {
+      "q": "A company's data map covers collection, storage, use and sharing for its customer database, with controls at each stage. Which gap is the map most likely missing?",
+      "options": [
+        "Whether the database is encrypted at rest in the primary region and in its read replicas",
+        "Whether new staff are trained on the privacy notice before they access customer records",
+        "Whether the forms used at collection ask for more fields than the service actually needs",
+        "Whether backups, test copies and exports are deleted on schedule, with proof"
+      ],
+      "answer": 3,
+      "why": "Archive and destroy are the stages most often left out. Copies in backups, test environments and exports carry the same obligations as the original, and data kept past its purpose is both a breach risk and a privacy failure."
+    },
+    {
+      "q": "A security lead reviews three years of incidents and finds most began with attackers logging in using phished or reused passwords. Which control should they fund first?",
+      "options": [
+        "Data loss prevention rules on outbound email for all employees",
+        "Phishing-resistant multi-factor authentication for all access",
+        "Additional encryption of databases that are already encrypted",
+        "A larger insurance policy covering breach notification costs"
+      ],
+      "answer": 1,
+      "why": "When the dominant pattern is credential abuse, the control that breaks it is stronger authentication. Encryption at rest does not stop someone who logs in as a legitimate user, and insurance transfers cost rather than reducing likelihood."
+    }
+  ]
+}

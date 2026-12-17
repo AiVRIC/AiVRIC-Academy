@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Place container risks in the five areas of NIST SP 800-190",
+    "Harden container images and secure a cluster against the CIS Kubernetes Benchmark",
+    "Enforce workload restrictions with Pod Security Standards and admission policy",
+    "Restrict traffic with network policy and respond to runtime alerts"
+  ],
+  "checks": [
+    {
+      "q": "A platform engineer wants to enforce pod restrictions with PodSecurityPolicy on a new cluster running a current Kubernetes version. What should they do instead?",
+      "options": [
+        "Install PodSecurityPolicy as an add-on, since it moved out of the core project.",
+        "Use Pod Security Admission with the restricted profile labeled on each namespace.",
+        "Rely on RBAC alone, which now enforces pod settings in place of the old policy.",
+        "Use network policy, which replaced PodSecurityPolicy for controlling pod privileges."
+      ],
+      "answer": 1,
+      "why": "PodSecurityPolicy was removed in Kubernetes 1.25. Its replacement is the Pod Security Standards, enforced per namespace by the built-in Pod Security Admission controller, with a policy engine for any custom rules."
+    },
+    {
+      "q": "An attacker compromises a web frontend pod and connects directly to a database in another namespace. No network policies exist. Why was this possible?",
+      "options": [
+        "The database was not running as a non-root user, so it accepted the connection.",
+        "The frontend image was not signed, which let it bypass namespace separation.",
+        "Namespaces block traffic by default, so the database must have been misplaced.",
+        "Kubernetes allows all pod-to-pod traffic by default until policies restrict it."
+      ],
+      "answer": 3,
+      "why": "Namespaces separate names and permissions, not network traffic. Without NetworkPolicy, enforced by a supporting network plugin, any pod can reach any other. Default-deny policies plus declared flows close this."
+    },
+    {
+      "q": "A developer has no access to read Secrets in a namespace, but can create pods there. Why do security reviewers treat this as sensitive?",
+      "options": [
+        "A new pod can mount the namespace's Secrets and service accounts, exposing them.",
+        "Creating pods lets the user change the cluster's RBAC roles without approval.",
+        "Pods created by developers always run with the privileged security profile.",
+        "Pod creation bypasses the API server audit log, so the action is not recorded."
+      ],
+      "answer": 0,
+      "why": "Any pod created in a namespace can mount that namespace's Secrets and service account tokens, so pod creation is effectively access to them. It should be granted as carefully as near-administrative rights."
+    },
+    {
+      "q": "Runtime detection alerts that a shell has started inside a production API container. After capturing evidence, what is the best next step?",
+      "options": [
+        "Log in to the container, remove the attacker's files and leave it running.",
+        "Restart the same container so the shell process ends and service continues.",
+        "Isolate it, replace it from a known-good image, then fix the cause of entry.",
+        "Raise the alert threshold, since shells are often started for debugging."
+      ],
+      "answer": 2,
+      "why": "Containers are meant to be immutable, so a compromised one is replaced, not cleaned. Without fixing the cause, such as a vulnerable package or leaked credential, the replacement can be compromised the same way."
+    },
+    {
+      "q": "A team's Dockerfile copies a cloud credentials file in an early step and deletes it in a later one. Is the credential exposed?",
+      "options": [
+        "No, because the final image no longer contains the file once it is deleted.",
+        "Only if the container runs as root, since non-root users cannot read it.",
+        "No, as long as the image is stored in a private registry with access control.",
+        "Yes, because earlier layers still hold the file and anyone who can pull can read it."
+      ],
+      "answer": 3,
+      "why": "Each step creates a layer, and deleting a file later does not remove it from the earlier layer. Secrets should never enter an image; they are provided at runtime from a secrets manager."
+    }
+  ]
+}

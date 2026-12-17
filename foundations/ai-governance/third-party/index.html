@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Third-party and vendor AI risk — AI Governance | AiVRIC Learning</title>
+    <meta name="description" content="Due diligence on model providers and AI vendors, contract terms that matter, use of your data for training, and watching for AI arriving in tools you already own." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/ai-governance/third-party/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Third-party and vendor AI risk — AI Governance | AiVRIC Learning" />
+    <meta property="og:description" content="Due diligence on model providers and AI vendors, contract terms that matter, use of your data for training, and watching for AI arriving in tools you already own." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/ai-governance/third-party/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Third-party and vendor AI risk — AI Governance | AiVRIC Learning" />
+    <meta name="twitter:description" content="Due diligence on model providers and AI vendors, contract terms that matter, use of your data for training, and watching for AI arriving in tools you already own." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · AI Governance</small><b>AI Governance Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="ai-governance" data-total="7"><span></span></div></a>
+          <ol><li><a href="../what-ai-governance-is/" data-course="ai-governance" data-lesson="what-ai-governance-is"><span class="lx-rail-n"><span>1</span></span><span>What AI governance is, and why it is different</span></a></li><li><a href="../frameworks/" data-course="ai-governance" data-lesson="frameworks"><span class="lx-rail-n"><span>2</span></span><span>Frameworks and regulation for AI</span></a></li><li><a href="../organizing/" data-course="ai-governance" data-lesson="organizing"><span class="lx-rail-n"><span>3</span></span><span>Organizing for AI: policy, committee and literacy</span></a></li><li><a href="../inventory/" data-course="ai-governance" data-lesson="inventory"><span class="lx-rail-n"><span>4</span></span><span>AI inventory, intake and risk classification</span></a></li><li><a href="../lifecycle/" data-course="ai-governance" data-lesson="lifecycle"><span class="lx-rail-n"><span>5</span></span><span>Managing risk across the AI lifecycle</span></a></li><li><a href="../third-party/" data-course="ai-governance" data-lesson="third-party" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>Third-party and vendor AI risk</span></a></li><li><a href="../operating/" data-course="ai-governance" data-lesson="operating"><span class="lx-rail-n"><span>7</span></span><span>Operating and evidencing the program</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#why">Why AI vendor risk is different</a><a href="#diligence">Due diligence before you buy</a><a href="#contracts">Contract terms that matter</a><a href="#ongoing">After the contract: ongoing oversight</a><a href="#build">When you are the supplier</a><a href="#practice">In practice: review one AI vendor</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">AI Governance</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 7 · 40 min</p>
+            <h1>Third-party and vendor AI risk</h1>
+            <p class="sx-lede">Due diligence on model providers and AI vendors, contract terms that matter, use of your data for training, and watching for AI arriving in tools you already own.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what AI adds to existing third-party risk management</li><li>Run due diligence on an AI vendor scaled to the use's risk tier</li><li>Specify the contract terms that matter for AI, including data use for training</li><li>Keep vendor AI oversight current through change triggers and concentration reporting</li></ul></div>
+          </header>
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why AI vendor risk is different</h2>
+  <p>Most organizations buy far more AI than they build. They call foundation models through APIs, license AI products, and receive AI features inside software and services they bought for other reasons. Accountability does not move with the purchase. A deployer remains answerable to its customers, staff and regulators for how it uses a vendor's AI, and an organization that puts its name on a vendor's system, or substantially changes it, may take on provider obligations too.</p>
+  <p>Existing third-party risk management still applies: security questionnaires, financial checks, data processing agreements, business continuity. AI adds questions those processes were not designed to ask.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Your data as training material</p><p>Whether prompts, files and outputs are retained, reviewed by people, or used to train or improve the vendor's models, which could expose confidential information or personal data in ways your notices never covered.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Layered supply chains</p><p>The vendor you contract with often builds on another company's model, hosted by a third. Risk and change flow down that chain, and your contract reaches only the first link.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Silent change</p><p>The model behind a product can be updated or replaced without notice, changing behaviour, accuracy and bias with no change on your side.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Opacity</p><p>Vendors may not disclose training data, evaluation results or model details, which limits how far you can assess fairness, robustness and legal exposure yourself.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec" id="diligence">
+  <h2><span class="lx-n">2</span>Due diligence before you buy</h2>
+  <p>Scale diligence to the risk tier from intake. A writing assistant for internal drafts needs a short review; a vendor system that screens job applicants or prices insurance needs a full one. For higher-risk purchases, ask for evidence rather than assurances.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Area</th><th>Questions to ask</th><th>Evidence to request</th></tr></thead>
+      <tbody>
+        <tr><td>Governance</td><td>Does the vendor run an AI management system? Who is accountable for AI risk?</td><td>AI policy, ISO/IEC 42001 certificate and scope if held, audit reports</td></tr>
+        <tr><td>Models and supply chain</td><td>Which models does the product use, from whom, and where are they hosted? Can the customer choose or pin a model version?</td><td>Model and sub-processor list, hosting regions</td></tr>
+        <tr><td>Data use</td><td>Are inputs and outputs used for training? How long are they kept? Can retention be turned off?</td><td>Data processing terms, retention settings, enterprise data commitments</td></tr>
+        <tr><td>Performance and fairness</td><td>How was the system evaluated, on what data, and with what results by group?</td><td>Model cards, evaluation summaries, bias testing results</td></tr>
+        <tr><td>Security</td><td>How is the product protected against prompt injection, data leakage and misuse? Is it tested by independent parties?</td><td>Security reports, results summaries of independent testing</td></tr>
+        <tr><td>Regulatory role</td><td>Does the vendor consider itself a provider of a high-risk system? Will it supply the documentation a deployer needs?</td><td>Instructions for use, technical documentation, EU declaration of conformity where relevant</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An ISO/IEC 42001 certificate is useful evidence that a vendor runs a management system, but check its scope: it may cover a different product, a different entity or only part of the organization. It also says nothing directly about whether a particular model is fair or accurate for your use.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Consumer and enterprise tiers of the same AI product often carry very different data terms. A team that signs up with a credit card may accept consumer terms that allow training on inputs. Make sure procurement and the acceptable use policy specify the tier and terms, not just the product name.</p></aside>
+</section>
+
+<section class="lx-sec" id="contracts">
+  <h2><span class="lx-n">3</span>Contract terms that matter</h2>
+  <p>Diligence tells you where the vendor stands today. The contract is what holds it there. Legal and procurement teams should have an AI clause set, applied by risk tier, covering at least the following.</p>
+  <ul class="lx-checklist">
+    <li><strong>No training on your data</strong> without explicit, opt-in consent, including inputs, outputs, files and usage data, and the same restriction passed to the vendor's own model providers.</li>
+    <li><strong>Retention and deletion</strong> limits for prompts and outputs, with deletion on request and at the end of the contract.</li>
+    <li><strong>Notice of material change</strong> to models, sub-processors, hosting location or data handling, early enough to reassess.</li>
+    <li><strong>Transparency and documentation</strong> to support your own obligations, such as instructions for use, performance information and logs.</li>
+    <li><strong>Incident notification</strong> for AI incidents as well as security breaches, such as harmful outputs, significant errors or a model provider's incident affecting you.</li>
+    <li><strong>Audit and assessment rights</strong>, or the right to receive independent reports, proportionate to the risk.</li>
+    <li><strong>Intellectual property</strong> terms on ownership of outputs and indemnity against third-party claims about training data or outputs.</li>
+    <li><strong>Exit</strong> rights and data return if the vendor changes terms, model or ownership in a way you cannot accept.</li>
+  </ul>
+  <p>Large model providers often offer standard enterprise terms that are hard to negotiate. Where you cannot change the contract, record the gap as a risk, decide whether it is acceptable for the intended use, and compensate with your own controls, such as limiting the data sent.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>model provider</strong> is the company that develops and supplies a foundation or general-purpose model that others build products and services on.</p></aside>
+</section>
+
+<section class="lx-sec" id="ongoing">
+  <h2><span class="lx-n">4</span>After the contract: ongoing oversight</h2>
+  <p>AI vendor risk changes faster than most vendor reviews do. Three practices keep oversight current.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Watch for embedded AI</p><p>Ask existing vendors, at renewal and when release notes mention AI, whether new features use AI and on what data. Set default policy that new AI features stay off until reviewed, where the product allows it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Reassess on change</p><p>Treat notices of model changes, new sub-processors or changed data terms as triggers for a proportionate review, and update the register.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Monitor in use</p><p>Your own monitoring of outputs, overrides and complaints is often the first sign that a vendor system has changed. Do not rely only on the vendor's reports.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Report concentration</p><p>Tell the committee how many systems depend on each model provider. If one provider's outage, incident or change of terms would affect many systems, that is a risk in its own right.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual mapped its register against model providers and found that more than half of its AI systems, across six different vendors, depended on the same two foundation models. When one of those providers changed its data retention terms, Larkspur knew within a day which systems and which contracts to check, because the register recorded the underlying model for each.</p></aside>
+</section>
+
+<section class="lx-sec" id="build">
+  <h2><span class="lx-n">5</span>When you are the supplier</h2>
+  <p>Many organizations are also AI vendors to their own customers. If you sell a product with AI features, expect the same questions in reverse. Prepare a standard AI disclosure pack: which models you use and from whom, how customer data is and is not used, your evaluation and fairness testing approach, your incident process, and your regulatory role. Keep it consistent with what your contracts promise and what your engineers actually do. A disclosure that overstates your controls creates its own legal and reputational risk.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: review one AI vendor</h2>
+  <ol class="lx-steps">
+    <li><strong>Choose the vendor.</strong> Pick the AI vendor whose system has the most effect on customers or staff.</li>
+    <li><strong>Read the data terms.</strong> Find the clauses on training, retention and sub-processors in your actual contract and tier, not the vendor's marketing page.</li>
+    <li><strong>Name the model chain.</strong> Record which underlying models and hosting providers the product uses. If you cannot find out, record that as a finding.</li>
+    <li><strong>Check change notice.</strong> Confirm whether the vendor must tell you about model changes, and who receives that notice in your organization.</li>
+    <li><strong>Decide on gaps.</strong> List the clauses from section 3 the contract lacks, and for each, record a decision: negotiate, compensate with your own controls or accept.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Model provider</dt><dd>The company that develops and supplies a foundation or general-purpose model that others build on.</dd></div>
+    <div><dt>AI supply chain</dt><dd>The chain of model providers, product vendors, hosting providers and data sources behind an AI system.</dd></div>
+    <div><dt>Training on customer data</dt><dd>A vendor's use of customer inputs, outputs or files to train or improve its models.</dd></div>
+    <div><dt>Material model change</dt><dd>A change to the model or its data handling significant enough to alter a system's behaviour or risk.</dd></div>
+    <div><dt>Concentration risk</dt><dd>The exposure that arises when many systems depend on the same provider or model.</dd></div>
+    <div><dt>AI disclosure pack</dt><dd>A standard set of answers an AI supplier gives customers about its models, data use, testing and incident handling.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A sales team signs up for an AI note-taking tool with a company card and starts recording customer calls. The vendor's consumer terms allow it to train on recordings. What is the main governance failure?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The team should have bought the tool through a reseller to get better pricing.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Customer data went to a vendor under terms allowing training, with no review.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The tool should only have recorded internal meetings, never calls with customers.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The team should have asked customers to sign the vendor's terms of service too.</span></button></div>
+              <p class="lx-why" data-why="The tool bypassed intake and vendor review, and its terms allow use of customer data for training. Enterprise terms, data rules and approval would address this; restricting meetings or reseller pricing would not." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A vendor offers its ISO/IEC 42001 certificate as proof that its hiring tool is fair. What should the reviewer conclude?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The certificate proves the tool is fair, so no further evidence is needed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The certificate is irrelevant, because ISO/IEC 42001 does not cover AI at all.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The certificate only matters if the vendor is based in the European Union.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>It is evidence of a management system, so check its scope and ask for bias tests.</span></button></div>
+              <p class="lx-why" data-why="A 42001 certificate shows the vendor runs an AI management system within a stated scope. It does not show that a particular model is fair for your use, so ask for evaluation and bias testing results too." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A company cannot negotiate a large model provider's standard enterprise terms, which lack notice of model changes. What is the best course?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Record the gap as a risk, decide on it, and add its own controls such as monitoring.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Refuse to use any model provider until it agrees to every clause in the standard set.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Ignore the gap, since large providers can be assumed to manage their own changes well.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Sign the terms but write a side letter that the provider has not agreed to sign.</span></button></div>
+              <p class="lx-why" data-why="Where terms cannot change, the gap becomes a recorded risk decision with compensating controls, such as output monitoring and pinning versions where possible. Blanket refusal or ignoring it are both poor decisions." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A register shows that twenty AI systems across seven vendors all rely on the same foundation model. What risk should be reported to the committee?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Licensing risk, because each vendor is paying the same provider for the model.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Fairness risk, because systems on one model always produce biased outputs.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Concentration risk: one provider's outage or change could affect many systems.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>No risk, because using a shared, well-known model is the safest possible choice.</span></button></div>
+              <p class="lx-why" data-why="When many systems depend on one provider, its incidents, outages or changes of terms spread across the organization. That concentration should be visible to the committee." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A long-standing customer service platform announces an AI feature that drafts replies using ticket history. Under a well-run program, what happens first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The feature is enabled for all agents, since the vendor was already approved.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The vendor relationship is ended, since unannounced AI breaches the contract.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Customers are asked whether they consent to AI being used on their tickets.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The feature stays off until it passes intake and the data terms are reviewed.</span></button></div>
+              <p class="lx-why" data-why="New AI features are new uses even with an existing vendor. A default of off until reviewed lets the program check data use, register the system and set controls before it goes live." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../lifecycle/"><small>← Previous</small><b>Managing risk across the AI lifecycle</b></a>
+            <a class="is-next" href="../operating/"><small>Next lesson →</small><b>Operating and evidencing the program</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"ai-governance","lesson":"third-party","title":"Third-party and vendor AI risk","checks":[{"answer":1},{"answer":3},{"answer":0},{"answer":2},{"answer":3}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AI Governance Fundamentals","item":"https://academy.aivric.com/foundations/ai-governance/"},{"@type":"ListItem","position":4,"name":"Third-party and vendor AI risk","item":"https://academy.aivric.com/foundations/ai-governance/third-party/"}]},{"@type":"LearningResource","name":"Third-party and vendor AI risk","description":"Due diligence on model providers and AI vendors, contract terms that matter, use of your data for training, and watching for AI arriving in tools you already own.","url":"https://academy.aivric.com/foundations/ai-governance/third-party/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AI Governance Fundamentals","url":"https://academy.aivric.com/foundations/ai-governance/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

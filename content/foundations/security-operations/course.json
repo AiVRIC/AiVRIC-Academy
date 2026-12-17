@@ -1,0 +1,34 @@
+{
+  "slug": "security-operations",
+  "school": "foundations",
+  "title": "Security Operations Fundamentals",
+  "short": "Security Operations",
+  "level": "Foundations",
+  "hours": "About 5 hours",
+  "summary": "How organizations see attacks, decide what matters and respond: the working model behind every SOC, vulnerability program and incident plan, taught without a product in the way.",
+  "lede": "Security operations is the standing capability that notices when defenses fail and limits the damage. This course teaches it the way current teams run it: identity-centric, cloud-aware, threat-informed and measured, from the first log source to the board report.",
+  "audience": [
+    "Analysts and engineers joining or building a security operations team",
+    "IT and cloud engineers taking on detection, patching or on-call duties",
+    "GRC and risk professionals who need to understand how operations really works",
+    "Managers and leaders who oversee a SOC, an MDR provider or an incident program"
+  ],
+  "outcomes": [
+    "Explain how SOC models, roles, telemetry and tooling fit together, and where coverage gaps hide",
+    "Use threat intelligence, MITRE ATT&CK and threat modeling to decide what to detect first",
+    "Prioritize vulnerabilities by risk using CVSS v4.0, EPSS, the CISA KEV catalog and exposure",
+    "Run incident response in line with NIST SP 800-61 Rev. 3 and the CSF 2.0 functions",
+    "Apply security operations to cloud and identity-centric environments",
+    "Measure detection and response with metrics and a maturity model leadership can act on"
+  ],
+  "frameworks": ["NIST SP 800-61 Rev. 3", "NIST CSF 2.0", "MITRE ATT&CK", "CVSS v4.0 (FIRST)", "EPSS (FIRST)", "CISA KEV Catalog", "CISA SSVC", "NIST SP 800-92", "FIRST TLP 2.0", "SOC-CMM"],
+  "lessons": [
+    { "slug": "soc-foundations", "title": "Security operations foundations", "minutes": 45, "summary": "What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics." },
+    { "slug": "threat-intelligence", "title": "Threat intelligence and threat modeling", "minutes": 50, "summary": "The intelligence lifecycle and its three levels, MITRE ATT&CK, why behaviors outlast indicators, sharing with STIX and TLP, and threat modeling with STRIDE." },
+    { "slug": "vulnerability-management", "title": "Vulnerability management", "minutes": 50, "summary": "Discovering assets and weaknesses, what CVSS v4.0 does and does not measure, using KEV, EPSS and SSVC, and risk-based remediation with deadlines." },
+    { "slug": "incident-response", "title": "Incident response and recovery", "minutes": 50, "summary": "Severity, NIST SP 800-61 Rev. 3 and the CSF 2.0 functions, preparation, evidence handling, identity-aware containment, recovery and post-incident review." },
+    { "slug": "cloud-operations", "title": "Cloud security operations", "minutes": 50, "summary": "Shared responsibility, cloud telemetry, posture management from CSPM to CNAPP, how cloud attacks unfold, and responding with the cloud's own controls." },
+    { "slug": "metrics-maturity", "title": "SecOps metrics and maturity", "minutes": 40, "summary": "Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience." }
+  ],
+  "assessment": { "questions": 30, "pass": 80 }
+}

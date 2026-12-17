@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Application security testing — DevSecOps | AiVRIC Learning</title>
+    <meta name="description" content="SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/devsecops/testing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Application security testing — DevSecOps | AiVRIC Learning" />
+    <meta property="og:description" content="SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/devsecops/testing/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Application security testing — DevSecOps | AiVRIC Learning" />
+    <meta name="twitter:description" content="SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · DevSecOps</small><b>DevSecOps Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="devsecops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../fundamentals/" data-course="devsecops" data-lesson="fundamentals"><span class="lx-rail-n"><span>1</span></span><span>DevSecOps fundamentals</span></a></li><li><a href="../secure-sdlc/" data-course="devsecops" data-lesson="secure-sdlc"><span class="lx-rail-n"><span>2</span></span><span>Secure SDLC and threat modeling</span></a></li><li><a href="../testing/" data-course="devsecops" data-lesson="testing" aria-current="page"><span class="lx-rail-n"><span>3</span></span><span>Application security testing</span></a></li><li><a href="../pipeline/" data-course="devsecops" data-lesson="pipeline"><span class="lx-rail-n"><span>4</span></span><span>CI/CD pipeline security</span></a></li><li><a href="../containers/" data-course="devsecops" data-lesson="containers"><span class="lx-rail-n"><span>5</span></span><span>Container and Kubernetes security</span></a></li><li><a href="../maturity/" data-course="devsecops" data-lesson="maturity"><span class="lx-rail-n"><span>6</span></span><span>Program maturity and governance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#toolbox">The testing toolbox</a><a href="#strengths">What each technique finds, and misses</a><a href="#dependencies">Dependencies and prioritizing what SCA finds</a><a href="#top10">Mapping coverage to the OWASP Top 10</a><a href="#actionable">Keeping findings actionable</a><a href="#practice">In practice: check your testing coverage</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">DevSecOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 3 of 6 · 40 min</p>
+            <h1>Application security testing</h1>
+            <p class="sx-lede">SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what SAST, SCA, DAST, IAST and secrets scanning each find and miss</li><li>Prioritize dependency findings using severity, exploitation and reachability</li><li>Map testing coverage to the OWASP Top 10 (2025) and spot what needs human review</li><li>Keep findings actionable through tuning, accountable suppression and fix times</li></ul></div>
+          </header>
+<section class="lx-sec" id="toolbox">
+  <h2><span class="lx-n">1</span>The testing toolbox</h2>
+  <p>Application security testing is not one activity but several, each looking at the software from a different angle. Static tools read the code. Dynamic tools attack the running application. Composition tools inventory what the code is built from. No single technique sees everything, and a program that relies on one of them will have predictable blind spots.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">SAST: static analysis</p><p>Reads source code, bytecode or binaries without running them, tracing how data flows from inputs to dangerous functions. Finds injection, unsafe APIs and hardcoded secrets. Runs in the editor and on every pull request.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">SCA: software composition analysis</p><p>Lists the open-source and third-party components an application uses, directly and transitively, and checks them against vulnerability databases and license rules. Most of a modern application's code arrives this way.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">DAST: dynamic analysis</p><p>Sends crafted requests to a running application and studies the responses, as an attacker would. Finds misconfiguration, authentication weaknesses and flaws that only appear at runtime.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">IAST: interactive analysis</p><p>An agent inside the running application watches what the code does while functional tests exercise it, combining code-level detail with runtime context. Accurate, but only for the paths the tests reach.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Secrets scanning</p><p>Looks for API keys, passwords, tokens and private keys in code, configuration and commit history. Runs as a pre-commit hook, on the pull request and across whole repositories.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">IaC scanning</p><p>Checks infrastructure-as-code templates and Kubernetes manifests for insecure settings, such as public storage or privileged containers, before anything is deployed.</p></div>
+  </div>
+  <p>APIs deserve a word of their own. Many dynamic scanners were designed to crawl web pages, and they miss API-specific problems such as returning more fields than the client needs or letting a client set fields it should not. <strong>API security testing</strong> uses the API's own schema to drive requests, and should be part of the dynamic layer for any service that is mostly API.</p>
+</section>
+
+<section class="lx-sec" id="strengths">
+  <h2><span class="lx-n">2</span>What each technique finds, and misses</h2>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Technique</th><th>Runs at</th><th>Finds best</th><th>Main blind spot</th></tr></thead>
+      <tbody>
+        <tr><td>SAST</td><td>Editor, pull request, build</td><td>Injection paths, unsafe functions, weak cryptography calls, hardcoded secrets</td><td>Business logic and authorization intent; runtime configuration; noisy until tuned</td></tr>
+        <tr><td>SCA</td><td>Pull request, build, and continuously after release</td><td>Components with published vulnerabilities, license conflicts, outdated packages</td><td>Flaws not yet disclosed, and whether the vulnerable code is actually reachable</td></tr>
+        <tr><td>DAST</td><td>Test or staging environment</td><td>Misconfiguration, authentication and session flaws, missing headers, some injection</td><td>Code paths the scan never reaches; needs a running, realistic target</td></tr>
+        <tr><td>IAST</td><td>During functional and integration tests</td><td>Confirmed flaws in exercised code, with the exact line and request</td><td>Anything the test suite does not exercise; needs supported languages</td></tr>
+        <tr><td>Secrets scanning</td><td>Pre-commit, pull request, history scans</td><td>Credentials and keys in code and configuration</td><td>Secrets already in history unless history is scanned; secrets outside the repository</td></tr>
+        <tr><td>Manual review and penetration testing</td><td>Before major releases and on high-risk changes</td><td>Access-control and business logic flaws, chained attacks</td><td>Expensive, so coverage is narrow and periodic</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's tracking API passed static analysis on every pull request for six months with no critical findings. A penetration tester then logged in as one customer and changed a shipment ID in a request, and received another customer's shipment details. The code fetched exactly the record requested; it never checked whether the caller was allowed to see it. Static analysis cannot know that rule. Only a test that uses two different user identities could find it.</p></aside>
+  <p>That example is the most common serious flaw in web applications: broken object-level authorization. The defense is a requirement (every object lookup checks ownership), a test (automated requests with two users who should not see each other's data), and code review that looks for it.</p>
+</section>
+
+<section class="lx-sec" id="dependencies">
+  <h2><span class="lx-n">3</span>Dependencies and prioritizing what SCA finds</h2>
+  <p>Composition analysis usually produces the largest pile of findings, because one popular package can pull in hundreds of others. A list sorted only by severity score sends teams to patch vulnerabilities that cannot be exploited in their code while real exposures wait. Three signals give a better order:</p>
+  <ul class="lx-list">
+    <li><strong>Severity.</strong> The CVSS score describes how bad a flaw could be in general. It does not say how likely exploitation is or whether it applies to you.</li>
+    <li><strong>Exploitation.</strong> CISA's Known Exploited Vulnerabilities (KEV) catalog lists flaws seen exploited in the wild. The Exploit Prediction Scoring System (EPSS) estimates the probability of exploitation in the coming month. A KEV entry should jump the queue.</li>
+    <li><strong>Reachability and exposure.</strong> Whether your code calls the vulnerable function, and whether the service is reachable from the internet. Many SCA tools now report reachability; treat it as evidence, not proof.</li>
+  </ul>
+  <p>SCA also has to run after release. A component that was clean on the day it shipped can have a critical vulnerability disclosed next month. Keep a current inventory of what each deployed service contains, which is exactly what a software bill of materials provides (lesson 4), and recheck it against new advisories every day.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Automated dependency update pull requests reduce the backlog only if someone merges them. Group minor updates, let tests decide, and give one owner the job of keeping the update queue near empty.</p></aside>
+</section>
+
+<section class="lx-sec" id="top10">
+  <h2><span class="lx-n">4</span>Mapping coverage to the OWASP Top 10</h2>
+  <p>The <strong>OWASP Top 10</strong> is the most widely used awareness list of web application risks. OWASP published the 2025 edition after the 2021 list had served for four years. Broken access control stays at the top; software supply chain failures arrive as a category of their own; server-side request forgery folds into access control; and a new entry covers mishandling of exceptional conditions. Many tools and contracts still refer to the 2021 categories, so expect to map between the two for a while.</p>
+  <p>The list is useful for checking coverage. For each category, ask which part of the toolbox can actually detect it:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>OWASP Top 10 (2025)</th><th>Detected mainly by</th></tr></thead>
+      <tbody>
+        <tr><td>A01 Broken Access Control</td><td>Multi-user API tests, manual review, penetration testing</td></tr>
+        <tr><td>A02 Security Misconfiguration</td><td>IaC scanning, DAST, configuration benchmarks</td></tr>
+        <tr><td>A03 Software Supply Chain Failures</td><td>SCA, SBOM monitoring, pipeline controls (lesson 4)</td></tr>
+        <tr><td>A04 Cryptographic Failures</td><td>SAST, configuration checks, design review</td></tr>
+        <tr><td>A05 Injection</td><td>SAST, DAST, IAST</td></tr>
+        <tr><td>A06 Insecure Design</td><td>Threat modeling and design review (lesson 2)</td></tr>
+        <tr><td>A07 Authentication Failures</td><td>DAST, manual testing, design review</td></tr>
+        <tr><td>A08 Software or Data Integrity Failures</td><td>Signing and provenance checks, SAST for unsafe deserialization</td></tr>
+        <tr><td>A09 Security Logging and Alerting Failures</td><td>Requirements, review, detection testing</td></tr>
+        <tr><td>A10 Mishandling of Exceptional Conditions</td><td>SAST, fuzzing, negative testing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two of the most serious categories, access control and insecure design, are found mainly by people and design work, not scanners. A program that reports "Top 10 covered" because it runs SAST and DAST has missed the point. For a measurable target rather than an awareness list, use the ASVS requirements introduced in lesson 2.</p>
+</section>
+
+<section class="lx-sec" id="actionable">
+  <h2><span class="lx-n">5</span>Keeping findings actionable</h2>
+  <p>Testing only reduces risk when findings get fixed. The work between "scanner reported it" and "developer fixed it" is where most programs fail.</p>
+  <ul class="lx-checklist">
+    <li><strong>Deliver findings where developers work.</strong> As comments on the pull request or tickets in the team's backlog, not in a separate portal nobody opens.</li>
+    <li><strong>Deduplicate and correlate.</strong> The same flaw reported by three tools should be one ticket, with all three sources attached.</li>
+    <li><strong>Tune before you scale.</strong> Turn off rules that do not apply to your stack, and add rules for your own frameworks' dangerous patterns.</li>
+    <li><strong>Make suppression accountable.</strong> A false positive is marked with a reason and a name, and reviewed. Suppressing to make a gate pass is a risk acceptance and should be recorded as one.</li>
+    <li><strong>Set fix times by severity and exposure.</strong> For example, critical findings on internet-facing services within days, lower ones within weeks, with an exception route that has an expiry date.</li>
+    <li><strong>Measure the flow.</strong> Track time to fix and the age of open findings, not just how many were found.</li>
+  </ul>
+  <p>If developers suppress most of a tool's findings as false positives, the tool needs tuning or replacing; the developers are telling you something true about the signal.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: check your testing coverage</h2>
+  <p>Take forty-five minutes with the pipelines for your three most important services.</p>
+  <ol class="lx-steps">
+    <li><strong>List what runs.</strong> For each pipeline, record which of SAST, SCA, secrets scanning, IaC scanning and DAST run, and whether each blocks or only reports.</li>
+    <li><strong>Scan history for secrets.</strong> Run a secrets scan over the full history of each repository. Rotate any valid credential you find, and check its logs for misuse before closing it.</li>
+    <li><strong>Map to the Top 10.</strong> For each 2025 category, write which test would detect it for these services. Mark any category with no coverage.</li>
+    <li><strong>Test two users.</strong> Write one automated test that logs in as two different customers and confirms neither can read the other's records.</li>
+    <li><strong>Read the suppressions.</strong> Sample ten suppressed findings. Check each has a reason and a name, and that the reason holds up.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SAST</dt><dd>Static application security testing: analyzing code without running it to find security flaws.</dd></div>
+    <div><dt>DAST</dt><dd>Dynamic application security testing: sending crafted requests to a running application and analyzing its responses.</dd></div>
+    <div><dt>SCA</dt><dd>Software composition analysis: inventorying third-party components and checking them for known vulnerabilities and license issues.</dd></div>
+    <div><dt>IAST</dt><dd>Interactive application security testing: an in-process agent that detects flaws while tests exercise the application.</dd></div>
+    <div><dt>Broken object-level authorization</dt><dd>A flaw where an application returns or changes a record without checking that the caller may access that specific record.</dd></div>
+    <div><dt>KEV catalog</dt><dd>CISA's list of vulnerabilities known to be exploited in the wild, used to prioritize fixes.</dd></div>
+    <div><dt>EPSS</dt><dd>The Exploit Prediction Scoring System, which estimates how likely a vulnerability is to be exploited soon.</dd></div>
+    <div><dt>Reachability</dt><dd>Whether an application's code actually calls the vulnerable part of a dependency.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A team runs SAST on every pull request with no critical findings for six months. A tester then reads another customer's data by changing an ID in an API request. Why did SAST miss it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The rule set was misconfigured; with the right rules SAST detects all access-control flaws.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>SAST cannot analyze API code at all, only traditional server-rendered web pages.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The code works as written; SAST cannot know who should be allowed to see which record.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The finding is probably a false positive, since SAST would have flagged a real flaw.</span></button></div>
+              <p class="lx-why" data-why="Broken object-level authorization is a business rule failure. The code fetches the requested record correctly; it is missing an ownership check that only requirements, multi-user tests or manual review reveal." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>SCA reports 400 vulnerable dependencies across a service. Which should the team fix first?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The ones with the highest CVSS score, regardless of where they appear in the code.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The ones in direct dependencies, since transitive ones are the upstream maintainer's job.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The oldest ones by disclosure date, since they have been exposed the longest.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>One listed in CISA's KEV catalog, in code the internet-facing service actually calls.</span></button></div>
+              <p class="lx-why" data-why="Known exploitation and reachability on an exposed service say far more about real risk than a severity score alone. Transitive dependencies still run in your application, so they remain your problem." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A secrets scan of a repository's full history finds a cloud access key committed two years ago and deleted the next day. What should happen?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Revoke and rotate the key, then check its usage logs for any access since it was exposed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Nothing, because the key was removed from the code the day after it was committed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Rewrite the git history to remove the key, which closes the exposure completely.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Add a suppression for the finding, since it no longer appears in the current code.</span></button></div>
+              <p class="lx-why" data-why="A secret that was ever committed must be treated as exposed, since clones and forks keep history. Rotation removes the risk; rewriting history alone does not, and usage logs show whether it was misused." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A manager reports that the OWASP Top 10 is fully covered because SAST and DAST run on every release. Which categories are most likely still uncovered?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Injection and cryptographic failures, which only manual testing can detect reliably.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Broken access control and insecure design, which depend on people and design review.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Security misconfiguration and logging failures, which scanners never look at.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Supply chain and integrity failures, which only penetration testers can assess.</span></button></div>
+              <p class="lx-why" data-why="Access control and insecure design are found mainly through threat modeling, multi-user testing and review. Scanners help with injection and misconfiguration, and SCA and signing checks cover the supply chain categories." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>Developers suppress most findings from one static analysis tool, often with the note &quot;false positive&quot;. What is the best response?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Ban suppression, so every finding must be fixed before a build can pass.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Accept it, since developers know their code better than the security team does.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Review a sample, then tune or replace the tool, and require a reason and a name per suppression.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Move the tool to a nightly report, so its findings stop interrupting pull requests.</span></button></div>
+              <p class="lx-why" data-why="Heavy suppression is a signal the tool is noisy. Sampling shows whether the suppressions are right, tuning fixes the signal, and named, reasoned suppressions keep real risk acceptances visible." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../secure-sdlc/"><small>← Previous</small><b>Secure SDLC and threat modeling</b></a>
+            <a class="is-next" href="../pipeline/"><small>Next lesson →</small><b>CI/CD pipeline security</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"devsecops","lesson":"testing","title":"Application security testing","checks":[{"answer":2},{"answer":3},{"answer":0},{"answer":1},{"answer":2}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"DevSecOps Fundamentals","item":"https://academy.aivric.com/foundations/devsecops/"},{"@type":"ListItem","position":4,"name":"Application security testing","item":"https://academy.aivric.com/foundations/devsecops/testing/"}]},{"@type":"LearningResource","name":"Application security testing","description":"SAST, DAST, SCA, IAST, secrets scanning and manual review: what each finds and misses, mapping coverage to the OWASP Top 10, and keeping findings actionable.","url":"https://academy.aivric.com/foundations/devsecops/testing/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"DevSecOps Fundamentals","url":"https://academy.aivric.com/foundations/devsecops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

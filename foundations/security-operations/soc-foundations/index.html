@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Security operations foundations — Security Operations | AiVRIC Learning</title>
+    <meta name="description" content="What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/security-operations/soc-foundations/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Security operations foundations — Security Operations | AiVRIC Learning" />
+    <meta property="og:description" content="What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/security-operations/soc-foundations/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Security operations foundations — Security Operations | AiVRIC Learning" />
+    <meta name="twitter:description" content="What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · Security Operations</small><b>Security Operations Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="security-operations" data-total="6"><span></span></div></a>
+          <ol><li><a href="../soc-foundations/" data-course="security-operations" data-lesson="soc-foundations" aria-current="page"><span class="lx-rail-n"><span>1</span></span><span>Security operations foundations</span></a></li><li><a href="../threat-intelligence/" data-course="security-operations" data-lesson="threat-intelligence"><span class="lx-rail-n"><span>2</span></span><span>Threat intelligence and threat modeling</span></a></li><li><a href="../vulnerability-management/" data-course="security-operations" data-lesson="vulnerability-management"><span class="lx-rail-n"><span>3</span></span><span>Vulnerability management</span></a></li><li><a href="../incident-response/" data-course="security-operations" data-lesson="incident-response"><span class="lx-rail-n"><span>4</span></span><span>Incident response and recovery</span></a></li><li><a href="../cloud-operations/" data-course="security-operations" data-lesson="cloud-operations"><span class="lx-rail-n"><span>5</span></span><span>Cloud security operations</span></a></li><li><a href="../metrics-maturity/" data-course="security-operations" data-lesson="metrics-maturity"><span class="lx-rail-n"><span>6</span></span><span>SecOps metrics and maturity</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#purpose">What security operations is for</a><a href="#models">SOC operating models</a><a href="#roles">Roles and tiers</a><a href="#telemetry">Telemetry: what you can see</a><a href="#stack">The tooling stack</a><a href="#detection">Detection basics</a><a href="#practice">In practice: map your coverage</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">Security Operations</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 1 of 6 · 45 min</p>
+            <h1>Security operations foundations</h1>
+            <p class="sx-lede">What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain how visibility, detection and response depend on each other</li><li>Compare in-house, MSSP, MDR and co-managed SOC models and the accountability each leaves in-house</li><li>Identify the telemetry sources and tooling functions a SOC needs, and where coverage gaps hide</li><li>Classify alert outcomes and reduce alert fatigue with detection-as-code</li></ul></div>
+          </header>
+<section class="lx-sec" id="purpose">
+  <h2><span class="lx-n">1</span>What security operations is for</h2>
+  <p>Every organization will be attacked, and some attacks will get past its preventive controls. Security operations is the standing capability that notices when that happens and does something about it, quickly enough to limit the damage. It is a continuous practice, not a project: the environment changes every day, attackers change their methods, and yesterday's detection rules slowly stop matching what is really happening.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Visibility</p>
+      <p class="lx-trio-q">Can we see it?</p>
+      <p>The logs and telemetry that record what users, systems and attackers do, collected and kept long enough to be useful.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Detection</p>
+      <p class="lx-trio-q">Would we notice it?</p>
+      <p>The rules, analytics and people that turn that record into alerts worth a human's time, and separate real threats from noise.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Response</p>
+      <p class="lx-trio-q">Can we act on it?</p>
+      <p>The authority, playbooks and tools to contain a threat, recover the service and learn from what went wrong.</p>
+    </div>
+  </div>
+  <p>Each depends on the one before. A detection rule is worthless if the log it reads is never collected, and a perfect alert is worthless if nobody is allowed to isolate the affected machine. Most failures in security operations are gaps between these three, not weaknesses within one of them.</p>
+  <p>The examples in this course follow Big Venture Incorporated, a fictional freight-software company of about 600 people. Its customers track shipments on a web platform hosted in two public clouds, and its staff work from laptops in three offices and at home, signing in to dozens of SaaS applications through one identity provider.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Security operations</strong> is the people, process and technology that continuously monitor an organization's environment, detect threats and vulnerabilities, respond to incidents and feed what they learn back into the organization's defenses. The team that does this is usually called the security operations center, or <strong>SOC</strong>.</p></aside>
+</section>
+
+<section class="lx-sec" id="models">
+  <h2><span class="lx-n">2</span>SOC operating models</h2>
+  <p>A SOC is a capability, not a room. How an organization provides it depends on its size, its budget, the skills it can hire and how much of the day it needs covered. Attackers do not keep office hours, so round-the-clock coverage is usually the deciding question.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Model</th><th>How it works</th><th>Suits</th><th>Watch for</th></tr></thead>
+      <tbody>
+        <tr><td>In-house</td><td>The organization staffs, tools and runs its own SOC, often around the clock.</td><td>Large or highly regulated organizations with the budget for several shifts.</td><td>Cost, hiring, and analyst burnout on night shifts.</td></tr>
+        <tr><td>Managed security service (MSSP)</td><td>A provider monitors the organization's logs and forwards alerts for it to act on.</td><td>Organizations that need monitoring but have their own responders.</td><td>Alerts passed on with little investigation, leaving the hard work in-house.</td></tr>
+        <tr><td>Managed detection and response (MDR)</td><td>A provider detects, investigates and takes agreed first response actions, such as isolating a host or suspending an account.</td><td>Small and mid-sized organizations without a 24-hour team.</td><td>Unclear limits on what the provider may do without asking.</td></tr>
+        <tr><td>Co-managed or hybrid</td><td>An internal team owns detection content and major incidents; a provider covers nights, weekends or overflow.</td><td>Growing teams that want control without staffing every shift.</td><td>Handovers between the two teams, and who owns the detection rules.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Outsourcing the work does not outsource accountability. Whatever the model, write down who may isolate a host, disable an account or take a service offline at three in the morning, and test that the provider and your on-call staff both know it.</p></aside>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">3</span>Roles and tiers</h2>
+  <p>Most SOCs divide the work into tiers. The tiers describe functions rather than rank: in a small team one person may work all of them in a single day.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Tier 1: triage</p><p>Reviews incoming alerts, gathers context, closes the false positives and escalates anything that looks real. Speed and consistency matter most here, which is why triage is the first place to apply playbooks and automation.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Tier 2: investigation</p><p>Takes escalated alerts and works out what happened, how far it reached and whether it is an incident. Leads containment for routine incidents.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Tier 3: hunting and engineering</p><p>Looks for attacker activity that no alert has caught, writes and tunes detections, and handles the most complex investigations, including forensics.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">SOC management</p><p>Owns staffing, tooling, process and reporting, and connects the SOC to threat intelligence, vulnerability management and the wider business.</p></div>
+  </div>
+  <p>Many teams now give detection engineering its own role, because writing good detections is closer to software engineering than to alert handling. Automation, including AI assistants that summarize alerts or draft queries, is taking over more of the repetitive triage work, but its output still needs a named person to check it and own the decision. Whatever the structure, write the escalation path down, with the information each tier must pass on so the next does not start from scratch.</p>
+</section>
+
+<section class="lx-sec" id="telemetry">
+  <h2><span class="lx-n">4</span>Telemetry: what you can see</h2>
+  <p>Detection starts with data. Each source answers different questions, and an attack usually crosses several of them: a phishing email leads to a stolen session, a cloud sign-in, and then activity on a server.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Identity</p><p>Sign-ins, multi-factor prompts, token grants, password resets and privilege changes from the identity provider and directory. Usually the highest-value source, because most intrusions use valid accounts at some point. In a SaaS-heavy organization, identity is the perimeter.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Endpoint</p><p>Process starts, command lines, file changes and network connections on laptops and servers, collected by an endpoint agent.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Cloud and SaaS</p><p>The cloud providers' control-plane audit logs, which record every API call that creates, changes or deletes a resource, plus admin and access logs from business applications.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Network and email</p><p>DNS queries, firewall and proxy logs, flow records and mail gateway verdicts. Less detailed than endpoint data, but they cover devices that cannot run an agent.</p></div>
+  </div>
+  <p>Three properties decide whether collected logs are usable. <strong>Coverage</strong>: the source is collected from every system it should be, not just most. <strong>Time</strong>: clocks are synchronized, so events from different systems line up in one timeline. <strong>Retention</strong>: logs are kept long enough to investigate an intrusion that started months before it was found, and protected so an attacker cannot quietly delete them. NIST SP 800-92 covers log management planning in more depth.</p>
+</section>
+
+<section class="lx-sec" id="stack">
+  <h2><span class="lx-n">5</span>The tooling stack</h2>
+  <p>SOC tools are sold under overlapping labels, but the functions underneath are stable. It is more useful to know what each function does than which product claims it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Function</th><th>What it does</th><th>Main data</th></tr></thead>
+      <tbody>
+        <tr><td>SIEM (security information and event management)</td><td>Collects, normalizes and stores logs; runs correlation rules and searches; raises alerts.</td><td>Everything the organization sends it</td></tr>
+        <tr><td>SOAR (security orchestration, automation and response)</td><td>Runs playbooks that enrich alerts, open cases and take response actions across other tools.</td><td>Alerts and the APIs of connected tools</td></tr>
+        <tr><td>EDR (endpoint detection and response)</td><td>Records detailed activity on each host, detects malicious behavior and can isolate the host or stop a process.</td><td>Processes, files, memory, connections</td></tr>
+        <tr><td>NDR (network detection and response)</td><td>Analyzes traffic, including movement between internal systems, for signs of attack.</td><td>Packets and flow records</td></tr>
+        <tr><td>ITDR (identity threat detection and response)</td><td>Watches the identity provider and directory for credential theft, token misuse and risky privilege changes.</td><td>Sign-ins, tokens, directory changes</td></tr>
+        <tr><td>XDR (extended detection and response)</td><td>Correlates endpoint, identity, email, network and cloud signals into one incident view.</td><td>Several of the above, combined</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The detection pipeline</title>
+      <desc id="fig1-d">Four stages run left to right: telemetry sources, collection and normalization, detection, and triage and response. A dashed feedback arrow runs from triage back to detection, labelled tuning and new detections.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="50" width="160" height="110" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="100" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Telemetry</text>
+        <text x="100" y="104" text-anchor="middle">identity, endpoint</text>
+        <text x="100" y="122" text-anchor="middle">cloud, network</text>
+        <text x="100" y="140" text-anchor="middle">applications</text>
+        <rect x="210" y="50" width="160" height="110" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="290" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Collect</text>
+        <text x="290" y="104" text-anchor="middle">parse, normalize</text>
+        <text x="290" y="122" text-anchor="middle">enrich, store</text>
+        <rect x="400" y="50" width="160" height="110" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="480" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Detect</text>
+        <text x="480" y="104" text-anchor="middle">rules, analytics</text>
+        <text x="480" y="122" text-anchor="middle">threat intelligence</text>
+        <rect x="590" y="50" width="150" height="110" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="665" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Triage and act</text>
+        <text x="665" y="104" text-anchor="middle">investigate</text>
+        <text x="665" y="122" text-anchor="middle">contain, escalate</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.6">
+          <path d="M180 105 L206 105"/><path d="M370 105 L396 105"/><path d="M560 105 L586 105"/>
+          <path d="M665 160 L665 205 L480 205 L480 164" stroke-dasharray="5 4"/>
+        </g>
+        <text x="572" y="226" text-anchor="middle">tuning and new detections</text>
+      </g>
+    </svg>
+    <figcaption>Detection is a loop. What analysts learn in triage goes back into the rules, or alert quality decays.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="detection">
+  <h2><span class="lx-n">6</span>Detection basics</h2>
+  <p>Every alert ends in one of four outcomes, and a SOC should record which, because the record is how it learns where its detections are weak.</p>
+  <ul class="lx-list">
+    <li><strong>True positive.</strong> The alert fired and the activity was malicious, or at least the thing the rule was written to find.</li>
+    <li><strong>False positive.</strong> The alert fired on harmless activity. Some are unavoidable; too many bury real alerts.</li>
+    <li><strong>False negative.</strong> Malicious activity happened and nothing fired. These are found by hunting, by testing, or by an incident.</li>
+    <li><strong>True negative.</strong> Nothing malicious happened and nothing fired: the state of most events, most of the time.</li>
+  </ul>
+  <p>When false positives dominate, analysts start skimming, closing alerts on instinct and missing the few that matter. This <strong>alert fatigue</strong> is the most common way a well-funded SOC still misses an intrusion. The fix is engineering, not more analysts: tune or retire noisy rules, add context so triage is faster, and automate the checks a person repeats on every alert of a type.</p>
+  <p><strong>Detection-as-code</strong> treats detections like software. Each rule has an owner, a description of the behavior it looks for, the data it needs, a test that proves it fires, and a version history. Many teams write rules in Sigma, an open, vendor-neutral format that can be converted for most SIEMs, keep them in a repository with peer review, and deploy them through a pipeline, so a change that breaks a rule is caught before it reaches production.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's SOC received about 400 alerts a day, and 380 of them came from five rules. One flagged every sign-in from a new country, which fired constantly for a sales team that travels. The team rewrote it to alert only when a new-country sign-in was followed by a mailbox rule change or a multi-factor reset. Daily volume from that rule fell from 120 to about 3, and the first week of the new rule caught a real account takeover.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: map your coverage</h2>
+  <p>Set aside an hour and work from what you can see today, not from what the tools promise.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the model.</strong> Write down your SOC model and, for nights and weekends, who sees an alert and who may act on it. Note any gap.</li>
+    <li><strong>List the sources.</strong> For identity, endpoint, cloud, network, email and key applications, record whether logs reach your SIEM, from how much of the estate, and how long they are kept.</li>
+    <li><strong>Check the agents.</strong> Compare the endpoint agent's host count with the asset inventory. Every host without an agent is a blind spot; list them.</li>
+    <li><strong>Find the noise.</strong> Pull a month of alerts and rank rules by volume. For the top five, record how many led to a real finding, and pick one to tune.</li>
+    <li><strong>Test one rule.</strong> Safely reproduce the behavior one detection is meant to catch and confirm it fires, reaches the right person and has a playbook.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SOC</dt><dd>The security operations center: the team and capability that monitors, detects and responds to threats.</dd></div>
+    <div><dt>MDR</dt><dd>Managed detection and response: a provider that detects, investigates and takes agreed first response actions.</dd></div>
+    <div><dt>Telemetry</dt><dd>The logs and event data that record activity across identity, endpoints, networks, cloud and applications.</dd></div>
+    <div><dt>SIEM</dt><dd>A platform that collects and normalizes logs, runs detection rules and searches, and raises alerts.</dd></div>
+    <div><dt>SOAR</dt><dd>Tooling that runs playbooks to enrich alerts, manage cases and take response actions across other tools.</dd></div>
+    <div><dt>EDR</dt><dd>An endpoint agent and platform that records host activity, detects malicious behavior and can isolate hosts.</dd></div>
+    <div><dt>False positive</dt><dd>An alert raised on activity that was not what the rule was written to find.</dd></div>
+    <div><dt>Alert fatigue</dt><dd>The loss of analyst attention caused by high volumes of low-value alerts, which leads to real alerts being missed.</dd></div>
+    <div><dt>Detection-as-code</dt><dd>Writing, testing, reviewing, versioning and deploying detections with the discipline of software engineering.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A SOC receives 500 alerts a day, and investigation shows 480 of them are false positives. What is the main operational risk?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The SIEM is faulty and should be replaced, because correlation rules should never produce false positives.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Analysts become desensitized and miss or delay the real alerts, so detection and containment get slower.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Log storage will exceed licensed volumes, because false positives come from collecting too many sources.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Auditors will reject the monitoring control, because a fixed ratio of false positives is a formal requirement.</span></button></div>
+              <p class="lx-why" data-why="High false-positive volume causes alert fatigue: real alerts get skimmed and closed. The fix is tuning and context, not replacing the platform; false positives come from rules, not from the number of sources." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A mid-sized company signs an MDR contract for round-the-clock coverage. At 3 a.m. the provider sees ransomware staging on a file server. What should already be written down?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The provider's internal shift pattern and the names of its analysts on duty each night</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The full list of SIEM correlation rules the provider runs against the company's logs</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Which actions the provider may take without asking, and who at the company decides the rest</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The cost per incident the provider will charge for working outside business hours</span></button></div>
+              <p class="lx-why" data-why="Outsourcing the work does not outsource accountability. Response authority, such as isolating a host or disabling an account, must be agreed in advance so action is not delayed at the worst moment." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>An attacker phishes an employee's credentials and signs in to several SaaS applications without touching any company laptop. Which telemetry source is most likely to show it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Identity provider sign-in and token logs</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Endpoint agent process and file events</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Firewall logs from the office network</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Vulnerability scanner results for laptops</span></button></div>
+              <p class="lx-why" data-why="The activity happens entirely through the identity provider and SaaS sign-ins, so identity logs are where it appears. No endpoint was involved, and the attacker never crossed the office network." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A red team runs a credential-dumping technique on a server. The relevant detection rule exists but nothing fires because the server has no endpoint agent. How should this be recorded?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>As a true negative, because no alert was raised on the server</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>As a false positive, because the rule did not behave as designed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>As a true positive, because the rule exists and is mapped correctly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>As a false negative caused by a gap in telemetry coverage</span></button></div>
+              <p class="lx-why" data-why="Malicious activity happened and nothing fired, which is a false negative. The root cause is missing telemetry, a reminder that a rule is only as good as the data it reads." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A detection engineer edits a SIEM rule directly in production to cut noise. A week later the team finds it has stopped matching anything at all. Which practice would most likely have prevented this?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Raising the rule's severity so analysts would notice when it went quiet</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Keeping rules in version control with peer review and a test that proves each one fires</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Adding a second SIEM to run the same rules in parallel as a backup</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Sending every alert to the SOC manager for review before triage</span></button></div>
+              <p class="lx-why" data-why="Detection-as-code puts each rule through review and an automated test before deployment, so a change that breaks matching is caught. The other options add noise or cost without testing the rule." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../"><small>← Course</small><b>Security Operations Fundamentals</b></a>
+            <a class="is-next" href="../threat-intelligence/"><small>Next lesson →</small><b>Threat intelligence and threat modeling</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"security-operations","lesson":"soc-foundations","title":"Security operations foundations","checks":[{"answer":1},{"answer":2},{"answer":0},{"answer":3},{"answer":1}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Security Operations Fundamentals","item":"https://academy.aivric.com/foundations/security-operations/"},{"@type":"ListItem","position":4,"name":"Security operations foundations","item":"https://academy.aivric.com/foundations/security-operations/soc-foundations/"}]},{"@type":"LearningResource","name":"Security operations foundations","description":"What security operations is for, SOC operating models and tiers, the telemetry you need, the tooling stack, and detection-as-code basics.","url":"https://academy.aivric.com/foundations/security-operations/soc-foundations/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Security Operations Fundamentals","url":"https://academy.aivric.com/foundations/security-operations/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

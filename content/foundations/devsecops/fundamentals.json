@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what DevSecOps is, and why it changes ownership more than tooling",
+    "Describe what shifting left and shifting right each mean in practice",
+    "Place security activities and owners at each stage of the delivery loop",
+    "Decide when a security check should block a build and when it should only report"
+  ],
+  "checks": [
+    {
+      "q": "A team runs a dynamic scanner against production once a week and calls this its DevSecOps program. What is the main gap?",
+      "options": [
+        "Weekly is too often; production scans should run monthly to avoid load on the service.",
+        "Problems are only found after release, when they are most costly, and nothing runs earlier.",
+        "Dynamic scanners cannot find real flaws, so only static analysis of source counts as testing.",
+        "Nothing is missing, because production monitoring is the final stage of the delivery loop."
+      ],
+      "answer": 1,
+      "why": "Production testing has value, but on its own it finds flaws at the most expensive point. DevSecOps adds design, code and build checks so most problems are caught before release, and keeps production testing as one layer."
+    },
+    {
+      "q": "A security team turns on blocking for a new static analysis tool across every repository on day one. Builds fail constantly and teams start adding skip flags. What should have come first?",
+      "options": [
+        "Buying a second scanner, so findings could be cross-checked before any build was blocked.",
+        "Moving the scan to a nightly job outside the pipeline, so it never slows down a merge.",
+        "Running in report-only mode to tune it, then blocking only new findings above an agreed severity.",
+        "Asking each developer to sign a policy saying they will not bypass the security tooling."
+      ],
+      "answer": 2,
+      "why": "A check earns the right to block when it is fast, accurate and agreed with engineering. Tuning in report-only mode and blocking only newly introduced, high-severity findings keeps the guardrail without driving teams to route around it."
+    },
+    {
+      "q": "Which of these best describes shifting security left?",
+      "options": [
+        "Security requirements in design, feedback in the developer's workflow and automated checks in the pipeline.",
+        "Moving the security team's final release review earlier, so it happens a week before launch.",
+        "Replacing production monitoring with more testing in the build, since earlier is always better.",
+        "Handing all security testing to developers so the security team can focus on audits."
+      ],
+      "answer": 0,
+      "why": "Shifting left means security thinking and feedback move into design, coding and build. It does not remove production monitoring, and it does not mean the security team steps away; its role changes to guardrails, coaching and the hard cases."
+    },
+    {
+      "q": "Forty product teams each maintain their own pipeline and base image. The security team wants a single control, image signing, applied everywhere. What would help most?",
+      "options": [
+        "A written standard requiring signing, with each team left to implement it in its own way.",
+        "A quarterly audit of all forty pipelines by the security team to confirm signing is in place.",
+        "A security champion on each team who reviews every pull request for missing signing steps.",
+        "A shared pipeline template and base image owned by the platform team, with signing built in."
+      ],
+      "answer": 3,
+      "why": "A paved road owned by the platform team means one improvement reaches every service. Standards, audits and champions help, but without a shared template each team implements and maintains the control separately."
+    },
+    {
+      "q": "A vendor presentation claims that fixing a defect in production costs exactly 100 times more than fixing it in design. How should a practitioner treat this figure?",
+      "options": [
+        "Use it in the business case, since it comes from widely cited industry research.",
+        "Accept the direction, that later fixes cost more, but not the precise multiplier.",
+        "Reject the idea entirely, since modern pipelines make production fixes just as cheap.",
+        "Replace it with a figure measured from a single recent incident in your own organization."
+      ],
+      "answer": 1,
+      "why": "Experience strongly supports that late fixes cost more, but the commonly quoted multipliers trace back to thin or untraceable sources. A business case is stronger built on your own remediation data and real incident costs."
+    }
+  ]
+}

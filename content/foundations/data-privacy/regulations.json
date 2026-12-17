@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Tell controllers from processors and work out whether a privacy law reaches an organization",
+    "Apply the GDPR's principles, lawful bases and consent conditions to real processing",
+    "Compare the rights and deadlines under the GDPR, CCPA as amended by CPRA, other US state laws and HIPAA",
+    "Place the NIST Privacy Framework and ISO/IEC 27701:2025 alongside the laws they help organize"
+  ],
+  "checks": [
+    {
+      "q": "A US software company has no office in Europe, but it sells subscriptions to small businesses in Germany and France and tracks how their staff use its web app. Does the GDPR apply?",
+      "options": [
+        "No, because the company has no establishment anywhere inside the EU.",
+        "Only if the company stores the personal data on servers located in the EU.",
+        "Yes, because it offers services to people in the EU and monitors their use.",
+        "Only once it reaches a set number of EU customers or a revenue threshold."
+      ],
+      "answer": 2,
+      "why": "The GDPR reaches organizations outside the EU that offer goods or services to people in the EU or monitor their behavior there. Server location and revenue thresholds do not decide it."
+    },
+    {
+      "q": "An HR team wants to rely on employee consent to run background monitoring of staff laptops. Why is consent likely the wrong lawful basis?",
+      "options": [
+        "Consent is only valid for marketing activity and cannot be used for any other kind of processing.",
+        "The power imbalance means staff cannot freely refuse, so consent is unlikely to be freely given.",
+        "Consent must be collected in writing on paper, and electronic records of agreement are not enough.",
+        "Monitoring is special category processing, which can never rely on consent of any kind under the GDPR."
+      ],
+      "answer": 1,
+      "why": "Consent must be freely given and refusable without detriment, which is rarely true between employer and employee. Monitoring may still be possible under legitimate interests with a documented balancing test and clear notice."
+    },
+    {
+      "q": "A Californian visits a retailer's website with Global Privacy Control switched on in their browser. What must the retailer do under CCPA as amended by CPRA?",
+      "options": [
+        "Treat the signal as a request to opt out of the sale or sharing of that consumer's personal information.",
+        "Ignore the signal unless the consumer also submits a written opt-out through the retailer's own web form.",
+        "Delete all personal information held about the consumer within 45 days of the visit.",
+        "Ask the consumer to confirm the signal by email before it changes how their data is used."
+      ],
+      "answer": 0,
+      "why": "California requires businesses to honor opt-out preference signals such as Global Privacy Control as a valid request to opt out of sale or sharing. It is not a deletion request, and businesses cannot demand extra steps before honoring it."
+    },
+    {
+      "q": "A German customer emails an access request on 3 March. The company's privacy team expects the search to be complex, spanning several systems. What does the GDPR allow?",
+      "options": [
+        "Up to 45 days to respond, extendable once by a further 45 days if the customer is told.",
+        "Up to 30 days to respond, with one 30-day extension if the delay is documented internally.",
+        "Up to 72 hours to acknowledge the request, then as long as needed to complete the search.",
+        "One month to respond, extendable by two further months if the customer is told within the first month."
+      ],
+      "answer": 3,
+      "why": "The GDPR sets one month, extendable by two months for complex or numerous requests, with the person told of the extension and the reasons within the first month. The 45-day clock is California's and the 30-day clock is HIPAA's right of access."
+    },
+    {
+      "q": "A company runs no ISO/IEC 27001 management system but wants to build a privacy management system against a recognized standard. What should it know about ISO/IEC 27701:2025?",
+      "options": [
+        "It cannot be adopted on its own, because it only extends an existing ISO/IEC 27001 system.",
+        "It is a standalone standard, so it can be adopted without an ISO/IEC 27001 system in place.",
+        "It applies only to processors, so a company acting as a controller should use another standard.",
+        "It was withdrawn in 2025 and replaced by version 1.1 of the NIST Privacy Framework."
+      ],
+      "answer": 1,
+      "why": "The 2019 edition extended ISO/IEC 27001, but the 2025 edition is a standalone privacy information management system standard covering both controllers and processors. The NIST Privacy Framework is a separate, voluntary framework."
+    }
+  ]
+}

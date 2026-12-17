@@ -1,0 +1,129 @@
+<section class="lx-sec" id="definition">
+  <h2><span class="lx-n">1</span>What AI governance is</h2>
+  <p>Most organizations did not decide to adopt AI. It arrived in pieces: a chatbot on the support site, a coding assistant in the engineering team, a scoring model inside a lending or claims process, and a dozen features switched on by vendors in software the organization already paid for. AI governance is how an organization takes deliberate control of that spread. It decides which uses of AI are acceptable, who answers for each one, and how the organization will know whether each one is still behaving as intended.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>AI governance</strong> is the system of direction, accountability and oversight an organization uses to decide how it develops, buys and uses AI, to manage the risks those systems create for the organization and for the people they affect, and to show that it does so.</p></aside>
+  <p>That definition is the same shape as any governance: direction, accountability, oversight. What changes is the subject. An AI system is software, so everything an organization already does for software security, change management and vendor risk still applies. AI governance adds the questions those disciplines were never built to ask.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Should we?</p>
+      <p class="lx-trio-q">Is this an acceptable use?</p>
+      <p>Whether a use of AI fits the organization's values, its risk appetite and the law, before anyone asks whether it can be built safely.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Who answers?</p>
+      <p class="lx-trio-q">Who owns each system and its outcomes?</p>
+      <p>A named owner for each AI system, with the authority to stop it, and clear decision rights for approving new uses.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Is it still right?</p>
+      <p class="lx-trio-q">How do we know it is working as intended?</p>
+      <p>Monitoring, review and reporting that catch a system whose behaviour, data or context has changed since it was approved.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lx-sec" id="different">
+  <h2><span class="lx-n">2</span>Why AI is different from other IT</h2>
+  <p>Conventional software does what its code says. If the output is wrong, there is a defect to find and fix. AI systems learn their behaviour from data, produce outputs that are probabilistic, and can change in effect without anyone changing a line of code. Five differences matter most for governance.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Behaviour is learned, not written</p><p>A model's behaviour comes from its training data and process. Flaws in the data, such as historical bias or gaps in coverage, become flaws in the system, and they are rarely visible by reading code.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Outputs are uncertain</p><p>The same input can produce different outputs, and a fluent, confident answer can be false. Testing samples behaviour; it cannot prove it, so oversight has to continue after release.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Harm reaches people outside the organization</p><p>A biased hiring screen or a wrong benefits decision harms applicants and customers, not only the company. Governance has to consider affected people, not just the organization's own assets.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Performance decays</p><p>The world moves away from the data a model was trained on. A model that was accurate at approval can drift into error months later with no change on the organization's side.</p></div>
+  </div>
+  <p>The fifth difference is the supply chain. Very few organizations train their own foundation models. They build on models from a small number of providers, reach them through APIs, and receive AI features inside products they bought for other reasons. The organization is accountable for outcomes from systems it does not fully see into, which makes third-party oversight central rather than peripheral. Lesson 6 covers it.</p>
+  <p>Newer systems add a sixth concern. <strong>Agentic AI</strong>, which plans and takes actions through tools such as email, code execution or payment systems, moves AI from advising a person to acting on the organization's behalf. The governance question shifts from "is the answer right?" to "what is this system allowed to do, and who stops it?"</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Do not build AI governance as a separate island. Most AI risks have a security, privacy, legal or model-risk owner already. The program's job is to make sure the AI-specific questions get asked and answered, and to route each answer to the function that owns it.</p></aside>
+</section>
+
+<section class="lx-sec" id="actors">
+  <h2><span class="lx-n">3</span>Actors: who builds, who supplies, who uses</h2>
+  <p>Obligations follow roles, so the first question about any AI system is which role your organization plays. The terms below come from the EU AI Act, and other frameworks use similar ones. NIST's AI Risk Management Framework talks about AI actors across the lifecycle; ISO/IEC 42001 asks an organization to determine its own roles, such as provider, producer, customer or user.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Role</th><th>Who it is</th><th>Typical responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Provider</td><td>Develops an AI system or model, or has one developed, and places it on the market under its own name</td><td>Design, data, testing, technical documentation, instructions for use</td></tr>
+        <tr><td>Deployer</td><td>Uses an AI system under its own authority in a professional activity</td><td>Using it as instructed, human oversight, monitoring, informing affected people</td></tr>
+        <tr><td>Importer and distributor</td><td>Bring a system into a market or make it available along the supply chain</td><td>Checking the provider has met its obligations before passing the system on</td></tr>
+        <tr><td>Affected person</td><td>Someone a system's output is about or acts on: an applicant, a patient, a customer</td><td>Not an obligation holder, but the party governance exists to protect</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>One organization often plays several roles at once. It is a deployer of the chatbot it licenses, a provider of the scoring model it built in-house, and possibly a provider of a vendor's model too, if it puts its own name on it or changes it substantially. The examples in this course follow Larkspur Mutual, a fictional insurer of about 2,000 people that sells home and life cover.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 260" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The AI value chain at a fictional insurer</title>
+      <desc id="fig1-d">A model provider supplies a general-purpose model. A software vendor builds it into a claims product, acting as provider of that product. The insurer deploys the product and also builds its own pricing model, making it a provider of that model. Customers are affected by both. Arrows run from left to right.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="40" width="160" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="100" y="68" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Model provider</text>
+        <text x="100" y="88" text-anchor="middle">general-purpose model</text>
+        <rect x="210" y="40" width="160" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="290" y="68" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Software vendor</text>
+        <text x="290" y="88" text-anchor="middle">provider of claims tool</text>
+        <rect x="400" y="40" width="160" height="170" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="480" y="68" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Larkspur Mutual</text>
+        <text x="480" y="92" text-anchor="middle">deployer of claims tool</text>
+        <text x="480" y="160" text-anchor="middle">provider of its own</text>
+        <text x="480" y="178" text-anchor="middle">pricing model</text>
+        <rect x="590" y="40" width="150" height="170" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="665" y="68" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Customers</text>
+        <text x="665" y="92" text-anchor="middle">affected by claims</text>
+        <text x="665" y="160" text-anchor="middle">affected by prices</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M180 75 L210 75"/>
+          <path d="M370 75 L400 75"/>
+          <path d="M560 88 L590 88"/>
+          <path d="M560 168 L590 168"/>
+        </g>
+        <text x="20" y="240" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE ORGANIZATION, TWO ROLES, TWO SETS OF OBLIGATIONS</text>
+      </g>
+    </svg>
+    <figcaption>Roles attach to each system, not to the organization as a whole. The same insurer is a deployer for one system and a provider for another.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="lines">
+  <h2><span class="lx-n">4</span>The three lines, applied to AI</h2>
+  <p>The Institute of Internal Auditors' Three Lines Model (2020) describes who does what in any governance system. It maps cleanly onto AI, with one change: AI expertise is scarce, so the second line often has to build it deliberately rather than assume it.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Governing body</p><p>The board or its risk committee. Approves the organization's AI risk appetite and principles, and receives reporting on material AI systems, incidents and regulatory exposure.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">First line</p><p>The business and technical teams that build, buy and run AI systems. They own each system, run its controls, and are the first to see it misbehave.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Second line</p><p>Risk, compliance, privacy, security and, in financial services, model risk management. They set AI standards, review high-risk uses before approval, and monitor and challenge the first line.</p></div>
+    <div class="lx-line-row lx-line-3"><p class="lx-line-k">Third line</p><p>Internal audit. Gives independent assurance to the governing body on whether AI governance is designed well and actually operating, including whether the inventory is complete.</p></div>
+  </div>
+  <p>Regulated firms are not starting from nothing. Banks have long had model risk management, set out in US supervisory guidance SR 11-7 from 2011, with model inventories, independent validation and ongoing monitoring. Privacy teams already run impact assessments. A good AI program extends these practices to cover AI rather than replacing them.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's first AI review found that its actuarial team had validated the pricing model rigorously, as model risk practice required, but nobody had reviewed the customer service chatbot at all, because it was "just a vendor tool." The gap was not a lack of controls. It was that the chatbot sat outside every existing process.</p></aside>
+</section>
+
+<section class="lx-sec" id="scope">
+  <h2><span class="lx-n">5</span>What the program covers, and what it does not</h2>
+  <p>An AI governance program sets direction and accountability, keeps the inventory, classifies and assesses risk, decides which uses are approved, and makes sure controls are owned and evidenced. It draws on specialists for deep technical work. Model security testing, red teaming and detailed audit testing are covered in a separate course; here, they appear only as inputs the governance program commissions and acts on.</p>
+  <p>The program also needs a clear line on what counts as AI. Regulations use specific definitions. The EU AI Act's definition, aligned with the OECD's, centres on machine-based systems that infer from their inputs how to generate outputs such as predictions, content, recommendations or decisions. Simple rules-based automation usually falls outside it. For internal governance, a slightly broader working definition is safer: it is easier to triage a spreadsheet macro out of scope than to discover a scoring model nobody registered.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: find your starting point</h2>
+  <p>Set aside an hour and work with whoever knows most about how the organization uses technology.</p>
+  <ol class="lx-steps">
+    <li><strong>List ten uses.</strong> Write down ten places AI is used today, including vendor features and staff use of public chatbots. Do not aim for completeness yet.</li>
+    <li><strong>Name the role.</strong> For each, mark whether the organization is the provider, the deployer or both.</li>
+    <li><strong>Name the owner.</strong> Write down who would be called if the system produced a harmful output tomorrow. Mark every blank.</li>
+    <li><strong>Find existing processes.</strong> Note which uses already pass through security review, privacy assessment or model validation, and which pass through none.</li>
+    <li><strong>Pick the worst blank.</strong> Choose the use with no owner and the most effect on people outside the organization. That is where the program starts.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI governance</dt><dd>The direction, accountability and oversight an organization uses to decide how it develops, buys and uses AI, and to show that it manages the risks.</dd></div>
+    <div><dt>AI system</dt><dd>A machine-based system that infers from its inputs how to generate outputs such as predictions, content, recommendations or decisions.</dd></div>
+    <div><dt>Provider</dt><dd>The party that develops an AI system or model and places it on the market or into service under its own name.</dd></div>
+    <div><dt>Deployer</dt><dd>The party that uses an AI system under its own authority in a professional activity.</dd></div>
+    <div><dt>Affected person</dt><dd>Someone an AI system's output concerns or acts on, whether or not they ever use the system.</dd></div>
+    <div><dt>Agentic AI</dt><dd>AI that plans and takes actions through tools or systems, rather than only producing an answer for a person.</dd></div>
+    <div><dt>Drift</dt><dd>The decline in a model's fitness as the data and context it meets move away from what it was trained and tested on.</dd></div>
+  </dl>
+</section>

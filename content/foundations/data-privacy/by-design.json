@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Apply privacy by design and by default as testable engineering requirements",
+    "Use LINDDUN to find privacy threats in a system working exactly as designed",
+    "Put the processor contract terms of GDPR Article 28 and their US equivalents in place",
+    "Choose a transfer mechanism and manage vendors, including AI services, across their lifecycle"
+  ],
+  "checks": [
+    {
+      "q": "A new fitness app shares each user's workout routes publicly unless the user finds a setting and switches it off. Which requirement does this design most clearly break?",
+      "options": [
+        "Purpose limitation, because workout routes were collected for a different purpose than sharing.",
+        "Privacy by default, because personal data is made public unless the user acts to prevent it.",
+        "Storage limitation, because public routes remain visible for longer than the app needs them.",
+        "Accuracy, because the routes shown publicly may not match where the user actually went."
+      ],
+      "answer": 1,
+      "why": "Article 25 requires that by default only the data needed for each purpose is processed and that personal data is not made public without the person's action. The most private setting should be the starting point."
+    },
+    {
+      "q": "A team publishes a pseudonymized dataset of commute times by street. Researchers show that combining it with public social media posts reveals individual commuters. Which LINDDUN threat type is this?",
+      "options": [
+        "Non-repudiation",
+        "Unawareness",
+        "Non-compliance",
+        "Linking and identifying"
+      ],
+      "answer": 3,
+      "why": "Combining separate data about the same person to learn more, and then singling them out, are LINDDUN's linking and identifying threats. They arise even when the system works exactly as designed."
+    },
+    {
+      "q": "A SaaS vendor processing a controller's customer data wants to move its support desk to a new sub-processor. Under GDPR Article 28, what is required?",
+      "options": [
+        "The controller's prior authorization, with the same data protection terms imposed on the sub-processor.",
+        "Nothing, as long as the new sub-processor is based inside the European Economic Area.",
+        "A notice in the vendor's next annual security report, which the controller can then review.",
+        "Consent from every customer whose data the new sub-processor will be able to access."
+      ],
+      "answer": 0,
+      "why": "Processors may engage sub-processors only with the controller's specific or general written authorization, and must flow down the same obligations. Location inside the EEA does not remove the requirement."
+    },
+    {
+      "q": "A German company sends HR data to its US parent, which does not participate in the EU–US Data Privacy Framework. Which mechanism most likely fits?",
+      "options": [
+        "The adequacy decision for the Data Privacy Framework, since it covers all US companies.",
+        "Explicit consent from each employee under the Article 49 derogations, renewed yearly.",
+        "Standard contractual clauses backed by a transfer impact assessment, or binding corporate rules.",
+        "No mechanism, because transfers within one corporate group are outside the GDPR's rules."
+      ],
+      "answer": 2,
+      "why": "The Data Privacy Framework only covers organizations that self-certify to it. Standard contractual clauses with a transfer impact assessment, or binding corporate rules for a group, are the usual routes; derogations are not meant for routine flows, and employee consent is rarely freely given."
+    },
+    {
+      "q": "Staff want to paste customer support tickets, which contain names and order details, into a generative AI service. What should the vendor review establish first?",
+      "options": [
+        "Whether the service's outputs are accurate enough to send to customers without editing.",
+        "Whether inputs are retained or used for training, where they are processed, and what data may go in.",
+        "Whether the service's subscription cost fits within the support team's current budget.",
+        "Whether the service supports enough languages for every region the company serves."
+      ],
+      "answer": 1,
+      "why": "Retention, training use, processing location and the classification levels allowed are the privacy questions that decide whether personal data may go to the service at all. Accuracy and cost matter, but they come after the data question."
+    }
+  ]
+}

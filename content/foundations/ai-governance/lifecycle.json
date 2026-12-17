@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Place a governance checkpoint at each stage of the AI lifecycle",
+    "Set expectations for data, fairness, transparency, human oversight and robustness",
+    "Identify the main generative and agentic AI risks and the governance responses to each",
+    "Specify the documentation, monitoring and change control a live system needs"
+  ],
+  "checks": [
+    {
+      "q": "Reviewers approve almost every recommendation from a loan model within seconds, and the team cites this review as its human oversight control. What does this most likely show?",
+      "options": [
+        "The model is highly accurate, so the review step could safely be removed altogether.",
+        "Oversight is working well, since every single decision is reviewed by a person.",
+        "The reviewers need faster screens so they can process even more recommendations.",
+        "Automation bias: reviewers may be rubber-stamping, so oversight may not be real."
+      ],
+      "answer": 3,
+      "why": "A near-zero override rate at high speed suggests reviewers are not engaging with outputs. Real oversight needs information to disagree, time and authority to do so, and monitoring of override rates."
+    },
+    {
+      "q": "An AI assistant summarizes inbound customer emails and can also send replies and update records. A security reviewer worries about prompt injection. Which governance response fits best?",
+      "options": [
+        "Limit its permissions and require human approval before it sends external messages.",
+        "Rely on the model provider's filters, since they block all injected instructions.",
+        "Add a line to its system prompt telling it to ignore any instructions in emails.",
+        "Accept the risk, since prompt injection only affects public chatbots on websites."
+      ],
+      "answer": 0,
+      "why": "There is no complete technical fix for prompt injection today, so limiting what the system can do and putting a person before high-impact actions reduces the harm if it is steered. Filters and prompt wording help but are not reliable on their own."
+    },
+    {
+      "q": "A pricing model was approved after strong fairness results. A year later, the customer base has shifted and complaints from one region have risen. What control should have caught this earlier?",
+      "options": [
+        "A longer and more detailed fairness test carried out before the original approval",
+        "Ongoing monitoring of drift and fairness metrics, with thresholds and a named owner",
+        "A yearly reminder to the system owner that the model card should be re-read",
+        "An acceptable use policy for staff covering the use of generative AI tools"
+      ],
+      "answer": 1,
+      "why": "Pre-release testing cannot anticipate later changes in data and context. Monitoring drift and fairness over time, with thresholds that trigger action, catches decay after launch."
+    },
+    {
+      "q": "A team wants an AI agent to pay supplier invoices automatically. Which set of controls is most important to agree before approval?",
+      "options": [
+        "A model card, a published notice to suppliers and a yearly fairness test",
+        "A larger training dataset and a more capable model from a leading provider",
+        "Its own limited identity, approval thresholds, spend limits, logging and a stop control",
+        "Approval from internal audit and a clause in the AI policy banning payment errors"
+      ],
+      "answer": 2,
+      "why": "Agents act, so access and autonomy controls matter most: least privilege, limits on what it may do alone, bounds on scale, a full action log and a tested way to halt it."
+    },
+    {
+      "q": "A vendor's AI-powered document review tool suddenly produces different results. The vendor confirms it switched to a new underlying model last month. What should the deployer's program have had in place?",
+      "options": [
+        "Nothing, since model changes are entirely the vendor's responsibility to manage.",
+        "A ban on vendor AI tools that use a model from any third-party model provider.",
+        "A clause requiring the vendor to rebuild the tool if results ever change at all.",
+        "A duty in the contract to notify material model changes, triggering reassessment."
+      ],
+      "answer": 3,
+      "why": "Providers can change models behind an API. Deployers should require notice of material changes and treat them as a trigger for proportionate reassessment, alongside their own monitoring."
+    }
+  ]
+}

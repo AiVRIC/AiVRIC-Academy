@@ -5,6 +5,10 @@ BEGIN;
 
 INSERT INTO public.learn_courses (course_slug, title, pass_pct, certifiable, updated_at) VALUES
   ('grc-management', 'GRC Management Fundamentals', 80, TRUE, NOW()),
+  ('ai-governance', 'AI Governance Fundamentals', 80, TRUE, NOW()),
+  ('security-operations', 'Security Operations Fundamentals', 80, TRUE, NOW()),
+  ('devsecops', 'DevSecOps Fundamentals', 80, TRUE, NOW()),
+  ('data-privacy', 'Data Security and Privacy Fundamentals', 80, TRUE, NOW()),
   ('enterprise-vision', 'AiVRIC Enterprise Vision', 80, TRUE, NOW()),
   ('cloudsignals', 'CloudSignals: Cloud Posture & Compliance', 80, TRUE, NOW()),
   ('riskops', 'RiskOps: Risk Operations', 80, TRUE, NOW()),
@@ -18,10 +22,10 @@ ON CONFLICT (course_slug) DO UPDATE
   SET title = EXCLUDED.title, pass_pct = EXCLUDED.pass_pct, certifiable = TRUE, updated_at = NOW();
 
 UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
-  WHERE course_slug NOT IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+  WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
-DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
-DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
 INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
   ('grc-management', 'what-grc-is', 1, 'What GRC is, and why it exists', '{1,2,2,1}'),
@@ -32,6 +36,31 @@ INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, ans
   ('grc-management', 'assurance', 6, 'Assurance: testing, evidence and audits', '{2,0,3,1,2}'),
   ('grc-management', 'operating', 7, 'Running the program: cadence, metrics and reporting', '{1,2,0,3,1}'),
   ('grc-management', 'beyond', 8, 'Beyond the walls: third parties, incidents and change', '{2,0,3,1,2}'),
+  ('ai-governance', 'what-ai-governance-is', 1, 'What AI governance is, and why it is different', '{2,1,0,2,3}'),
+  ('ai-governance', 'frameworks', 2, 'Frameworks and regulation for AI', '{2,0,3,1,2}'),
+  ('ai-governance', 'organizing', 3, 'Organizing for AI: policy, committee and literacy', '{1,3,0,1,2}'),
+  ('ai-governance', 'inventory', 4, 'AI inventory, intake and risk classification', '{1,0,2,3,1}'),
+  ('ai-governance', 'lifecycle', 5, 'Managing risk across the AI lifecycle', '{3,0,1,2,3}'),
+  ('ai-governance', 'third-party', 6, 'Third-party and vendor AI risk', '{1,3,0,2,3}'),
+  ('ai-governance', 'operating', 7, 'Operating and evidencing the program', '{0,2,1,3,2}'),
+  ('security-operations', 'soc-foundations', 1, 'Security operations foundations', '{1,2,0,3,1}'),
+  ('security-operations', 'threat-intelligence', 2, 'Threat intelligence and threat modeling', '{2,0,1,3,2}'),
+  ('security-operations', 'vulnerability-management', 3, 'Vulnerability management', '{1,3,0,2,1}'),
+  ('security-operations', 'incident-response', 4, 'Incident response and recovery', '{3,0,2,1,3}'),
+  ('security-operations', 'cloud-operations', 5, 'Cloud security operations', '{2,0,3,1,2}'),
+  ('security-operations', 'metrics-maturity', 6, 'SecOps metrics and maturity', '{3,0,2,1,3}'),
+  ('devsecops', 'fundamentals', 1, 'DevSecOps fundamentals', '{1,2,0,3,1}'),
+  ('devsecops', 'secure-sdlc', 2, 'Secure SDLC and threat modeling', '{3,0,1,2,3}'),
+  ('devsecops', 'testing', 3, 'Application security testing', '{2,3,0,1,2}'),
+  ('devsecops', 'pipeline', 4, 'CI/CD pipeline security', '{1,2,0,3,1}'),
+  ('devsecops', 'containers', 5, 'Container and Kubernetes security', '{1,3,0,2,3}'),
+  ('devsecops', 'maturity', 6, 'Program maturity and governance', '{3,1,0,2,3}'),
+  ('data-privacy', 'foundations', 1, 'Data security foundations', '{1,2,0,3,1}'),
+  ('data-privacy', 'regulations', 2, 'Privacy regulations and principles', '{2,1,0,3,1}'),
+  ('data-privacy', 'classification', 3, 'Data classification and governance', '{3,0,2,1,3}'),
+  ('data-privacy', 'controls', 4, 'Technical data security controls', '{3,0,1,2,3}'),
+  ('data-privacy', 'operations', 5, 'Privacy program operations', '{0,3,1,2,0}'),
+  ('data-privacy', 'by-design', 6, 'Privacy by design and third-party risk', '{1,3,0,2,1}'),
   ('enterprise-vision', 'what-enterprise-vision-is', 1, 'What Enterprise Vision is, and how it fits the platform', '{1,2,0,1,1}'),
   ('enterprise-vision', 'the-estate', 2, 'The estate: posture, assets, landscape and threats', '{0,1,2,1,1}'),
   ('enterprise-vision', 'control-baseline', 3, 'The control baseline and the crosswalk', '{1,2,1,1,1}'),

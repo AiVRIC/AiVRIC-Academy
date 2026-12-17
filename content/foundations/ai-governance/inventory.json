@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Define the fields an AI system register needs and why each matters",
+    "Find shadow, embedded and third-party AI using several discovery sources",
+    "Design a proportionate intake and triage process for new AI uses",
+    "Distinguish AI risk assessments from impact assessments and know when each applies"
+  ],
+  "checks": [
+    {
+      "q": "A company builds its AI register from a survey of department heads, which returns twelve systems. An auditor asks how the company knows the register is complete. What is the best answer to work towards?",
+      "options": [
+        "The survey was signed off by every department head, so the list is complete by attestation.",
+        "The register is cross-checked against network logs, spend data and vendor responses each quarter.",
+        "The register only needs to cover the AI systems that are high-risk under the EU AI Act.",
+        "The register is complete because the AI policy forbids any use that has not been approved."
+      ],
+      "answer": 1,
+      "why": "Completeness comes from checking self-reported data against independent sources. Attestations and policy rules do not find shadow or embedded AI, and limiting the register to legal high-risk systems leaves most uses ungoverned."
+    },
+    {
+      "q": "An HR platform the company has licensed for years adds a feature that ranks job applicants, switched on in a routine update. How should the program treat it?",
+      "options": [
+        "Treat it as a new AI use: register it and route it through triage, likely to the high-risk path.",
+        "Ignore it, since the platform was approved years ago and the contract has not changed at all.",
+        "Leave it to the vendor, since it is the provider and carries all of the obligations for it.",
+        "Turn it off permanently, since embedded AI features can never be governed by a deployer."
+      ],
+      "answer": 0,
+      "why": "Embedded AI that shapes hiring decisions is a new, high-risk use even without a new contract. The deployer keeps its own obligations, and governance is possible: register, assess, configure and monitor it."
+    },
+    {
+      "q": "Every AI request at a firm, including a marketing team's use of an approved writing assistant, must wait for a monthly committee meeting. What is the likely result?",
+      "options": [
+        "Better oversight, since the committee sees every AI use in the organization in one place.",
+        "Lower AI risk overall, since slow approval naturally discourages risky uses of AI.",
+        "Teams route around intake, so new uses go unregistered and the register falls behind.",
+        "No real effect, since the committee can approve many small requests at each meeting."
+      ],
+      "answer": 2,
+      "why": "Intake must be proportionate. When low-risk requests face the same delay as high-risk ones, people bypass the process, and the organization loses visibility. Triage lets minimal-risk uses clear quickly."
+    },
+    {
+      "q": "An insurer plans to use AI to set life insurance premiums for EU customers. Which assessment is the EU AI Act most likely to require of it as a deployer?",
+      "options": [
+        "A conformity assessment by a notified body before the model is first trained",
+        "A financial risk assessment under the insurer's existing enterprise risk process",
+        "A bias audit published once a year under New York City Local Law 144",
+        "A fundamental rights impact assessment before deploying the high-risk system"
+      ],
+      "answer": 3,
+      "why": "Deployers using AI for life and health insurance pricing must carry out a fundamental rights impact assessment. Conformity assessment is the provider's duty, and Local Law 144 covers employment tools in New York City."
+    },
+    {
+      "q": "A system's impact assessment was completed at launch two years ago. Since then, the model was replaced and the system now serves a new customer group. What should have happened?",
+      "options": [
+        "Nothing, since an impact assessment is required once, before the system first goes live.",
+        "The changes should have triggered a review of the assessment, linked from the register.",
+        "Only the model provider needed to reassess, since it is the provider that changed the model.",
+        "A new assessment is needed only if a regulator or auditor asks to see an updated version."
+      ],
+      "answer": 1,
+      "why": "Impact assessments should be revisited when the purpose, data, model or affected population changes. Linking them to the register with review dates makes change trigger a fresh look."
+    }
+  ]
+}
