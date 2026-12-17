@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Describe the four practice groups of the NIST SSDF and what SP 800-218A adds for AI",
+    "Write testable security requirements and abuse cases, using ASVS as a source",
+    "Build a data flow diagram with trust boundaries and find threats with STRIDE",
+    "Extend a threat model to features that use AI models, and set triggers for when to model"
+  ],
+  "checks": [
+    {
+      "q": "During a STRIDE review of a REST API, the team finds that a crafted request can tie up every database connection. Which category does this threat belong in?",
+      "options": [
+        "Tampering, because the attacker modifies the request body before sending it.",
+        "Information disclosure, because the error pages may reveal database details.",
+        "Elevation of privilege, because the attacker gains control of the connections.",
+        "Denial of service, because legitimate users can no longer be served at all."
+      ],
+      "answer": 3,
+      "why": "The outcome is lost availability for everyone, which is denial of service. A crafted request is the means, not the effect. Mitigations include connection pool limits, rate and size limits and timeouts."
+    },
+    {
+      "q": "A threat model has eighteen threats. Two engineers scored the same threats with DREAD and got very different rankings. What is the better approach?",
+      "options": [
+        "Rate each threat for likelihood and impact using the organization's own risk method.",
+        "Average the two engineers' DREAD scores and use the result as the agreed ranking.",
+        "Fix every threat in the order it was found, so no ranking decision is needed.",
+        "Ask the security team to rescore every threat alone, so the method is applied once."
+      ],
+      "answer": 0,
+      "why": "DREAD scores vary widely between people, which is why Microsoft dropped it. A likelihood and impact rating that matches the organization's risk method is more consistent and feeds the risk register directly."
+    },
+    {
+      "q": "A support chatbot retrieves help articles and can call a refund tool. A tester plants text in an article telling the model to issue refunds. Which control matters most?",
+      "options": [
+        "A longer system prompt that tells the model to ignore any instructions in articles.",
+        "Narrow tool permissions and human approval before the model can issue any refund.",
+        "Encrypting the help articles at rest so attackers cannot read them in the store.",
+        "Switching to a larger model, since bigger models follow instructions more reliably."
+      ],
+      "answer": 1,
+      "why": "This is prompt injection leading to excessive agency. Prompt wording cannot reliably enforce rules, so the defense is to limit what the model can do and require human approval for consequential actions."
+    },
+    {
+      "q": "A team asks which NIST SSDF practice group covers analyzing the root cause of a vulnerability so the same class of flaw does not recur. Which is it?",
+      "options": [
+        "Prepare the Organization (PO)",
+        "Protect the Software (PS)",
+        "Respond to Vulnerabilities (RV)",
+        "Produce Well-Secured Software (PW)"
+      ],
+      "answer": 2,
+      "why": "Respond to Vulnerabilities covers identifying, fixing and analyzing vulnerabilities, including root cause analysis to prevent recurrence. PW covers building security in, which the root cause analysis then feeds."
+    },
+    {
+      "q": "A threat model was written two years ago for an internal billing service. The service now exposes a public API and calls a payment partner. What should happen?",
+      "options": [
+        "Nothing, as long as the original model was approved and stored with the design.",
+        "Run a penetration test instead, since a test is more reliable than a new model.",
+        "Add the new API to the backlog as a single item to review when time allows.",
+        "Revisit the model, since new external exposure and integration are both triggers."
+      ],
+      "answer": 3,
+      "why": "A new internet-facing component and a new third-party integration both change trust boundaries. The old model describes an architecture that no longer exists, so it should be updated before or alongside testing."
+    }
+  ]
+}

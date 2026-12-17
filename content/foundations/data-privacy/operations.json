@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Build and maintain a record of processing activities linked to the data inventory",
+    "Decide when a DPIA or risk assessment is needed and what it must contain",
+    "Run notices, consent and rights requests so they meet legal deadlines and leave evidence",
+    "Respond to a personal data breach within the GDPR's 72-hour window and the other clocks that apply"
+  ],
+  "checks": [
+    {
+      "q": "On Friday at 18:00 a security engineer confirms that an attacker exported a table of EU customers' names and addresses. The investigation will take at least a week. When must the GDPR notice to the supervisory authority go out?",
+      "options": [
+        "Within 72 hours of Friday evening, where feasible, with further details added in phases as they emerge.",
+        "Within 72 hours of the investigation closing, once the full scope and root cause are known.",
+        "Within 72 working hours, so the weekend does not count toward the notification deadline.",
+        "Within one month, the same deadline that applies to responding to data subject requests."
+      ],
+      "answer": 0,
+      "why": "The clock runs from awareness, and the GDPR allows information to be provided in phases. Waiting for a complete investigation, or not counting weekends, risks missing the deadline."
+    },
+    {
+      "q": "A stolen company laptop held a spreadsheet of customer contact details. The laptop had full-disk encryption with a strong passphrase, and there is no sign the passphrase was compromised. What follows under the GDPR?",
+      "options": [
+        "No action is needed, because encrypted data loss is not a personal data breach.",
+        "Notify every affected customer directly within 72 hours of the theft.",
+        "Notify the supervisory authority and the customers, because all breaches need both.",
+        "Record the breach internally; notification is likely unnecessary as risk to people is unlikely."
+      ],
+      "answer": 3,
+      "why": "It is still a personal data breach and must be documented. But strong encryption with an uncompromised key means a risk to people is unlikely, which removes the duty to notify the authority and the people affected."
+    },
+    {
+      "q": "A company plans to use an AI model to score job applicants and automatically reject the lowest scores. What should happen before it goes live?",
+      "options": [
+        "An update to the privacy notice is enough, as long as applicants can read it first.",
+        "A DPIA, because automated decisions with significant effects on people are high risk.",
+        "Nothing, because recruitment data is not special category data under the GDPR.",
+        "A penetration test of the model, which serves as the required impact assessment."
+      ],
+      "answer": 1,
+      "why": "Profiling and automated decisions with significant effects are a named DPIA trigger, and new technologies like AI usually qualify. Applicants also have rights around solely automated decisions, which the DPIA must address."
+    },
+    {
+      "q": "A customer emails support asking for a copy of all the data the company holds about them. The agent replies that requests must be made through the web form and closes the ticket. What is wrong?",
+      "options": [
+        "Nothing, because organizations may choose a single channel and require its use.",
+        "The agent should have asked the customer for a notarized copy of a passport first.",
+        "A request is valid through any channel, so it should have been logged and routed.",
+        "The agent should have deleted the customer's data, since access implies erasure."
+      ],
+      "answer": 2,
+      "why": "Under the GDPR a request does not need a particular form or channel, and the deadline runs from receipt. Staff must recognize requests and route them, and identity checks should be proportionate."
+    },
+    {
+      "q": "A privacy team keeps a ROPA created two years ago for an audit project. Since then the company has adopted three new SaaS tools for customer support. What does this most likely mean?",
+      "options": [
+        "The ROPA is out of date and needs linking to the inventory and vendor onboarding.",
+        "The ROPA is still valid, because it only needs updating at the next annual review.",
+        "The ROPA only lists systems, so new vendors would not change it in any way.",
+        "Records of processing are only required for companies with over 250 staff."
+      ],
+      "answer": 0,
+      "why": "New processors change the recipients and possibly transfers for those activities. A ROPA kept current through the inventory and vendor onboarding stays accurate; the 250-employee exemption is narrow and rarely applies."
+    }
+  ]
+}

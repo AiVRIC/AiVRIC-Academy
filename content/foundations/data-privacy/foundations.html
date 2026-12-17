@@ -1,0 +1,144 @@
+<section class="lx-sec" id="two-questions">
+  <h2><span class="lx-n">1</span>Security and privacy: two questions about the same data</h2>
+  <p>Data security and privacy are taught together because they act on the same records, but they ask different questions. Security asks whether data is protected from people and events that should not touch it. Privacy asks whether the organization should be collecting, using, sharing and keeping that data at all, and whether the people it describes know and can have a say.</p>
+  <p>The two fail independently. A company can encrypt every database, enforce multi-factor authentication and still break privacy law by using customer data for a purpose nobody was told about. And a company with a careful privacy notice and a consent banner can still lose the same data to a stolen password. A working program needs both answers for every important dataset.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Data security</p><p>Protects data of every kind, personal or not: trade secrets, source code, financial results and customer records. Measured by whether confidentiality, integrity and availability hold.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Privacy</p><p>Protects people, through the data that describes them. Measured by whether processing is lawful, fair, transparent, limited to its purpose and respectful of individual rights.</p></div>
+  </div>
+  <p>The examples in this course follow Big Venture Incorporated, a fictional freight-software company of about 600 people. Its platform holds shipment records with recipients' names, addresses and phone numbers; it employs staff in the United States and the EU; and it has customers in California, Germany and the UK. That mix puts it under several of the laws covered in lesson 2.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Data protection</strong> is the combined discipline: securing data and governing its use so that the organization meets its legal, contractual and ethical obligations to the people the data describes. In EU law the term is used for privacy itself.</p></aside>
+</section>
+
+<section class="lx-sec" id="cia">
+  <h2><span class="lx-n">2</span>Confidentiality, integrity and availability, applied to data</h2>
+  <p>The classic security objectives still organize data security. What changes when you apply them to data, rather than to systems, is that each one has to hold wherever the data goes, including copies, exports, backups and the systems of vendors.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Confidentiality</p>
+      <p class="lx-trio-q">Who can see it?</p>
+      <p>Only authorized people and systems can read the data, in every copy and every place it is stored or sent.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Integrity</p>
+      <p class="lx-trio-q">Can we trust it?</p>
+      <p>The data is accurate and complete, and changes only through authorized processes that leave a record.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Availability</p>
+      <p class="lx-trio-q">Is it there when needed?</p>
+      <p>Authorized users and systems can reach the data when they need it, and it can be restored after loss.</p>
+    </div>
+  </div>
+  <p>Two further properties matter for data in particular. <strong>Authenticity</strong> means you can tell where data came from. <strong>Non-repudiation</strong> means a party cannot credibly deny an action it took, which is what signed records and tamper-evident audit logs provide.</p>
+  <p>Programs often over-invest in confidentiality. Integrity failures are quieter and can be worse: an attacker who changes delivery addresses in a shipment database does not need to steal anything. Ransomware is above all an availability attack, and modern ransomware groups add a confidentiality attack on top by stealing data before encrypting it and threatening to publish it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Data can be fully secure and still misused. If Big Venture's analysts use recipients' phone numbers for marketing calls, no control has failed in the security sense, but the processing may be unlawful. That is why privacy needs its own questions.</p></aside>
+</section>
+
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">3</span>The data lifecycle</h2>
+  <p>Data is not equally exposed at every point in its life. Mapping a dataset through its lifecycle shows where controls are needed and where obligations fall. Most frameworks use some version of the same six stages.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The data lifecycle</title>
+      <desc id="fig1-d">Six stages in a row joined by arrows: collect, store, use, share, archive and destroy. Under each stage is the main question it raises: lawful and minimal, protected at rest, used for its purpose, sent under contract, kept only as long as needed, and gone from every copy.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE DATASET, SIX STAGES</text>
+        <g fill="rgba(0,209,255,.08)" stroke="#00d1ff">
+          <rect x="20" y="50" width="100" height="56" rx="10"/>
+          <rect x="145" y="50" width="100" height="56" rx="10"/>
+          <rect x="270" y="50" width="100" height="56" rx="10"/>
+          <rect x="395" y="50" width="100" height="56" rx="10"/>
+          <rect x="520" y="50" width="100" height="56" rx="10"/>
+        </g>
+        <rect x="645" y="50" width="100" height="56" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/>
+        <g fill="#eef2f8" font-size="14" font-weight="600" text-anchor="middle">
+          <text x="70" y="83">Collect</text>
+          <text x="195" y="83">Store</text>
+          <text x="320" y="83">Use</text>
+          <text x="445" y="83">Share</text>
+          <text x="570" y="83">Archive</text>
+          <text x="695" y="83">Destroy</text>
+        </g>
+        <g stroke="#7f8a9d" stroke-width="1.4" fill="none">
+          <path d="M120 78 L143 78"/><path d="M245 78 L268 78"/><path d="M370 78 L393 78"/><path d="M495 78 L518 78"/><path d="M620 78 L643 78"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="70" y="134">lawful basis,</text><text x="70" y="150">notice, minimal</text>
+          <text x="195" y="134">encrypted,</text><text x="195" y="150">access limited</text>
+          <text x="320" y="134">only for the</text><text x="320" y="150">stated purpose</text>
+          <text x="445" y="134">under contract,</text><text x="445" y="150">in transit safe</text>
+          <text x="570" y="134">kept no longer</text><text x="570" y="150">than the schedule</text>
+          <text x="695" y="134">gone from every</text><text x="695" y="150">copy, with proof</text>
+        </g>
+        <path d="M70 186 L70 210 L695 210 L695 186" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <text x="382" y="234" text-anchor="middle" fill="#a78bfa">copies, backups and vendors inherit the same obligations</text>
+      </g>
+    </svg>
+    <figcaption>Each stage raises its own question. The dashed line is the one most often forgotten: every copy carries the obligations of the original.</figcaption>
+  </figure>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Stage</th><th>Main risks</th><th>Typical controls</th></tr></thead>
+      <tbody>
+        <tr><td>Collect</td><td>Collecting more than needed, no lawful basis, no notice</td><td>Privacy notices, consent records, minimal forms, input validation</td></tr>
+        <tr><td>Store</td><td>Exposure through misconfiguration or stolen credentials</td><td>Encryption at rest, access control, configuration baselines</td></tr>
+        <tr><td>Use</td><td>Use for a new purpose, excessive internal access</td><td>Role-based access, audit logging, masked data outside production</td></tr>
+        <tr><td>Share</td><td>Vendors and partners with weaker controls, unlawful transfers</td><td>Encryption in transit, processor contracts, transfer mechanisms</td></tr>
+        <tr><td>Archive</td><td>Keeping data long past its purpose; untested restores</td><td>Retention schedule, encrypted and tested backups</td></tr>
+        <tr><td>Destroy</td><td>Copies that survive deletion, media that leave the building</td><td>Deletion workflows, sanitization to NIST SP 800-88, disposal records</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="personal">
+  <h2><span class="lx-n">4</span>What makes data personal</h2>
+  <p>Privacy law turns on one question: does this data relate to an identified or identifiable person? The GDPR's definition of <strong>personal data</strong> is deliberately wide. A name is personal data, but so is a device identifier, an IP address in many contexts, a delivery address or a combination of postcode, birth date and job title that points to one person. US laws use similar terms: "personal information" under California law, and "protected health information" under HIPAA.</p>
+  <ul class="lx-list">
+    <li><strong>Direct identifiers</strong> name a person on their own: name, email address, government ID number.</li>
+    <li><strong>Indirect identifiers</strong> identify a person in combination: postcode, date of birth, employer, device fingerprint.</li>
+    <li><strong>Special or sensitive categories</strong> get stricter rules. Under the GDPR these include health, genetic and biometric data used for identification, racial or ethnic origin, religious beliefs, political opinions, trade union membership and sex life or sexual orientation. California and other US states define "sensitive personal information" to include precise geolocation, account log-in credentials and government ID numbers.</li>
+  </ul>
+  <p>The most misunderstood distinction is between pseudonymous and anonymous data. <strong>Pseudonymized</strong> data has identifiers replaced, but someone holding the key or other information can link it back to the person. Under the GDPR it is still personal data. <strong>Anonymized</strong> data cannot reasonably be linked back to anyone by any party, and only then does it fall outside the law. True anonymization is hard. Released datasets have repeatedly been re-identified by matching them with public records, which is why the claim deserves scrutiny every time it is made.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Removing names is not anonymization. A shipment table without names but with full delivery addresses and delivery dates identifies most recipients to anyone with a map.</p></aside>
+</section>
+
+<section class="lx-sec" id="threats">
+  <h2><span class="lx-n">5</span>How data is actually lost</h2>
+  <p>Year after year, industry breach studies and regulators' published case files point to the same few patterns. Knowing which ones dominate your environment tells you which controls to fund first.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Stolen and abused credentials</p><p>Phishing, password reuse, stolen session tokens and leaked API keys let attackers log in rather than break in. Phishing-resistant authentication and short-lived credentials do most of the work here.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Misconfiguration</p><p>Storage buckets, databases, search clusters and backups left reachable from the internet. These need no exploit at all, only someone looking.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Insiders and human error</p><p>Mostly mistakes: a spreadsheet emailed to the wrong person, a dataset copied to a personal account. Sometimes deliberate theft by a departing employee.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Third parties and extortion</p><p>Breaches at vendors who hold your data, and ransomware groups that steal data before encrypting systems so they can threaten to publish it.</p></div>
+  </div>
+  <p>A newer exposure runs through all four: staff pasting personal or confidential data into generative AI tools that the organization has not approved, and AI features that ingest more data than their purpose needs. It is covered with vendors in lesson 6.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's most recent near miss was a copy of the production shipment database restored into a test environment for debugging. The test environment had no multi-factor authentication and a contractor account with broad access. Nothing was stolen, but every one of the patterns above was one step away.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: map one dataset</h2>
+  <p>Set aside forty-five minutes. Pick the dataset whose loss would hurt your organization or its customers most.</p>
+  <ol class="lx-steps">
+    <li><strong>Name it and its owner.</strong> Write down what the dataset is, which business manager owns it, and which systems hold the primary copy.</li>
+    <li><strong>Walk the six stages.</strong> For each stage, note where the data is, who can reach it and which control protects it. Include test environments, analytics copies, exports and backups.</li>
+    <li><strong>Mark what is personal.</strong> List the direct identifiers, indirect identifiers and any sensitive categories in the dataset.</li>
+    <li><strong>Find the gaps.</strong> Mark every stage that has no control or no owner. Destruction is the most common gap.</li>
+    <li><strong>Pick the dominant threat.</strong> Decide which of the four loss patterns is most likely for this dataset, and name the one control that would do most to reduce it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data security</dt><dd>Protecting data of every kind from unauthorized access, change or loss.</dd></div>
+    <div><dt>Privacy</dt><dd>Making sure personal data is collected, used, shared and kept lawfully, fairly and transparently, with respect for individual rights.</dd></div>
+    <div><dt>Integrity</dt><dd>The property that data is accurate and complete and changes only through authorized processes.</dd></div>
+    <div><dt>Data lifecycle</dt><dd>The stages data passes through: collect, store, use, share, archive and destroy.</dd></div>
+    <div><dt>Personal data</dt><dd>Any information relating to an identified or identifiable living person.</dd></div>
+    <div><dt>Special category data</dt><dd>Personal data the GDPR treats as higher risk, such as health, biometric or genetic data, with stricter conditions for processing.</dd></div>
+    <div><dt>Pseudonymization</dt><dd>Replacing identifiers so data cannot be linked to a person without separately held information. Pseudonymized data is still personal data.</dd></div>
+    <div><dt>Anonymization</dt><dd>Processing data so that no one can reasonably identify the person it came from; only then is it outside privacy law.</dd></div>
+  </dl>
+</section>

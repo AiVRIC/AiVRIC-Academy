@@ -1,0 +1,97 @@
+<section class="lx-sec" id="cadence">
+  <h2><span class="lx-n">1</span>Running the program on a cadence</h2>
+  <p>A policy, a register and a committee are the start of a program, not the program itself. What makes AI governance real is a rhythm of work that keeps the register current, catches change, and gives leadership a view it can act on. Most programs settle into four rhythms.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Rhythm</th><th>What happens</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Continuous</td><td>Intake requests triaged; system monitoring against thresholds; discovery signals from network, spend and vendor data</td><td>Program lead, system owners, technical leads</td></tr>
+        <tr><td>Monthly</td><td>Committee decisions on high-risk uses and exceptions; review of monitoring alerts, incidents and overdue actions</td><td>AI governance committee</td></tr>
+        <tr><td>Quarterly</td><td>Register reconciliation against discovery sources; regulatory watch update; report to executives and the board's risk committee</td><td>Program lead, legal, executive sponsor</td></tr>
+        <tr><td>Yearly</td><td>Policy and acceptable use review; reassessment of high-risk systems; internal audit; management review of the whole program</td><td>Executives, internal audit, committee</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>ISO/IEC 42001 formalizes the yearly rhythm. It requires internal audits at planned intervals and a <strong>management review</strong> in which top management looks at the program's performance, changes in context, audit results and opportunities to improve, and records its decisions.</p>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">2</span>Metrics that drive decisions</h2>
+  <p>Good AI governance metrics answer one of three questions: do we know what AI we have, are we governing it as we said we would, and are the systems behaving as approved? Each should have an owner, a target and a defined source, so the number means the same thing every quarter.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Coverage</p><p>AI systems found by discovery that were not already in the register; systems without a named owner; vendors not yet asked about embedded AI.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Process</p><p>Time from intake to decision by risk tier; high-risk systems with a current impact assessment; staff who have completed role-based literacy training.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Behaviour</p><p>Systems breaching a monitoring threshold; drift and fairness alerts and how fast they were resolved; override rates where human review is a control.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Outcomes</p><p>AI incidents by severity; complaints and appeals about AI-assisted decisions; regulatory inquiries; exceptions open past their expiry date.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>The count of systems in the register is not a measure of success. A register that grows because discovery is working is good news; one that never grows usually means nobody is looking. Report discovery findings alongside the count.</p></aside>
+</section>
+
+<section class="lx-sec" id="incidents">
+  <h2><span class="lx-n">3</span>Handling AI incidents</h2>
+  <p>AI incidents do not always look like security incidents. Nothing has been breached when a chatbot gives customers wrong refund terms, a scoring model starts rejecting one group far more often, or an agent sends messages it should not have. The organization still needs to notice, contain, decide and learn. The simplest approach extends the existing incident process with AI-specific triggers and steps, rather than building a parallel one.</p>
+  <ul class="lx-list">
+    <li><strong>Define what counts.</strong> Harmful or discriminatory outputs, significant errors in decisions about people, unsafe actions by an agent, data leakage through a model, misuse of an AI system and threshold breaches that monitoring escalates.</li>
+    <li><strong>Make reporting easy.</strong> Staff, customers and vendors need a clear route to report an AI problem, and the service desk needs to know how to classify it.</li>
+    <li><strong>Contain first.</strong> The system owner can restrict, roll back or suspend the system, using the stop right the decision-rights matrix gives them.</li>
+    <li><strong>Assess people as well as systems.</strong> Identify who was affected, what decisions need to be revisited, and whether anyone must be told.</li>
+    <li><strong>Meet reporting duties.</strong> Under the EU AI Act, providers of high-risk systems must report serious incidents to market surveillance authorities within set deadlines, and deployers who identify one must inform the provider promptly. Privacy, sector and contractual duties may apply too. Legal should own the decision on notification.</li>
+    <li><strong>Feed back.</strong> Close the incident only when the risk assessment, controls, monitoring thresholds or training have changed as a result.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual's customer chatbot told several customers that a flood exclusion did not apply to their policies. The system owner switched the chatbot to a fixed set of approved answers within the hour, customer service contacted each affected customer, and the post-incident review found the knowledge base fed to the model had not been updated after a policy change. Content updates now pass through the same change approval as model updates.</p></aside>
+</section>
+
+<section class="lx-sec" id="board">
+  <h2><span class="lx-n">4</span>Reporting to the board</h2>
+  <p>Boards are increasingly asked by regulators, investors and insurers how they oversee AI. They do not need technical detail. They need to know whether the organization is inside its appetite and what decisions it must make. A quarterly report of a few pages should cover:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Exposure</p><p>How many AI systems are in use by risk tier, which are high-risk, and what has changed since the last report.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Position against appetite</p><p>Any system or risk outside appetite, and what is being done about it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Incidents and issues</p><p>Significant AI incidents, complaints, regulatory contact and audit findings, with status.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Regulatory horizon</p><p>Obligations coming into force or changing, including dates still in flux, and readiness for each.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Decisions needed</p><p>Anything the board must approve or accept, stated plainly with a recommendation.</p></div>
+  </div>
+  <p>Keep a dated snapshot of each report and the data behind it. When a regulator later asks what the board knew and when, the answer has to come from the record.</p>
+</section>
+
+<section class="lx-sec" id="audit">
+  <h2><span class="lx-n">5</span>Evidence and audit readiness</h2>
+  <p>Whether the audience is internal audit, a regulator, a customer or a certification body, the questions are similar: show me what you said you would do, and show me that you did it. Evidence should be produced as the work happens, not reconstructed before an audit.</p>
+  <ul class="lx-checklist">
+    <li>The approved AI policy and acceptable use policy, with version history and approval records.</li>
+    <li>The committee charter, minutes and a log of decisions with owners and dates.</li>
+    <li>The register, with the discovery sources used to check its completeness.</li>
+    <li>Intake records and triage results, including requests that were declined.</li>
+    <li>Risk and impact assessments with sign-offs and review dates.</li>
+    <li>Monitoring results, threshold breaches and the actions taken.</li>
+    <li>Vendor due diligence files and the AI terms in each contract.</li>
+    <li>Incident records and the changes that followed.</li>
+    <li>Training completion records by role.</li>
+  </ul>
+  <p>An <strong>ISO/IEC 42001 certification audit</strong> follows the familiar pattern for management system standards. Stage 1 reviews documentation and readiness: scope, policy, risk and impact assessment methods and the statement of applicability. Stage 2 tests whether the management system is implemented and operating, through interviews, records and samples. A successful outcome leads to a certificate, usually valid for three years with surveillance audits in between. Most organizations run at least one full internal audit and a management review before stage 1, because the auditor will ask for the results of both.</p>
+  <p>Scope is a strategic choice. A narrow first scope, such as one product line or business unit, is easier to evidence, but customers will read the scope statement, so make sure it covers what they care about.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A 42001 certificate shows that a management system meets the standard's requirements within its scope. It is not a statement that any law has been met, and it does not replace conformity assessment for high-risk systems under the EU AI Act. Say so plainly when you describe it to customers.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: run a readiness check</h2>
+  <ol class="lx-steps">
+    <li><strong>Set the calendar.</strong> Put the four rhythms on one calendar for the next twelve months, with an owner for each event.</li>
+    <li><strong>Pick six metrics.</strong> Choose at least one from each of the four groups, with a source, an owner and a target.</li>
+    <li><strong>Test the incident route.</strong> Run a short tabletop exercise on an AI incident, such as a chatbot giving wrong policy terms. Time how long it takes to find the system owner and suspend the system.</li>
+    <li><strong>Draft one board page.</strong> Using the five headings above, write a one-page board summary from today's data.</li>
+    <li><strong>Sample the evidence.</strong> Pick two high-risk systems and try to produce every item on the evidence checklist for each. Every gap goes on the plan.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Management review</dt><dd>A planned review by top management of the AI management system's performance and direction, with recorded decisions.</dd></div>
+    <div><dt>AI incident</dt><dd>An event in which an AI system causes or nearly causes harm, a significant error, a breach of obligations or misuse.</dd></div>
+    <div><dt>Serious incident</dt><dd>Under the EU AI Act, an incident with severe consequences such as death or serious harm to health, serious disruption of critical infrastructure, or infringement of fundamental rights obligations.</dd></div>
+    <div><dt>Certification audit</dt><dd>An independent, two-stage audit by an accredited body of whether a management system meets a standard such as ISO/IEC 42001.</dd></div>
+    <div><dt>Surveillance audit</dt><dd>A periodic audit between certification audits that checks the management system is still operating.</dd></div>
+    <div><dt>Scope statement</dt><dd>The defined boundary of a management system and its certificate: the products, units and locations it covers.</dd></div>
+  </dl>
+</section>

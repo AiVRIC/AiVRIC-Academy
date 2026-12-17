@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>SecOps metrics and maturity — Security Operations | AiVRIC Learning</title>
+    <meta name="description" content="Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/security-operations/metrics-maturity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SecOps metrics and maturity — Security Operations | AiVRIC Learning" />
+    <meta property="og:description" content="Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/security-operations/metrics-maturity/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SecOps metrics and maturity — Security Operations | AiVRIC Learning" />
+    <meta name="twitter:description" content="Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · Security Operations</small><b>Security Operations Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="security-operations" data-total="6"><span></span></div></a>
+          <ol><li><a href="../soc-foundations/" data-course="security-operations" data-lesson="soc-foundations"><span class="lx-rail-n"><span>1</span></span><span>Security operations foundations</span></a></li><li><a href="../threat-intelligence/" data-course="security-operations" data-lesson="threat-intelligence"><span class="lx-rail-n"><span>2</span></span><span>Threat intelligence and threat modeling</span></a></li><li><a href="../vulnerability-management/" data-course="security-operations" data-lesson="vulnerability-management"><span class="lx-rail-n"><span>3</span></span><span>Vulnerability management</span></a></li><li><a href="../incident-response/" data-course="security-operations" data-lesson="incident-response"><span class="lx-rail-n"><span>4</span></span><span>Incident response and recovery</span></a></li><li><a href="../cloud-operations/" data-course="security-operations" data-lesson="cloud-operations"><span class="lx-rail-n"><span>5</span></span><span>Cloud security operations</span></a></li><li><a href="../metrics-maturity/" data-course="security-operations" data-lesson="metrics-maturity" aria-current="page"><span class="lx-rail-n"><span>6</span></span><span>SecOps metrics and maturity</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#why">Measuring to decide</a><a href="#time">Time-based metrics</a><a href="#quality">Coverage and quality metrics</a><a href="#maturity">Maturity models</a><a href="#reporting">Reporting to different audiences</a><a href="#practice">In practice: build a metric set</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">Security Operations</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 6 of 6 · 40 min</p>
+            <h1>SecOps metrics and maturity</h1>
+            <p class="sx-lede">Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Choose metrics that inform a named decision and avoid vanity metrics</li><li>Define and report time-based metrics with clear start and stop events, using medians and percentiles</li><li>Pair speed metrics with coverage and quality metrics</li><li>Assess maturity with a recognized model and report to each audience at the right cadence</li></ul></div>
+          </header>
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Measuring to decide</h2>
+  <p>A security operations team produces a great deal of activity: alerts closed, scans run, tickets raised. Activity is easy to count and says little about whether the organization is safer. Good metrics answer a question someone needs answered in order to make a decision, such as where to invest, which process is failing, or whether risk is inside the tolerance leadership approved.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>metric</strong> is a measurement tracked over time. A <strong>key performance indicator</strong> (KPI) is a metric tied to a target that shows whether a process is performing as intended. A <strong>key risk indicator</strong> (KRI) is a metric that signals rising risk, often against a tolerance threshold.</p></aside>
+  <p>Before adding a metric, write down three things: the decision it informs, who makes that decision, and what value would make them act. A metric that fails this test is a vanity metric. "Threats blocked this month" usually is: it rises with attacker activity and log volume, and nobody changes anything because of it.</p>
+</section>
+
+<section class="lx-sec" id="time">
+  <h2><span class="lx-n">2</span>Time-based metrics</h2>
+  <p>The longer an attacker goes unnoticed and unchecked, the more damage they do. Time metrics measure the gaps between the moments of an incident.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 220" role="img" aria-labelledby="fig6-t fig6-d">
+      <title id="fig6-t">The incident timeline and its metrics</title>
+      <desc id="fig6-d">A horizontal timeline with five points: compromise, detection, acknowledgement, containment and recovery. Brackets above show dwell time from compromise to detection, then time to acknowledge, time to contain and time to recover. A bracket below spans compromise to containment, labelled the attacker's window.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <path d="M40 110 L720 110" stroke="#7f8a9d" stroke-width="2"/>
+        <circle cx="60" cy="110" r="7" fill="#ffc46b"/>
+        <circle cx="330" cy="110" r="7" fill="#00d1ff"/>
+        <circle cx="420" cy="110" r="7" fill="#00d1ff"/>
+        <circle cx="540" cy="110" r="7" fill="#2ee59d"/>
+        <circle cx="700" cy="110" r="7" fill="#a78bfa"/>
+        <text x="60" y="140" text-anchor="middle" fill="#eef2f8">Compromise</text>
+        <text x="330" y="140" text-anchor="middle" fill="#eef2f8">Detection</text>
+        <text x="420" y="140" text-anchor="middle" fill="#eef2f8">Acknowledged</text>
+        <text x="540" y="140" text-anchor="middle" fill="#eef2f8">Contained</text>
+        <text x="700" y="140" text-anchor="middle" fill="#eef2f8">Recovered</text>
+        <g fill="none" stroke-width="1.6">
+          <path d="M60 80 L60 70 L330 70 L330 80" stroke="#ffc46b"/>
+          <path d="M330 80 L330 70 L420 70 L420 80" stroke="#00d1ff"/>
+          <path d="M420 80 L420 70 L540 70 L540 80" stroke="#2ee59d"/>
+          <path d="M540 80 L540 70 L700 70 L700 80" stroke="#a78bfa"/>
+          <path d="M60 160 L60 172 L540 172 L540 160" stroke="#7f8a9d" stroke-dasharray="5 4"/>
+        </g>
+        <text x="195" y="60" text-anchor="middle">dwell time (detect)</text>
+        <text x="375" y="40" text-anchor="middle">acknowledge</text>
+        <text x="480" y="60" text-anchor="middle">contain</text>
+        <text x="620" y="60" text-anchor="middle">recover</text>
+        <text x="300" y="195" text-anchor="middle">the attacker's window: what containment speed limits</text>
+      </g>
+    </svg>
+    <figcaption>Each interval is owned by a different part of the program, so measure them separately.</figcaption>
+  </figure>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Metric</th><th>From</th><th>To</th><th>Mostly reflects</th></tr></thead>
+      <tbody>
+        <tr><td>Time to detect (and dwell time)</td><td>First malicious activity</td><td>First alert or report</td><td>Telemetry coverage and detection quality</td></tr>
+        <tr><td>Time to acknowledge</td><td>Alert raised</td><td>Analyst starts work</td><td>Staffing, queues and alert volume</td></tr>
+        <tr><td>Time to contain</td><td>Detection</td><td>Attacker can no longer act</td><td>Playbooks, authority and automation</td></tr>
+        <tr><td>Time to recover</td><td>Containment</td><td>Service restored to normal</td><td>Backups, rebuild process and resilience</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>"MTTR" is used for mean time to respond, to recover and to remediate, often in the same organization. Define each metric's start and stop events in writing before reporting it. Also prefer the median and a high percentile, such as the 90th, over the mean: one long incident can drag an average far from what usually happens, and the long tail is often what leadership most needs to see.</p>
+</section>
+
+<section class="lx-sec" id="quality">
+  <h2><span class="lx-n">3</span>Coverage and quality metrics</h2>
+  <p>Fast response to the alerts you raise means little if the alerts miss most attacks. Coverage and quality metrics show how much the SOC can actually see and how good its detections are.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Visibility coverage</p><p>The share of assets sending required telemetry: endpoint agents against the inventory, cloud accounts with audit logging, critical applications with logs in the SIEM.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Detection coverage</p><p>Priority ATT&amp;CK techniques with a detection that has passed a test in the last quarter, not just a mapped rule.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Alert quality</p><p>For each rule, the fraction of alerts that were true positives. Rules that almost never find anything real are candidates for tuning or retirement.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Exposure</p><p>Known exploited vulnerabilities open on internet-facing assets, and how many days each has been open against its deadline.</p></div>
+  </div>
+  <p>Two further measures help explain the rest. The <strong>automation rate</strong> shows how much triage and enrichment runs without a person, which is what lets a small team keep up. <strong>Source of detection</strong> records whether each incident was found by your own detections, by hunting, by a third party or by the attacker announcing it. A rising share found by outsiders is a warning sign however fast the response.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>When a metric becomes a target, people optimize the number rather than the outcome. Reward fast acknowledgement alone and analysts close alerts hastily; reward fewer alerts and they switch off noisy but useful rules. Pair each speed metric with a quality metric.</p></aside>
+</section>
+
+<section class="lx-sec" id="maturity">
+  <h2><span class="lx-n">4</span>Maturity models</h2>
+  <p>Metrics show how a process is performing. Maturity models show how well established and repeatable the capability behind it is, and give a common language for planning improvements. Most use five or six levels in the style of the Capability Maturity Model.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>What it looks like in a SOC</th></tr></thead>
+      <tbody>
+        <tr><td>Initial</td><td>Response depends on individuals. Few written procedures; tools deployed but not tuned.</td></tr>
+        <tr><td>Managed</td><td>Core processes exist for triage and incidents, but vary between people and shifts.</td></tr>
+        <tr><td>Defined</td><td>Documented, consistent processes and playbooks; detections have owners; roles are clear.</td></tr>
+        <tr><td>Quantitatively managed</td><td>Metrics with targets drive decisions; detections are tested; coverage is measured.</td></tr>
+        <tr><td>Optimizing</td><td>Continuous improvement from intelligence, hunting, exercises and incident reviews; heavy, governed automation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two public references are widely used. The <strong>SOC-CMM</strong>, a free self-assessment, scores a SOC's business, people, process, technology and services domains for maturity and capability. The <strong>NIST CSF 2.0</strong> describes four Implementation Tiers (Partial, Risk Informed, Repeatable and Adaptive) for how rigorously an organization manages cyber risk, and its Detect, Respond and Recover outcomes give a checklist of what the capability should achieve.</p>
+  <p>Higher is not always better. Set a target level for each area based on risk: an organization may need an Optimizing incident response capability and be well served by a Defined approach to lower-risk areas. Reassess once a year, and record the evidence behind each score so the next assessment can be compared fairly.</p>
+</section>
+
+<section class="lx-sec" id="reporting">
+  <h2><span class="lx-n">5</span>Reporting to different audiences</h2>
+  <p>The same data serves three audiences, at three cadences, in three different forms.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">SOC team, daily and weekly</p><p>Queue health, alert volumes by rule, open incidents, overdue tasks. Operational detail to run the shift.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Security leadership, monthly</p><p>Trends in time and coverage metrics, rules tuned or retired, exceptions approaching expiry, staffing and tooling issues.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Executives and board, quarterly</p><p>A few key risk indicators against tolerance, significant incidents and what changed because of them, maturity against target, and decisions needed.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's quarterly board pack used to show 2.3 million events and 18,000 alerts. It now shows four measures: median and 90th-percentile time to contain (6 and 31 hours), priority techniques with tested detections (41 of 55), internet-facing KEV findings past deadline (2, both with approved exceptions), and incidents found externally (1 of 14). Each comes with a trend and one sentence on what is being done.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: build a metric set</h2>
+  <p>Allow ninety minutes with the SOC lead and whoever reports to leadership.</p>
+  <ol class="lx-steps">
+    <li><strong>Audit current metrics.</strong> For each metric you report, write the decision it informs. Drop the ones with none.</li>
+    <li><strong>Define the clocks.</strong> Write precise start and stop events for detect, acknowledge, contain and recover, and check your case data records them.</li>
+    <li><strong>Pair speed with quality.</strong> For every time-based metric, choose a coverage or quality metric to report alongside it.</li>
+    <li><strong>Score maturity.</strong> Run a SOC-CMM self-assessment or a CSF 2.0 tier review for detection and response, and set a target for each area.</li>
+    <li><strong>Draft one board page.</strong> Choose no more than five measures, each with a trend, a tolerance and the action under way.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>KPI</dt><dd>A key performance indicator: a metric with a target that shows whether a process performs as intended.</dd></div>
+    <div><dt>KRI</dt><dd>A key risk indicator: a metric that signals rising risk, often against a tolerance threshold.</dd></div>
+    <div><dt>Dwell time</dt><dd>How long an attacker is present in an environment before being detected.</dd></div>
+    <div><dt>Time to contain</dt><dd>The time from detection until the attacker can no longer act in the environment.</dd></div>
+    <div><dt>Detection coverage</dt><dd>The share of priority attacker techniques covered by detections that have been tested.</dd></div>
+    <div><dt>Vanity metric</dt><dd>A number that is easy to report but does not inform any decision.</dd></div>
+    <div><dt>Maturity model</dt><dd>A staged description of how established, repeatable and measured a capability is.</dd></div>
+    <div><dt>Implementation Tiers</dt><dd>The four CSF 2.0 levels describing the rigor of an organization's cyber risk management.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A SOC reports a mean time to contain of 30 hours. Most incidents are contained within 5 hours, but one took three weeks. What is the better way to report this?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Report only the mean, since it already includes every incident in the period</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Remove the three-week incident from the data as an outlier and recalculate</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Report the fastest incident, since it shows what the team is capable of</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Report the median and a high percentile, and explain the long incident</span></button></div>
+              <p class="lx-why" data-why="One long incident drags the mean far from the typical case. The median shows what usually happens, a high percentile shows the tail, and the tail is often what leadership needs to see." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A SOC manager sets a target to acknowledge every alert within five minutes. Six months later the target is met, but two incidents were missed in alerts closed as benign. What went wrong?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A speed target with no paired quality measure encouraged hasty closures</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Five minutes is too slow, so the target should have been one minute</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Acknowledgement time is not a recognized SecOps metric at all</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The SOC should have reported the mean instead of meeting a fixed target</span></button></div>
+              <p class="lx-why" data-why="When a metric becomes a target, people optimize the number. Pairing time to acknowledge with a quality measure, such as reopened or missed incidents, guards against this." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Which of these is a vanity metric for a board report?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Internet-facing KEV findings past their remediation deadline</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Priority ATT&amp;CK techniques with a detection tested this quarter</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Total security events processed by the SIEM this quarter</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Incidents found by outside parties rather than by internal detection</span></button></div>
+              <p class="lx-why" data-why="Event volume rises with log sources and attacker noise and does not inform any decision. The others are tied to risk tolerance, detection coverage or detection effectiveness." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Over a year, the share of incidents first reported by customers and partners rises from 1 in 20 to 1 in 5, while time to contain improves. What does this most likely indicate?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The SOC is performing better, because faster containment outweighs everything else</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Detection coverage is weakening, because outsiders are finding more of the incidents</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Customers have become better at reporting, so the metric should be ignored</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Incident severity ratings are too low and should be reset to a higher baseline</span></button></div>
+              <p class="lx-why" data-why="Source of detection shows whether your own controls find attacks. A rising share found by outsiders signals detection gaps, however quickly the response runs once someone notices." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A company finishes a SOC-CMM self-assessment and the CISO proposes reaching the top maturity level in every domain within a year. What is the better approach?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Agree, because the highest level in every domain is the only defensible goal</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Skip maturity targets and focus only on reducing mean time to respond</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Use the CSF 2.0 Implementation Tiers instead, since SOC-CMM is not recognized</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Set a target level for each domain based on risk, and record evidence for each score</span></button></div>
+              <p class="lx-why" data-why="Higher maturity is not always better value. Targets should reflect the risk in each area, and recorded evidence lets the next assessment be compared fairly." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../cloud-operations/"><small>← Previous</small><b>Cloud security operations</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"security-operations","lesson":"metrics-maturity","title":"SecOps metrics and maturity","checks":[{"answer":3},{"answer":0},{"answer":2},{"answer":1},{"answer":3}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Security Operations Fundamentals","item":"https://academy.aivric.com/foundations/security-operations/"},{"@type":"ListItem","position":4,"name":"SecOps metrics and maturity","item":"https://academy.aivric.com/foundations/security-operations/metrics-maturity/"}]},{"@type":"LearningResource","name":"SecOps metrics and maturity","description":"Metrics that drive decisions, time-based and quality measures, maturity models such as SOC-CMM and CSF 2.0 tiers, and reporting to each audience.","url":"https://academy.aivric.com/foundations/security-operations/metrics-maturity/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Security Operations Fundamentals","url":"https://academy.aivric.com/foundations/security-operations/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

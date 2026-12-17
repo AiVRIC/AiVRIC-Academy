@@ -1,0 +1,127 @@
+<section class="lx-sec" id="layers">
+  <h2><span class="lx-n">1</span>Where container risk lives</h2>
+  <p>Containers changed how software is packaged and run, and with it where security controls belong. A container is not a small virtual machine. It is a process on a shared host kernel, isolated by kernel features, started from an image that someone built, stored and pulled. Each of those steps carries its own risks.</p>
+  <p><strong>NIST SP 800-190</strong>, the Application Container Security Guide, sorts them into five areas, and the structure has held up well since its publication in 2017:</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 290" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The five container risk areas from NIST SP 800-190</title>
+      <desc id="fig5-d">Five stacked layers. At the top, images, with risks of known vulnerabilities, embedded secrets and untrusted sources. Then registries, with weak access control and stale images. Then the orchestrator, with over-broad administrative access and unrestricted network traffic. Then running containers, with privileged settings and runtime compromise. At the bottom, the host operating system, with a shared kernel and a large attack surface. Each layer lists its main controls on the right.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">RISK AREA</text>
+        <text x="440" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">MAIN CONTROLS</text>
+        <rect x="20" y="34" width="400" height="44" rx="8" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="36" y="54" fill="#eef2f8" font-size="14" font-weight="600">Images</text>
+        <text x="36" y="70">vulnerable packages, embedded secrets, untrusted base</text>
+        <text x="440" y="60">minimal base, scan, rebuild, sign</text>
+        <rect x="20" y="86" width="400" height="44" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="36" y="106" fill="#eef2f8" font-size="14" font-weight="600">Registries</text>
+        <text x="36" y="122">weak access control, stale images still pulled</text>
+        <text x="440" y="112">authenticated access, retention, verify on pull</text>
+        <rect x="20" y="138" width="400" height="44" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="36" y="158" fill="#eef2f8" font-size="14" font-weight="600">Orchestrator</text>
+        <text x="36" y="174">broad admin access, open pod-to-pod traffic</text>
+        <text x="440" y="164">RBAC, admission policy, network policy</text>
+        <rect x="20" y="190" width="400" height="44" rx="8" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="36" y="210" fill="#eef2f8" font-size="14" font-weight="600">Containers</text>
+        <text x="36" y="226">privileged settings, runtime compromise</text>
+        <text x="440" y="216">Pod Security Standards, runtime detection</text>
+        <rect x="20" y="242" width="400" height="44" rx="8" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="36" y="262" fill="#eef2f8" font-size="14" font-weight="600">Host OS</text>
+        <text x="36" y="278">shared kernel, large attack surface</text>
+        <text x="440" y="268">minimal container-focused OS, patching</text>
+        <g stroke="#7f8a9d" stroke-dasharray="3 4" stroke-width="1">
+          <path d="M420 56 L436 56"/><path d="M420 108 L436 108"/><path d="M420 160 L436 160"/><path d="M420 212 L436 212"/><path d="M420 264 L436 264"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Controls at one layer do not cover another. A perfectly hardened image can still run as privileged if the orchestrator allows it.</figcaption>
+  </figure>
+  <p>With a managed Kubernetes service, the cloud provider runs the control plane and often the node operating system, but the customer still owns workload configuration, access control, network policy and everything in the images. Read the provider's shared responsibility statement for the exact split.</p>
+</section>
+
+<section class="lx-sec" id="images">
+  <h2><span class="lx-n">2</span>Hardening images</h2>
+  <p>Most container vulnerabilities arrive through the image: an old base layer, packages nobody needed, or a secret copied in during the build. Image hardening is cheap to do once in a shared base image and expensive to retrofit across hundreds of services.</p>
+  <ul class="lx-checklist">
+    <li><strong>Start small.</strong> Use a minimal or distroless base that contains only the runtime the application needs. Fewer packages means fewer vulnerabilities and fewer tools for an intruder.</li>
+    <li><strong>Use multi-stage builds.</strong> Compile in one stage and copy only the result into the final image, so compilers and build tools never ship.</li>
+    <li><strong>Pin by digest.</strong> Reference base images by their content digest, not a floating tag such as "latest", and update them through reviewed changes.</li>
+    <li><strong>Run as a non-root user.</strong> Set a specific unprivileged user in the image, so the default is safe even before the cluster enforces it.</li>
+    <li><strong>Keep secrets out.</strong> Never copy credentials into an image or pass them as build arguments; every layer can be read by anyone who can pull the image.</li>
+    <li><strong>Scan and rebuild.</strong> Scan in the pipeline, block on new critical findings, and rebuild on a schedule so base image fixes reach running services. Containers are replaced, not patched in place.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's platform team replaced a general-purpose base image with a distroless one for its Java services. Each image shrank to a fraction of its former size, and the image scanner's open findings for those services dropped from several hundred to a handful, most of them in the application's own dependencies.</p></aside>
+</section>
+
+<section class="lx-sec" id="cluster">
+  <h2><span class="lx-n">3</span>Securing the cluster</h2>
+  <p>The <strong>CIS Kubernetes Benchmark</strong> is the standard configuration baseline for clusters, with versions matched to Kubernetes releases and variants for the major managed services. Open-source tools can check a cluster against it automatically. The controls that matter most fall into a few groups:</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">The API server</p><p>Not reachable from the internet, or reachable only through an allow list. Anonymous access off. Audit logging on and shipped to central storage.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">RBAC</p><p>Roles scoped to namespaces where possible, no wildcard permissions, and the cluster administrator role kept for break-glass use. Access to read Secrets, create pods or bind roles is treated as near-administrative.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Service accounts</p><p>One per workload, with only the permissions it needs. Turn off automatic token mounting for pods that do not call the Kubernetes API.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Secrets and versions</p><p>Kubernetes Secrets are only base64-encoded by default; enable encryption at rest or use an external secrets manager. Stay on a supported Kubernetes minor version, since each gets patches for only about a year.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Permission to create pods in a namespace is effectively permission to use every Secret and service account in it, because a new pod can mount them. Review who holds it as carefully as who holds administrator rights.</p></aside>
+</section>
+
+<section class="lx-sec" id="workloads">
+  <h2><span class="lx-n">4</span>Workload security and admission control</h2>
+  <p>Kubernetes once had PodSecurityPolicy to restrict what pods could do. It was deprecated and then removed in Kubernetes 1.25, in 2022. Its replacement is the <strong>Pod Security Standards</strong>, enforced by the built-in Pod Security Admission controller with a label on each namespace. There are three profiles:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Profile</th><th>What it allows</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>Privileged</td><td>Anything, with no restrictions</td><td>Only trusted system and infrastructure components that genuinely need host access</td></tr>
+        <tr><td>Baseline</td><td>Blocks known privilege escalations: privileged containers, host namespaces, host path volumes, added dangerous capabilities</td><td>A minimum for all application namespaces, and a stepping stone</td></tr>
+        <tr><td>Restricted</td><td>Baseline plus hardening: must run as non-root, no privilege escalation, all capabilities dropped, a seccomp profile set</td><td>The target for application workloads</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each namespace can be set to enforce, warn or audit against a profile, so teams can see what would break before enforcement is switched on. A workload that meets the restricted profile sets these fields in its security context: run as non-root, disallow privilege escalation, drop all Linux capabilities, use the runtime's default seccomp profile, and, where the application allows, a read-only root file system. Add CPU and memory limits so one compromised or faulty pod cannot starve its neighbors.</p>
+  <p>Pod Security Admission covers a fixed set of rules. For anything else, such as allowing images only from the company registry, requiring signatures from the company's build pipeline, or requiring owner labels, clusters use a <strong>policy engine</strong> as an admission controller, or Kubernetes' built-in validating admission policies. This is where the verification described in lesson 4 is enforced: an unsigned image, or one signed by the wrong identity, never starts.</p>
+</section>
+
+<section class="lx-sec" id="network">
+  <h2><span class="lx-n">5</span>Network policy</h2>
+  <p>By default, every pod in a Kubernetes cluster can talk to every other pod, in every namespace. An attacker who compromises one web pod can reach the database, the internal admin tool and the metadata service. <strong>NetworkPolicy</strong> objects change that, but only if the cluster's network plugin enforces them; check before relying on them.</p>
+  <ul class="lx-list">
+    <li><strong>Default deny.</strong> In each application namespace, a policy that denies all ingress and egress, so every allowed flow has to be declared.</li>
+    <li><strong>Allow by label.</strong> Then allow only the flows the application needs: the frontend to the API on one port, the API to the database on another.</li>
+    <li><strong>Control egress.</strong> Limit outbound traffic to the destinations each workload needs. Block access to the cloud metadata endpoint for pods that have no reason to use it.</li>
+    <li><strong>Encrypt service traffic.</strong> Where services handle sensitive data, use mutual TLS between them, often through a service mesh, so traffic is both encrypted and authenticated.</li>
+  </ul>
+  <p>The data flow diagram from lesson 2 is a good starting point for network policy: the allowed flows in the diagram are the allowed flows in the cluster.</p>
+</section>
+
+<section class="lx-sec" id="runtime">
+  <h2><span class="lx-n">6</span>Runtime detection and response</h2>
+  <p>Prevention will sometimes fail, so watch running workloads too. Runtime sensors observe system calls, process launches, file changes and network connections inside containers, and alert on behavior that should never happen in an immutable workload: a shell starting in a production container, a package manager running, a write to a system directory, an outbound connection to an unknown address.</p>
+  <p>Because containers are meant to be immutable, <strong>drift</strong> from the image is itself a strong signal. Response is different too: rather than cleaning a compromised container, capture what you need for investigation, isolate it with a network policy, then delete it and let the orchestrator replace it from a known-good image. Then fix the cause, whether a vulnerable package, a leaked credential or a missing policy, so the replacement is not compromised the same way.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: assess one cluster</h2>
+  <p>Take an hour with one non-production cluster and its platform owner.</p>
+  <ol class="lx-steps">
+    <li><strong>Run the benchmark.</strong> Check the cluster against the CIS Kubernetes Benchmark with an open-source tool, and list the failed controls by severity.</li>
+    <li><strong>Label the namespaces.</strong> Set every application namespace to warn and audit against the restricted Pod Security Standard, and record which workloads would fail.</li>
+    <li><strong>Review RBAC.</strong> List every subject bound to cluster administrator, and everyone who can create pods or read Secrets. Remove what is not needed.</li>
+    <li><strong>Test the network.</strong> From a test pod in one namespace, try to reach a database in another. If it works, add default-deny policies and allow only declared flows.</li>
+    <li><strong>Trigger an alert.</strong> Open a shell in a test container and confirm that runtime detection raises an alert that reaches someone.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>NIST SP 800-190</dt><dd>NIST's Application Container Security Guide, covering image, registry, orchestrator, container and host risks.</dd></div>
+    <div><dt>CIS Kubernetes Benchmark</dt><dd>A consensus configuration baseline for Kubernetes clusters, versioned with Kubernetes releases.</dd></div>
+    <div><dt>Distroless image</dt><dd>A minimal container image with only the application and its runtime, without a shell or package manager.</dd></div>
+    <div><dt>RBAC</dt><dd>Role-based access control: Kubernetes roles and bindings that decide who can do what to which resources.</dd></div>
+    <div><dt>Pod Security Standards</dt><dd>Three Kubernetes profiles, privileged, baseline and restricted, enforced per namespace by Pod Security Admission.</dd></div>
+    <div><dt>Admission controller</dt><dd>A component that checks or changes requests to the Kubernetes API before objects are created.</dd></div>
+    <div><dt>NetworkPolicy</dt><dd>A Kubernetes object that restricts which pods can send traffic to and receive traffic from each other.</dd></div>
+    <div><dt>Drift</dt><dd>Any change in a running container compared with the image it started from.</dd></div>
+  </dl>
+</section>

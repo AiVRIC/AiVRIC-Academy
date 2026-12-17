@@ -1,0 +1,131 @@
+<section class="lx-sec" id="landscape">
+  <h2><span class="lx-n">1</span>Frameworks, standards and laws</h2>
+  <p>AI governance draws on three kinds of source, and confusing them causes most of the wasted effort in early programs. A <strong>framework</strong> such as the NIST AI Risk Management Framework is voluntary guidance on what good looks like. A <strong>management system standard</strong> such as ISO/IEC 42001 sets requirements an organization can choose to adopt and have independently audited. A <strong>law</strong> such as the EU AI Act sets obligations that apply whether or not you choose them, with regulators and penalties behind them.</p>
+  <p>The practical approach is the same one used in security programs: build one set of governance practices and controls, then map each source onto it. This lesson gives you enough of each source to do that mapping. It is an orientation, not legal advice; for any specific obligation, read the text and take advice.</p>
+</section>
+
+<section class="lx-sec" id="nist">
+  <h2><span class="lx-n">2</span>NIST AI RMF and the Generative AI Profile</h2>
+  <p>The <strong>NIST AI Risk Management Framework 1.0</strong> (NIST AI 100-1), published in January 2023, is voluntary and sector-neutral. It describes the characteristics of trustworthy AI: valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair, with harmful bias managed. It then organizes the work into four functions.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Govern</p><p>Cross-cutting. Policies, accountability, culture, workforce diversity and expertise, and processes for third-party and supply chain risk. It informs the other three.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Map</p><p>Establish context for each system: its purpose, users, affected people, the setting it runs in and the risks that follow from them.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Measure</p><p>Assess, analyze and track the risks identified, with quantitative, qualitative or mixed methods, including testing before and after deployment.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Manage</p><p>Prioritize and act on risks, decide whether a system should proceed, respond to incidents, and keep treating risk as the system runs.</p></div>
+  </div>
+  <p>NIST publishes a companion Playbook with suggested actions for each subcategory. In July 2024 it added the <strong>Generative AI Profile</strong>, NIST AI 600-1, which names risks that are new or made worse by generative AI. They include confabulation (confident but false output), information security, data privacy, intellectual property, harmful bias and homogenization, information integrity, harmful or degrading content, the human–AI configuration (such as over-reliance), value chain and component integration, environmental impact, and the misuse of AI to obtain dangerous chemical, biological, radiological or nuclear information. For each, the profile suggests actions mapped to the four functions.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>US federal AI policy changed direction in 2025, and NIST's AI publications may be revised as a result. The AI RMF remains widely used as a reference regardless, including outside the US. Check NIST's site for the current version before you cite it.</p></aside>
+</section>
+
+<section class="lx-sec" id="iso">
+  <h2><span class="lx-n">3</span>ISO/IEC 42001 and its companion standards</h2>
+  <p><strong>ISO/IEC 42001:2023</strong>, published in December 2023, is the first international management system standard for AI. It uses the same harmonized structure as ISO/IEC 27001, so clauses 4 to 10 cover context, leadership, planning, support, operation, performance evaluation and improvement. Organizations that already run an information security management system can extend much of it.</p>
+  <p>What 42001 adds is AI-specific. It requires an AI policy, defined roles, an <strong>AI risk assessment</strong> and treatment process, and an <strong>AI system impact assessment</strong> of consequences for individuals, groups and society. Annex A lists reference controls, covering topics such as AI policy, internal organization, resources, impact assessment, the system lifecycle, data, information for interested parties, responsible use and third-party relationships. As with 27001, a <strong>statement of applicability</strong> records which controls apply and why. Because it sets requirements, an organization can have its AI management system assessed in a certification audit by an accredited body.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">ISO/IEC 23894:2023</p><p>Guidance on AI risk management. It adapts the ISO 31000 process to AI, with AI-specific risk sources and lifecycle considerations. It gives guidance, not certifiable requirements.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">ISO/IEC 42005:2025</p><p>Guidance on AI system impact assessment: when to do one, what to consider, and how to document it. It supports the impact assessment 42001 requires.</p></div>
+  </div>
+  <p>Other parts of the family exist, including ISO/IEC 22989 for concepts and terminology and ISO/IEC 42006 for bodies that audit against 42001. You do not need them to start, but auditors and vendors will refer to them.</p>
+</section>
+
+<section class="lx-sec" id="eu">
+  <h2><span class="lx-n">4</span>The EU AI Act</h2>
+  <p>The <strong>EU AI Act</strong>, Regulation (EU) 2024/1689, entered into force on 1 August 2024. It applies to providers placing AI systems on the EU market and to deployers in the EU, and it can reach organizations outside the EU when a system's output is used in the EU. It sorts AI by risk.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Tier</th><th>Examples</th><th>What follows</th></tr></thead>
+      <tbody>
+        <tr><td>Prohibited</td><td>Social scoring; manipulation that causes significant harm; exploiting vulnerabilities; emotion recognition at work or in education; untargeted scraping of facial images; predicting crime from profiling alone</td><td>Banned outright, with narrow exceptions</td></tr>
+        <tr><td>High-risk</td><td>Safety components of regulated products; uses listed in Annex III, such as hiring, credit scoring, life and health insurance pricing, education, essential services and law enforcement</td><td>Risk management, data governance, documentation, logging, human oversight, accuracy and robustness, conformity assessment; duties for deployers too</td></tr>
+        <tr><td>Transparency</td><td>Chatbots, deepfakes and other synthetic content</td><td>Tell people they are dealing with AI; mark or disclose generated content</td></tr>
+        <tr><td>Minimal</td><td>Spam filters, most internal productivity uses</td><td>No new obligations, beyond AI literacy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>General-purpose AI models, the foundation models others build on, have their own regime. Their providers must keep technical documentation, give information to downstream providers, have a copyright policy and publish a summary of training content. Models with systemic risk carry extra duties, including evaluation and incident reporting. A voluntary code of practice for these providers was published in July 2025.</p>
+  <p>Penalties scale with the breach. For prohibited practices, fines can reach 35 million euros or seven per cent of worldwide annual turnover, whichever is higher; most other breaches can reach 15 million euros or three per cent.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">EU AI Act application dates as enacted</title>
+      <desc id="fig2-d">A timeline. August 2024: entry into force. February 2025: prohibitions and AI literacy apply. August 2025: general-purpose AI model obligations and penalties apply. August 2026: most remaining obligations, including Annex III high-risk systems and transparency duties, as enacted. August 2027: high-risk systems in regulated products. A dashed note says proposed amendments could move the high-risk dates later.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <path d="M40 90 L720 90" stroke="#7f8a9d" stroke-width="1.4"/>
+        <circle cx="60" cy="90" r="6" fill="#a78bfa"/>
+        <circle cx="200" cy="90" r="6" fill="#00d1ff"/>
+        <circle cx="340" cy="90" r="6" fill="#00d1ff"/>
+        <circle cx="500" cy="90" r="6" fill="#2ee59d"/>
+        <circle cx="660" cy="90" r="6" fill="#2ee59d"/>
+        <text x="60" y="66" text-anchor="middle" fill="#eef2f8" font-weight="600">Aug 2024</text>
+        <text x="200" y="66" text-anchor="middle" fill="#eef2f8" font-weight="600">Feb 2025</text>
+        <text x="340" y="66" text-anchor="middle" fill="#eef2f8" font-weight="600">Aug 2025</text>
+        <text x="500" y="66" text-anchor="middle" fill="#eef2f8" font-weight="600">Aug 2026</text>
+        <text x="660" y="66" text-anchor="middle" fill="#eef2f8" font-weight="600">Aug 2027</text>
+        <text x="60" y="116" text-anchor="middle">In force</text>
+        <text x="200" y="116" text-anchor="middle">Prohibitions,</text>
+        <text x="200" y="132" text-anchor="middle">AI literacy</text>
+        <text x="340" y="116" text-anchor="middle">GPAI models,</text>
+        <text x="340" y="132" text-anchor="middle">penalties</text>
+        <text x="500" y="116" text-anchor="middle">Annex III high-risk,</text>
+        <text x="500" y="132" text-anchor="middle">transparency</text>
+        <text x="660" y="116" text-anchor="middle">High-risk in</text>
+        <text x="660" y="132" text-anchor="middle">regulated products</text>
+        <rect x="420" y="160" width="320" height="50" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="580" y="182" text-anchor="middle" fill="#eef2f8">Proposed amendments could move</text>
+        <text x="580" y="199" text-anchor="middle" fill="#eef2f8">the high-risk dates later</text>
+      </g>
+    </svg>
+    <figcaption>The dates as enacted in 2024. Treat the high-risk dates as subject to change until amendments are final.</figcaption>
+  </figure>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>In November 2025 the European Commission proposed a "digital omnibus" that would simplify parts of the Act and tie the start of high-risk obligations to the availability of harmonized standards and support tools, with later backstop dates, reported as December 2027 for Annex III systems and August 2028 for regulated products. It also proposed changes to how the AI literacy duty works. Amendments need agreement by the Parliament and the Council, and their scope and dates can change along the way. Check the current consolidated text before you tell anyone a date. Do not pause preparation in the meantime: the work a high-risk system needs takes longer than any likely delay.</p></aside>
+</section>
+
+<section class="lx-sec" id="other">
+  <h2><span class="lx-n">5</span>OECD principles and US state laws</h2>
+  <p>The <strong>OECD AI Principles</strong>, adopted in 2019 and updated in May 2024, are the common reference point behind many national approaches. Five values-based principles cover inclusive growth and well-being; human rights and democratic values, including fairness and privacy; transparency and explainability; robustness, security and safety; and accountability. The OECD's definition of an AI system, revised in 2023, is the basis for the EU AI Act's definition.</p>
+  <p>The United States has no comprehensive federal AI law. Obligations come from existing law applied to AI, such as consumer protection, anti-discrimination and sector rules, and from a growing number of state and local laws.</p>
+  <ul class="lx-list">
+    <li><strong>Colorado AI Act (SB 24-205).</strong> Requires developers and deployers of high-risk AI used in consequential decisions, such as employment, lending, housing, insurance and health care, to use reasonable care against algorithmic discrimination, with risk management programs, impact assessments and notices. Its effective date has already moved once, from February 2026 to June 2026, and further amendment has been debated. Check its current status and content before relying on it.</li>
+    <li><strong>New York City Local Law 144.</strong> Since July 2023, employers using automated employment decision tools for hiring or promotion in the city must commission an annual bias audit and notify candidates.</li>
+    <li><strong>Other states.</strong> Several states have passed narrower laws on disclosure, deepfakes, chatbots or government use, and federal action in late 2025 aimed to challenge or preempt some state AI laws. Expect this map to keep changing.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="crosswalk">
+  <h2><span class="lx-n">6</span>Using them together</h2>
+  <p>The sources overlap more than they differ. Each expects accountability, an inventory, risk and impact assessment, controls over data and the lifecycle, human oversight, transparency and monitoring. A practical division of labour:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Source</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>ISO/IEC 42001</td><td>The structure of the program itself: policy, roles, risk process, internal audit and management review</td></tr>
+        <tr><td>NIST AI RMF and AI 600-1</td><td>The content of risk work: what to map and measure for each system, especially generative AI</td></tr>
+        <tr><td>EU AI Act and state laws</td><td>The hard obligations, deadlines and documentation each in-scope system must meet</td></tr>
+        <tr><td>OECD principles</td><td>The values statement in the AI policy, in language regulators recognize</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: build your obligations map</h2>
+  <ol class="lx-steps">
+    <li><strong>Decide your anchor.</strong> Choose the framework that structures your program, usually ISO/IEC 42001 or the NIST AI RMF, and say why in one sentence.</li>
+    <li><strong>List applicable laws.</strong> For each market you serve, note the AI-specific laws that may apply, and whether you are a provider or deployer under each.</li>
+    <li><strong>Record dates with sources.</strong> Write each application date next to the text it comes from and the date you last checked it.</li>
+    <li><strong>Assign a watcher.</strong> Give one person, usually in legal or compliance, the job of tracking amendments and reporting changes to the committee each quarter.</li>
+    <li><strong>Map once.</strong> Link each obligation to the program control that meets it, rather than starting a project per law.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>NIST AI RMF</dt><dd>NIST's voluntary AI Risk Management Framework, organized into the Govern, Map, Measure and Manage functions.</dd></div>
+    <div><dt>Confabulation</dt><dd>NIST's term for generative AI producing confident but false or invented content, often called hallucination.</dd></div>
+    <div><dt>ISO/IEC 42001</dt><dd>The international management system standard for AI, against which an organization can be independently audited.</dd></div>
+    <div><dt>AI system impact assessment</dt><dd>An assessment of a system's potential consequences for individuals, groups and society, required by ISO/IEC 42001 and described in ISO/IEC 42005.</dd></div>
+    <div><dt>High-risk AI system</dt><dd>Under the EU AI Act, a system that is a safety component of a regulated product or is used in an area listed in Annex III.</dd></div>
+    <div><dt>General-purpose AI model</dt><dd>A model that can perform a wide range of tasks and is built into many downstream systems, with its own obligations under the EU AI Act.</dd></div>
+    <div><dt>Digital omnibus</dt><dd>The European Commission's November 2025 proposal to simplify EU digital rules, including changes to the AI Act's timeline.</dd></div>
+  </dl>
+</section>

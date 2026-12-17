@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>CI/CD pipeline security — DevSecOps | AiVRIC Learning</title>
+    <meta name="description" content="Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/devsecops/pipeline/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CI/CD pipeline security — DevSecOps | AiVRIC Learning" />
+    <meta property="og:description" content="Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/devsecops/pipeline/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CI/CD pipeline security — DevSecOps | AiVRIC Learning" />
+    <meta name="twitter:description" content="Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations · DevSecOps</small><b>DevSecOps Fundamentals</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="devsecops" data-total="6"><span></span></div></a>
+          <ol><li><a href="../fundamentals/" data-course="devsecops" data-lesson="fundamentals"><span class="lx-rail-n"><span>1</span></span><span>DevSecOps fundamentals</span></a></li><li><a href="../secure-sdlc/" data-course="devsecops" data-lesson="secure-sdlc"><span class="lx-rail-n"><span>2</span></span><span>Secure SDLC and threat modeling</span></a></li><li><a href="../testing/" data-course="devsecops" data-lesson="testing"><span class="lx-rail-n"><span>3</span></span><span>Application security testing</span></a></li><li><a href="../pipeline/" data-course="devsecops" data-lesson="pipeline" aria-current="page"><span class="lx-rail-n"><span>4</span></span><span>CI/CD pipeline security</span></a></li><li><a href="../containers/" data-course="devsecops" data-lesson="containers"><span class="lx-rail-n"><span>5</span></span><span>Container and Kubernetes security</span></a></li><li><a href="../maturity/" data-course="devsecops" data-lesson="maturity"><span class="lx-rail-n"><span>6</span></span><span>Program maturity and governance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#target">Why pipelines are a prime target</a><a href="#identity">Pipeline identities and secrets</a><a href="#source">Protecting source and dependencies</a><a href="#build">Build integrity and SLSA</a><a href="#sbom">SBOMs, signing and verification</a><a href="#practice">In practice: harden one pipeline</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">DevSecOps</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 4 of 6 · 40 min</p>
+            <h1>CI/CD pipeline security</h1>
+            <p class="sx-lede">Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why CI/CD pipelines are a prime target and where they can be attacked</li><li>Apply least privilege, short-lived credentials and secret handling to pipeline jobs</li><li>Protect source and dependencies with branch protection, pinning and lockfiles</li><li>Use SLSA build levels, SBOMs, signing and verification to prove what was deployed</li></ul></div>
+          </header>
+<section class="lx-sec" id="target">
+  <h2><span class="lx-n">1</span>Why pipelines are a prime target</h2>
+  <p>A CI/CD pipeline has read access to all of an organization's code, holds credentials for its cloud accounts and registries, and is trusted to put software into production. Often it is also run with broad default permissions and little monitoring. To an attacker, that combination is better than a production server: compromise the pipeline once and every release carries your code, signed and delivered by the victim.</p>
+  <p>The pattern is well established. In 2020, attackers inside a network-management vendor's build system inserted a backdoor into a routine software update, which thousands of customers then installed as a trusted release. In 2024, a long social-engineering campaign gave an attacker maintainer rights on the widely used open-source xz compression library, and a backdoor was placed in its release packages; an engineer caught it by chance, investigating a small slowdown, before it reached the stable releases of major Linux distributions. In both cases the source code that reviewers looked at was not the whole story.</p>
+  <p>In 2023, CISA and NSA published joint guidance on defending CI/CD environments. Its recurring themes are the backbone of this lesson: control who and what can change the pipeline, manage pipeline secrets and identities tightly, and be able to prove that what you deployed is what you built.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 270" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">Where a delivery pipeline can be attacked</title>
+      <desc id="fig4-d">Five stages from left to right: source repository, dependencies, build runner, artifact registry and deployment. Under each is the main attack: a malicious change or stolen developer account, a poisoned or look-alike package, a compromised runner or stolen pipeline token, a swapped artifact, and deployment of an unverified image. Above the stages, the matching controls: branch protection and review, pinning and lockfiles, ephemeral runners and short-lived identity, signing and provenance, and signature verification at admission.</desc>
+      <defs>
+        <marker id="fig4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="22" font-size="11" letter-spacing="2" fill="#2ee59d">CONTROL</text>
+        <text x="20" y="252" font-size="11" letter-spacing="2" fill="#ffc46b">ATTACK</text>
+        <g text-anchor="middle">
+          <text x="85" y="48" fill="#2ee59d">branch protection</text><text x="85" y="64" fill="#2ee59d">and review</text>
+          <text x="235" y="48" fill="#2ee59d">pinning and</text><text x="235" y="64" fill="#2ee59d">lockfiles</text>
+          <text x="385" y="48" fill="#2ee59d">ephemeral runner,</text><text x="385" y="64" fill="#2ee59d">short-lived identity</text>
+          <text x="535" y="48" fill="#2ee59d">signing and</text><text x="535" y="64" fill="#2ee59d">provenance</text>
+          <text x="685" y="48" fill="#2ee59d">verify at</text><text x="685" y="64" fill="#2ee59d">admission</text>
+        </g>
+        <rect x="20" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="170" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="320" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="470" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <rect x="620" y="95" width="130" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <g text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">
+          <text x="85" y="132">Source</text><text x="235" y="132">Dependencies</text><text x="385" y="132">Build</text><text x="535" y="132">Registry</text><text x="685" y="132">Deploy</text>
+        </g>
+        <g stroke="#b6bfce" stroke-width="1.3" fill="none">
+          <path d="M150 127 L168 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M300 127 L318 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M450 127 L468 127" marker-end="url(#fig4-arrow)"/>
+          <path d="M600 127 L618 127" marker-end="url(#fig4-arrow)"/>
+        </g>
+        <g stroke-dasharray="4 4" stroke-width="1.2">
+          <path d="M85 74 L85 93" stroke="#2ee59d"/><path d="M235 74 L235 93" stroke="#2ee59d"/><path d="M385 74 L385 93" stroke="#2ee59d"/><path d="M535 74 L535 93" stroke="#2ee59d"/><path d="M685 74 L685 93" stroke="#2ee59d"/>
+          <path d="M85 161 L85 180" stroke="#ffc46b"/><path d="M235 161 L235 180" stroke="#ffc46b"/><path d="M385 161 L385 180" stroke="#ffc46b"/><path d="M535 161 L535 180" stroke="#ffc46b"/><path d="M685 161 L685 180" stroke="#ffc46b"/>
+        </g>
+        <g text-anchor="middle" fill="#ffc46b">
+          <text x="85" y="198">malicious change,</text><text x="85" y="214">stolen account</text>
+          <text x="235" y="198">poisoned or</text><text x="235" y="214">look-alike package</text>
+          <text x="385" y="198">compromised runner,</text><text x="385" y="214">stolen token</text>
+          <text x="535" y="198">swapped</text><text x="535" y="214">artifact</text>
+          <text x="685" y="198">unverified</text><text x="685" y="214">image runs</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every stage between a commit and a running workload is a place to insert code. Each needs its own control, because a check at one stage cannot see tampering at the next.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="identity">
+  <h2><span class="lx-n">2</span>Pipeline identities and secrets</h2>
+  <p>A pipeline job usually receives a token to read the repository and, often, credentials to push images and deploy to cloud accounts. Anyone who can make the job run their code, through a malicious pull request, a compromised build tool or a poisoned dependency, inherits those credentials. Treat a pipeline compromise as an infrastructure incident, not only a code integrity event.</p>
+  <ul class="lx-checklist">
+    <li><strong>Least privilege per job.</strong> The test job needs no deploy rights. The deploy job for staging cannot touch production. Default tokens are set to read-only and widened per job only where needed.</li>
+    <li><strong>Short-lived, federated credentials.</strong> Instead of storing long-lived cloud keys in the pipeline, the job proves its identity with a signed OpenID Connect token and receives credentials that expire within the hour, scoped to that repository and branch.</li>
+    <li><strong>Secrets in a secrets manager.</strong> Never in pipeline files, Dockerfiles or the repository. Injected at runtime, masked in logs, and rotated on a schedule and after any suspected exposure.</li>
+    <li><strong>No secrets for untrusted code.</strong> Pull requests from forks and external contributors run without access to secrets or privileged runners until a maintainer approves them.</li>
+    <li><strong>Protected pipeline definitions.</strong> Changes to pipeline files and deployment configuration need review by a code owner, just like production code.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A pipeline that builds code from pull requests in the same job that holds deployment credentials lets anyone who can open a pull request run code with those credentials. This is called poisoned pipeline execution, and it is one of the most common pipeline weaknesses.</p></aside>
+</section>
+
+<section class="lx-sec" id="source">
+  <h2><span class="lx-n">3</span>Protecting source and dependencies</h2>
+  <p>Before a build starts, two inputs need to be trustworthy: the code your developers wrote, and the code you pulled in from others.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Branch protection</p><p>No direct pushes to the main or release branches. Every change goes through a pull request with at least one reviewer who is not the author, and required checks must pass before merge. Administrators follow the same rules.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Strong developer identity</p><p>Phishing-resistant multi-factor sign-in on the source platform, short-lived access tokens, and signed commits on protected branches so changes can be tied to a verified person.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Pinned pipeline components</p><p>Third-party pipeline actions and plugins referenced by full commit hash, not a version tag. A tag can be moved to point at new code; a commit hash cannot.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Locked dependencies</p><p>Lockfiles with integrity hashes committed and enforced in the build. Internal package names reserved or scoped, and the build pointed at a controlled registry, to prevent dependency confusion with look-alike public packages.</p></div>
+  </div>
+  <p>Pinning has a cost: pinned components do not update themselves. Pair it with automated update pull requests, so the team reviews each change rather than trusting whatever the upstream tag points to today.</p>
+</section>
+
+<section class="lx-sec" id="build">
+  <h2><span class="lx-n">4</span>Build integrity and SLSA</h2>
+  <p>A build should be an isolated, repeatable event. <strong>Ephemeral runners</strong> start clean for every job and are destroyed afterwards, so one build cannot leave something behind for the next. Self-hosted runners that persist between jobs, especially ones shared between public and private repositories, are a frequent weak point.</p>
+  <p><strong>SLSA</strong> (Supply-chain Levels for Software Artifacts), maintained under the OpenSSF, gives a shared vocabulary for how far an organization can trust its builds. Version 1.0, released in 2023, replaced the original four-level draft with tracks. Its Build track has these levels:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Build level</th><th>Requires</th><th>Protects against</th></tr></thead>
+      <tbody>
+        <tr><td>L0</td><td>Nothing</td><td>Nothing; the starting point</td></tr>
+        <tr><td>L1: provenance exists</td><td>The build produces provenance: a record of what was built, from which source, by which process</td><td>Mistakes, and lets consumers see how an artifact was made</td></tr>
+        <tr><td>L2: hosted build platform</td><td>Builds run on a hosted platform that generates and signs the provenance itself</td><td>Tampering with the artifact after the build</td></tr>
+        <tr><td>L3: hardened builds</td><td>The platform isolates builds from each other and keeps signing material out of reach of build steps</td><td>Tampering during the build, including by a compromised build step</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Later 1.x revisions refine the Build track and add guidance for protecting source. For most organizations, reaching Build L2 on every production artifact, with a plan for L3 on the most critical, is a realistic and valuable goal.</p>
+</section>
+
+<section class="lx-sec" id="sbom">
+  <h2><span class="lx-n">5</span>SBOMs, signing and verification</h2>
+  <p>A <strong>software bill of materials (SBOM)</strong> is a machine-readable inventory of the components in a piece of software, with versions and identifiers. Two formats dominate: <strong>SPDX</strong>, from the Linux Foundation and published as ISO/IEC 5962:2021, and <strong>CycloneDX</strong>, from OWASP and standardized as ECMA-424. Both are widely supported; pick one and generate it automatically at build time, not by hand.</p>
+  <p>Demand for SBOMs comes from several directions. US Executive Order 14028 in 2021 made them part of federal software procurement. The EU Cyber Resilience Act requires manufacturers of products with digital elements to document their components, including through an SBOM, as its obligations phase in. And customers increasingly ask for them in security reviews.</p>
+  <p>An SBOM is only useful if something reads it. Store it with the artifact, monitor it against new vulnerability advisories, and when a new critical vulnerability is announced, use it to answer "which of our services contain this?" in minutes. A <strong>VEX</strong> (Vulnerability Exploitability eXchange) statement can accompany it to record that a listed vulnerability does not affect the product, and why.</p>
+  <p>Finally, close the loop at deployment. The build signs the artifact and its provenance; the registry stores the signatures; and the deployment platform verifies both before anything runs, rejecting images that are unsigned, signed by the wrong identity, or built from an unexpected source. Lesson 5 covers how a Kubernetes cluster enforces that check.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>When a critical flaw in a common logging library was announced, Big Venture's teams spent four days searching repositories by hand. A year later, with SBOMs generated for every release and stored with each image, the same question for a new advisory took one query and twenty minutes.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: harden one pipeline</h2>
+  <p>Take an hour with the pipeline for one production service.</p>
+  <ol class="lx-steps">
+    <li><strong>List the credentials.</strong> Record every secret and token each job can reach, and what each one can do. Remove anything a job does not need.</li>
+    <li><strong>Replace long-lived keys.</strong> Move cloud deployment to short-lived federated credentials, scoped to the repository and protected branch.</li>
+    <li><strong>Pin and lock.</strong> Pin every third-party pipeline component to a full commit hash, and confirm lockfiles are enforced in the build.</li>
+    <li><strong>Check untrusted triggers.</strong> Confirm that pull requests from forks cannot reach secrets or privileged runners.</li>
+    <li><strong>Produce evidence.</strong> Add SBOM generation, artifact signing and provenance to the build, and note which SLSA Build level the pipeline now meets.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Software supply chain</dt><dd>Everything that goes into producing and delivering software: source, dependencies, build systems, registries and deployment.</dd></div>
+    <div><dt>Poisoned pipeline execution</dt><dd>An attack that makes a pipeline run attacker-controlled code with the pipeline's privileges.</dd></div>
+    <div><dt>Dependency confusion</dt><dd>Tricking a build into fetching a malicious public package that shares a name with an internal one.</dd></div>
+    <div><dt>Federated credentials</dt><dd>Short-lived credentials a pipeline obtains by presenting a signed identity token, instead of storing long-lived keys.</dd></div>
+    <div><dt>Provenance</dt><dd>Verifiable information about how, where and from what source an artifact was built.</dd></div>
+    <div><dt>SLSA</dt><dd>Supply-chain Levels for Software Artifacts, a framework of levels for build and source integrity.</dd></div>
+    <div><dt>SBOM</dt><dd>A machine-readable inventory of a software artifact's components, usually in SPDX or CycloneDX format.</dd></div>
+    <div><dt>VEX</dt><dd>A statement of whether a known vulnerability actually affects a product, used alongside an SBOM.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A pipeline stores a long-lived cloud access key with administrator rights as a pipeline variable, used by every job. What is the strongest improvement?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Rotate the key every ninety days and restrict which developers can view pipeline variables.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Use short-lived federated credentials, scoped per job and environment to only what each needs.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Move the key into the repository in an encrypted file that the build decrypts at runtime.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Keep the key but add an alert that fires whenever it is used outside business hours.</span></button></div>
+              <p class="lx-why" data-why="Federated, short-lived credentials remove the long-lived secret entirely, and scoping them per job limits what a compromised job can do. Rotation and alerting help but leave a broad, reusable key in place." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A workflow references a third-party action as &quot;build-helper@v3&quot;. Why do pipeline hardening guides recommend changing this?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Version tags are slower to resolve than commit hashes, which lengthens every build.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The v3 tag is probably out of date, and the newest major version should be used.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A tag can be moved to point at different code; a full commit hash cannot be changed.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Third-party actions should never be used, so the step should be rewritten in-house.</span></button></div>
+              <p class="lx-why" data-why="Whoever controls the action's repository can repoint a tag at malicious code, and every pipeline using it will run it. Pinning to a full commit hash fixes the exact code, with updates reviewed through pull requests." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A pipeline runs tests on pull requests from external forks in a job that also holds registry push credentials. What is this weakness called?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Poisoned pipeline execution</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Dependency confusion</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Typosquatting</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Credential stuffing</span></button></div>
+              <p class="lx-why" data-why="Anyone who can open a pull request can make the pipeline run their code with its credentials. Fork pull requests should run without secrets or privileged runners until a maintainer approves them." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>Builds run on a hosted build platform that generates and signs provenance, but build steps can still reach the signing key. Which SLSA Build level does this meet?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Build L3, because the provenance is signed by a hosted platform.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Build L1, because provenance exists but nothing is hosted.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Build L0, because any exposure of signing material voids all levels.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Build L2, but not L3, which keeps signing material out of build steps.</span></button></div>
+              <p class="lx-why" data-why="L2 requires a hosted platform that generates and signs provenance. L3 adds hardening: builds are isolated and user-defined steps cannot reach the signing secrets, which this pipeline does not yet do." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A critical vulnerability is announced in a widely used library. Which practice lets a team find every affected service fastest?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>A quarterly penetration test that includes every internet-facing service.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>SBOMs generated at build time for every release and stored with each artifact.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Branch protection that requires two reviewers for every dependency change.</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A policy that forbids any open-source library without security team approval.</span></button></div>
+              <p class="lx-why" data-why="An SBOM per release is an inventory that can be queried as soon as an advisory lands. The other practices have value, but none answers &quot;where is this component running?&quot; quickly." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../testing/"><small>← Previous</small><b>Application security testing</b></a>
+            <a class="is-next" href="../containers/"><small>Next lesson →</small><b>Container and Kubernetes security</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"devsecops","lesson":"pipeline","title":"CI/CD pipeline security","checks":[{"answer":1},{"answer":2},{"answer":0},{"answer":3},{"answer":1}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"DevSecOps Fundamentals","item":"https://academy.aivric.com/foundations/devsecops/"},{"@type":"ListItem","position":4,"name":"CI/CD pipeline security","item":"https://academy.aivric.com/foundations/devsecops/pipeline/"}]},{"@type":"LearningResource","name":"CI/CD pipeline security","description":"Why pipelines are prime targets, hardening pipeline identities and secrets, pinning dependencies, and building provenance with SBOMs, signing and SLSA.","url":"https://academy.aivric.com/foundations/devsecops/pipeline/","isAccessibleForFree":true,"timeRequired":"PT40M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"DevSecOps Fundamentals","url":"https://academy.aivric.com/foundations/devsecops/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

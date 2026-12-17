@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Distinguish prescriptive and descriptive maturity models, and assess a program with OWASP SAMM",
+    "Express security rules as policy as code, with exceptions that expire",
+    "Run a security champions program and choose metrics that drive decisions",
+    "Govern AI coding tools and AI features within the delivery process, and build a roadmap"
+  ],
+  "checks": [
+    {
+      "q": "A CISO wants to know which security activities similar companies in the same industry actually perform. Which model fits that question best?",
+      "options": [
+        "OWASP SAMM, because its questionnaire scores each practice on three levels.",
+        "NIST SP 800-218, because federal suppliers attest to the same practices.",
+        "The OWASP Top 10, because it ranks risks by how common they are in practice.",
+        "BSIMM, because it records the activities real organizations perform."
+      ],
+      "answer": 3,
+      "why": "BSIMM is descriptive: it reports observed activities across many organizations, which suits peer comparison. SAMM is prescriptive and better for setting targets; the SSDF and Top 10 are not maturity comparisons."
+    },
+    {
+      "q": "A team needs a temporary exception to a pipeline rule that blocks images without a signature. How should it be handled under policy as code?",
+      "options": [
+        "Disable the rule for that pipeline until the team is ready to turn it back on.",
+        "A reviewed change in the policy repository, with an owner, reason and enforced expiry.",
+        "An email approval from the security lead, kept in the team's shared mailbox.",
+        "A note in the team's backlog, with the rule left enforced but bypassed manually."
+      ],
+      "answer": 1,
+      "why": "Recording the exception as a reviewed change keeps it visible, attributable and time-limited, and the automation removes it on expiry. Disabling the rule or bypassing it manually leaves no reliable record."
+    },
+    {
+      "q": "Production vulnerability findings fell sharply this quarter. Before reporting this as proof that shifting left works, what should be checked?",
+      "options": [
+        "Whether testing in production also fell, which would explain the drop.",
+        "Whether the scanners were upgraded to their latest versions this quarter.",
+        "Whether the SAMM self-assessment score rose in the same quarter.",
+        "Whether the number of developers on the platform team increased."
+      ],
+      "answer": 0,
+      "why": "A metric can improve because less is being measured. Confirm production testing and monitoring held steady, and that findings before release rose or held, before crediting the change to shifting left."
+    },
+    {
+      "q": "A coding assistant suggests importing a package that the team cannot find in any documentation. Which control best protects against this?",
+      "options": [
+        "Asking the assistant to confirm the package is safe before it is installed.",
+        "Turning off the assistant for all repositories that handle customer data.",
+        "Lockfiles, composition analysis and a controlled registry that vets new packages.",
+        "Requiring developers to run the package in a test environment for a week."
+      ],
+      "answer": 2,
+      "why": "Models sometimes invent package names, and attackers register them. Supply chain controls that vet new dependencies catch this regardless of who or what suggested the package; asking the model is not a control."
+    },
+    {
+      "q": "A first SAMM assessment shows strong Security Testing but weak Threat Assessment, and most severe findings are access-control flaws. What should the roadmap put first?",
+      "options": [
+        "A second dynamic scanner, to raise Security Testing to level 3 across the portfolio.",
+        "A full BSIMM comparison, before any improvement work is funded or started.",
+        "Raising every practice to level 2 at once, so no area is left behind.",
+        "Threat modeling for new internet-facing features, supported by champions training."
+      ],
+      "answer": 3,
+      "why": "The roadmap should target the gap behind the most frequent severe findings. Access-control flaws are found mainly through design work and review, so threat assessment does more than another scanner."
+    }
+  ]
+}

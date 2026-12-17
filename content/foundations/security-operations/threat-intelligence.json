@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Distinguish strategic, operational and tactical intelligence and run the intelligence lifecycle from requirements",
+    "Use MITRE ATT&CK for coverage mapping, threat-informed prioritization and adversary emulation",
+    "Explain why detections built on behavior outlast those built on indicators",
+    "Run a basic threat model with the four questions and STRIDE, and turn findings into detections"
+  ],
+  "checks": [
+    {
+      "q": "A security team subscribes to six indicator feeds and loads them all into the SIEM. Alerts rise sharply but no real incidents are found. What is the most likely underlying problem?",
+      "options": [
+        "The feeds are too few; more sources would let the SIEM correlate indicators properly",
+        "The SIEM cannot process indicators and should be replaced with a dedicated platform",
+        "There are no intelligence requirements, so irrelevant and stale indicators flood the SIEM",
+        "The indicators should be shared under TLP:RED so that fewer organizations use them"
+      ],
+      "answer": 2,
+      "why": "Intelligence starts with direction. Without requirements, feeds are loaded because they exist, and expired or irrelevant indicators generate noise rather than detections."
+    },
+    {
+      "q": "The CEO asks the SOC for intelligence to inform next year's security budget. Which product fits best?",
+      "options": [
+        "A one-page assessment of which groups target the sector, how, and what that means for investment",
+        "A daily list of malicious IP addresses and file hashes seen across the industry",
+        "A set of Sigma rules for the techniques used in the latest ransomware campaign",
+        "A detailed reverse-engineering report on a newly discovered malware sample"
+      ],
+      "answer": 0,
+      "why": "Executives need strategic intelligence: trends, motives and implications over months to years. The other options are tactical or operational products for analysts and engineers."
+    },
+    {
+      "q": "After an incident, an analyst can either block the malware's file hash or build a detection for the way it dumps credentials from memory. Why is the second usually more valuable?",
+      "options": [
+        "Hash blocks are prohibited by most endpoint tools because they cause false positives",
+        "Behavior is costly for an attacker to change, while a new hash takes seconds to produce",
+        "Credential dumping is always listed in the CISA KEV catalog, so it must be covered",
+        "Hash values cannot be shared with other organizations under the Traffic Light Protocol"
+      ],
+      "answer": 1,
+      "why": "The Pyramid of Pain ranks indicators by how hard they are for attackers to change. Recompiling changes a hash instantly, but changing technique forces the attacker to change how they operate."
+    },
+    {
+      "q": "A SOC's ATT&CK heat map shows every technique in the Credential Access tactic as covered. A purple-team test then evades three of them. What best explains this?",
+      "options": [
+        "ATT&CK does not include Credential Access techniques for cloud platforms",
+        "The purple team used techniques outside the ATT&CK knowledge base entirely",
+        "Heat maps must be regenerated after every new release of the ATT&CK matrix",
+        "Mapped rules were untested and covered only some of the procedures for each technique"
+      ],
+      "answer": 3,
+      "why": "A technique can be carried out in many ways, and a mapped rule may catch only one or may not work at all. Coverage should be counted only once a detection has passed a test."
+    },
+    {
+      "q": "During a threat model of a new admin portal, the team finds that an administrator could delete customer records and no log would show who did it. Which STRIDE category is this?",
+      "options": [
+        "Spoofing",
+        "Tampering",
+        "Repudiation",
+        "Elevation of privilege"
+      ],
+      "answer": 2,
+      "why": "Repudiation is the ability to deny an action because nothing records it. The fix is attributable audit logging, which also gives the SOC something to detect on."
+    }
+  ]
+}

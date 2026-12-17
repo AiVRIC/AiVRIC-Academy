@@ -1,0 +1,124 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Measuring to decide</h2>
+  <p>A security operations team produces a great deal of activity: alerts closed, scans run, tickets raised. Activity is easy to count and says little about whether the organization is safer. Good metrics answer a question someone needs answered in order to make a decision, such as where to invest, which process is failing, or whether risk is inside the tolerance leadership approved.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>metric</strong> is a measurement tracked over time. A <strong>key performance indicator</strong> (KPI) is a metric tied to a target that shows whether a process is performing as intended. A <strong>key risk indicator</strong> (KRI) is a metric that signals rising risk, often against a tolerance threshold.</p></aside>
+  <p>Before adding a metric, write down three things: the decision it informs, who makes that decision, and what value would make them act. A metric that fails this test is a vanity metric. "Threats blocked this month" usually is: it rises with attacker activity and log volume, and nobody changes anything because of it.</p>
+</section>
+
+<section class="lx-sec" id="time">
+  <h2><span class="lx-n">2</span>Time-based metrics</h2>
+  <p>The longer an attacker goes unnoticed and unchecked, the more damage they do. Time metrics measure the gaps between the moments of an incident.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 220" role="img" aria-labelledby="fig6-t fig6-d">
+      <title id="fig6-t">The incident timeline and its metrics</title>
+      <desc id="fig6-d">A horizontal timeline with five points: compromise, detection, acknowledgement, containment and recovery. Brackets above show dwell time from compromise to detection, then time to acknowledge, time to contain and time to recover. A bracket below spans compromise to containment, labelled the attacker's window.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <path d="M40 110 L720 110" stroke="#7f8a9d" stroke-width="2"/>
+        <circle cx="60" cy="110" r="7" fill="#ffc46b"/>
+        <circle cx="330" cy="110" r="7" fill="#00d1ff"/>
+        <circle cx="420" cy="110" r="7" fill="#00d1ff"/>
+        <circle cx="540" cy="110" r="7" fill="#2ee59d"/>
+        <circle cx="700" cy="110" r="7" fill="#a78bfa"/>
+        <text x="60" y="140" text-anchor="middle" fill="#eef2f8">Compromise</text>
+        <text x="330" y="140" text-anchor="middle" fill="#eef2f8">Detection</text>
+        <text x="420" y="140" text-anchor="middle" fill="#eef2f8">Acknowledged</text>
+        <text x="540" y="140" text-anchor="middle" fill="#eef2f8">Contained</text>
+        <text x="700" y="140" text-anchor="middle" fill="#eef2f8">Recovered</text>
+        <g fill="none" stroke-width="1.6">
+          <path d="M60 80 L60 70 L330 70 L330 80" stroke="#ffc46b"/>
+          <path d="M330 80 L330 70 L420 70 L420 80" stroke="#00d1ff"/>
+          <path d="M420 80 L420 70 L540 70 L540 80" stroke="#2ee59d"/>
+          <path d="M540 80 L540 70 L700 70 L700 80" stroke="#a78bfa"/>
+          <path d="M60 160 L60 172 L540 172 L540 160" stroke="#7f8a9d" stroke-dasharray="5 4"/>
+        </g>
+        <text x="195" y="60" text-anchor="middle">dwell time (detect)</text>
+        <text x="375" y="40" text-anchor="middle">acknowledge</text>
+        <text x="480" y="60" text-anchor="middle">contain</text>
+        <text x="620" y="60" text-anchor="middle">recover</text>
+        <text x="300" y="195" text-anchor="middle">the attacker's window: what containment speed limits</text>
+      </g>
+    </svg>
+    <figcaption>Each interval is owned by a different part of the program, so measure them separately.</figcaption>
+  </figure>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Metric</th><th>From</th><th>To</th><th>Mostly reflects</th></tr></thead>
+      <tbody>
+        <tr><td>Time to detect (and dwell time)</td><td>First malicious activity</td><td>First alert or report</td><td>Telemetry coverage and detection quality</td></tr>
+        <tr><td>Time to acknowledge</td><td>Alert raised</td><td>Analyst starts work</td><td>Staffing, queues and alert volume</td></tr>
+        <tr><td>Time to contain</td><td>Detection</td><td>Attacker can no longer act</td><td>Playbooks, authority and automation</td></tr>
+        <tr><td>Time to recover</td><td>Containment</td><td>Service restored to normal</td><td>Backups, rebuild process and resilience</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>"MTTR" is used for mean time to respond, to recover and to remediate, often in the same organization. Define each metric's start and stop events in writing before reporting it. Also prefer the median and a high percentile, such as the 90th, over the mean: one long incident can drag an average far from what usually happens, and the long tail is often what leadership most needs to see.</p>
+</section>
+
+<section class="lx-sec" id="quality">
+  <h2><span class="lx-n">3</span>Coverage and quality metrics</h2>
+  <p>Fast response to the alerts you raise means little if the alerts miss most attacks. Coverage and quality metrics show how much the SOC can actually see and how good its detections are.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Visibility coverage</p><p>The share of assets sending required telemetry: endpoint agents against the inventory, cloud accounts with audit logging, critical applications with logs in the SIEM.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Detection coverage</p><p>Priority ATT&amp;CK techniques with a detection that has passed a test in the last quarter, not just a mapped rule.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Alert quality</p><p>For each rule, the fraction of alerts that were true positives. Rules that almost never find anything real are candidates for tuning or retirement.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Exposure</p><p>Known exploited vulnerabilities open on internet-facing assets, and how many days each has been open against its deadline.</p></div>
+  </div>
+  <p>Two further measures help explain the rest. The <strong>automation rate</strong> shows how much triage and enrichment runs without a person, which is what lets a small team keep up. <strong>Source of detection</strong> records whether each incident was found by your own detections, by hunting, by a third party or by the attacker announcing it. A rising share found by outsiders is a warning sign however fast the response.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>When a metric becomes a target, people optimize the number rather than the outcome. Reward fast acknowledgement alone and analysts close alerts hastily; reward fewer alerts and they switch off noisy but useful rules. Pair each speed metric with a quality metric.</p></aside>
+</section>
+
+<section class="lx-sec" id="maturity">
+  <h2><span class="lx-n">4</span>Maturity models</h2>
+  <p>Metrics show how a process is performing. Maturity models show how well established and repeatable the capability behind it is, and give a common language for planning improvements. Most use five or six levels in the style of the Capability Maturity Model.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>What it looks like in a SOC</th></tr></thead>
+      <tbody>
+        <tr><td>Initial</td><td>Response depends on individuals. Few written procedures; tools deployed but not tuned.</td></tr>
+        <tr><td>Managed</td><td>Core processes exist for triage and incidents, but vary between people and shifts.</td></tr>
+        <tr><td>Defined</td><td>Documented, consistent processes and playbooks; detections have owners; roles are clear.</td></tr>
+        <tr><td>Quantitatively managed</td><td>Metrics with targets drive decisions; detections are tested; coverage is measured.</td></tr>
+        <tr><td>Optimizing</td><td>Continuous improvement from intelligence, hunting, exercises and incident reviews; heavy, governed automation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two public references are widely used. The <strong>SOC-CMM</strong>, a free self-assessment, scores a SOC's business, people, process, technology and services domains for maturity and capability. The <strong>NIST CSF 2.0</strong> describes four Implementation Tiers (Partial, Risk Informed, Repeatable and Adaptive) for how rigorously an organization manages cyber risk, and its Detect, Respond and Recover outcomes give a checklist of what the capability should achieve.</p>
+  <p>Higher is not always better. Set a target level for each area based on risk: an organization may need an Optimizing incident response capability and be well served by a Defined approach to lower-risk areas. Reassess once a year, and record the evidence behind each score so the next assessment can be compared fairly.</p>
+</section>
+
+<section class="lx-sec" id="reporting">
+  <h2><span class="lx-n">5</span>Reporting to different audiences</h2>
+  <p>The same data serves three audiences, at three cadences, in three different forms.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">SOC team, daily and weekly</p><p>Queue health, alert volumes by rule, open incidents, overdue tasks. Operational detail to run the shift.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Security leadership, monthly</p><p>Trends in time and coverage metrics, rules tuned or retired, exceptions approaching expiry, staffing and tooling issues.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Executives and board, quarterly</p><p>A few key risk indicators against tolerance, significant incidents and what changed because of them, maturity against target, and decisions needed.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's quarterly board pack used to show 2.3 million events and 18,000 alerts. It now shows four measures: median and 90th-percentile time to contain (6 and 31 hours), priority techniques with tested detections (41 of 55), internet-facing KEV findings past deadline (2, both with approved exceptions), and incidents found externally (1 of 14). Each comes with a trend and one sentence on what is being done.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: build a metric set</h2>
+  <p>Allow ninety minutes with the SOC lead and whoever reports to leadership.</p>
+  <ol class="lx-steps">
+    <li><strong>Audit current metrics.</strong> For each metric you report, write the decision it informs. Drop the ones with none.</li>
+    <li><strong>Define the clocks.</strong> Write precise start and stop events for detect, acknowledge, contain and recover, and check your case data records them.</li>
+    <li><strong>Pair speed with quality.</strong> For every time-based metric, choose a coverage or quality metric to report alongside it.</li>
+    <li><strong>Score maturity.</strong> Run a SOC-CMM self-assessment or a CSF 2.0 tier review for detection and response, and set a target for each area.</li>
+    <li><strong>Draft one board page.</strong> Choose no more than five measures, each with a trend, a tolerance and the action under way.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>KPI</dt><dd>A key performance indicator: a metric with a target that shows whether a process performs as intended.</dd></div>
+    <div><dt>KRI</dt><dd>A key risk indicator: a metric that signals rising risk, often against a tolerance threshold.</dd></div>
+    <div><dt>Dwell time</dt><dd>How long an attacker is present in an environment before being detected.</dd></div>
+    <div><dt>Time to contain</dt><dd>The time from detection until the attacker can no longer act in the environment.</dd></div>
+    <div><dt>Detection coverage</dt><dd>The share of priority attacker techniques covered by detections that have been tested.</dd></div>
+    <div><dt>Vanity metric</dt><dd>A number that is easy to report but does not inform any decision.</dd></div>
+    <div><dt>Maturity model</dt><dd>A staged description of how established, repeatable and measured a capability is.</dd></div>
+    <div><dt>Implementation Tiers</dt><dd>The four CSF 2.0 levels describing the rigor of an organization's cyber risk management.</dd></div>
+  </dl>
+</section>

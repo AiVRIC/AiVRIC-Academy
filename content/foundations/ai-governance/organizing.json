@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Outline an AI policy and an acceptable use policy for generative AI",
+    "Set up an AI governance committee with a charter and clear decision rights",
+    "Assign the roles an AI program needs, including a system owner for each system",
+    "Plan role-based AI literacy that meets EU AI Act Article 4 expectations"
+  ],
+  "checks": [
+    {
+      "q": "After a data leak worry, a company bans all public generative AI tools. Three months later, logs show staff reaching them from personal phones. What is the better approach?",
+      "options": [
+        "Extend the ban to personal devices and discipline anyone found using public tools at work.",
+        "License approved tools under enterprise terms and publish clear data rules for using them.",
+        "Lift the ban entirely, since staff will use the tools whatever the policy says about them.",
+        "Ask each department to choose and buy its own tools so the rules fit its local needs."
+      ],
+      "answer": 1,
+      "why": "Bans tend to push use out of sight. Approved tools with enterprise terms, plus a short acceptable use policy, bring use back where it can be seen and controlled. Department-by-department buying fragments oversight."
+    },
+    {
+      "q": "An AI policy lists five principles, including fairness and human oversight, but nothing else. What is its main weakness?",
+      "options": [
+        "It should be approved by the board rather than by executive management.",
+        "It should list every AI system the organization uses so far by name.",
+        "It needs the full text of the EU AI Act attached as a mandatory annex.",
+        "No process or owner is set, so no one can be asked to show it is followed."
+      ],
+      "answer": 3,
+      "why": "Principles need to lead to processes and accountability. Listing systems belongs in the register, which changes too often for a policy, and attaching law text adds length without adding requirements."
+    },
+    {
+      "q": "A customer-facing AI system starts producing harmful outputs on a Friday evening. The committee next meets in two weeks. What should the decision-rights matrix already provide for?",
+      "options": [
+        "The system owner can suspend it at once and inform the committee after.",
+        "The committee chair must call an emergency meeting before anything changes.",
+        "The vendor alone decides, because it is responsible for the system's model.",
+        "Internal audit reviews the outputs and decides whether to suspend the system."
+      ],
+      "answer": 0,
+      "why": "The person closest to a system should be able to pause it immediately, with the committee informed afterward. Waiting for a meeting extends harm, the deployer stays accountable for its use, and audit should not make operational decisions."
+    },
+    {
+      "q": "A firm runs one hour of AI awareness training for all staff and says it has met its AI literacy duty. What is the main gap?",
+      "options": [
+        "Literacy is only required for staff in the EU, so the training should be limited to them.",
+        "Literacy should fit the role, so users, builders and leaders need different depth.",
+        "Literacy is the vendor's duty, so the firm does not need to train its own staff.",
+        "The training should be replaced by a signed attestation that staff read the policy."
+      ],
+      "answer": 1,
+      "why": "Article 4 asks for a sufficient level of literacy taking into account people's role and context. People who use a specific system, or build and buy them, need more than general awareness. Deployers have their own duty."
+    },
+    {
+      "q": "Who should be recorded as the system owner for a claims-triage model licensed from a vendor and used by the claims department?",
+      "options": [
+        "The vendor's account manager, since the vendor built and maintains the model",
+        "The data science team, since it carried out the technical integration",
+        "The head of claims, who is accountable for how it is used and can stop it",
+        "The AI governance committee, since it approved the use of the model"
+      ],
+      "answer": 2,
+      "why": "The system owner is the business leader accountable for use and outcomes, with authority to change or stop it. A committee approves but cannot own day to day, the vendor sits outside the organization, and the technical team is a technical lead."
+    }
+  ]
+}

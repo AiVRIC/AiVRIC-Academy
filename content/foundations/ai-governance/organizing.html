@@ -1,0 +1,103 @@
+<section class="lx-sec" id="policy">
+  <h2><span class="lx-n">1</span>The AI policy</h2>
+  <p>Every AI program needs one short document that says what the organization commits to and who answers for it. That is the <strong>AI policy</strong>. ISO/IEC 42001 requires one, the NIST AI RMF's Govern function expects one, and regulators and customers will ask to see it. Like any policy, it should be short, stable and approved by executive management, with the detail pushed down into standards and procedures that can change faster.</p>
+  <p>A workable AI policy covers six things:</p>
+  <ul class="lx-list">
+    <li><strong>Purpose and scope.</strong> Which AI it covers, including systems built in-house, bought, embedded in vendor products and used by staff through public tools.</li>
+    <li><strong>Principles.</strong> A few commitments in plain language, such as fairness, transparency, human oversight, privacy and security, usually drawn from the OECD principles.</li>
+    <li><strong>Prohibited and restricted uses.</strong> What the organization will not do with AI, and what needs special approval.</li>
+    <li><strong>Accountability.</strong> Who owns the program, who owns each system, and which body approves high-risk uses.</li>
+    <li><strong>Required processes.</strong> Registration, intake, risk and impact assessment, approval, monitoring and incident reporting, each pointing to the standard or procedure that defines it.</li>
+    <li><strong>Exceptions and review.</strong> How exceptions are granted and recorded, and when the policy itself is reviewed.</li>
+  </ul>
+  <p>The policy should connect to the documents the organization already has. Security, privacy, data classification, procurement and records policies all touch AI. Point to them rather than copying their content, so a change in one place does not leave two versions in force.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A policy that lists principles but no processes is a values statement. It will not change what anyone does on Monday. Every principle should lead to at least one requirement that someone can be asked to evidence.</p></aside>
+</section>
+
+<section class="lx-sec" id="aup">
+  <h2><span class="lx-n">2</span>Acceptable use of generative AI</h2>
+  <p>Staff use of public chatbots, coding assistants and writing tools is usually the largest and least visible AI use in an organization. Banning it rarely works: people switch to personal accounts on personal devices, and the organization loses what little visibility it had. A clear <strong>acceptable use policy</strong>, paired with approved tools, works better.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Approved tools</p><p>A short list of tools approved for work, under enterprise terms that stop prompts and outputs being used for training, with single sign-on and logging. Anything else needs a request.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Data rules</p><p>What may be entered, tied to the data classification scheme. Public and internal data in approved tools; no customer personal data, secrets, credentials or confidential deal information without specific approval.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Responsibility for output</p><p>The person using the tool owns the result. Check facts, citations and code before relying on them, and do not present AI output as reviewed when it was not.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Disclosure and prohibited uses</p><p>When to tell customers or colleagues that content was AI-generated, and uses that are off limits, such as making decisions about individuals without review or generating content that impersonates real people.</p></div>
+  </div>
+  <p>Keep the acceptable use policy short enough to read in five minutes, and put it where people already look for rules, such as the onboarding pack and the tool's own sign-in page. Review it at least every six months: the tools change faster than most policies.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual, the fictional insurer used in this course, first banned all public chatbots. Network logs three months later showed staff still reaching them, mostly from phones. Larkspur licensed one enterprise assistant, published a one-page acceptable use policy and blocked unapproved tools on company devices. Within a quarter, most use had moved to the approved tool, where it could be seen.</p></aside>
+</section>
+
+<section class="lx-sec" id="committee">
+  <h2><span class="lx-n">3</span>The AI governance committee</h2>
+  <p>Some AI decisions are too significant for one team and too frequent for the board: approving a high-risk use, accepting a residual risk, granting an exception to the acceptable use policy. Most organizations give them to an <strong>AI governance committee</strong>, sometimes called an AI risk council or responsible AI board. Where a security or risk steering committee already exists, AI can be a standing agenda item with added members, rather than a new body.</p>
+  <p>Membership should mix the people who understand the technology with the people who understand the consequences: a senior business executive as chair, the heads of data science or engineering, security, privacy, legal and compliance, risk, and the business units that use AI most. Internal audit may attend without a vote. Its <strong>charter</strong> should set out its decision rights, quorum, cadence, how it records decisions and what it must escalate to the executive team or the board.</p>
+  <p>Decision rights need to be written down, because AI decisions tend to fall between existing owners. A decision-rights matrix in RACI form, with exactly one accountable party per decision, prevents the most common failure: a system that everyone reviewed and nobody approved.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Decision</th><th>Board</th><th>Executives</th><th>AI committee</th><th>AI program lead</th><th>System owner</th></tr></thead>
+      <tbody>
+        <tr><td>Approve AI principles and risk appetite</td><td>A</td><td>R</td><td>C</td><td>C</td><td>I</td></tr>
+        <tr><td>Approve the AI policy</td><td>I</td><td>A</td><td>C</td><td>R</td><td>I</td></tr>
+        <tr><td>Approve a high-risk use case</td><td>I</td><td>C</td><td>A</td><td>R</td><td>R</td></tr>
+        <tr><td>Approve a low-risk use case</td><td>–</td><td>–</td><td>I</td><td>A</td><td>R</td></tr>
+        <tr><td>Suspend a system that is causing harm</td><td>I</td><td>I</td><td>C</td><td>C</td><td>A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last row matters. The person closest to a system must be able to pause it without waiting for a meeting. Writing that right down, and testing it, is one of the cheapest controls in the program.</p>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">4</span>Roles the program needs</h2>
+  <p>Titles vary, but the same responsibilities appear in every working program. In a small organization one person may hold several.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Executive sponsor</p><p>A senior leader accountable to the board for AI governance, who funds the program and settles disputes between functions.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">AI program lead</p><p>Runs the program day to day: the inventory, intake, assessment process, reporting and the committee's agenda. Often sits in risk, compliance or the office of the chief data officer.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">System owner</p><p>A named business owner for each AI system, accountable for its use, its outcomes and its controls. Not the vendor and not the data science team that built it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Technical lead</p><p>The engineer or data scientist responsible for how a system is built, tested and monitored, and for its documentation.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Specialist reviewers</p><p>Security, privacy, legal and, where it exists, model risk. Each reviews the parts of an assessment in its field and signs off its conclusions.</p></div>
+    <div class="lx-line-row lx-line-3"><p class="lx-line-k">Internal audit</p><p>Independent assurance on whether the program is designed well and operating, reported to the audit committee.</p></div>
+  </div>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>system owner</strong> is the person accountable for an AI system's use and outcomes, with the authority to change, restrict or stop it.</p></aside>
+</section>
+
+<section class="lx-sec" id="literacy">
+  <h2><span class="lx-n">5</span>AI literacy</h2>
+  <p>Governance fails when the people using AI do not understand what it can and cannot do. Article 4 of the EU AI Act requires providers and deployers to take measures to ensure, to their best extent, a sufficient level of AI literacy among staff and others who operate or use AI systems on their behalf, taking into account their knowledge, the context and the people affected. It has applied since February 2025. The Commission's late-2025 simplification proposal would recast this duty, so check its current form, but literacy is good practice regardless of how the obligation is finally worded.</p>
+  <p>Literacy is not one training course for everyone. Tailor it by role.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Audience</th><th>What they need</th></tr></thead>
+      <tbody>
+        <tr><td>All staff</td><td>The acceptable use policy, approved tools, data rules, how to spot and report a problem, and why outputs need checking</td></tr>
+        <tr><td>Users of specific systems</td><td>The system's purpose, its known limits, when to override it, and how to record an override</td></tr>
+        <tr><td>Builders and buyers</td><td>Intake and assessment requirements, documentation, testing expectations and vendor due diligence</td></tr>
+        <tr><td>Leaders and the board</td><td>The organization's AI exposure, its appetite, key obligations and the questions to ask of management</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Keep records of who completed which training and when. Regulators and auditors will ask, and the records also show where the program has not yet reached.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: set up the structure</h2>
+  <ol class="lx-steps">
+    <li><strong>Draft the policy outline.</strong> Write one heading for each of the six policy elements and a sentence under each. Note which existing policy it should point to.</li>
+    <li><strong>Write five data rules.</strong> For your acceptable use policy, state what may and may not go into approved generative AI tools, using your data classification labels.</li>
+    <li><strong>Decide where decisions sit.</strong> Choose whether AI decisions go to a new committee or an existing one, and draft the five RACI rows above for your organization.</li>
+    <li><strong>Name owners.</strong> For the three AI systems with the most effect on customers, name a system owner and confirm they know they can suspend it.</li>
+    <li><strong>Plan literacy.</strong> Map your staff to the four audiences and pick one training activity for each in the next quarter.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI policy</dt><dd>The short, executive-approved document setting out an organization's AI commitments, scope, prohibited uses, accountability and required processes.</dd></div>
+    <div><dt>Acceptable use policy</dt><dd>The rules for how staff may use AI tools at work, including approved tools, data limits and responsibility for output.</dd></div>
+    <div><dt>AI governance committee</dt><dd>A standing group of senior managers with a charter that makes AI decisions too significant for one team and too frequent for the board.</dd></div>
+    <div><dt>Decision rights</dt><dd>Who makes, shapes or is told about each recurring AI decision, often recorded as a RACI matrix.</dd></div>
+    <div><dt>System owner</dt><dd>The person accountable for an AI system's use and outcomes, with authority to change, restrict or stop it.</dd></div>
+    <div><dt>AI literacy</dt><dd>The skills, knowledge and understanding people need to use AI systems in an informed way and to recognize their risks.</dd></div>
+  </dl>
+</section>

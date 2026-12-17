@@ -1,0 +1,133 @@
+<section class="lx-sec" id="layers">
+  <h2><span class="lx-n">1</span>Match the control to the threat</h2>
+  <p>Technical data controls are often bought as a checklist: encryption, tick; DLP, tick. The better question is which threat each control actually stops. Encryption at rest is essential, but it does nothing against an attacker who logs in with a stolen password, because the system decrypts the data for any authorized session. Controls work in layers, and each layer covers a gap the others leave.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Threat</th><th>Controls that help most</th><th>Controls that do not help much</th></tr></thead>
+      <tbody>
+        <tr><td>Stolen disk, snapshot or backup</td><td>Encryption at rest with separately managed keys</td><td>Application access control</td></tr>
+        <tr><td>Interception on the network</td><td>Encryption in transit</td><td>Encryption at rest</td></tr>
+        <tr><td>Attacker using valid credentials</td><td>Strong authentication, least privilege, monitoring, field-level encryption or tokenization</td><td>Disk or storage encryption</td></tr>
+        <tr><td>Over-broad internal access</td><td>Role-based access, access reviews, masking</td><td>Network encryption</td></tr>
+        <tr><td>Data copied to test or analytics</td><td>Masking, tokenization, pseudonymization</td><td>Perimeter firewalls</td></tr>
+        <tr><td>Retired hardware and media</td><td>Sanitization or crypto-shredding, with records</td><td>Access reviews</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="encryption">
+  <h2><span class="lx-n">2</span>Encryption at rest and in transit</h2>
+  <p>Encryption at rest comes in layers, and the higher the layer, the more threats it covers and the more it costs to build.</p>
+  <ul class="lx-list">
+    <li><strong>Storage or disk encryption</strong> protects against lost devices, stolen drives and copied snapshots. It is cheap and should be on everywhere, but it is transparent to anyone who can log in.</li>
+    <li><strong>Database encryption</strong> protects database files and backups from someone with access to the storage but not the database.</li>
+    <li><strong>Field-level or application-level encryption</strong> encrypts specific fields, such as national ID numbers, before they reach the database. A database administrator or an attacker with a database login sees only ciphertext.</li>
+  </ul>
+  <p>In transit, use TLS 1.2 at minimum and prefer TLS 1.3, with older protocol versions and weak cipher suites switched off. Encrypt internal traffic too, not only traffic from the internet, and use mutual TLS where services authenticate each other. For data at rest, AES with 256-bit keys in an authenticated mode such as GCM is the common choice.</p>
+  <p>Plan for change. NIST published its first post-quantum cryptography standards in 2024, and guidance now expects organizations to inventory where they use public-key cryptography and migrate over the coming decade. Data with a long confidentiality life, such as health records, is most exposed to adversaries who collect encrypted traffic now to decrypt it later. Crypto agility, the ability to swap algorithms without rebuilding systems, is the practical goal.</p>
+</section>
+
+<section class="lx-sec" id="keys">
+  <h2><span class="lx-n">3</span>Key management</h2>
+  <p>Encryption is only as strong as the protection of its keys. A key stored next to the data it protects, in a configuration file or source repository, turns encryption into decoration. Most modern systems use <strong>envelope encryption</strong>.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 260" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">Envelope encryption</title>
+      <desc id="fig4-d">Data is encrypted with a data key. The data key is itself encrypted with a key-encryption key that never leaves a key management service or hardware security module. The encrypted data and the encrypted data key are stored together; decrypting requires asking the key service, which checks access and logs the request.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">STORED TOGETHER</text>
+        <text x="480" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">HELD APART</text>
+        <rect x="20" y="44" width="200" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="120" y="74" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Encrypted data</text>
+        <text x="120" y="94" text-anchor="middle">locked by the data key</text>
+        <rect x="20" y="150" width="200" height="70" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="120" y="180" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Encrypted data key</text>
+        <text x="120" y="200" text-anchor="middle">useless on its own</text>
+        <rect x="480" y="80" width="260" height="110" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="610" y="112" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Key service or HSM</text>
+        <text x="610" y="134" text-anchor="middle">holds the key-encryption key</text>
+        <text x="610" y="152" text-anchor="middle">checks who is asking</text>
+        <text x="610" y="170" text-anchor="middle">logs every use</text>
+        <g fill="none" stroke-width="1.4" stroke-dasharray="4 4">
+          <path d="M220 185 L478 150" stroke="#2ee59d"/>
+          <path d="M478 120 L220 79" stroke="#00d1ff"/>
+        </g>
+        <text x="300" y="190" fill="#2ee59d">1. send encrypted data key</text>
+        <text x="300" y="84" fill="#00d1ff">2. get plain data key, if allowed</text>
+        <text x="20" y="248" fill="#7f8a9d">Destroy the key-encryption key and every data key under it, and so the data, becomes unreadable.</text>
+      </g>
+    </svg>
+    <figcaption>The data key protects the data; the key service protects the data key. Access to data now depends on a separately controlled, logged decision.</figcaption>
+  </figure>
+  <ul class="lx-checklist">
+    <li><strong>Keys held apart from data,</strong> in a managed key service or a hardware security module, never in code or configuration.</li>
+    <li><strong>Separation of duties:</strong> people who administer keys are not the same people who administer the data stores.</li>
+    <li><strong>Rotation</strong> on a schedule and immediately after suspected compromise.</li>
+    <li><strong>Logging of every key use,</strong> reviewed for unusual patterns such as a burst of decrypt requests.</li>
+    <li><strong>Recovery:</strong> keys backed up securely, because a lost key means lost data.</li>
+  </ul>
+  <p>Envelope encryption also enables <strong>crypto-shredding</strong>: deleting the key makes every copy of the data unreadable, including copies in backups that cannot be edited. It is a practical way to honor erasure across backups when data for each customer is encrypted under its own key.</p>
+</section>
+
+<section class="lx-sec" id="access">
+  <h2><span class="lx-n">4</span>Access control</h2>
+  <p>Most data breaches involve someone logging in, so access control carries more weight than any other data control. The principle is <strong>least privilege</strong>: each person and service gets the minimum access their task needs, for no longer than they need it.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Strong authentication</p><p>Multi-factor authentication everywhere, with phishing-resistant methods such as passkeys or security keys for administrators and anyone with access to restricted data.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Roles and attributes</p><p>Role-based access groups permissions by job. Attribute-based access adds conditions, such as allowing support staff to see only records for customers in their region.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Privileged access</p><p>Administrative access granted just in time for a task, approved, time-limited and recorded, rather than held permanently.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Access reviews</p><p>Owners confirm on a cycle, quarterly for restricted data, that each person still needs their access, and revoke what is not needed.</p></div>
+  </div>
+  <p>Service accounts, API keys and the identities used by automation and AI agents need the same discipline. They often hold broad access, never leave the company and are rarely reviewed.</p>
+</section>
+
+<section class="lx-sec" id="deidentify">
+  <h2><span class="lx-n">5</span>Tokenization, pseudonymization and masking</h2>
+  <p>The safest data is data you do not hold in usable form. These techniques let systems work without exposing the real values.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Technique</th><th>How it works</th><th>Reversible?</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>Tokenization</td><td>Replaces a value with a random token; the real value sits in a secured vault</td><td>Yes, through the vault only</td><td>Card numbers, national IDs in business systems</td></tr>
+        <tr><td>Pseudonymization</td><td>Replaces identifiers with consistent pseudonyms, keeping the key separate</td><td>Yes, with the key</td><td>Analytics and research</td></tr>
+        <tr><td>Static masking</td><td>Permanently replaces real values with realistic fakes in a copy</td><td>No</td><td>Test and development environments</td></tr>
+        <tr><td>Dynamic masking</td><td>Shows partial values on screen depending on the viewer's role</td><td>Underlying data unchanged</td><td>Support screens showing the last four digits</td></tr>
+        <tr><td>Hashing</td><td>One-way function of the value</td><td>Not directly, but guessable for small sets of possible values</td><td>Integrity checks, matching records</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Hashing an email address or phone number does not anonymize it. Anyone with a list of candidate values can hash them and match. Treat hashed identifiers as pseudonymized personal data.</p></aside>
+</section>
+
+<section class="lx-sec" id="monitor">
+  <h2><span class="lx-n">6</span>Logging, monitoring and disposal</h2>
+  <p>Logging access to restricted data answers two questions every breach investigation asks: what was accessed, and by whom. Without those logs, an organization often has to assume the worst and notify everyone. Log reads as well as changes for the most sensitive stores, protect logs from tampering, and alert on patterns such as bulk exports or access at unusual hours.</p>
+  <p>At the end of life, data on retired media must be sanitized. <strong>NIST SP 800-88</strong> describes three levels: clear (overwrite, enough against simple recovery), purge (techniques that defeat laboratory recovery, including cryptographic erase) and destroy (physical destruction). Keep a record of each item sanitized, its method and who verified it, including for devices returned to leasing companies or vendors.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: test one restricted store</h2>
+  <p>Pick the store that holds your most sensitive data and set aside an hour with the custodian team.</p>
+  <ol class="lx-steps">
+    <li><strong>Trace the keys.</strong> Find where its encryption keys live, who can use them and whether use is logged.</li>
+    <li><strong>Count the people.</strong> List every human and service identity with read access and ask the owner to justify each.</li>
+    <li><strong>Check the copies.</strong> Confirm that test and analytics copies are masked or tokenized, not raw.</li>
+    <li><strong>Run the question.</strong> Ask the team to show who read a specific record last month. If they cannot, logging is the first fix.</li>
+    <li><strong>Look at disposal.</strong> Find the records for the last device or disk retired from this system.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Envelope encryption</dt><dd>Encrypting data with a data key, and the data key with a key-encryption key held in a separate key service.</dd></div>
+    <div><dt>Field-level encryption</dt><dd>Encrypting individual sensitive fields in the application, so the database never holds them in plain form.</dd></div>
+    <div><dt>Crypto-shredding</dt><dd>Making data unreadable everywhere, backups included, by destroying the keys that encrypt it.</dd></div>
+    <div><dt>Least privilege</dt><dd>Granting each identity only the access its task requires, for only as long as needed.</dd></div>
+    <div><dt>Tokenization</dt><dd>Replacing a sensitive value with a random token that maps back to the real value only through a secured vault.</dd></div>
+    <div><dt>Data masking</dt><dd>Hiding real values, permanently in a copy (static) or on display by role (dynamic).</dd></div>
+    <div><dt>Crypto agility</dt><dd>The ability to change cryptographic algorithms without redesigning systems, needed for the move to post-quantum cryptography.</dd></div>
+    <div><dt>Sanitization</dt><dd>Removing data from media so it cannot be recovered, by clearing, purging or destroying.</dd></div>
+  </dl>
+</section>

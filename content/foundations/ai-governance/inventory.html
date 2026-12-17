@@ -1,0 +1,130 @@
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">1</span>Why the inventory comes first</h2>
+  <p>An organization cannot govern AI it does not know it has. Every framework in this course expects an inventory: the NIST AI RMF's Govern function calls for one, ISO/IEC 42001 expects the organization to know the AI systems in its scope, and the EU AI Act's obligations attach system by system. Auditors start with it too. The first question in any AI audit is "show me the list", and the second is "how do you know it is complete?"</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>An <strong>AI system register</strong> is the authoritative, maintained list of the AI systems an organization develops, buys or uses, with an owner, a purpose, a risk classification and a status for each.</p></aside>
+  <p>A register is useful only if each entry answers the questions governance will ask of it. A practical minimum:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Field</th><th>Why it is needed</th></tr></thead>
+      <tbody>
+        <tr><td>Name, description and intended purpose</td><td>Risk follows purpose. The same model is low risk drafting marketing copy and high risk screening job applicants.</td></tr>
+        <tr><td>System owner and technical lead</td><td>Someone to answer for it and someone who knows how it works.</td></tr>
+        <tr><td>Source and role</td><td>Built, bought, embedded or a public tool; whether the organization is provider, deployer or both.</td></tr>
+        <tr><td>Underlying model and vendor</td><td>To find every system affected when a model provider changes terms, versions or has an incident.</td></tr>
+        <tr><td>Data used</td><td>Training and input data, its classification and whether it includes personal data.</td></tr>
+        <tr><td>Affected people and decisions</td><td>Who the outputs concern and whether they feed decisions about individuals.</td></tr>
+        <tr><td>Risk tier and regulatory classification</td><td>Drives which controls, assessments and approvals apply.</td></tr>
+        <tr><td>Status and dates</td><td>Proposed, approved, live, suspended or retired, with approval and next review dates.</td></tr>
+        <tr><td>Links to evidence</td><td>Assessments, approvals, model documentation and monitoring results.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="discovery">
+  <h2><span class="lx-n">2</span>Finding the AI you already have</h2>
+  <p>A register built only from what teams volunteer will miss most of the picture. Three categories are routinely missed.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Shadow AI</p><p>Tools staff adopt without approval: public chatbots, browser extensions, transcription bots in meetings, and small scripts that call a model API on a personal key.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Embedded AI</p><p>AI features switched on inside software the organization already licenses, such as an HR platform that ranks candidates or a CRM that drafts emails. Often added in an update, with no new contract.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Third-party AI in services</p><p>Suppliers that use AI to deliver a service to you, such as an outsourced call centre or a background-check provider, where the AI never touches your systems but affects your customers or staff.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Legacy models</p><p>Older statistical and machine learning models in finance, pricing, fraud and operations that predate the AI program but fall within its scope.</p></div>
+  </div>
+  <p>Discovery combines several sources, because each sees only part of the picture.</p>
+  <ul class="lx-list">
+    <li><strong>Network and identity data.</strong> Proxy, DNS and single sign-on logs show traffic to known AI services. Cloud billing and API gateway records show model API use.</li>
+    <li><strong>Procurement and expenses.</strong> Purchase orders, card spend and vendor lists show AI tools bought outside central IT.</li>
+    <li><strong>Vendor questionnaires.</strong> Ask existing vendors whether their products or services use AI, which models, and whether it can be switched off.</li>
+    <li><strong>Surveys and interviews.</strong> Ask department heads directly. Make it easy to declare existing use without penalty, or nobody will.</li>
+    <li><strong>Code and data platforms.</strong> Repositories, notebooks and machine learning platforms show models in development and production.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual's first register, built from a survey, listed eleven systems. A month of proxy logs, expense data and vendor questions added more than forty, including a meeting transcription bot recording calls with customers and a fraud-scoring feature its claims platform vendor had turned on by default.</p></aside>
+</section>
+
+<section class="lx-sec" id="intake">
+  <h2><span class="lx-n">3</span>Use-case intake and triage</h2>
+  <p>Discovery finds what already exists. <strong>Intake</strong> keeps the register current by catching each new use before it goes live. The design goal is proportion: a low-risk use should clear intake in days, while a high-risk one gets the full review it needs. If every request takes months, teams will route around the process and the register will fall behind again.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 280" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">AI use-case intake and triage</title>
+      <desc id="fig4-d">A request enters a short intake form. Triage questions sort it into four routes: prohibited uses are stopped; high-risk uses go to full risk and impact assessment and committee approval; limited-risk uses get a standard review by the program lead; minimal-risk uses are registered and approved quickly. All approved routes end in the register.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="110" width="130" height="60" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="85" y="136" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Intake form</text>
+        <text x="85" y="154" text-anchor="middle">purpose, data, people</text>
+        <rect x="190" y="110" width="120" height="60" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="250" y="136" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Triage</text>
+        <text x="250" y="154" text-anchor="middle">screening questions</text>
+        <rect x="360" y="20" width="230" height="48" rx="10" fill="rgba(255,107,107,.08)" stroke="#ff6b6b"/>
+        <text x="475" y="49" text-anchor="middle" fill="#eef2f8">Prohibited: stop</text>
+        <rect x="360" y="84" width="230" height="48" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="475" y="104" text-anchor="middle" fill="#eef2f8">High-risk: full assessment,</text>
+        <text x="475" y="121" text-anchor="middle" fill="#eef2f8">committee approval</text>
+        <rect x="360" y="148" width="230" height="48" rx="10" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/>
+        <text x="475" y="177" text-anchor="middle" fill="#eef2f8">Limited: standard review</text>
+        <rect x="360" y="212" width="230" height="48" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="475" y="241" text-anchor="middle" fill="#eef2f8">Minimal: register, fast approval</text>
+        <rect x="630" y="110" width="110" height="60" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="685" y="136" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Register</text>
+        <text x="685" y="154" text-anchor="middle">owned, reviewed</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M150 140 L190 140"/>
+          <path d="M310 140 L335 140 L335 44 L360 44"/>
+          <path d="M335 108 L360 108"/>
+          <path d="M335 140 L335 172 L360 172"/>
+          <path d="M335 172 L335 236 L360 236"/>
+          <path d="M590 108 L610 108 L610 140 L630 140"/>
+          <path d="M590 172 L610 172 L610 140"/>
+          <path d="M590 236 L610 236 L610 172"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Triage sends each request down a route sized to its risk. Only approved uses reach the register as live; stopped requests are recorded too.</figcaption>
+  </figure>
+  <p>Triage works best as a short set of yes-or-no screening questions that anyone can answer:</p>
+  <ul class="lx-checklist">
+    <li>Does it fall into a prohibited practice under law or our policy?</li>
+    <li>Does it make or materially shape decisions about individuals, such as hiring, credit, insurance, health, education or access to services?</li>
+    <li>Does it process personal, sensitive or confidential data, or data we do not have rights to use?</li>
+    <li>Does it interact directly with customers or the public, or generate content they will see?</li>
+    <li>Can it take actions in other systems without a person approving each one?</li>
+    <li>Is it a safety component, or used in a regulated product or process?</li>
+  </ul>
+  <p>A yes to the decision, safety or action questions usually routes to the high-risk path. A yes on data or public interaction usually means at least a standard review. Map your tiers to the regulatory categories that apply to you, but keep the internal tiers your own: a use can be outside the EU AI Act's high-risk list and still warrant full review under your appetite.</p>
+</section>
+
+<section class="lx-sec" id="impact">
+  <h2><span class="lx-n">4</span>Risk and impact assessments</h2>
+  <p>Two kinds of assessment look at a system from different directions, and mature programs do both for higher-risk uses.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">AI risk assessment</p><p>Looks at risks to the organization and its objectives: legal, financial, operational, reputational and security. Uses the organization's normal risk scales and ends in treatment decisions. ISO/IEC 23894 gives guidance.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">AI impact assessment</p><p>Looks outward, at potential consequences for individuals, groups and society: discrimination, loss of access to services, privacy, safety and rights. ISO/IEC 42001 requires one; ISO/IEC 42005 gives guidance.</p></div>
+  </div>
+  <p>Several laws require specific assessments. Under the EU AI Act, public bodies and certain private deployers, including those using AI for credit scoring or for life and health insurance pricing, must carry out a <strong>fundamental rights impact assessment</strong> before deploying a high-risk system. Where personal data is involved, a data protection impact assessment under the GDPR may also be required. Colorado's AI Act, if and when it takes effect in its current form, requires deployer impact assessments for high-risk systems. Build one assessment template with sections that can be switched on as each obligation applies, rather than three separate documents that disagree.</p>
+  <p>A useful impact assessment answers, at minimum: what the system is for and where it will be used; who is affected, including people who never interact with it; what could go wrong for them and how severely; what the system's known limits are; what human oversight and appeal routes exist; and what the organization will monitor after launch. It should be signed off by the system owner and the relevant reviewers, and revisited whenever the purpose, data, model or user population changes.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>An assessment completed once at launch and never opened again is a common audit finding. Put a review date on every assessment and tie it to the register, so a change to the system triggers a fresh look.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">5</span>In practice: build a first register</h2>
+  <ol class="lx-steps">
+    <li><strong>Agree the fields.</strong> Start from the table in section 1. Drop nothing that tells you purpose, owner, data or affected people.</li>
+    <li><strong>Run three discovery sources.</strong> Pull one month of proxy or DNS data for known AI services, one quarter of expense and purchase data, and send a one-question AI survey to every department head.</li>
+    <li><strong>Question five vendors.</strong> Ask your five largest software vendors which of their features use AI, which models they use and whether your data trains them.</li>
+    <li><strong>Draft triage.</strong> Write your six screening questions and the route each answer leads to. Test them on three real requests.</li>
+    <li><strong>Assess the top one.</strong> Pick the highest-risk system found and complete a combined risk and impact assessment with its owner.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">6</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI system register</dt><dd>The authoritative, maintained list of AI systems in scope, each with an owner, purpose, risk classification and status.</dd></div>
+    <div><dt>Shadow AI</dt><dd>AI tools or uses adopted without going through the organization's approval process.</dd></div>
+    <div><dt>Embedded AI</dt><dd>AI features inside software or services bought for another purpose, often enabled by a vendor update.</dd></div>
+    <div><dt>Intake</dt><dd>The process that captures each proposed AI use before it goes live and routes it to the right level of review.</dd></div>
+    <div><dt>Triage</dt><dd>A short set of screening questions that sorts an AI use into a risk tier and review route.</dd></div>
+    <div><dt>AI impact assessment</dt><dd>An assessment of an AI system's potential consequences for individuals, groups and society.</dd></div>
+    <div><dt>Fundamental rights impact assessment</dt><dd>An assessment the EU AI Act requires of public bodies and certain deployers before using some high-risk systems.</dd></div>
+  </dl>
+</section>

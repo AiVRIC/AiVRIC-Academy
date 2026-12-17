@@ -1,0 +1,126 @@
+<section class="lx-sec" id="stages">
+  <h2><span class="lx-n">1</span>Governance at every stage</h2>
+  <p>An approval at launch is a snapshot. An AI system's risk changes as its data, model, users and context change, so governance has to follow the system through its whole life. The stages below are a simplified version of the lifecycles in ISO/IEC 22989 and the NIST AI RMF. Each has a governance checkpoint: a decision someone owns and a record of it.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The AI lifecycle and its governance checkpoints</title>
+      <desc id="fig5-d">Six stages run left to right: plan and design, data, build and evaluate, deploy, operate and monitor, and retire. Under each is its checkpoint: use-case approval, data approval, release decision, go-live sign-off, periodic review and retirement record. An arrow loops from operate and monitor back to plan and design, labelled change or drift triggers reassessment.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="40" width="112" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="66" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Plan and</text>
+        <text x="66" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">design</text>
+        <rect x="136" y="40" width="112" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="192" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Data</text>
+        <rect x="262" y="40" width="112" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="318" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Build and</text>
+        <text x="318" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">evaluate</text>
+        <rect x="388" y="40" width="112" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="444" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Deploy</text>
+        <rect x="514" y="40" width="112" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="570" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Operate and</text>
+        <text x="570" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">monitor</text>
+        <rect x="640" y="40" width="110" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="695" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Retire</text>
+        <text x="66" y="122" text-anchor="middle">use-case</text>
+        <text x="66" y="138" text-anchor="middle">approval</text>
+        <text x="192" y="122" text-anchor="middle">data</text>
+        <text x="192" y="138" text-anchor="middle">approval</text>
+        <text x="318" y="122" text-anchor="middle">release</text>
+        <text x="318" y="138" text-anchor="middle">decision</text>
+        <text x="444" y="122" text-anchor="middle">go-live</text>
+        <text x="444" y="138" text-anchor="middle">sign-off</text>
+        <text x="570" y="122" text-anchor="middle">periodic</text>
+        <text x="570" y="138" text-anchor="middle">review</text>
+        <text x="695" y="122" text-anchor="middle">retirement</text>
+        <text x="695" y="138" text-anchor="middle">record</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M122 68 L136 68"/>
+          <path d="M248 68 L262 68"/>
+          <path d="M374 68 L388 68"/>
+          <path d="M500 68 L514 68"/>
+          <path d="M626 68 L640 68"/>
+          <path d="M570 150 L570 200 L66 200 L66 150" stroke-dasharray="4 4"/>
+        </g>
+        <text x="318" y="224" text-anchor="middle" fill="#eef2f8">change or drift triggers reassessment</text>
+      </g>
+    </svg>
+    <figcaption>Every stage ends in a decision someone owns. Monitoring feeds back to the start whenever the system or its context changes.</figcaption>
+  </figure>
+  <p>For bought systems, the organization does not see the vendor's data and build stages directly. Its checkpoints there become due diligence and contract terms, covered in Lesson 6. Deployment, operation and retirement remain fully the deployer's to govern.</p>
+</section>
+
+<section class="lx-sec" id="trustworthy">
+  <h2><span class="lx-n">2</span>The core risk areas</h2>
+  <p>Five risk areas appear in every framework. For each, governance does not need to run the tests itself, but it must make sure someone qualified does, that the results meet agreed criteria, and that the record is kept.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Area</th><th>The risk</th><th>What governance asks for</th></tr></thead>
+      <tbody>
+        <tr><td>Data provenance and quality</td><td>Training or input data that is unrepresentative, inaccurate, unlawfully obtained or used beyond its permitted purpose</td><td>A record of where data came from and the rights to use it, quality checks, and approval before personal or sensitive data is used</td></tr>
+        <tr><td>Bias and fairness</td><td>Outcomes that disadvantage people by protected characteristics or their proxies, such as postcode</td><td>Fairness criteria set before testing, results by relevant group, and a decision on any disparity found</td></tr>
+        <tr><td>Transparency and explainability</td><td>People cannot tell AI is involved, or cannot get a meaningful reason for a decision about them</td><td>Notices to users and affected people, and explanations proportionate to the decision's effect</td></tr>
+        <tr><td>Human oversight</td><td>People rubber-stamp outputs, or cannot intervene when the system is wrong</td><td>Named reviewers with the time, training and authority to override, and records of overrides</td></tr>
+        <tr><td>Robustness and security</td><td>Errors on unusual inputs, degraded performance, manipulation by attackers</td><td>Testing against defined accuracy thresholds and misuse cases before release, and security review</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Human oversight deserves a closer look because it is the control most often claimed and least often real. Automation bias, the tendency to accept a machine's output, means a reviewer who approves hundreds of recommendations a day without disagreeing is not overseeing anything. Good oversight design gives reviewers the information to disagree, makes disagreement easy, and tracks override rates as a signal.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur Mutual's claims-triage model flagged claims for investigation, and a handler reviewed each flag. Monitoring showed handlers confirmed almost every flag within seconds. Larkspur changed the screen to show the factors behind each flag, set a minimum review standard and sampled decisions monthly. Overrides rose, and so did the accuracy of investigations.</p></aside>
+</section>
+
+<section class="lx-sec" id="genai">
+  <h2><span class="lx-n">3</span>Generative AI risks</h2>
+  <p>Generative AI keeps all of the above and adds risks of its own. NIST AI 600-1 lists them in detail; four dominate in most organizations.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Hallucination</p><p>Fluent, confident output that is false: invented facts, citations, policy terms or code. Controls include grounding answers in approved sources, limiting the system to tasks where errors are caught, and requiring human review before output reaches customers or decisions.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Prompt injection</p><p>Instructions hidden in content the model reads, such as an email, document or web page, that make it ignore its rules or leak data. There is no complete fix today, so governance should limit what a system can access and do, and treat everything it reads as untrusted.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Data leakage</p><p>Confidential or personal data entered in prompts, retained by a provider, used for training or exposed to other users through a shared assistant that can see more than its user should.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Intellectual property</p><p>Output that reproduces protected material, unclear ownership of generated content, and disputes over the data a model was trained on. Legal should set rules on where generated content may be used.</p></div>
+  </div>
+  <p>Content harms, such as offensive or misleading output in a public-facing system, and disclosure duties, such as telling people they are talking to a chatbot and labelling synthetic media, complete the picture for most deployers.</p>
+</section>
+
+<section class="lx-sec" id="agentic">
+  <h2><span class="lx-n">4</span>Agentic AI: permissions and autonomy</h2>
+  <p>An AI agent plans and acts: it reads mail, calls APIs, edits records, runs code or makes purchases. The risk is no longer a wrong answer that a person might catch, but a wrong action already taken. Governance for agents borrows from identity and access management.</p>
+  <ul class="lx-checklist">
+    <li><strong>Least privilege.</strong> The agent gets its own identity and only the tools and data its task needs, never a person's full access.</li>
+    <li><strong>Autonomy limits.</strong> Written rules for which actions it may take alone and which need a person's approval, such as payments, external messages, deletions or changes to access.</li>
+    <li><strong>Bounds on scale.</strong> Limits on spend, volume and rate, so a fault cannot repeat thousands of times before anyone notices.</li>
+    <li><strong>Logging.</strong> A record of each action, the instruction and data that led to it, and who approved it.</li>
+    <li><strong>A stop control.</strong> A tested way to halt the agent and revoke its access quickly, owned by a named person.</li>
+  </ul>
+  <p>Agents also combine the prompt injection risk with real permissions: an agent that reads untrusted content and can send email can be steered into sending data out. Treat that combination as high risk in triage, whatever the business use.</p>
+</section>
+
+<section class="lx-sec" id="documentation">
+  <h2><span class="lx-n">5</span>Documentation, monitoring and drift</h2>
+  <p>Documentation is how the organization remembers what it decided and why. For each significant system, keep a <strong>model card</strong> or equivalent: intended use and uses to avoid, the data it was trained and tested on, evaluation results including by group, known limitations, and the oversight it relies on. For high-risk systems the EU AI Act requires providers to keep detailed technical documentation and logs, and deployers to keep the logs under their control for at least six months, unless other law says otherwise.</p>
+  <p>Monitoring after launch should cover four things: <strong>performance</strong> against the thresholds set at release; <strong>drift</strong> in the input data or in the relationship between inputs and outcomes; <strong>fairness</strong> metrics over time; and <strong>use</strong>, including volume, override rates and complaints. Each metric needs a threshold and an owner who acts when it is crossed: investigate, retrain, restrict or suspend.</p>
+  <p>Changes need governing too. A new model version, new training data or a new purpose should trigger reassessment proportionate to the change. For bought systems, ask vendors to notify you of material model changes, because a provider can swap the model behind an API without any change on your side.</p>
+  <p>Retirement closes the loop: decommission the system, revoke its access, decide what happens to its data and logs under retention rules, and update the register.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: walk one system through its lifecycle</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick a live system.</strong> Choose one AI system that affects customers or staff.</li>
+    <li><strong>Find each checkpoint.</strong> For each of the six stages, find the decision and record. Mark the stages with none.</li>
+    <li><strong>Test oversight.</strong> Ask for the override rate for the last quarter. If nobody knows it, oversight is not being measured.</li>
+    <li><strong>Check monitoring.</strong> List the metrics watched, their thresholds and who acts on them. Add at least one for drift and one for fairness.</li>
+    <li><strong>Check change control.</strong> Ask when the model last changed and whether anyone reassessed it. For a vendor system, ask whether the vendor would tell you.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data provenance</dt><dd>A record of where data came from, how it was collected and processed, and the rights to use it.</dd></div>
+    <div><dt>Automation bias</dt><dd>The tendency of people to accept an automated system's output without enough scrutiny.</dd></div>
+    <div><dt>Hallucination</dt><dd>Generative AI output that is fluent and confident but false or invented.</dd></div>
+    <div><dt>Prompt injection</dt><dd>Instructions placed in content an AI system reads that cause it to ignore its intended rules.</dd></div>
+    <div><dt>AI agent</dt><dd>An AI system that plans and carries out actions through tools or other systems.</dd></div>
+    <div><dt>Model card</dt><dd>A short document describing a model's intended use, data, evaluation results, limitations and oversight.</dd></div>
+    <div><dt>Override rate</dt><dd>How often human reviewers change or reject a system's output, used as a signal that oversight is real.</dd></div>
+  </dl>
+</section>

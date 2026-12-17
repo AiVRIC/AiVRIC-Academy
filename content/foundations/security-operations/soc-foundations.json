@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain how visibility, detection and response depend on each other",
+    "Compare in-house, MSSP, MDR and co-managed SOC models and the accountability each leaves in-house",
+    "Identify the telemetry sources and tooling functions a SOC needs, and where coverage gaps hide",
+    "Classify alert outcomes and reduce alert fatigue with detection-as-code"
+  ],
+  "checks": [
+    {
+      "q": "A SOC receives 500 alerts a day, and investigation shows 480 of them are false positives. What is the main operational risk?",
+      "options": [
+        "The SIEM is faulty and should be replaced, because correlation rules should never produce false positives.",
+        "Analysts become desensitized and miss or delay the real alerts, so detection and containment get slower.",
+        "Log storage will exceed licensed volumes, because false positives come from collecting too many sources.",
+        "Auditors will reject the monitoring control, because a fixed ratio of false positives is a formal requirement."
+      ],
+      "answer": 1,
+      "why": "High false-positive volume causes alert fatigue: real alerts get skimmed and closed. The fix is tuning and context, not replacing the platform; false positives come from rules, not from the number of sources."
+    },
+    {
+      "q": "A mid-sized company signs an MDR contract for round-the-clock coverage. At 3 a.m. the provider sees ransomware staging on a file server. What should already be written down?",
+      "options": [
+        "The provider's internal shift pattern and the names of its analysts on duty each night",
+        "The full list of SIEM correlation rules the provider runs against the company's logs",
+        "Which actions the provider may take without asking, and who at the company decides the rest",
+        "The cost per incident the provider will charge for working outside business hours"
+      ],
+      "answer": 2,
+      "why": "Outsourcing the work does not outsource accountability. Response authority, such as isolating a host or disabling an account, must be agreed in advance so action is not delayed at the worst moment."
+    },
+    {
+      "q": "An attacker phishes an employee's credentials and signs in to several SaaS applications without touching any company laptop. Which telemetry source is most likely to show it?",
+      "options": [
+        "Identity provider sign-in and token logs",
+        "Endpoint agent process and file events",
+        "Firewall logs from the office network",
+        "Vulnerability scanner results for laptops"
+      ],
+      "answer": 0,
+      "why": "The activity happens entirely through the identity provider and SaaS sign-ins, so identity logs are where it appears. No endpoint was involved, and the attacker never crossed the office network."
+    },
+    {
+      "q": "A red team runs a credential-dumping technique on a server. The relevant detection rule exists but nothing fires because the server has no endpoint agent. How should this be recorded?",
+      "options": [
+        "As a true negative, because no alert was raised on the server",
+        "As a false positive, because the rule did not behave as designed",
+        "As a true positive, because the rule exists and is mapped correctly",
+        "As a false negative caused by a gap in telemetry coverage"
+      ],
+      "answer": 3,
+      "why": "Malicious activity happened and nothing fired, which is a false negative. The root cause is missing telemetry, a reminder that a rule is only as good as the data it reads."
+    },
+    {
+      "q": "A detection engineer edits a SIEM rule directly in production to cut noise. A week later the team finds it has stopped matching anything at all. Which practice would most likely have prevented this?",
+      "options": [
+        "Raising the rule's severity so analysts would notice when it went quiet",
+        "Keeping rules in version control with peer review and a test that proves each one fires",
+        "Adding a second SIEM to run the same rules in parallel as a backup",
+        "Sending every alert to the SOC manager for review before triage"
+      ],
+      "answer": 1,
+      "why": "Detection-as-code puts each rule through review and an automated test before deployment, so a change that breaks matching is caught. The other options add noise or cost without testing the rule."
+    }
+  ]
+}

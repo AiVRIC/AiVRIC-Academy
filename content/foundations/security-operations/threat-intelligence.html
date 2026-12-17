@@ -1,0 +1,141 @@
+<section class="lx-sec" id="intelligence">
+  <h2><span class="lx-n">1</span>Intelligence, not information</h2>
+  <p>A SOC that only waits for alerts is always reacting. Threat intelligence lets it get ahead: knowing who is likely to attack, how they operate and what they want means the team can tune detections, hunt and fix weaknesses before an attacker arrives. The test of intelligence is simple. If it cannot change a decision or an action, it is information, however interesting.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Cyber threat intelligence</strong> is evidence-based knowledge about existing or emerging threats, analyzed and put in context, that helps an organization decide how to prevent, detect or respond to them.</p></aside>
+  <p>Intelligence is produced at three levels, for three audiences. Each has a different shelf life, and confusing them is how executives end up reading lists of IP addresses and analysts end up reading geopolitics.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Audience</th><th>Examples</th><th>Useful for</th></tr></thead>
+      <tbody>
+        <tr><td>Strategic</td><td>Executives, risk committee, board</td><td>Which groups target the sector, why, and how the threat is changing</td><td>Months to years; shapes investment and risk appetite</td></tr>
+        <tr><td>Operational</td><td>Incident responders, threat hunters, detection engineers</td><td>A campaign's techniques, tooling and targeting; how a malware family behaves</td><td>Weeks to months; shapes hunts and detections</td></tr>
+        <tr><td>Tactical</td><td>SOC analysts and security tools</td><td>Indicators of compromise such as file hashes, domains and IP addresses; detection rules</td><td>Hours to days; blocks and alert enrichment</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">2</span>The intelligence lifecycle</h2>
+  <p>Good intelligence starts with a question, not a feed. The lifecycle keeps the work tied to decisions someone actually needs to make.</p>
+  <ul class="lx-list">
+    <li><strong>Direction.</strong> Agree the questions the organization needs answered, often written as <strong>priority intelligence requirements</strong>: for example, "Which ransomware groups are targeting logistics software firms, and how do they get in?"</li>
+    <li><strong>Collection.</strong> Gather data that could answer them: internal incidents and telemetry, open sources, government advisories, sector sharing groups and commercial reporting.</li>
+    <li><strong>Processing.</strong> Normalize, deduplicate and translate the raw material so it can be compared and searched.</li>
+    <li><strong>Analysis.</strong> Turn data into judgments, with a stated confidence: what is happening, how it applies to this organization, and what should be done.</li>
+    <li><strong>Dissemination.</strong> Deliver each product to the people or tools that will use it, in a form they can act on: a block list to the firewall, a hunt brief to the hunters, a one-page summary to leadership.</li>
+    <li><strong>Feedback.</strong> Ask the consumers whether it helped. Requirements that no longer matter are dropped; new ones are added.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Subscribing to many indicator feeds is not an intelligence program. Without requirements, the feeds flood the SIEM with stale or irrelevant indicators, raise false positives and give a false sense of coverage.</p></aside>
+</section>
+
+<section class="lx-sec" id="attack">
+  <h2><span class="lx-n">3</span>MITRE ATT&amp;CK</h2>
+  <p>MITRE ATT&amp;CK is a free, public knowledge base of adversary behavior, built from real-world observation and updated regularly. It gives defenders a shared vocabulary for what attackers do, independent of any tool. Its Enterprise matrix covers Windows, macOS, Linux, cloud platforms, SaaS, identity providers, network devices and containers; separate matrices cover mobile and industrial control systems.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Tactics</p><p>The attacker's goal at a stage of an intrusion, the "why": Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration and Impact, with Reconnaissance and Resource Development before the intrusion begins.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Techniques and sub-techniques</p><p>The "how". Each has an ID: T1078 Valid Accounts, or T1566.002 Spearphishing Link under T1566 Phishing. Pages describe the behavior, the platforms it affects, how to detect it and how to mitigate it.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Procedures</p><p>The specific way a particular group or piece of software carries out a technique, as observed in real incidents. Two groups can use the same technique in very different ways.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Groups, software and campaigns</p><p>Profiles that link named threat actors, their tools and their operations to the techniques they have been seen using, with public sources.</p></div>
+  </div>
+  <p>Security operations uses ATT&amp;CK in three main ways. <strong>Coverage mapping</strong>: tag each detection with the techniques it covers, then lay the tags over the matrix to see the gaps. <strong>Threat-informed prioritization</strong>: take the groups most likely to target you, list their techniques and close the gaps for those first. <strong>Adversary emulation</strong>: run the techniques in a controlled test, often as a purple-team exercise with attackers and defenders in the same room, to prove the detections fire.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A fully shaded ATT&amp;CK heat map is not the goal. One detection for a technique rarely covers every procedure that uses it, and a mapped rule that has never been tested may not work. Measure coverage of the techniques that matter to you, verified by test.</p></aside>
+</section>
+
+<section class="lx-sec" id="pyramid">
+  <h2><span class="lx-n">4</span>Indicators and behaviors</h2>
+  <p>Not all intelligence is equally durable. David Bianco's <strong>Pyramid of Pain</strong> ranks what defenders can detect by how much it costs an attacker to change. Blocking a file hash stops one sample; the attacker recompiles in seconds. Detecting a behavior forces them to change how they operate, which is slow and expensive.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">The Pyramid of Pain</title>
+      <desc id="fig2-d">Six stacked tiers from bottom to top: hash values, IP addresses, domain names, network and host artifacts, tools, and tactics, techniques and procedures. An arrow beside the pyramid shows that the cost to the attacker of changing each one rises toward the top.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="250" y="20" width="160" height="40" rx="8" fill="rgba(167,139,250,.10)" stroke="#a78bfa"/>
+        <text x="330" y="45" text-anchor="middle" fill="#eef2f8" font-weight="600">TTPs</text>
+        <rect x="215" y="66" width="230" height="40" rx="8" fill="rgba(167,139,250,.06)" stroke="#a78bfa"/>
+        <text x="330" y="91" text-anchor="middle" fill="#eef2f8">Tools</text>
+        <rect x="180" y="112" width="300" height="40" rx="8" fill="rgba(0,209,255,.07)" stroke="#00d1ff"/>
+        <text x="330" y="137" text-anchor="middle" fill="#eef2f8">Network and host artifacts</text>
+        <rect x="145" y="158" width="370" height="40" rx="8" fill="rgba(0,209,255,.05)" stroke="#00d1ff"/>
+        <text x="330" y="183" text-anchor="middle" fill="#eef2f8">Domain names</text>
+        <rect x="110" y="204" width="440" height="40" rx="8" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="330" y="229" text-anchor="middle" fill="#eef2f8">IP addresses</text>
+        <rect x="75" y="250" width="510" height="40" rx="8" fill="rgba(255,196,107,.04)" stroke="#ffc46b"/>
+        <text x="330" y="275" text-anchor="middle" fill="#eef2f8">Hash values</text>
+        <path d="M620 280 L620 34" stroke="#2ee59d" stroke-width="2" fill="none"/>
+        <path d="M612 46 L620 30 L628 46" stroke="#2ee59d" stroke-width="2" fill="none"/>
+        <text x="636" y="40" fill="#eef2f8">Hard to change</text>
+        <text x="636" y="58">behavior</text>
+        <text x="636" y="262" fill="#eef2f8">Trivial to change</text>
+        <text x="636" y="280">indicators</text>
+      </g>
+    </svg>
+    <figcaption>Indicators at the base expire fast. Detections built on techniques and procedures at the top last much longer.</figcaption>
+  </figure>
+  <p>Indicators still have a place. They are cheap to apply, they help scope an incident quickly, and fresh indicators from a trusted partner can block an active campaign. But they should carry an expiry date, and the bulk of detection effort should go into behavior: what the attacker has to do, whatever tool they use to do it.</p>
+</section>
+
+<section class="lx-sec" id="sharing">
+  <h2><span class="lx-n">5</span>Sharing intelligence</h2>
+  <p>No organization sees enough attacks on its own. Sharing works through a few common building blocks.</p>
+  <ul class="lx-list">
+    <li><strong>Communities.</strong> Sector information sharing and analysis centers (ISACs), national cyber security agencies and their advisories, and trusted peer groups.</li>
+    <li><strong>Formats.</strong> STIX, an OASIS standard for describing threat objects such as indicators, techniques and threat actors, and TAXII, its companion protocol for exchanging them between systems.</li>
+    <li><strong>Handling rules.</strong> The Traffic Light Protocol (TLP 2.0, maintained by FIRST) labels how far shared information may travel: TLP:RED for named recipients only, TLP:AMBER and TLP:AMBER+STRICT for limited onward sharing, TLP:GREEN for the community, and TLP:CLEAR for public release.</li>
+  </ul>
+  <p>Respect the labels on what you receive, and label what you share. A community stops sharing with members who leak.</p>
+</section>
+
+<section class="lx-sec" id="modeling">
+  <h2><span class="lx-n">6</span>Threat modeling</h2>
+  <p>Threat intelligence looks outward at attackers. <strong>Threat modeling</strong> looks inward at a system, and asks how it could be attacked before it is built or changed. The Threat Modeling Manifesto reduces the method to four questions.</p>
+  <ol class="lx-list">
+    <li>What are we working on?</li>
+    <li>What can go wrong?</li>
+    <li>What are we going to do about it?</li>
+    <li>Did we do a good enough job?</li>
+  </ol>
+  <p>The first is answered with a data-flow diagram showing components, data stores, external parties and the trust boundaries between them. For the second, many teams walk each element through <strong>STRIDE</strong>.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Threat</th><th>Property violated</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Spoofing</td><td>Authentication</td><td>An attacker signs in with a stolen session token.</td></tr>
+        <tr><td>Tampering</td><td>Integrity</td><td>A shipment record is altered in transit between services.</td></tr>
+        <tr><td>Repudiation</td><td>Non-repudiation</td><td>An admin deletes data and no log shows who did it.</td></tr>
+        <tr><td>Information disclosure</td><td>Confidentiality</td><td>A storage bucket of customer exports is readable by anyone.</td></tr>
+        <tr><td>Denial of service</td><td>Availability</td><td>A public API is flooded until tracking stops working.</td></tr>
+        <tr><td>Elevation of privilege</td><td>Authorization</td><td>A support user changes their own role to administrator.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Threat models are useful to the SOC as well as to engineers. Each "what can go wrong" is a candidate detection, and the trust boundaries show where logging is essential. Linking modeled threats to ATT&amp;CK techniques joins the inward and outward views.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture modeled a new customer API before launch. STRIDE flagged that partner API keys never expired and that key creation was not logged. Engineering added expiry and logging; the SOC wrote a detection for key creation outside the partner onboarding process, mapped to ATT&amp;CK T1098 Account Manipulation.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: build a threat profile</h2>
+  <p>Allow about ninety minutes. Work with one colleague from detection and one from engineering.</p>
+  <ol class="lx-steps">
+    <li><strong>Write three requirements.</strong> Draft priority intelligence requirements your leadership would recognize, each tied to a decision.</li>
+    <li><strong>Pick the adversaries.</strong> Using ATT&amp;CK group profiles and recent sector advisories, choose two or three groups likely to target organizations like yours.</li>
+    <li><strong>Map their techniques.</strong> List the techniques they use most and mark, for each, whether you have a detection and whether it has been tested.</li>
+    <li><strong>Sort your feeds.</strong> Classify every intelligence source as strategic, operational or tactical, and note which requirement it serves. Drop any that serve none.</li>
+    <li><strong>Model one system.</strong> Run the four questions and STRIDE on one internet-facing service and turn two findings into detection or logging work.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Threat intelligence</dt><dd>Analyzed, evidence-based knowledge about threats that informs a decision or action.</dd></div>
+    <div><dt>Priority intelligence requirement</dt><dd>A question the organization needs intelligence to answer, used to direct collection and analysis.</dd></div>
+    <div><dt>TTPs</dt><dd>Tactics, techniques and procedures: what an attacker is trying to achieve, how, and in what specific way.</dd></div>
+    <div><dt>Indicator of compromise</dt><dd>An observable artifact, such as a file hash, domain or IP address, associated with malicious activity.</dd></div>
+    <div><dt>MITRE ATT&amp;CK</dt><dd>A public knowledge base of adversary tactics and techniques drawn from real-world observation.</dd></div>
+    <div><dt>Adversary emulation</dt><dd>Running a known adversary's techniques in a controlled test to check that defenses detect and stop them.</dd></div>
+    <div><dt>TLP</dt><dd>The Traffic Light Protocol, which labels how widely shared information may be passed on.</dd></div>
+    <div><dt>Threat modeling</dt><dd>A structured review of a system's design to find what could go wrong and decide what to do about it.</dd></div>
+    <div><dt>STRIDE</dt><dd>A mnemonic for six threat types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.</dd></div>
+  </dl>
+</section>

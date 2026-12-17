@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what SAST, SCA, DAST, IAST and secrets scanning each find and miss",
+    "Prioritize dependency findings using severity, exploitation and reachability",
+    "Map testing coverage to the OWASP Top 10 (2025) and spot what needs human review",
+    "Keep findings actionable through tuning, accountable suppression and fix times"
+  ],
+  "checks": [
+    {
+      "q": "A team runs SAST on every pull request with no critical findings for six months. A tester then reads another customer's data by changing an ID in an API request. Why did SAST miss it?",
+      "options": [
+        "The rule set was misconfigured; with the right rules SAST detects all access-control flaws.",
+        "SAST cannot analyze API code at all, only traditional server-rendered web pages.",
+        "The code works as written; SAST cannot know who should be allowed to see which record.",
+        "The finding is probably a false positive, since SAST would have flagged a real flaw."
+      ],
+      "answer": 2,
+      "why": "Broken object-level authorization is a business rule failure. The code fetches the requested record correctly; it is missing an ownership check that only requirements, multi-user tests or manual review reveal."
+    },
+    {
+      "q": "SCA reports 400 vulnerable dependencies across a service. Which should the team fix first?",
+      "options": [
+        "The ones with the highest CVSS score, regardless of where they appear in the code.",
+        "The ones in direct dependencies, since transitive ones are the upstream maintainer's job.",
+        "The oldest ones by disclosure date, since they have been exposed the longest.",
+        "One listed in CISA's KEV catalog, in code the internet-facing service actually calls."
+      ],
+      "answer": 3,
+      "why": "Known exploitation and reachability on an exposed service say far more about real risk than a severity score alone. Transitive dependencies still run in your application, so they remain your problem."
+    },
+    {
+      "q": "A secrets scan of a repository's full history finds a cloud access key committed two years ago and deleted the next day. What should happen?",
+      "options": [
+        "Revoke and rotate the key, then check its usage logs for any access since it was exposed.",
+        "Nothing, because the key was removed from the code the day after it was committed.",
+        "Rewrite the git history to remove the key, which closes the exposure completely.",
+        "Add a suppression for the finding, since it no longer appears in the current code."
+      ],
+      "answer": 0,
+      "why": "A secret that was ever committed must be treated as exposed, since clones and forks keep history. Rotation removes the risk; rewriting history alone does not, and usage logs show whether it was misused."
+    },
+    {
+      "q": "A manager reports that the OWASP Top 10 is fully covered because SAST and DAST run on every release. Which categories are most likely still uncovered?",
+      "options": [
+        "Injection and cryptographic failures, which only manual testing can detect reliably.",
+        "Broken access control and insecure design, which depend on people and design review.",
+        "Security misconfiguration and logging failures, which scanners never look at.",
+        "Supply chain and integrity failures, which only penetration testers can assess."
+      ],
+      "answer": 1,
+      "why": "Access control and insecure design are found mainly through threat modeling, multi-user testing and review. Scanners help with injection and misconfiguration, and SCA and signing checks cover the supply chain categories."
+    },
+    {
+      "q": "Developers suppress most findings from one static analysis tool, often with the note \"false positive\". What is the best response?",
+      "options": [
+        "Ban suppression, so every finding must be fixed before a build can pass.",
+        "Accept it, since developers know their code better than the security team does.",
+        "Review a sample, then tune or replace the tool, and require a reason and a name per suppression.",
+        "Move the tool to a nightly report, so its findings stop interrupting pull requests."
+      ],
+      "answer": 2,
+      "why": "Heavy suppression is a signal the tool is noisy. Sampling shows whether the suppressions are right, tuning fixes the signal, and named, reasoned suppressions keep real risk acceptances visible."
+    }
+  ]
+}

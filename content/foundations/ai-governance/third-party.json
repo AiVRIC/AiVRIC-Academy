@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what AI adds to existing third-party risk management",
+    "Run due diligence on an AI vendor scaled to the use's risk tier",
+    "Specify the contract terms that matter for AI, including data use for training",
+    "Keep vendor AI oversight current through change triggers and concentration reporting"
+  ],
+  "checks": [
+    {
+      "q": "A sales team signs up for an AI note-taking tool with a company card and starts recording customer calls. The vendor's consumer terms allow it to train on recordings. What is the main governance failure?",
+      "options": [
+        "The team should have bought the tool through a reseller to get better pricing.",
+        "Customer data went to a vendor under terms allowing training, with no review.",
+        "The tool should only have recorded internal meetings, never calls with customers.",
+        "The team should have asked customers to sign the vendor's terms of service too."
+      ],
+      "answer": 1,
+      "why": "The tool bypassed intake and vendor review, and its terms allow use of customer data for training. Enterprise terms, data rules and approval would address this; restricting meetings or reseller pricing would not."
+    },
+    {
+      "q": "A vendor offers its ISO/IEC 42001 certificate as proof that its hiring tool is fair. What should the reviewer conclude?",
+      "options": [
+        "The certificate proves the tool is fair, so no further evidence is needed.",
+        "The certificate is irrelevant, because ISO/IEC 42001 does not cover AI at all.",
+        "The certificate only matters if the vendor is based in the European Union.",
+        "It is evidence of a management system, so check its scope and ask for bias tests."
+      ],
+      "answer": 3,
+      "why": "A 42001 certificate shows the vendor runs an AI management system within a stated scope. It does not show that a particular model is fair for your use, so ask for evaluation and bias testing results too."
+    },
+    {
+      "q": "A company cannot negotiate a large model provider's standard enterprise terms, which lack notice of model changes. What is the best course?",
+      "options": [
+        "Record the gap as a risk, decide on it, and add its own controls such as monitoring.",
+        "Refuse to use any model provider until it agrees to every clause in the standard set.",
+        "Ignore the gap, since large providers can be assumed to manage their own changes well.",
+        "Sign the terms but write a side letter that the provider has not agreed to sign."
+      ],
+      "answer": 0,
+      "why": "Where terms cannot change, the gap becomes a recorded risk decision with compensating controls, such as output monitoring and pinning versions where possible. Blanket refusal or ignoring it are both poor decisions."
+    },
+    {
+      "q": "A register shows that twenty AI systems across seven vendors all rely on the same foundation model. What risk should be reported to the committee?",
+      "options": [
+        "Licensing risk, because each vendor is paying the same provider for the model.",
+        "Fairness risk, because systems on one model always produce biased outputs.",
+        "Concentration risk: one provider's outage or change could affect many systems.",
+        "No risk, because using a shared, well-known model is the safest possible choice."
+      ],
+      "answer": 2,
+      "why": "When many systems depend on one provider, its incidents, outages or changes of terms spread across the organization. That concentration should be visible to the committee."
+    },
+    {
+      "q": "A long-standing customer service platform announces an AI feature that drafts replies using ticket history. Under a well-run program, what happens first?",
+      "options": [
+        "The feature is enabled for all agents, since the vendor was already approved.",
+        "The vendor relationship is ended, since unannounced AI breaches the contract.",
+        "Customers are asked whether they consent to AI being used on their tickets.",
+        "The feature stays off until it passes intake and the data terms are reviewed."
+      ],
+      "answer": 3,
+      "why": "New AI features are new uses even with an existing vendor. A default of off until reviewed lets the program check data use, register the system and set controls before it goes live."
+    }
+  ]
+}

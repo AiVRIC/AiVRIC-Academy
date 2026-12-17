@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain the shared responsibility model and what changes for security operations in the cloud",
+    "Identify the cloud log layers a SOC needs and how to protect them",
+    "Describe CSPM, CIEM, CWPP, DSPM and CNAPP, and why attack paths matter more than isolated findings",
+    "Detect and respond to common cloud intrusions, including credential leaks and non-human identity misuse"
+  ],
+  "checks": [
+    {
+      "q": "A company stores customer files in a cloud storage service and a bucket is left readable by anyone. Under the shared responsibility model, who is responsible?",
+      "options": [
+        "The provider, because it operates the storage service and its infrastructure",
+        "Both equally, because storage is a platform service with split duties",
+        "The customer, because access configuration and data are always its job",
+        "Nobody, because public access is a documented default of most services"
+      ],
+      "answer": 2,
+      "why": "Whatever the service model, the customer owns its identities, data and configuration. The provider secures the underlying service, not the access settings the customer chooses."
+    },
+    {
+      "q": "During an investigation, the SOC finds that the attacker's first privileged action was to stop control-plane audit logging. What should have limited the impact of this?",
+      "options": [
+        "Logs delivered to a separate logging account with deletion protection, and an alert on logging changes",
+        "Running every workload in a single cloud region so logging is simpler to manage",
+        "Keeping control-plane logs only on each instance's local disk for faster search",
+        "Turning off data-plane logs to reduce cost and free budget for more agents"
+      ],
+      "answer": 0,
+      "why": "Central, protected log storage that production administrators cannot change keeps the record intact, and an alert on logging changes catches a common evasion step (T1562.008)."
+    },
+    {
+      "q": "A posture tool reports 3,000 medium findings. Which single item should most likely be handled first?",
+      "options": [
+        "An unencrypted development database holding synthetic test data",
+        "A set of unused security groups left behind by an old project",
+        "A storage bucket without versioning that holds public marketing images",
+        "An internet-facing workload with a known exploited flaw whose role can read customer data"
+      ],
+      "answer": 3,
+      "why": "An attack path that links exposure, exploitability and access to sensitive data is worth more attention than any number of isolated findings. The others carry little real risk."
+    },
+    {
+      "q": "Secret scanning alerts that a cloud access key for a deployment pipeline has been pushed to a public code repository. What is the right first response action?",
+      "options": [
+        "Delete the repository, then wait to see whether the key is used before acting",
+        "Disable or rotate the key and revoke its sessions, then review everything it did",
+        "Terminate every workload the pipeline has deployed to remove possible backdoors",
+        "Open a ticket for the pipeline owner to rotate the key in the next sprint"
+      ],
+      "answer": 1,
+      "why": "Leaked keys are found and used by attackers within minutes. Disable the credential first, then use the audit log to see what was done with it. Terminating workloads destroys evidence."
+    },
+    {
+      "q": "A review finds 400 service account keys, many over two years old and several with administrator rights. What is the most durable improvement?",
+      "options": [
+        "Rotate every key once a year and email the new keys to each team lead",
+        "Move all the keys into one shared administrator account that is easier to monitor",
+        "Replace long-lived keys with short-lived federated credentials and least-privilege roles",
+        "Add the keys to the CISA KEV catalog so the vulnerability scanner flags them"
+      ],
+      "answer": 2,
+      "why": "Short-lived credentials issued through workload identity federation remove the long-lived secrets that leak, and least privilege limits what any misused identity can do."
+    }
+  ]
+}

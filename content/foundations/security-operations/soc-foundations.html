@@ -1,0 +1,155 @@
+<section class="lx-sec" id="purpose">
+  <h2><span class="lx-n">1</span>What security operations is for</h2>
+  <p>Every organization will be attacked, and some attacks will get past its preventive controls. Security operations is the standing capability that notices when that happens and does something about it, quickly enough to limit the damage. It is a continuous practice, not a project: the environment changes every day, attackers change their methods, and yesterday's detection rules slowly stop matching what is really happening.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Visibility</p>
+      <p class="lx-trio-q">Can we see it?</p>
+      <p>The logs and telemetry that record what users, systems and attackers do, collected and kept long enough to be useful.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Detection</p>
+      <p class="lx-trio-q">Would we notice it?</p>
+      <p>The rules, analytics and people that turn that record into alerts worth a human's time, and separate real threats from noise.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Response</p>
+      <p class="lx-trio-q">Can we act on it?</p>
+      <p>The authority, playbooks and tools to contain a threat, recover the service and learn from what went wrong.</p>
+    </div>
+  </div>
+  <p>Each depends on the one before. A detection rule is worthless if the log it reads is never collected, and a perfect alert is worthless if nobody is allowed to isolate the affected machine. Most failures in security operations are gaps between these three, not weaknesses within one of them.</p>
+  <p>The examples in this course follow Big Venture Incorporated, a fictional freight-software company of about 600 people. Its customers track shipments on a web platform hosted in two public clouds, and its staff work from laptops in three offices and at home, signing in to dozens of SaaS applications through one identity provider.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Security operations</strong> is the people, process and technology that continuously monitor an organization's environment, detect threats and vulnerabilities, respond to incidents and feed what they learn back into the organization's defenses. The team that does this is usually called the security operations center, or <strong>SOC</strong>.</p></aside>
+</section>
+
+<section class="lx-sec" id="models">
+  <h2><span class="lx-n">2</span>SOC operating models</h2>
+  <p>A SOC is a capability, not a room. How an organization provides it depends on its size, its budget, the skills it can hire and how much of the day it needs covered. Attackers do not keep office hours, so round-the-clock coverage is usually the deciding question.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Model</th><th>How it works</th><th>Suits</th><th>Watch for</th></tr></thead>
+      <tbody>
+        <tr><td>In-house</td><td>The organization staffs, tools and runs its own SOC, often around the clock.</td><td>Large or highly regulated organizations with the budget for several shifts.</td><td>Cost, hiring, and analyst burnout on night shifts.</td></tr>
+        <tr><td>Managed security service (MSSP)</td><td>A provider monitors the organization's logs and forwards alerts for it to act on.</td><td>Organizations that need monitoring but have their own responders.</td><td>Alerts passed on with little investigation, leaving the hard work in-house.</td></tr>
+        <tr><td>Managed detection and response (MDR)</td><td>A provider detects, investigates and takes agreed first response actions, such as isolating a host or suspending an account.</td><td>Small and mid-sized organizations without a 24-hour team.</td><td>Unclear limits on what the provider may do without asking.</td></tr>
+        <tr><td>Co-managed or hybrid</td><td>An internal team owns detection content and major incidents; a provider covers nights, weekends or overflow.</td><td>Growing teams that want control without staffing every shift.</td><td>Handovers between the two teams, and who owns the detection rules.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Outsourcing the work does not outsource accountability. Whatever the model, write down who may isolate a host, disable an account or take a service offline at three in the morning, and test that the provider and your on-call staff both know it.</p></aside>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">3</span>Roles and tiers</h2>
+  <p>Most SOCs divide the work into tiers. The tiers describe functions rather than rank: in a small team one person may work all of them in a single day.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Tier 1: triage</p><p>Reviews incoming alerts, gathers context, closes the false positives and escalates anything that looks real. Speed and consistency matter most here, which is why triage is the first place to apply playbooks and automation.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Tier 2: investigation</p><p>Takes escalated alerts and works out what happened, how far it reached and whether it is an incident. Leads containment for routine incidents.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Tier 3: hunting and engineering</p><p>Looks for attacker activity that no alert has caught, writes and tunes detections, and handles the most complex investigations, including forensics.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">SOC management</p><p>Owns staffing, tooling, process and reporting, and connects the SOC to threat intelligence, vulnerability management and the wider business.</p></div>
+  </div>
+  <p>Many teams now give detection engineering its own role, because writing good detections is closer to software engineering than to alert handling. Automation, including AI assistants that summarize alerts or draft queries, is taking over more of the repetitive triage work, but its output still needs a named person to check it and own the decision. Whatever the structure, write the escalation path down, with the information each tier must pass on so the next does not start from scratch.</p>
+</section>
+
+<section class="lx-sec" id="telemetry">
+  <h2><span class="lx-n">4</span>Telemetry: what you can see</h2>
+  <p>Detection starts with data. Each source answers different questions, and an attack usually crosses several of them: a phishing email leads to a stolen session, a cloud sign-in, and then activity on a server.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Identity</p><p>Sign-ins, multi-factor prompts, token grants, password resets and privilege changes from the identity provider and directory. Usually the highest-value source, because most intrusions use valid accounts at some point. In a SaaS-heavy organization, identity is the perimeter.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Endpoint</p><p>Process starts, command lines, file changes and network connections on laptops and servers, collected by an endpoint agent.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Cloud and SaaS</p><p>The cloud providers' control-plane audit logs, which record every API call that creates, changes or deletes a resource, plus admin and access logs from business applications.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Network and email</p><p>DNS queries, firewall and proxy logs, flow records and mail gateway verdicts. Less detailed than endpoint data, but they cover devices that cannot run an agent.</p></div>
+  </div>
+  <p>Three properties decide whether collected logs are usable. <strong>Coverage</strong>: the source is collected from every system it should be, not just most. <strong>Time</strong>: clocks are synchronized, so events from different systems line up in one timeline. <strong>Retention</strong>: logs are kept long enough to investigate an intrusion that started months before it was found, and protected so an attacker cannot quietly delete them. NIST SP 800-92 covers log management planning in more depth.</p>
+</section>
+
+<section class="lx-sec" id="stack">
+  <h2><span class="lx-n">5</span>The tooling stack</h2>
+  <p>SOC tools are sold under overlapping labels, but the functions underneath are stable. It is more useful to know what each function does than which product claims it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Function</th><th>What it does</th><th>Main data</th></tr></thead>
+      <tbody>
+        <tr><td>SIEM (security information and event management)</td><td>Collects, normalizes and stores logs; runs correlation rules and searches; raises alerts.</td><td>Everything the organization sends it</td></tr>
+        <tr><td>SOAR (security orchestration, automation and response)</td><td>Runs playbooks that enrich alerts, open cases and take response actions across other tools.</td><td>Alerts and the APIs of connected tools</td></tr>
+        <tr><td>EDR (endpoint detection and response)</td><td>Records detailed activity on each host, detects malicious behavior and can isolate the host or stop a process.</td><td>Processes, files, memory, connections</td></tr>
+        <tr><td>NDR (network detection and response)</td><td>Analyzes traffic, including movement between internal systems, for signs of attack.</td><td>Packets and flow records</td></tr>
+        <tr><td>ITDR (identity threat detection and response)</td><td>Watches the identity provider and directory for credential theft, token misuse and risky privilege changes.</td><td>Sign-ins, tokens, directory changes</td></tr>
+        <tr><td>XDR (extended detection and response)</td><td>Correlates endpoint, identity, email, network and cloud signals into one incident view.</td><td>Several of the above, combined</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The detection pipeline</title>
+      <desc id="fig1-d">Four stages run left to right: telemetry sources, collection and normalization, detection, and triage and response. A dashed feedback arrow runs from triage back to detection, labelled tuning and new detections.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="50" width="160" height="110" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="100" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Telemetry</text>
+        <text x="100" y="104" text-anchor="middle">identity, endpoint</text>
+        <text x="100" y="122" text-anchor="middle">cloud, network</text>
+        <text x="100" y="140" text-anchor="middle">applications</text>
+        <rect x="210" y="50" width="160" height="110" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="290" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Collect</text>
+        <text x="290" y="104" text-anchor="middle">parse, normalize</text>
+        <text x="290" y="122" text-anchor="middle">enrich, store</text>
+        <rect x="400" y="50" width="160" height="110" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="480" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Detect</text>
+        <text x="480" y="104" text-anchor="middle">rules, analytics</text>
+        <text x="480" y="122" text-anchor="middle">threat intelligence</text>
+        <rect x="590" y="50" width="150" height="110" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="665" y="80" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="600">Triage and act</text>
+        <text x="665" y="104" text-anchor="middle">investigate</text>
+        <text x="665" y="122" text-anchor="middle">contain, escalate</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.6">
+          <path d="M180 105 L206 105"/><path d="M370 105 L396 105"/><path d="M560 105 L586 105"/>
+          <path d="M665 160 L665 205 L480 205 L480 164" stroke-dasharray="5 4"/>
+        </g>
+        <text x="572" y="226" text-anchor="middle">tuning and new detections</text>
+      </g>
+    </svg>
+    <figcaption>Detection is a loop. What analysts learn in triage goes back into the rules, or alert quality decays.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="detection">
+  <h2><span class="lx-n">6</span>Detection basics</h2>
+  <p>Every alert ends in one of four outcomes, and a SOC should record which, because the record is how it learns where its detections are weak.</p>
+  <ul class="lx-list">
+    <li><strong>True positive.</strong> The alert fired and the activity was malicious, or at least the thing the rule was written to find.</li>
+    <li><strong>False positive.</strong> The alert fired on harmless activity. Some are unavoidable; too many bury real alerts.</li>
+    <li><strong>False negative.</strong> Malicious activity happened and nothing fired. These are found by hunting, by testing, or by an incident.</li>
+    <li><strong>True negative.</strong> Nothing malicious happened and nothing fired: the state of most events, most of the time.</li>
+  </ul>
+  <p>When false positives dominate, analysts start skimming, closing alerts on instinct and missing the few that matter. This <strong>alert fatigue</strong> is the most common way a well-funded SOC still misses an intrusion. The fix is engineering, not more analysts: tune or retire noisy rules, add context so triage is faster, and automate the checks a person repeats on every alert of a type.</p>
+  <p><strong>Detection-as-code</strong> treats detections like software. Each rule has an owner, a description of the behavior it looks for, the data it needs, a test that proves it fires, and a version history. Many teams write rules in Sigma, an open, vendor-neutral format that can be converted for most SIEMs, keep them in a repository with peer review, and deploy them through a pipeline, so a change that breaks a rule is caught before it reaches production.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's SOC received about 400 alerts a day, and 380 of them came from five rules. One flagged every sign-in from a new country, which fired constantly for a sales team that travels. The team rewrote it to alert only when a new-country sign-in was followed by a mailbox rule change or a multi-factor reset. Daily volume from that rule fell from 120 to about 3, and the first week of the new rule caught a real account takeover.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: map your coverage</h2>
+  <p>Set aside an hour and work from what you can see today, not from what the tools promise.</p>
+  <ol class="lx-steps">
+    <li><strong>Name the model.</strong> Write down your SOC model and, for nights and weekends, who sees an alert and who may act on it. Note any gap.</li>
+    <li><strong>List the sources.</strong> For identity, endpoint, cloud, network, email and key applications, record whether logs reach your SIEM, from how much of the estate, and how long they are kept.</li>
+    <li><strong>Check the agents.</strong> Compare the endpoint agent's host count with the asset inventory. Every host without an agent is a blind spot; list them.</li>
+    <li><strong>Find the noise.</strong> Pull a month of alerts and rank rules by volume. For the top five, record how many led to a real finding, and pick one to tune.</li>
+    <li><strong>Test one rule.</strong> Safely reproduce the behavior one detection is meant to catch and confirm it fires, reaches the right person and has a playbook.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SOC</dt><dd>The security operations center: the team and capability that monitors, detects and responds to threats.</dd></div>
+    <div><dt>MDR</dt><dd>Managed detection and response: a provider that detects, investigates and takes agreed first response actions.</dd></div>
+    <div><dt>Telemetry</dt><dd>The logs and event data that record activity across identity, endpoints, networks, cloud and applications.</dd></div>
+    <div><dt>SIEM</dt><dd>A platform that collects and normalizes logs, runs detection rules and searches, and raises alerts.</dd></div>
+    <div><dt>SOAR</dt><dd>Tooling that runs playbooks to enrich alerts, manage cases and take response actions across other tools.</dd></div>
+    <div><dt>EDR</dt><dd>An endpoint agent and platform that records host activity, detects malicious behavior and can isolate hosts.</dd></div>
+    <div><dt>False positive</dt><dd>An alert raised on activity that was not what the rule was written to find.</dd></div>
+    <div><dt>Alert fatigue</dt><dd>The loss of analyst attention caused by high volumes of low-value alerts, which leads to real alerts being missed.</dd></div>
+    <div><dt>Detection-as-code</dt><dd>Writing, testing, reviewing, versioning and deploying detections with the discipline of software engineering.</dd></div>
+  </dl>
+</section>

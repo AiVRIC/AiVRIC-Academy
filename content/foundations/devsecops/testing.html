@@ -1,0 +1,108 @@
+<section class="lx-sec" id="toolbox">
+  <h2><span class="lx-n">1</span>The testing toolbox</h2>
+  <p>Application security testing is not one activity but several, each looking at the software from a different angle. Static tools read the code. Dynamic tools attack the running application. Composition tools inventory what the code is built from. No single technique sees everything, and a program that relies on one of them will have predictable blind spots.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">SAST: static analysis</p><p>Reads source code, bytecode or binaries without running them, tracing how data flows from inputs to dangerous functions. Finds injection, unsafe APIs and hardcoded secrets. Runs in the editor and on every pull request.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">SCA: software composition analysis</p><p>Lists the open-source and third-party components an application uses, directly and transitively, and checks them against vulnerability databases and license rules. Most of a modern application's code arrives this way.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">DAST: dynamic analysis</p><p>Sends crafted requests to a running application and studies the responses, as an attacker would. Finds misconfiguration, authentication weaknesses and flaws that only appear at runtime.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">IAST: interactive analysis</p><p>An agent inside the running application watches what the code does while functional tests exercise it, combining code-level detail with runtime context. Accurate, but only for the paths the tests reach.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Secrets scanning</p><p>Looks for API keys, passwords, tokens and private keys in code, configuration and commit history. Runs as a pre-commit hook, on the pull request and across whole repositories.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">IaC scanning</p><p>Checks infrastructure-as-code templates and Kubernetes manifests for insecure settings, such as public storage or privileged containers, before anything is deployed.</p></div>
+  </div>
+  <p>APIs deserve a word of their own. Many dynamic scanners were designed to crawl web pages, and they miss API-specific problems such as returning more fields than the client needs or letting a client set fields it should not. <strong>API security testing</strong> uses the API's own schema to drive requests, and should be part of the dynamic layer for any service that is mostly API.</p>
+</section>
+
+<section class="lx-sec" id="strengths">
+  <h2><span class="lx-n">2</span>What each technique finds, and misses</h2>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Technique</th><th>Runs at</th><th>Finds best</th><th>Main blind spot</th></tr></thead>
+      <tbody>
+        <tr><td>SAST</td><td>Editor, pull request, build</td><td>Injection paths, unsafe functions, weak cryptography calls, hardcoded secrets</td><td>Business logic and authorization intent; runtime configuration; noisy until tuned</td></tr>
+        <tr><td>SCA</td><td>Pull request, build, and continuously after release</td><td>Components with published vulnerabilities, license conflicts, outdated packages</td><td>Flaws not yet disclosed, and whether the vulnerable code is actually reachable</td></tr>
+        <tr><td>DAST</td><td>Test or staging environment</td><td>Misconfiguration, authentication and session flaws, missing headers, some injection</td><td>Code paths the scan never reaches; needs a running, realistic target</td></tr>
+        <tr><td>IAST</td><td>During functional and integration tests</td><td>Confirmed flaws in exercised code, with the exact line and request</td><td>Anything the test suite does not exercise; needs supported languages</td></tr>
+        <tr><td>Secrets scanning</td><td>Pre-commit, pull request, history scans</td><td>Credentials and keys in code and configuration</td><td>Secrets already in history unless history is scanned; secrets outside the repository</td></tr>
+        <tr><td>Manual review and penetration testing</td><td>Before major releases and on high-risk changes</td><td>Access-control and business logic flaws, chained attacks</td><td>Expensive, so coverage is narrow and periodic</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's tracking API passed static analysis on every pull request for six months with no critical findings. A penetration tester then logged in as one customer and changed a shipment ID in a request, and received another customer's shipment details. The code fetched exactly the record requested; it never checked whether the caller was allowed to see it. Static analysis cannot know that rule. Only a test that uses two different user identities could find it.</p></aside>
+  <p>That example is the most common serious flaw in web applications: broken object-level authorization. The defense is a requirement (every object lookup checks ownership), a test (automated requests with two users who should not see each other's data), and code review that looks for it.</p>
+</section>
+
+<section class="lx-sec" id="dependencies">
+  <h2><span class="lx-n">3</span>Dependencies and prioritizing what SCA finds</h2>
+  <p>Composition analysis usually produces the largest pile of findings, because one popular package can pull in hundreds of others. A list sorted only by severity score sends teams to patch vulnerabilities that cannot be exploited in their code while real exposures wait. Three signals give a better order:</p>
+  <ul class="lx-list">
+    <li><strong>Severity.</strong> The CVSS score describes how bad a flaw could be in general. It does not say how likely exploitation is or whether it applies to you.</li>
+    <li><strong>Exploitation.</strong> CISA's Known Exploited Vulnerabilities (KEV) catalog lists flaws seen exploited in the wild. The Exploit Prediction Scoring System (EPSS) estimates the probability of exploitation in the coming month. A KEV entry should jump the queue.</li>
+    <li><strong>Reachability and exposure.</strong> Whether your code calls the vulnerable function, and whether the service is reachable from the internet. Many SCA tools now report reachability; treat it as evidence, not proof.</li>
+  </ul>
+  <p>SCA also has to run after release. A component that was clean on the day it shipped can have a critical vulnerability disclosed next month. Keep a current inventory of what each deployed service contains, which is exactly what a software bill of materials provides (lesson 4), and recheck it against new advisories every day.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Automated dependency update pull requests reduce the backlog only if someone merges them. Group minor updates, let tests decide, and give one owner the job of keeping the update queue near empty.</p></aside>
+</section>
+
+<section class="lx-sec" id="top10">
+  <h2><span class="lx-n">4</span>Mapping coverage to the OWASP Top 10</h2>
+  <p>The <strong>OWASP Top 10</strong> is the most widely used awareness list of web application risks. OWASP published the 2025 edition after the 2021 list had served for four years. Broken access control stays at the top; software supply chain failures arrive as a category of their own; server-side request forgery folds into access control; and a new entry covers mishandling of exceptional conditions. Many tools and contracts still refer to the 2021 categories, so expect to map between the two for a while.</p>
+  <p>The list is useful for checking coverage. For each category, ask which part of the toolbox can actually detect it:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>OWASP Top 10 (2025)</th><th>Detected mainly by</th></tr></thead>
+      <tbody>
+        <tr><td>A01 Broken Access Control</td><td>Multi-user API tests, manual review, penetration testing</td></tr>
+        <tr><td>A02 Security Misconfiguration</td><td>IaC scanning, DAST, configuration benchmarks</td></tr>
+        <tr><td>A03 Software Supply Chain Failures</td><td>SCA, SBOM monitoring, pipeline controls (lesson 4)</td></tr>
+        <tr><td>A04 Cryptographic Failures</td><td>SAST, configuration checks, design review</td></tr>
+        <tr><td>A05 Injection</td><td>SAST, DAST, IAST</td></tr>
+        <tr><td>A06 Insecure Design</td><td>Threat modeling and design review (lesson 2)</td></tr>
+        <tr><td>A07 Authentication Failures</td><td>DAST, manual testing, design review</td></tr>
+        <tr><td>A08 Software or Data Integrity Failures</td><td>Signing and provenance checks, SAST for unsafe deserialization</td></tr>
+        <tr><td>A09 Security Logging and Alerting Failures</td><td>Requirements, review, detection testing</td></tr>
+        <tr><td>A10 Mishandling of Exceptional Conditions</td><td>SAST, fuzzing, negative testing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two of the most serious categories, access control and insecure design, are found mainly by people and design work, not scanners. A program that reports "Top 10 covered" because it runs SAST and DAST has missed the point. For a measurable target rather than an awareness list, use the ASVS requirements introduced in lesson 2.</p>
+</section>
+
+<section class="lx-sec" id="actionable">
+  <h2><span class="lx-n">5</span>Keeping findings actionable</h2>
+  <p>Testing only reduces risk when findings get fixed. The work between "scanner reported it" and "developer fixed it" is where most programs fail.</p>
+  <ul class="lx-checklist">
+    <li><strong>Deliver findings where developers work.</strong> As comments on the pull request or tickets in the team's backlog, not in a separate portal nobody opens.</li>
+    <li><strong>Deduplicate and correlate.</strong> The same flaw reported by three tools should be one ticket, with all three sources attached.</li>
+    <li><strong>Tune before you scale.</strong> Turn off rules that do not apply to your stack, and add rules for your own frameworks' dangerous patterns.</li>
+    <li><strong>Make suppression accountable.</strong> A false positive is marked with a reason and a name, and reviewed. Suppressing to make a gate pass is a risk acceptance and should be recorded as one.</li>
+    <li><strong>Set fix times by severity and exposure.</strong> For example, critical findings on internet-facing services within days, lower ones within weeks, with an exception route that has an expiry date.</li>
+    <li><strong>Measure the flow.</strong> Track time to fix and the age of open findings, not just how many were found.</li>
+  </ul>
+  <p>If developers suppress most of a tool's findings as false positives, the tool needs tuning or replacing; the developers are telling you something true about the signal.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: check your testing coverage</h2>
+  <p>Take forty-five minutes with the pipelines for your three most important services.</p>
+  <ol class="lx-steps">
+    <li><strong>List what runs.</strong> For each pipeline, record which of SAST, SCA, secrets scanning, IaC scanning and DAST run, and whether each blocks or only reports.</li>
+    <li><strong>Scan history for secrets.</strong> Run a secrets scan over the full history of each repository. Rotate any valid credential you find, and check its logs for misuse before closing it.</li>
+    <li><strong>Map to the Top 10.</strong> For each 2025 category, write which test would detect it for these services. Mark any category with no coverage.</li>
+    <li><strong>Test two users.</strong> Write one automated test that logs in as two different customers and confirms neither can read the other's records.</li>
+    <li><strong>Read the suppressions.</strong> Sample ten suppressed findings. Check each has a reason and a name, and that the reason holds up.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>SAST</dt><dd>Static application security testing: analyzing code without running it to find security flaws.</dd></div>
+    <div><dt>DAST</dt><dd>Dynamic application security testing: sending crafted requests to a running application and analyzing its responses.</dd></div>
+    <div><dt>SCA</dt><dd>Software composition analysis: inventorying third-party components and checking them for known vulnerabilities and license issues.</dd></div>
+    <div><dt>IAST</dt><dd>Interactive application security testing: an in-process agent that detects flaws while tests exercise the application.</dd></div>
+    <div><dt>Broken object-level authorization</dt><dd>A flaw where an application returns or changes a record without checking that the caller may access that specific record.</dd></div>
+    <div><dt>KEV catalog</dt><dd>CISA's list of vulnerabilities known to be exploited in the wild, used to prioritize fixes.</dd></div>
+    <div><dt>EPSS</dt><dd>The Exploit Prediction Scoring System, which estimates how likely a vulnerability is to be exploited soon.</dd></div>
+    <div><dt>Reachability</dt><dd>Whether an application's code actually calls the vulnerable part of a dependency.</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,102 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why classify at all</h2>
+  <p>No organization can protect all of its data to the highest standard, and it should not try. Classification is how it decides which data gets which protection. A good scheme turns a vague instruction ("protect sensitive data") into rules a person or a system can follow: this kind of data may go here, must be encrypted there, and is deleted after this long.</p>
+  <p>Classification also feeds privacy work directly. The records of processing in lesson 5, the access reviews in lesson 4 and the vendor reviews in lesson 6 all start by asking what data is involved. If that question takes a week of interviews every time, the program will stall.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Data classification</strong> is assigning data to a defined level of sensitivity, based on the harm its exposure, change or loss would cause, so that matching handling rules apply wherever it goes.</p></aside>
+</section>
+
+<section class="lx-sec" id="scheme">
+  <h2><span class="lx-n">2</span>A scheme people can apply</h2>
+  <p>Most organizations do best with four levels. Fewer leaves no room between "internal" and "secret"; more and people stop telling them apart. Each level is defined by the harm, given concrete examples, and tied to handling rules.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Harm if exposed</th><th>Big Venture examples</th><th>Key handling rules</th></tr></thead>
+      <tbody>
+        <tr><td>Public</td><td>None; already published or approved for release</td><td>Marketing site, published API docs</td><td>Approval before publishing; integrity controls</td></tr>
+        <tr><td>Internal</td><td>Minor embarrassment or inconvenience</td><td>Org charts, internal wiki, meeting notes</td><td>Staff and approved contractors only; no public links</td></tr>
+        <tr><td>Confidential</td><td>Real harm to customers, staff or the business; likely notifiable if personal</td><td>Shipment recipient data, customer contracts, employee records, source code</td><td>Encrypted at rest and in transit; access by role; approved vendors only; no copies to personal accounts or unapproved AI tools</td></tr>
+        <tr><td>Restricted</td><td>Severe harm; regulatory action; loss of trust</td><td>Payment card data, health data, signing keys, merger plans</td><td>Named individuals only; strong authentication; logging and review of every access; no use outside production</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Classify by the most sensitive element. A spreadsheet that is mostly internal but includes employees' bank details is restricted. And remember aggregation: a single shipment record may be confidential, while the full table of millions of records, with addresses and delivery times, is a more serious target than any one row.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Personal data is not a classification level. It can sit at any level from internal to restricted. Track it as its own attribute, alongside the level, so that privacy obligations can be found even when the security level is moderate.</p></aside>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">3</span>Who decides and who does the work</h2>
+  <p>Classification fails when nobody owns it. The usual model splits four roles.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Data owner</p><p>A business leader accountable for a dataset. Sets its classification, approves who gets access, and accepts risks to it. At Big Venture, the VP of Operations owns shipment data.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Data steward</p><p>Looks after quality, definitions and correct use day to day, on the owner's behalf. Often an analyst or data lead in the business.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Data custodian</p><p>The engineering or IT team that runs the systems holding the data and implements the controls the classification requires.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Data user</p><p>Anyone who handles the data, bound by the handling rules and the acceptable use policy.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Governance</p><p>The security and privacy functions write the scheme, train people on it and check that it is applied; they do not own the data.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec" id="discover">
+  <h2><span class="lx-n">4</span>Finding the data: discovery and inventory</h2>
+  <p>You cannot classify data you do not know you have. Most organizations hold far more personal data, in far more places, than their documentation shows. Two approaches work together.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Top-down: ask the owners</p><p>Interview owners of each business process about what data they collect, where it goes and who receives it. This captures purpose and context, which no scanner can infer, and it is the raw material for records of processing.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Bottom-up: scan the estate</p><p>Automated discovery tools scan databases, storage, file shares, email and collaboration tools for patterns such as card numbers, national ID numbers and email addresses. This finds the copies and exports nobody mentioned.</p></div>
+  </div>
+  <p>The results go into a <strong>data inventory</strong> or catalog: each dataset with its owner, classification, personal data categories, systems, locations, retention period and recipients. It is only useful if it is maintained, so tie updates to events that already happen, such as architecture reviews, vendor onboarding and new product launches.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's first scan found 41 copies of the shipment database outside production: analytics extracts, test restores and spreadsheets on a shared drive. Only 6 appeared in any document. Deleting the rest reduced both breach exposure and the work of answering erasure requests.</p></aside>
+</section>
+
+<section class="lx-sec" id="label">
+  <h2><span class="lx-n">5</span>Labeling and data loss prevention</h2>
+  <p>A classification that lives only in a spreadsheet changes nothing. It has to travel with the data, as a <strong>label</strong>, so that people can see it and systems can act on it.</p>
+  <ul class="lx-list">
+    <li><strong>Visible labels</strong> in document headers, email subjects and dashboards remind people what they are handling.</li>
+    <li><strong>Metadata labels</strong> on files, database tables and storage locations let systems enforce rules, such as blocking external sharing of restricted files.</li>
+    <li><strong>Default labels</strong> on whole repositories (everything in the HR system is confidential) cover most data without asking anyone to label it by hand.</li>
+  </ul>
+  <p><strong>Data loss prevention</strong> (DLP) watches for labeled or pattern-matched data leaving approved places, by email, upload, removable media or paste into a web application, and warns, blocks or logs. It works best on a narrow set of high-value patterns with clear rules. Broad rules on day one produce alert floods that teams learn to ignore. Start in monitor mode, tune, then block the few flows that matter most.</p>
+  <p>Generative AI tools are now one of those flows. The handling rules should say plainly which classification levels may be entered into which approved AI services, and DLP can enforce that at the browser or network edge. Where data is used to train or ground an AI model, the owner and the privacy team decide whether that use fits the purpose the data was collected for.</p>
+</section>
+
+<section class="lx-sec" id="retention">
+  <h2><span class="lx-n">6</span>Retention that ends in deletion</h2>
+  <p>Storage limitation, from lesson 2, means personal data must not be kept longer than its purpose needs. A <strong>retention schedule</strong> sets the period for each type of record, the event that starts the clock and the action at the end.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Record</th><th>Clock starts</th><th>Period</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Shipment recipient details</td><td>Delivery</td><td>As the customer contract sets, then delete</td><td>Processor acting on customer instructions</td></tr>
+        <tr><td>Payroll records</td><td>End of tax year</td><td>As tax law requires</td><td>Legal obligation</td></tr>
+        <tr><td>Unsuccessful job applications</td><td>Decision</td><td>Six months</td><td>Defending a discrimination claim</td></tr>
+        <tr><td>Security logs</td><td>Creation</td><td>One year</td><td>Investigations and audit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Periods are set by law, contract and genuine business need, and the owner signs them off. The hard part is the action at the end: automated deletion in each system, including backups as they age out, and a record that it happened. A <strong>legal hold</strong> suspends deletion for records relevant to litigation or an investigation, and must be lifted when the matter ends.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: classify one system</h2>
+  <p>Choose one system that holds personal data and set aside an hour with its owner.</p>
+  <ol class="lx-steps">
+    <li><strong>Confirm the roles.</strong> Name the owner, the steward and the custodian team for the system.</li>
+    <li><strong>List the datasets.</strong> For each table or store, record its classification level and whether it holds personal or sensitive data.</li>
+    <li><strong>Hunt for copies.</strong> Ask where extracts, test copies and exports go, and check at least one by looking, not asking.</li>
+    <li><strong>Check the handling.</strong> Compare actual encryption, access and sharing against the rules for that level, including which AI tools the data may reach.</li>
+    <li><strong>Set retention.</strong> Agree a period and trigger for each dataset, and confirm deletion actually runs, backups included.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Classification level</dt><dd>A defined tier of sensitivity, such as public, internal, confidential or restricted, with handling rules attached.</dd></div>
+    <div><dt>Data owner</dt><dd>The business leader accountable for a dataset's classification, access decisions and risks.</dd></div>
+    <div><dt>Data custodian</dt><dd>The team that operates the systems holding data and implements the required controls.</dd></div>
+    <div><dt>Data inventory</dt><dd>A maintained record of datasets with their owners, classification, personal data, locations, recipients and retention.</dd></div>
+    <div><dt>Label</dt><dd>A visible or machine-readable marker of classification that travels with the data.</dd></div>
+    <div><dt>Data loss prevention</dt><dd>Tools and rules that detect and control sensitive data leaving approved locations.</dd></div>
+    <div><dt>Retention schedule</dt><dd>The approved periods for keeping each type of record, with the trigger and end-of-life action.</dd></div>
+    <div><dt>Legal hold</dt><dd>A suspension of deletion for records relevant to litigation or an investigation.</dd></div>
+  </dl>
+</section>

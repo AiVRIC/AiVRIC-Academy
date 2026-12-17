@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Tell events from incidents and set a severity scale tied to business impact",
+    "Explain how NIST SP 800-61 Rev. 3 places incident response within the CSF 2.0 functions",
+    "Collect and preserve evidence, and contain identity-based intrusions effectively",
+    "Recover safely, meet reporting obligations and turn lessons learned into owned improvements"
+  ],
+  "checks": [
+    {
+      "q": "A team updating its incident plan in 2026 still builds it on the NIST four-phase lifecycle from SP 800-61 Rev. 2. What has changed in the current NIST guidance?",
+      "options": [
+        "NIST withdrew SP 800-61 entirely and now points organizations to ISO/IEC 27035 instead",
+        "Rev. 3 adds a fifth phase, threat hunting, between detection and containment",
+        "Rev. 3 keeps the four phases but makes post-incident activity optional for small teams",
+        "Rev. 3 (April 2025) organizes incident response around the six CSF 2.0 functions"
+      ],
+      "answer": 3,
+      "why": "SP 800-61 Rev. 3 is a CSF 2.0 community profile. It replaces the Rev. 2 lifecycle with recommendations across Govern, Identify, Protect, Detect, Respond and Recover."
+    },
+    {
+      "q": "An attacker has used a stolen session to access a manager's mailbox. The SOC resets the manager's password, but the attacker keeps reading mail. What was missed?",
+      "options": [
+        "Revoking the active sessions and tokens, and checking for attacker-added MFA devices or mailbox rules",
+        "Running a full antivirus scan on the manager's laptop before resetting the password",
+        "Waiting for the password change to replicate to all directory servers overnight",
+        "Notifying the data protection regulator before taking any containment action"
+      ],
+      "answer": 0,
+      "why": "A password reset does not end existing sessions or tokens. Identity-centric containment revokes sessions, removes attacker persistence such as new MFA devices or inbox rules, and rotates credentials."
+    },
+    {
+      "q": "A responder finds a compromised Linux server still running. Which order of evidence collection is correct?",
+      "options": [
+        "Archived logs first, then a disk image, then memory",
+        "Rebuild the server first, then collect logs from the backup",
+        "Memory and live connections first, then a disk image, then logs",
+        "A disk image first, because memory is too large to capture"
+      ],
+      "answer": 2,
+      "why": "The order of volatility collects the shortest-lived evidence first. Memory and live connections vanish on shutdown; disks and archived logs last longer. Rebuilding first destroys evidence."
+    },
+    {
+      "q": "The SOC finds one backdoor account an attacker created and wants to delete it at once. The investigation has not yet established the full scope. What is the main risk?",
+      "options": [
+        "Deleting accounts breaks the chain of custody for every other piece of evidence",
+        "The attacker learns they are detected and uses other footholds to move or escalate",
+        "Account deletion cannot be logged, so the action would leave no audit trail",
+        "Regulators require all backdoor accounts to stay active until notification is filed"
+      ],
+      "answer": 1,
+      "why": "Partial eradication tips off the attacker while other persistence remains. Eradication works best on the full known scope at once, with containment holding the line meanwhile."
+    },
+    {
+      "q": "After a ransomware incident, the team restores servers from the most recent backup. Two days later the ransomware runs again. What most likely went wrong?",
+      "options": [
+        "The post-incident review was held too early, before restoration finished",
+        "The restored servers were not added back to the vulnerability scanner",
+        "The incident severity was set too low, so the wrong team handled recovery",
+        "The backup was taken after the compromise, so it restored the attacker's foothold"
+      ],
+      "answer": 3,
+      "why": "Recovery should use backups from before the compromise, checked to be clean, or rebuild where trust is in doubt. Restoring a compromised backup brings the attacker back."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Match technical data controls to the threats each one does and does not stop",
+    "Choose the right layer of encryption and manage keys apart from the data they protect",
+    "Apply least privilege, strong authentication and access reviews to people and services",
+    "Use tokenization, pseudonymization, masking, logging and sanitization where each fits"
+  ],
+  "checks": [
+    {
+      "q": "An attacker phishes a support agent's password, logs in to the customer portal and exports thousands of records. The database was encrypted at rest. Why did encryption not prevent the loss?",
+      "options": [
+        "The encryption key was too short, so the attacker could break it offline in hours.",
+        "Encryption at rest only works when the database is offline or being backed up.",
+        "The attacker must have stolen the encryption keys from the key management service.",
+        "The system decrypts data for any authenticated session, so a valid login reads plaintext."
+      ],
+      "answer": 3,
+      "why": "Storage and database encryption protect against stolen media and copied files, not against someone using valid credentials. Strong authentication, least privilege, monitoring and field-level protection address that threat."
+    },
+    {
+      "q": "A developer stores the database encryption key in the application's configuration file, in the same repository as the code. What is the main problem?",
+      "options": [
+        "Anyone who obtains the repository or server gets both the key and the data, defeating the encryption.",
+        "Configuration files load more slowly than a key service, which degrades database performance.",
+        "Encryption keys must be rotated daily, and configuration files cannot be updated that often.",
+        "Keys in configuration files can only be used with older algorithms, not with AES-256."
+      ],
+      "answer": 0,
+      "why": "Keys must be held apart from the data they protect, in a key service or hardware security module with access control and logging. A key stored alongside the data turns encryption into decoration."
+    },
+    {
+      "q": "A company receives an erasure request, but the customer's data is in years of immutable backups that cannot be edited. Each customer's data was encrypted under its own key. Which approach fits best?",
+      "options": [
+        "Restore every backup, delete the records, and write new backups in their place.",
+        "Destroy that customer's key, making their data in every backup unreadable.",
+        "Tell the customer that erasure does not apply to any data held in backups.",
+        "Hash the customer's identifiers in the live system and leave the backups as they are."
+      ],
+      "answer": 1,
+      "why": "Crypto-shredding, destroying the key, makes every copy unreadable, including copies that cannot be edited. Rewriting immutable backups is often impossible, and hashing live identifiers leaves the backups untouched."
+    },
+    {
+      "q": "A team needs realistic data in its test environment to reproduce production bugs. Which approach best protects customers?",
+      "options": [
+        "Copy production into test, then restrict test access to the engineering team only.",
+        "Copy production into test, but encrypt the test database at rest with a fresh key.",
+        "Use a statically masked copy, with real personal values replaced by realistic fakes.",
+        "Use dynamic masking in test so that engineers see only the last four digits of values."
+      ],
+      "answer": 2,
+      "why": "Static masking removes real personal data from the copy entirely. Restricting access or encrypting still leaves real data in a less protected environment, and dynamic masking leaves the real values underneath."
+    },
+    {
+      "q": "A marketing team hashes customer email addresses before sharing them with an advertising partner and says the shared list is anonymous. What is the flaw?",
+      "options": [
+        "Hashing is reversible with the hash key, so the partner can decrypt the list directly.",
+        "Hashes are longer than email addresses, so the shared file is larger and less secure.",
+        "Hashing only protects data at rest and offers no protection to data in transit.",
+        "Anyone with candidate email addresses can hash and match them, so it is still personal data."
+      ],
+      "answer": 3,
+      "why": "Hashing is one-way, but identifiers like email addresses can be matched by hashing a list of known values. Hashed identifiers are pseudonymized personal data, and sharing them may count as a sale or sharing under US state laws."
+    }
+  ]
+}
