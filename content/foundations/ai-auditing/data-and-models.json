@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Distinguish availability, targeted and backdoor poisoning and the routes poisoned data takes",
+    "Apply provenance, lineage and integrity controls to training and retrieval data",
+    "Explain membership inference, model inversion, training data extraction and model extraction, and the controls that limit them",
+    "Recognize everyday data leakage along the AI pipeline"
+  ],
+  "checks": [
+    {
+      "q": "A document classifier scores well on every clean test set, but classifies any invoice containing a rare phrase as approved. The phrase appeared in a few hundred examples added by a labelling supplier. What is the most likely cause?",
+      "options": [
+        "Availability poisoning, which degrades accuracy across all inputs",
+        "Model extraction, which copies behaviour from repeated queries",
+        "A backdoor, planted through poisoned training examples with a trigger",
+        "Overfitting, caused by training on too few clean examples overall"
+      ],
+      "answer": 2,
+      "why": "A backdoor leaves normal behaviour intact and activates only on a trigger, which is why clean test sets miss it. Availability poisoning would lower accuracy generally, and extraction copies a model rather than changing it."
+    },
+    {
+      "q": "A team retrains a chatbot's ranking model weekly on user thumbs-up and thumbs-down ratings. What is the main security concern with this design?",
+      "options": [
+        "Ratings take too long to collect, so the model will always lag behind what customers want",
+        "Anyone who can use the chatbot can shape what the model learns, so it is open to poisoning",
+        "Weekly retraining breaks the EU AI Act, which forbids retraining a model more than monthly",
+        "User ratings count as personal data, so they can never be used in training under any law"
+      ],
+      "answer": 1,
+      "why": "A feedback loop turns every user into a contributor to training data, so coordinated ratings can poison the model. Controls include hold periods, caps on any one source's contribution and review of changes between versions."
+    },
+    {
+      "q": "Before releasing a model fine-tuned on past claim letters, testers prompt it with the opening lines of real letters and it completes some with the original claimants' details. Which control most directly addresses the root cause?",
+      "options": [
+        "Remove or replace personal details in the training set before retraining the model",
+        "Add a rate limit on the endpoint so that each user can send fewer requests per hour",
+        "Return a confidence band instead of the generated text to the users of the system",
+        "Ask the model provider to confirm in writing that it will not train on the letters"
+      ],
+      "answer": 0,
+      "why": "The model memorized personal data from training. Minimizing that data before training removes what can be extracted. Rate limits slow extraction but do not remove the memorized data, and the other options do not fit a text generator."
+    },
+    {
+      "q": "A pricing model's API returns full probability scores to brokers. A security reviewer recommends returning only a price band. Which attacks does this mainly make harder?",
+      "options": [
+        "Prompt injection and jailbreaks, which rely on detailed scores to work",
+        "Backdoor poisoning, which needs scores to plant its hidden trigger",
+        "Denial of service, because shorter responses use less compute per call",
+        "Membership inference and model extraction, which use rich outputs"
+      ],
+      "answer": 3,
+      "why": "Privacy and extraction attacks learn more from detailed outputs such as full probabilities. Returning less precision, alongside rate limits and probing detection, makes them harder."
+    },
+    {
+      "q": "A retrieval-augmented assistant gave wrong answers after an unreviewed page was added to its knowledge base. The model's weights had not changed. How should an auditor classify the control gap?",
+      "options": [
+        "Not a security matter, because poisoning can only happen during model training",
+        "A gap in provenance and change control for retrieval content, which steers answers as data does",
+        "A model drift issue, to be fixed by retraining the underlying model on fresher data",
+        "A vendor issue, because the provider is responsible for every answer the model gives"
+      ],
+      "answer": 1,
+      "why": "Retrieval content changes answers as surely as training data changes weights, so it needs the same provenance, review and change control. Retraining would not fix content that is fed in at query time."
+    }
+  ]
+}

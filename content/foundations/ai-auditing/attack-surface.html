@@ -1,0 +1,148 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why AI needs its own threat model</h2>
+  <p>AI Governance Fundamentals covered who decides whether an AI system should exist and on what terms. This course asks a harder question: once it exists, how can it be made to misbehave, what stops that, and how would an auditor know the stopping works? We start with how AI systems fail and how they are attacked.</p>
+  <p>Classic application security assumes that code does what it was written to do. Find the flaw in the code, fix it, and the system is safe against that attack. AI systems break that assumption in three ways.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Learned behaviour</p>
+      <p class="lx-trio-q">Who wrote the logic?</p>
+      <p>Much of a model's behaviour comes from data, not code. Anyone who can influence the data can influence the behaviour, and no code review will show it.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Instructions as data</p>
+      <p class="lx-trio-q">Where does the command end?</p>
+      <p>A language model reads instructions and content in the same stream of text. There is no reliable boundary between "what the developer told it" and "what a document said".</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Probabilistic output</p>
+      <p class="lx-trio-q">Will it do that again?</p>
+      <p>The same input can produce different outputs, and small changes to input can produce large changes in output. A test that passed once is a sample, not a proof.</p>
+    </div>
+  </div>
+  <p>None of this makes classic security irrelevant. AI systems run on servers, call APIs, store data and use open-source libraries, and most real incidents still involve ordinary weaknesses: exposed storage, leaked keys, over-broad permissions. The point is that AI adds new attack paths on top of the old ones, and some of the new ones have no complete fix.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Adversarial machine learning</strong> is the study of attacks that exploit how machine learning systems learn and infer, and of the defences against them. It covers attacks on training, on the model itself and on its inputs and outputs.</p></aside>
+</section>
+
+<section class="lx-sec" id="surface">
+  <h2><span class="lx-n">2</span>The five layers of the attack surface</h2>
+  <p>A useful way to map any AI system is to split it into five layers and ask, for each, what an attacker could touch and what they would gain.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 330" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The AI attack surface in five layers</title>
+      <desc id="fig1-d">Five stacked layers. Supply chain runs down the left side, touching all of them. From top to bottom: application layer, with prompts, retrieval, tools and output handling, attacked by prompt injection, jailbreaks and insecure output; model layer, with weights and inference, attacked by evasion, extraction and inversion; data layer, with training, fine-tuning and retrieval data, attacked by poisoning, backdoors and leakage; infrastructure layer, with compute, storage, keys and endpoints, attacked by classic intrusion and resource abuse. Supply chain covers pre-trained models, datasets, libraries and plugins, attacked by malicious models and tampered packages.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="20" width="130" height="290" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="75" y="150" text-anchor="middle" fill="#eef2f8" font-weight="600">Supply chain</text>
+        <text x="75" y="172" text-anchor="middle">models, datasets,</text>
+        <text x="75" y="188" text-anchor="middle">libraries, plugins</text>
+        <text x="75" y="214" text-anchor="middle" fill="#ffc46b">malicious models,</text>
+        <text x="75" y="230" text-anchor="middle" fill="#ffc46b">tampered packages</text>
+        <rect x="160" y="20" width="590" height="62" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="178" y="46" fill="#eef2f8" font-weight="600">Application</text>
+        <text x="178" y="66">prompts, retrieval, tools, output handling</text>
+        <text x="732" y="46" text-anchor="end" fill="#a78bfa">prompt injection, jailbreaks,</text>
+        <text x="732" y="66" text-anchor="end" fill="#a78bfa">insecure output, excessive agency</text>
+        <rect x="160" y="96" width="590" height="62" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="178" y="122" fill="#eef2f8" font-weight="600">Model</text>
+        <text x="178" y="142">weights, inference behaviour</text>
+        <text x="732" y="122" text-anchor="end" fill="#00d1ff">evasion, extraction,</text>
+        <text x="732" y="142" text-anchor="end" fill="#00d1ff">membership inference, inversion</text>
+        <rect x="160" y="172" width="590" height="62" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="178" y="198" fill="#eef2f8" font-weight="600">Data</text>
+        <text x="178" y="218">training, fine-tuning, retrieval content</text>
+        <text x="732" y="198" text-anchor="end" fill="#2ee59d">poisoning, backdoors,</text>
+        <text x="732" y="218" text-anchor="end" fill="#2ee59d">leakage of sensitive data</text>
+        <rect x="160" y="248" width="590" height="62" rx="10" fill="rgba(127,138,157,.10)" stroke="#7f8a9d"/>
+        <text x="178" y="274" fill="#eef2f8" font-weight="600">Infrastructure</text>
+        <text x="178" y="294">compute, storage, keys, endpoints</text>
+        <text x="732" y="274" text-anchor="end">classic intrusion, stolen keys,</text>
+        <text x="732" y="294" text-anchor="end">resource and cost abuse</text>
+      </g>
+    </svg>
+    <figcaption>Each layer has its own attacks. The supply chain reaches into every layer, because most organizations build on models, data and code they did not create.</figcaption>
+  </figure>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Layer</th><th>What is exposed</th><th>What an attacker gains</th></tr></thead>
+      <tbody>
+        <tr><td>Data</td><td>Training sets, fine-tuning data, documents indexed for retrieval, feedback loops that feed user data back into training</td><td>Control over future behaviour, hidden triggers, or access to confidential records</td></tr>
+        <tr><td>Model</td><td>The weights, the inference endpoint and the outputs it returns, including confidence scores</td><td>A copy of the model, facts about its training data, or inputs crafted to make it err</td></tr>
+        <tr><td>Application</td><td>System prompts, user input, retrieved content, tool calls and the code that uses the model's output</td><td>Overridden instructions, leaked data, actions taken with the application's permissions</td></tr>
+        <tr><td>Infrastructure</td><td>GPU hosts, notebooks, model registries, object storage, API keys, vector databases</td><td>The same as in any breach, plus stolen models and runaway inference costs</td></tr>
+        <tr><td>Supply chain</td><td>Pre-trained models from public hubs, open datasets, ML libraries, plugins and tool servers</td><td>Code execution on load, a poisoned base model, or a trusted component that acts against you</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="predictive-genai">
+  <h2><span class="lx-n">3</span>Predictive and generative systems fail differently</h2>
+  <p>Larkspur Mutual, the fictional insurer from AI Governance Fundamentals, runs both kinds of AI, and they have different threat models.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Predictive AI</p><p>Classifiers and scoring models, such as Larkspur's claims-triage and fraud-scoring models. They take structured input and return a score or label. The classic attacks are <strong>evasion</strong>, where an input is shaped to get the wrong label, <strong>poisoning</strong> of training data, and <strong>privacy attacks</strong> that infer training records from outputs.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Generative AI</p><p>Language and image models, such as Larkspur's customer chatbot and its internal assistant. They take open-ended text and return open-ended text or actions. They inherit poisoning and privacy risk and add <strong>prompt injection</strong>, <strong>jailbreaks</strong> and, once connected to tools, <strong>misuse of their permissions</strong>.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>A fraud ring learned, through trial and error, that claims filed with a particular combination of repair-shop codes and photo counts rarely got flagged by Larkspur's fraud-scoring model. Nobody touched the model or its code. The attackers simply probed it through the normal claims process until they found the inputs it scored low. That is evasion, and the only evidence was a slow shift in the mix of claims that passed.</p></aside>
+  <p>The lesson for auditors and architects is to ask, for each system, which family it belongs to, what an attacker can feed it, what it can see, and what it can do. A scoring model with no tools has a narrow blast radius. A generative assistant with access to email and claim records has a wide one.</p>
+</section>
+
+<section class="lx-sec" id="references">
+  <h2><span class="lx-n">4</span>Three references that map the field</h2>
+  <p>Three public references do most of the work of naming AI attacks. They overlap, and each has a different purpose. Use them together rather than choosing one.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">MITRE ATLAS</p><p>Adversarial Threat Landscape for Artificial-Intelligence Systems. A knowledge base of adversary tactics and techniques against AI, laid out like MITRE ATT&amp;CK and linked to it, with real-world case studies. Use it to describe how an attack unfolds, from reconnaissance and access to the model through to impact, and to plan red team scenarios and detections.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">OWASP Top 10 for LLM Applications 2025</p><p>A ranked list of the most important risks in applications built on large language models, from the OWASP GenAI Security Project. Use it as a checklist for design reviews and tests of LLM applications. Lesson 3 works through it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">NIST AI 100-2</p><p>Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. The current edition, E2025, was published in March 2025. It gives a shared vocabulary for attacks on predictive and generative AI, classified by the attacker's goals, capabilities and knowledge and by the lifecycle stage attacked. Use it when you need precise terms in a policy, a test plan or a finding.</p></div>
+  </div>
+  <p>The 2025 OWASP list is worth knowing by name, because reviewers and vendors will refer to its entries:</p>
+  <ul class="lx-list">
+    <li><strong>LLM01 Prompt Injection</strong> and <strong>LLM07 System Prompt Leakage</strong></li>
+    <li><strong>LLM02 Sensitive Information Disclosure</strong></li>
+    <li><strong>LLM03 Supply Chain</strong> and <strong>LLM04 Data and Model Poisoning</strong></li>
+    <li><strong>LLM05 Improper Output Handling</strong> and <strong>LLM06 Excessive Agency</strong></li>
+    <li><strong>LLM08 Vector and Embedding Weaknesses</strong>, covering retrieval-augmented generation</li>
+    <li><strong>LLM09 Misinformation</strong> and <strong>LLM10 Unbounded Consumption</strong></li>
+  </ul>
+  <p>NIST's taxonomy groups attacker goals into a small set of categories. For predictive AI these are breaking <strong>availability</strong>, violating <strong>integrity</strong> and compromising <strong>privacy</strong>. For generative AI it adds <strong>misuse enablement</strong>: getting a model to provide capabilities its developer tried to restrict. Knowledge levels run from white-box, where the attacker has the weights, through gray-box to black-box, where they see only the API. Most attacks against deployed business systems are black-box, which is why "they would need our model to attack it" is rarely a good argument.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>These references are revised often. OWASP issued its LLM list in 2023 and reworked it for 2025, and the GenAI Security Project now publishes separate agentic guidance. ATLAS adds techniques and case studies regularly. Cite the version you used in any test plan or audit work paper, so a reader knows what "covered" meant at the time.</p></aside>
+</section>
+
+<section class="lx-sec" id="classic">
+  <h2><span class="lx-n">5</span>What carries over from classic security</h2>
+  <p>It is tempting to treat AI security as a new discipline. Most of the controls that matter are familiar ones, applied to new assets.</p>
+  <ul class="lx-checklist">
+    <li><strong>Asset inventory</strong> now includes models, datasets, vector stores, prompts and agent tools, not only servers and applications.</li>
+    <li><strong>Access control</strong> applies to training data, model registries and inference endpoints, and to what an AI application can reach on a user's behalf.</li>
+    <li><strong>Input validation</strong> still matters, but for natural language it reduces risk rather than removing it.</li>
+    <li><strong>Output encoding</strong> matters more: model output is untrusted input to whatever consumes it.</li>
+    <li><strong>Secure software supply chain</strong> practice extends to model files and datasets, which can carry code or hidden behaviour.</li>
+    <li><strong>Logging and monitoring</strong> must capture prompts, retrieved content, tool calls and outputs, with privacy controls on the logs themselves.</li>
+    <li><strong>Secure development</strong> guidance has AI-specific additions, such as NIST SP 800-218A, which extends the Secure Software Development Framework to generative AI and foundation models.</li>
+  </ul>
+  <p>What is genuinely new is the need to accept that some weaknesses, prompt injection above all, cannot today be fully closed at the model. The architecture has to assume the model can be steered and limit what follows. Lesson 5 builds that architecture.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: map one system's attack surface</h2>
+  <p>Take one AI system from your register, ideally one that faces customers. Give it an hour with its technical owner.</p>
+  <ol class="lx-steps">
+    <li><strong>Draw the five layers.</strong> For each, list the actual components: which model, which data, which application code, which infrastructure, which third-party parts.</li>
+    <li><strong>Mark the untrusted inputs.</strong> Every place where content from outside the organization, or from a less trusted user, reaches the model or its data.</li>
+    <li><strong>List what it can see and do.</strong> Data sources it can read, tools it can call, systems that act on its output.</li>
+    <li><strong>Name the attacks.</strong> For each layer, pick the relevant entries from the OWASP list and the matching ATLAS techniques. Record the versions you used.</li>
+    <li><strong>Find the gaps.</strong> Note any layer with no owner, no logging or no test. These become your first questions for the architecture review in lesson 5.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Attack surface</dt><dd>All the points where an attacker can supply input to, extract data from or change a system.</dd></div>
+    <div><dt>Adversarial machine learning</dt><dd>The study of attacks that exploit how machine learning systems learn and infer, and of defences against them.</dd></div>
+    <div><dt>Evasion</dt><dd>An attack that crafts inputs at inference time so a model produces a wrong output, without changing the model.</dd></div>
+    <div><dt>MITRE ATLAS</dt><dd>A knowledge base of adversary tactics, techniques and case studies for attacks on AI systems, modelled on MITRE ATT&amp;CK.</dd></div>
+    <div><dt>OWASP Top 10 for LLM Applications</dt><dd>A ranked list of the most important security risks in applications built on large language models; the current edition is 2025.</dd></div>
+    <div><dt>NIST AI 100-2</dt><dd>NIST's taxonomy and terminology for adversarial machine learning attacks and mitigations; the current edition is E2025.</dd></div>
+    <div><dt>Black-box attack</dt><dd>An attack carried out with access only to a model's inputs and outputs, not its weights or training data.</dd></div>
+  </dl>
+</section>

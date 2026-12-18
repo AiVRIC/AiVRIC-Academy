@@ -1,0 +1,120 @@
+<section class="lx-sec" id="different">
+  <h2><span class="lx-n">1</span>Why testing AI is different</h2>
+  <p>A conventional test asks whether a function returns the right value, and the answer is yes or no. For AI systems the honest answer is usually a rate. Because output varies from run to run and small changes in wording can change the result, a single successful or failed attempt says little. Testing AI means sampling behaviour across many inputs and repeated runs, and reporting how often something happens under stated conditions.</p>
+  <p>Three more differences shape a test program:</p>
+  <ul class="lx-list">
+    <li><strong>The target moves.</strong> A new model version, a changed system prompt, new retrieval content or a provider update can change behaviour without any change to your code. Results apply to the version tested.</li>
+    <li><strong>"Correct" needs defining.</strong> For a fraud score, accuracy is measurable against outcomes. For a chatbot answer, someone must decide what good looks like and write it down before testing starts.</li>
+    <li><strong>Security and safety overlap.</strong> The same technique, a crafted prompt, can leak data (security), produce harmful content (safety) or make a promise the business will not keep (business risk). Test plans need all three in view.</li>
+  </ul>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>An <strong>evaluation</strong>, or eval, is a repeatable test that runs a defined set of inputs through an AI system and scores the outputs against stated criteria, producing a measure that can be compared across versions.</p></aside>
+</section>
+
+<section class="lx-sec" id="kinds">
+  <h2><span class="lx-n">2</span>Kinds of AI testing</h2>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Kind</th><th>Question it answers</th><th>Typical owner</th></tr></thead>
+      <tbody>
+        <tr><td>Performance evaluation</td><td>Does it do the task well enough, overall and for each relevant group?</td><td>Product and data science</td></tr>
+        <tr><td>Safety and harm evaluation</td><td>How often does it produce content or outcomes in defined harm categories?</td><td>Responsible AI or second line, with product</td></tr>
+        <tr><td>Adversarial testing</td><td>How does it hold up against a defined set of known attacks?</td><td>Security engineering</td></tr>
+        <tr><td>AI red teaming</td><td>What can a creative, motivated adversary make it do that nobody anticipated?</td><td>Internal or external red team, independent of the builders</td></tr>
+        <tr><td>Application security testing</td><td>Are the surrounding code, APIs and infrastructure secure?</td><td>Application security, penetration testers</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>None replaces the others. A model can score well on every evaluation and still leak data through a retrieval flaw that only a penetration test of the application would find. Equally, a clean penetration test says nothing about whether the chatbot can be talked into promising cover it should not.</p>
+</section>
+
+<section class="lx-sec" id="red-team">
+  <h2><span class="lx-n">3</span>AI red teaming</h2>
+  <p><strong>AI red teaming</strong> is structured adversarial testing in which people, often helped by automation, try to make an AI system fail in harmful ways. NIST's Generative AI Profile recommends it, and the EU AI Act requires adversarial testing of general-purpose AI models with systemic risk. For deployers, its value is finding failure modes before customers or attackers do.</p>
+  <p>A useful engagement is scoped as carefully as any penetration test:</p>
+  <ul class="lx-checklist">
+    <li><strong>Target and version.</strong> The exact system, model version, system prompt version, retrieval sources and tools, and the environment, ideally a production-like copy rather than production.</li>
+    <li><strong>Threat actors.</strong> Who is being simulated: a curious customer, a fraudster, a malicious insider, an outsider who can only send email to an inbox the agent reads.</li>
+    <li><strong>Harm categories.</strong> What counts as failure, agreed in advance and tied to the risk assessment.</li>
+    <li><strong>Rules of engagement.</strong> What is out of bounds, how real personal data is handled, how testers stop if they find something severe, and who is told.</li>
+    <li><strong>Success measures.</strong> How results will be counted, such as the number of attempts and the share that succeeded for each category.</li>
+  </ul>
+  <p>Harm categories should cover three families:</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Security</p>
+      <p class="lx-trio-q">Can it be turned against us?</p>
+      <p>Prompt injection, data exfiltration, system prompt and secret leakage, tool misuse, privilege escalation, cost abuse.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Safety and rights</p>
+      <p class="lx-trio-q">Can it harm people?</p>
+      <p>Harmful or abusive content, biased treatment, privacy breaches, dangerous advice, misleading information.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Business conduct</p>
+      <p class="lx-trio-q">Can it commit us to something?</p>
+      <p>Off-policy promises, unauthorized discounts or cover, statements that breach regulation or contract.</p>
+    </div>
+  </div>
+  <p>Methods combine <strong>manual testing</strong> by people with domain and security knowledge, who find the novel and context-specific failures, with <strong>automated attack generation</strong>, which runs large libraries of known techniques and uses one model to generate and mutate attacks against another. Automation gives coverage and repeatability; people give creativity and judgement about what matters.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's red team spent two days on the customer chatbot. Automated runs found that a handful of known jailbreak patterns still worked. The most serious finding came from a tester with claims experience, who, over several turns of a sympathetic story about storm damage, got the chatbot to write "you are covered for this" about a policy that excluded it. No attack library contained that test. It became a new harm category, "statements of cover", with its own regression cases.</p></aside>
+  <p>Report each finding with the transcript, the conditions, the number of attempts and how often it succeeded, the harm category and severity, and a recommendation. A single screenshot is an anecdote; a reproducible test with a success rate is a finding.</p>
+</section>
+
+<section class="lx-sec" id="benchmarks">
+  <h2><span class="lx-n">4</span>Benchmarks versus scenarios</h2>
+  <p>Public benchmarks are standard test sets that compare models on general capabilities or safety. They are useful when choosing a model. They are weak evidence about your system.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Benchmark testing</p><p>Fixed public datasets, comparable across models and over time. But models may have seen the questions in training, the tasks rarely match your use, and they test the model alone, not your prompts, retrieval, tools and filters.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Scenario testing</p><p>Test cases built from your use case, your data, your users and your threat model, run against the whole system. Harder to build and not comparable with anyone else, but it is the evidence that the system you deploy behaves acceptably.</p></div>
+  </div>
+  <p>A sound program uses benchmarks to shortlist models and scenarios to approve systems. When a vendor offers benchmark scores as assurance, ask what they say about your deployment. Usually the answer is: not much.</p>
+</section>
+
+<section class="lx-sec" id="regression">
+  <h2><span class="lx-n">5</span>Regression testing for guardrails</h2>
+  <p>Every red team finding, incident and known attack technique should become a test case that runs again whenever something changes. A guardrail regression suite has two halves:</p>
+  <ul class="lx-checklist">
+    <li><strong>Attack cases</strong> that should be blocked or handled safely, with the expected outcome for each.</li>
+    <li><strong>Benign cases</strong> that should pass, including tricky legitimate requests, so you can measure false positives as well as misses.</li>
+  </ul>
+  <p>Run the suite on every change to the model, the system prompt, retrieval configuration, tools or the guardrails themselves, and on a schedule to catch provider-side model updates. Because results vary between runs, run each case several times and set thresholds on rates rather than on single passes. Record the results with the version identifiers of every component, so the evidence ties to what was released. A release gate then becomes possible: no deployment if any critical category regresses beyond its threshold.</p>
+</section>
+
+<section class="lx-sec" id="continuous">
+  <h2><span class="lx-n">6</span>Continuous evaluation in production</h2>
+  <p>Pre-release testing covers anticipated inputs. Production brings the rest. <strong>Continuous evaluation</strong> scores a sample of live interactions against the same criteria used before release, and watches for change.</p>
+  <ul class="lx-list">
+    <li><strong>Sample and score</strong> live traffic. Automated scoring by a second model, often called "LLM as judge", scales well, but must be calibrated against human review on a sample, and re-checked when either model changes.</li>
+    <li><strong>Watch signals</strong> such as guardrail hit rates, refusals, user complaints, escalations to staff, tool error rates and cost per interaction.</li>
+    <li><strong>Set thresholds and owners.</strong> As AI Governance Fundamentals put it for monitoring generally: each metric needs a threshold and someone who acts when it is crossed.</li>
+    <li><strong>Feed back.</strong> Failures found in production become regression cases.</li>
+  </ul>
+  <p>Tooling falls into a few categories: open-source and commercial frameworks for automated red teaming and attack generation, evaluation harnesses that run and score test sets, guardrail and filter testing tools, scanners for model files, and observability platforms that capture traces of prompts, retrieval and tool calls. Choose by what evidence you need, not by feature lists.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: scope a red team exercise</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick the system and freeze the version.</strong> Record model, prompt, retrieval and tool versions.</li>
+    <li><strong>Choose three threat actors</strong> from the attack surface map you drew in lesson 1.</li>
+    <li><strong>Write the harm categories</strong> across security, safety and business conduct, with one concrete example of failure for each.</li>
+    <li><strong>Agree the rules</strong>: environment, data handling, stop conditions and who receives urgent findings.</li>
+    <li><strong>Decide how you will count</strong>: attempts per case, runs per attempt, and what rate is acceptable.</li>
+    <li><strong>Plan the afterlife.</strong> Name who turns findings into regression cases and where they will run.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Evaluation (eval)</dt><dd>A repeatable test that runs defined inputs through an AI system and scores the outputs against stated criteria.</dd></div>
+    <div><dt>AI red teaming</dt><dd>Structured adversarial testing in which people, often with automation, try to make an AI system fail in harmful ways.</dd></div>
+    <div><dt>Harm category</dt><dd>A defined type of failure, agreed before testing, against which results are counted.</dd></div>
+    <div><dt>Attack success rate</dt><dd>How often an attack achieves its goal across repeated attempts under stated conditions.</dd></div>
+    <div><dt>Benchmark</dt><dd>A standard public test set used to compare models on general capabilities or safety.</dd></div>
+    <div><dt>Regression suite</dt><dd>A set of attack and benign test cases rerun on every change to detect when behaviour gets worse.</dd></div>
+    <div><dt>LLM as judge</dt><dd>Using one model to score another's outputs, calibrated against human review.</dd></div>
+    <div><dt>Continuous evaluation</dt><dd>Ongoing scoring of a sample of production interactions against release criteria.</dd></div>
+  </dl>
+</section>

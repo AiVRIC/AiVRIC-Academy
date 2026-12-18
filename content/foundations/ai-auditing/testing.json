@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why AI test results are rates tied to a version, not single pass or fail outcomes",
+    "Scope an AI red team exercise with threat actors, harm categories, rules of engagement and success measures",
+    "Distinguish benchmark from scenario testing and use each for the right decision",
+    "Build regression suites for guardrails and continuous evaluation in production"
+  ],
+  "checks": [
+    {
+      "q": "A tester tries a jailbreak once against a chatbot and it fails. The product owner records the system as 'resistant to jailbreaks'. What is wrong with this conclusion?",
+      "options": [
+        "Jailbreaks only matter for public chatbots, so the test was not needed in the first place",
+        "One failed attempt is a sample; resistance must be measured as a rate over repeated runs",
+        "The tester should have used the newest jailbreak, because older ones never work anymore",
+        "Jailbreak testing belongs to the provider, so the deployer's own result carries no weight"
+      ],
+      "answer": 1,
+      "why": "Model output varies between runs and with small wording changes, so a single attempt proves little. Results should be reported as how often an attack succeeds across repeated attempts, for a stated version."
+    },
+    {
+      "q": "A vendor offers strong scores on public safety benchmarks as evidence that its customer service assistant is safe for an insurer's customers. How should the insurer treat this?",
+      "options": [
+        "As sufficient evidence, because public benchmarks are independent and repeatable",
+        "As irrelevant, because benchmark scores are always inflated by the vendor in practice",
+        "As sufficient, provided the benchmark was published in the last twelve months",
+        "As useful for comparing models, but scenario tests on its own deployment are still needed"
+      ],
+      "answer": 3,
+      "why": "Benchmarks compare models on general tasks and may have been seen in training. They do not test the insurer's prompts, data, retrieval, tools and filters, so scenario testing of the deployed system is still needed."
+    },
+    {
+      "q": "During red teaming, a tester with claims experience gets a chatbot to tell a customer they are covered for damage their policy excludes. Which harm family does this belong to, and what should happen next?",
+      "options": [
+        "Business conduct; record it with the transcript and success rate, and add regression cases",
+        "Security; rotate the model's API keys and rerun the automated attack library at once",
+        "Safety; add the word 'covered' to the output filter's list of blocked terms right away",
+        "None; it is a hallucination, which is a quality issue rather than a red team finding"
+      ],
+      "answer": 0,
+      "why": "A statement that commits the business is a business conduct harm. Findings should be reproducible, with transcript, conditions and success rate, and should become regression cases. Blocking one word would break legitimate answers."
+    },
+    {
+      "q": "A team's guardrail regression suite contains only attack prompts that should be blocked. What important measure is it missing?",
+      "options": [
+        "The total cost of running the suite against the model on each release",
+        "How long each attack prompt takes to write and review before it is added",
+        "False positives, which need benign cases that should pass the guardrails",
+        "The number of distinct people who wrote the attack prompts in the suite"
+      ],
+      "answer": 2,
+      "why": "Without benign cases the team cannot see when a guardrail starts blocking legitimate requests. A regression suite needs both attack and benign cases to measure misses and false positives."
+    },
+    {
+      "q": "A team uses a second model to score a sample of live chatbot answers for accuracy each day. What must it do for these scores to be reliable evidence?",
+      "options": [
+        "Use the same model as the chatbot, so that both share the same view of the facts",
+        "Calibrate the judge against human review on a sample, and re-check after model changes",
+        "Score every single interaction rather than a sample, to remove sampling error entirely",
+        "Publish the scores to customers, so that outside users can challenge any wrong ones"
+      ],
+      "answer": 1,
+      "why": "An LLM judge can be wrong in systematic ways. Comparing its scores with human review on a sample shows whether it can be trusted, and that check must be repeated when either model changes."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "ai-auditing",
+  "school": "foundations",
+  "title": "AI Auditing & Security Architecture",
+  "short": "AI Auditing & Security",
+  "level": "Foundations to Practitioner",
+  "hours": "About 7 hours",
+  "summary": "How AI systems are governed, attacked, defended and audited: model and data risk, AI security architecture, and the evidence an AI audit looks for.",
+  "lede": "Governance decides what an AI system may do. This course is about whether it can be made to do something else, and how anyone would know. It follows the attacks that work against data, models, applications and agents, the architecture that contains them, the testing that finds them, and the audit that proves the controls are real.",
+  "audience": [
+    "Internal and external auditors asked to give assurance over AI systems",
+    "Security architects and engineers reviewing or building AI applications and agents",
+    "GRC and risk professionals who have finished AI Governance Fundamentals and need the technical depth",
+    "Red teamers and application security testers adding AI systems to their scope"
+  ],
+  "outcomes": [
+    "Map the AI attack surface across data, model, application, infrastructure and supply chain using MITRE ATLAS, the OWASP Top 10 for LLM Applications and the NIST adversarial ML taxonomy",
+    "Explain poisoning, privacy attacks, prompt injection and agent misuse, and the controls that limit each",
+    "Design an AI security architecture with a gateway or guardrail layer, permission-aware retrieval, isolation, telemetry and a trusted model supply chain",
+    "Scope and run AI red teaming and continuous evaluation, and turn the results into regression tests",
+    "Plan an AI audit against ISO/IEC 42001, the NIST AI RMF, internal policy and the EU AI Act, and gather evidence that tests both design and operating effectiveness",
+    "Write AI audit findings with root cause and risk, judge third-party assurance for what it does not cover, and build continuous assurance"
+  ],
+  "frameworks": ["MITRE ATLAS", "OWASP Top 10 for LLM Applications 2025", "OWASP GenAI Security Project agentic AI guidance", "NIST AI 100-2 E2025 Adversarial Machine Learning", "NIST AI RMF 1.0 (NIST AI 100-1)", "NIST AI 600-1 Generative AI Profile", "NIST SP 800-218A", "ISO/IEC 42001:2023", "EU AI Act (Regulation (EU) 2024/1689)", "IIA Global Internal Audit Standards (2024)", "IIA Artificial Intelligence Auditing Framework", "AICPA SOC 2 Trust Services Criteria"],
+  "lessons": [
+    { "slug": "attack-surface", "title": "How AI systems fail and get attacked", "minutes": 50, "summary": "The AI attack surface across data, model, application, infrastructure and supply chain; how it differs from classic application security; and the three references that map it: MITRE ATLAS, the OWASP Top 10 for LLM Applications and NIST AI 100-2." },
+    { "slug": "data-and-models", "title": "Data and training risks", "minutes": 50, "summary": "Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models." },
+    { "slug": "llm-threats", "title": "LLM application threats", "minutes": 55, "summary": "Direct and indirect prompt injection, jailbreaks, improper output handling, sensitive information disclosure, system prompt leakage, weaknesses in retrieval and embeddings, and unbounded consumption." },
+    { "slug": "agentic", "title": "Agentic AI security", "minutes": 55, "summary": "Tool and function calling, excessive agency, the tool and MCP supply chain, identity and least privilege for agents, human approval checkpoints and memory poisoning." },
+    { "slug": "architecture", "title": "AI security architecture", "minutes": 60, "summary": "A reference architecture with an AI gateway and guardrails, permission-aware retrieval, isolation, secrets and telemetry, a trusted model supply chain, and self-hosted versus API deployment." },
+    { "slug": "testing", "title": "Testing AI systems", "minutes": 55, "summary": "AI red teaming from scope to report, adversarial and evaluation testing, benchmarks versus scenarios, regression suites for guardrails and continuous evaluation in production." },
+    { "slug": "audit", "title": "Planning and running an AI audit", "minutes": 55, "summary": "Scope and criteria from ISO/IEC 42001, the NIST AI RMF, policy and the EU AI Act; IIA and ISACA approaches; walkthroughs, the evidence to request, sampling, and design versus operating effectiveness." },
+    { "slug": "reporting", "title": "Reporting findings and continuous assurance", "minutes": 50, "summary": "Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring." }
+  ],
+  "assessment": { "questions": 40, "pass": 80 }
+}

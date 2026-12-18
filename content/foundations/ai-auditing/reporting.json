@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Write an AI finding with condition, criteria, root cause, effect and recommendation",
+    "Rate AI findings using scale, affected people, reversibility, detectability and regulatory exposure, and validate remediation",
+    "Judge what SOC 2 reports, ISO certificates and provider documentation do and do not prove about AI",
+    "Design continuous control monitoring for AI and describe what strong evidence looks like over time"
+  ],
+  "checks": [
+    {
+      "q": "A draft finding says: 'The output filter missed several encoded prompts. Recommendation: update the filter rules.' What is the most important improvement?",
+      "options": [
+        "Add the exact encoded prompts to the report so that readers can reproduce the issue",
+        "Raise the rating to high, because any filter weakness on an AI system is serious",
+        "Remove the finding, because no filter can block every prompt injection attempt",
+        "Find the root cause, such as no owner or no regression testing for the filter"
+      ],
+      "answer": 3,
+      "why": "Fixing the rule closes one symptom. The finding should say why the gap went unnoticed, such as missing ownership or regression testing, so the recommendation prevents recurrence. It also needs criteria and effect."
+    },
+    {
+      "q": "Two findings: a clever jailbreak against an internal meeting summarizer with no tools or sensitive data, and a customer chatbot index with no owner that contains unapproved internal documents. How should they be rated?",
+      "options": [
+        "The jailbreak higher, because it shows a new technique the team has not seen before",
+        "Both the same, because both involve a generative AI system used by the organization",
+        "The index higher, because it exposes internal content to customers at scale",
+        "Neither, because AI findings should be reported separately from the rating scale"
+      ],
+      "answer": 2,
+      "why": "Ratings should follow risk, not novelty. The ownerless index exposes content to customers who cannot be controlled, while the jailbreak affects an internal tool with little to reach."
+    },
+    {
+      "q": "An AI provider shares a clean SOC 2 Type II report. A procurement lead concludes that the provider's model is accurate and unbiased for the insurer's use. What is the flaw in this reasoning?",
+      "options": [
+        "SOC 2 covers controls in the system description, not model accuracy, bias or fit for a use",
+        "SOC 2 Type II reports only cover a single point in time, so they say nothing about operation",
+        "SOC 2 reports are written by the provider itself, so they cannot be relied on for anything",
+        "SOC 2 applies only to providers based in the United States, so it does not apply here"
+      ],
+      "answer": 0,
+      "why": "A SOC 2 Type II report addresses whether controls relevant to the Trust Services Criteria were designed and operated over a period for the described system. It does not test model behaviour, accuracy or bias, or fitness for the customer's use."
+    },
+    {
+      "q": "A provider's SOC 2 report lists complementary user entity controls, including 'customers manage and rotate their API keys' and 'customers review outputs before use in decisions'. What does this mean for the customer's auditor?",
+      "options": [
+        "Nothing, because these controls are covered by the provider's own testing in the report",
+        "The customer must operate and evidence these controls for the provider's assurance to hold",
+        "The provider has failed those controls, so the report should be treated as qualified",
+        "The customer should ask the provider to remove them before signing the contract"
+      ],
+      "answer": 1,
+      "why": "Complementary user entity controls are controls the provider assumes its customers run. The provider's report relies on them, so the customer must operate and evidence them."
+    },
+    {
+      "q": "The second line runs a daily automated test that queries the customer chatbot from a low-privilege account and alerts if internal content is returned. How should internal audit use it?",
+      "options": [
+        "Ignore it, because internal audit must always collect its own evidence independently",
+        "Take over running the test, so that the results are independent of management",
+        "Rely on it fully from the start, because automated tests cannot be wrong",
+        "Assess whether the monitor is complete, accurate and acted on, then rely on it"
+      ],
+      "answer": 3,
+      "why": "Continuous monitoring belongs to the first and second lines. Internal audit assesses whether it is reliable, including completeness, accuracy, response to alerts and protection from being switched off, and can then rely on it."
+    }
+  ]
+}
