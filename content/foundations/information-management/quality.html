@@ -1,0 +1,99 @@
+<section class="lx-sec" id="fitness">
+  <h2><span class="lx-n">1</span>Quality means fit for purpose</h2>
+  <p>Data quality is not perfection. It is the degree to which data is fit for the use someone wants to make of it. A delivery address that is good enough for a monthly regional sales report may be useless for routing a truck. The same dataset can be high quality for one purpose and poor for another, which is why quality must be defined against a use, by the people who rely on it.</p>
+  <p>Poor quality is rarely visible as a single failure. It shows up as rework: invoices corrected by hand, shipments returned to sender, analysts reconciling two reports before every meeting, AI models that learn from mislabeled history. These costs are spread across many teams, so no single budget owner sees them. Part of the information manager's job is to make them visible.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Data quality</strong> is the degree to which data meets the requirements of its intended use, measured against defined dimensions and rules.</p></aside>
+</section>
+
+<section class="lx-sec" id="dimensions">
+  <h2><span class="lx-n">2</span>The dimensions of quality</h2>
+  <p>Practitioners describe quality along a handful of dimensions. Lists vary between frameworks, and DAMA-DMBOK discusses several, but six appear almost everywhere.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Dimension</th><th>Question it asks</th><th>Big Venture example of failure</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>Does the data correctly describe the real-world thing?</td><td>A consignee's postal code is valid but belongs to a different town.</td></tr>
+        <tr><td>Completeness</td><td>Is everything required present?</td><td>Shipments booked without a declared weight, so billing estimates the charge.</td></tr>
+        <tr><td>Consistency</td><td>Does the data agree across systems and records?</td><td>A customer is on a premium tier in billing but standard in the service platform.</td></tr>
+        <tr><td>Timeliness</td><td>Is it available and current when needed?</td><td>Delivery scans arrive hours late, so customers see stale tracking.</td></tr>
+        <tr><td>Validity</td><td>Does it conform to the defined format, type and range?</td><td>Delivery dates entered as free text, or weights below zero.</td></tr>
+        <tr><td>Uniqueness</td><td>Is each thing recorded once?</td><td>The same customer exists as three accounts with slightly different names.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Accuracy is the hardest to measure, because it needs a trusted reference or a check against reality, such as an address validation service or a sample audit. Validity, completeness and uniqueness can be tested automatically on every load. Start with the dimensions you can measure cheaply on the data that matters most, and add accuracy checks where the consequences justify them.</p>
+</section>
+
+<section class="lx-sec" id="rules">
+  <h2><span class="lx-n">3</span>Rules, thresholds and monitoring</h2>
+  <p>Quality becomes manageable when it is expressed as rules that can be tested. A <strong>data quality rule</strong> states a condition that data must meet, the dimension it measures, and a threshold that separates acceptable from not.</p>
+  <ul class="lx-list">
+    <li><strong>Profile first.</strong> Before writing rules, profile the data: value distributions, null counts, formats, outliers and duplicates. Profiling shows where the real problems are, which are often not where people assume.</li>
+    <li><strong>Write rules with the steward.</strong> "Every shipment must have a declared weight greater than zero before it is dispatched" is testable, owned and tied to a business consequence.</li>
+    <li><strong>Set thresholds by use.</strong> Billing may need near-perfect completeness on weight; a trend report can tolerate gaps. Owners decide the threshold, not the engineers.</li>
+    <li><strong>Monitor continuously.</strong> Run rules in pipelines and on schedules, publish results on a scorecard by domain and critical data element, and alert the steward when a threshold is breached.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A dashboard full of quality scores that nobody acts on is a cost, not a control. Every monitored rule needs a named steward who receives the alert and a route for fixing what it finds.</p></aside>
+</section>
+
+<section class="lx-sec" id="remediate">
+  <h2><span class="lx-n">4</span>Fixing problems at the source</h2>
+  <p>The natural response to bad data is to clean it downstream, in the warehouse or the report. That fixes the symptom and leaves the cause running. Durable improvement follows a short loop.</p>
+  <ol class="lx-steps">
+    <li><strong>Detect</strong> the defect through a rule, a user report or an incident.</li>
+    <li><strong>Assess impact:</strong> which processes, reports, customers or models are affected, using lineage from lesson 3.</li>
+    <li><strong>Find the root cause:</strong> a missing validation in an entry screen, an integration that drops a field, unclear instructions to staff, a supplier sending bad data.</li>
+    <li><strong>Fix at the source</strong> so new data arrives correct, then correct the existing records that matter.</li>
+    <li><strong>Prevent recurrence</strong> with a rule that will catch the problem if it returns.</li>
+  </ol>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's billing team was correcting hundreds of invoices a month for missing weights. Profiling showed almost all came from one customer integration that treated weight as optional. The integration was changed to reject bookings without a weight, the customer was notified, and the manual corrections stopped within a billing cycle.</p></aside>
+</section>
+
+<section class="lx-sec" id="master">
+  <h2><span class="lx-n">5</span>Master data and reference data</h2>
+  <p>Some data is shared by almost every process. When each system keeps its own version, quality problems multiply. Two kinds of shared data deserve special management.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Master data</p><p>The core business entities that transactions refer to: customers, suppliers, products, sites, employees. At Big Venture: customer accounts, carriers, distribution centers and service lanes.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Reference data</p><p>Controlled code sets used to categorize other data: country codes, currency codes, units of measure, shipment status codes. Often drawn from external standards, such as ISO country and currency codes.</p></div>
+  </div>
+  <p><strong>Master data management</strong> creates a trusted, shared version of each master entity, often called the golden record. It involves matching records that describe the same thing, merging them under survivorship rules that decide which source wins for each attribute, and distributing the result to the systems that need it. Common implementation styles range from a registry, which only links records held elsewhere, to a central hub, which becomes the place where master records are created and maintained. Most organizations start with the lighter styles and move toward the hub for the domains that matter most.</p>
+  <p>Reference data is simpler but easy to neglect. Keep one managed list per code set, with an owner and a change process, and map local variations to it. A shipment status of "DLV" in one system and "Delivered" in another should resolve to the same managed value.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Master data programs fail when treated as technology projects. The hard decisions are about ownership and definitions: who may create a new customer, what makes two records the same customer, and whose address wins. Governance, from lesson 2, has to settle these before any tool can apply them.</p></aside>
+</section>
+
+<section class="lx-sec" id="iso8000">
+  <h2><span class="lx-n">6</span>ISO 8000 at a high level</h2>
+  <p><strong>ISO 8000</strong> is the international multi-part series on data quality. It is less widely implemented than the management system standards, but it gives useful vocabulary and structure.</p>
+  <ul class="lx-list">
+    <li><strong>Concepts and principles:</strong> what data quality and information quality mean, including the idea that quality is judged against stated requirements.</li>
+    <li><strong>Master data:</strong> parts covering how master data should be exchanged between organizations with its meaning preserved, by referencing shared, open dictionaries of terms. This is particularly relevant to product and supplier data in supply chains.</li>
+    <li><strong>Data quality management:</strong> a process reference model and a maturity assessment for how an organization plans, controls, assures and improves data quality.</li>
+  </ul>
+  <p>For most organizations, ISO 8000 is a reference to borrow from rather than a target to implement in full. Its emphasis on stated requirements and on carrying meaning along with data echoes the glossary and steward roles already described. Related work, such as the ISO/IEC 5259 series on data quality for analytics and machine learning, applies similar ideas to AI training data, which lesson 7 picks up.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: put one critical data element under quality control</h2>
+  <p>Choose one element that a costly process depends on, such as customer billing address or shipment weight.</p>
+  <ol class="lx-steps">
+    <li><strong>Profile it</strong> across every system that holds it. Note nulls, invalid formats, duplicates and disagreements between systems.</li>
+    <li><strong>Write three rules</strong> with the steward, each naming its dimension and a threshold the owner approves.</li>
+    <li><strong>Schedule the rules</strong> and route breaches to the steward, not to a shared mailbox.</li>
+    <li><strong>Trace one defect</strong> to its root cause and propose a fix at the source.</li>
+    <li><strong>Estimate the cost</strong> of the current defects in rework hours or failed transactions, so the owner can weigh the fix.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data quality</dt><dd>The degree to which data meets the requirements of its intended use.</dd></div>
+    <div><dt>Quality dimension</dt><dd>An aspect of quality that can be measured, such as accuracy, completeness, consistency, timeliness, validity or uniqueness.</dd></div>
+    <div><dt>Data profiling</dt><dd>Analyzing data to understand its content, structure, distributions and defects before setting rules.</dd></div>
+    <div><dt>Data quality rule</dt><dd>A testable condition data must meet, with the dimension it measures and an acceptance threshold.</dd></div>
+    <div><dt>Root cause</dt><dd>The underlying reason a defect arises, which must be fixed for the defect to stop recurring.</dd></div>
+    <div><dt>Master data</dt><dd>The core business entities, such as customers, suppliers and products, that transactions refer to.</dd></div>
+    <div><dt>Reference data</dt><dd>Controlled code sets used to categorize other data, such as country codes and status codes.</dd></div>
+    <div><dt>Golden record</dt><dd>The trusted, consolidated version of a master data entity, built by matching, merging and survivorship rules.</dd></div>
+  </dl>
+</section>

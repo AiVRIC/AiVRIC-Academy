@@ -1,0 +1,156 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>You cannot manage what you cannot find</h2>
+  <p>Every other part of information management depends on knowing what is held. Retention cannot be applied to a repository nobody has listed. Quality cannot be measured on a table nobody can define. A legal hold cannot reach a chat workspace that IT does not know exists. The work in this lesson is unglamorous, and it is the foundation for all the rest.</p>
+  <p>There are three questions to answer about any body of information: <strong>what is it</strong> (its meaning and classification), <strong>where is it</strong> (its systems, locations and copies) and <strong>where did it come from</strong> (its source and the transformations along the way). Registers and inventories answer the first two at a high level; catalogs, glossaries, metadata and lineage answer them in detail.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>An <strong>information asset</strong> is a body of information that is managed as a unit because it has value to the organization: a customer database, a contract archive, an HR case file system, a data warehouse.</p></aside>
+</section>
+
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">2</span>Information asset registers and data inventories</h2>
+  <p>An <strong>information asset register</strong> lists the organization's information assets at the level a leader would recognize, one row per asset. It is a governance tool: it shows what exists, who owns it and how much it matters. ISO/IEC 27001:2022 expects an inventory of information and other associated assets with owners (Annex A control 5.9), so many organizations already have the beginnings of one in their security program.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Field</th><th>Big Venture: shipment records</th></tr></thead>
+      <tbody>
+        <tr><td>Asset</td><td>Shipment and delivery records</td></tr>
+        <tr><td>Description</td><td>Bookings, consignee details, routing, proof of delivery for every customer shipment</td></tr>
+        <tr><td>Owner / steward</td><td>VP of Operations / operations data steward</td></tr>
+        <tr><td>Systems and locations</td><td>Shipment platform database (two cloud regions), warehouse management system, analytics warehouse</td></tr>
+        <tr><td>Classification</td><td>Confidential; contains personal data</td></tr>
+        <tr><td>Record class and retention</td><td>Operational transaction records; see retention schedule</td></tr>
+        <tr><td>Criticality</td><td>High: core service and billing depend on it</td></tr>
+        <tr><td>Shared with</td><td>Customers, carriers, the payment processor</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A <strong>data inventory</strong> goes a level deeper, listing the datasets, tables and stores within each asset. The privacy team uses a version of it for records of processing, covered in the Data Security and Privacy course. Build one inventory with fields for each purpose rather than separate lists for security, privacy and records that drift apart.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>An inventory built once in a spreadsheet is out of date within months. Tie updates to events that already happen: new system procurement, architecture review, vendor onboarding and system retirement. The register should be part of the change process, not a yearly survey.</p></aside>
+</section>
+
+<section class="lx-sec" id="catalog">
+  <h2><span class="lx-n">3</span>Catalogs and the business glossary</h2>
+  <p>A <strong>data catalog</strong> is a searchable index of the organization's data assets, built largely by scanning systems for their technical metadata and enriched by people with descriptions, ratings and ownership. It is where an analyst goes to find out whether a dataset exists, what is in it, whether it can be trusted and who to ask.</p>
+  <p>A <strong>business glossary</strong> holds the agreed meaning of business terms, independent of any system: what counts as a shipment, a delivery exception, an active customer. Each term has a definition, an owner, a steward, related terms and the physical fields that carry it. The glossary is where decisions like the one in lesson 2 are published.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Glossary term</p><p>"On-time delivery: a shipment delivered on or before the committed date in the customer's local time zone, excluding customer-requested delays." Owner: VP of Operations.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Catalog entry</p><p>Table <strong>delivery_events</strong> in the analytics warehouse; column <strong>on_time_flag</strong> implements the glossary term; refreshed hourly; steward named; quality score shown.</p></div>
+  </div>
+  <p>Catalogs and glossaries are only as good as their curation. Start with the critical data elements the business argues about and relies on most, not with an attempt to describe everything.</p>
+</section>
+
+<section class="lx-sec" id="metadata">
+  <h2><span class="lx-n">4</span>Metadata</h2>
+  <p>Metadata is data about data. It is what lets people and systems find information, understand it, trust it and apply rules to it. Records and library practice traditionally divides it into three types.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Descriptive</p>
+      <p class="lx-trio-q">What is it about?</p>
+      <p>Title, subject, author, customer, keywords, summary. Used to find and identify information.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Structural</p>
+      <p class="lx-trio-q">How is it put together?</p>
+      <p>How parts relate: the pages of a file, the tables and keys in a schema, attachments to an email.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Administrative</p>
+      <p class="lx-trio-q">How is it managed?</p>
+      <p>Owner, classification, record class, retention, creation and change dates, rights and technical format.</p>
+    </div>
+  </div>
+  <p>Data management practice often uses a parallel split into business, technical and operational metadata: business meaning, physical structure, and run-time facts such as load times and row counts. The labels differ but the purpose is the same.</p>
+  <p>Administrative metadata matters most for this course. A retention rule can only be applied automatically if every item carries a record class; a hold can only be targeted if items carry a custodian and a date. The cheapest moment to apply metadata is at capture, ideally by default from the repository or template rather than by asking users to fill in forms.</p>
+</section>
+
+<section class="lx-sec" id="lineage">
+  <h2><span class="lx-n">5</span>Data lineage</h2>
+  <p><strong>Lineage</strong> traces where data comes from, what happens to it on the way and where it ends up. It answers practical questions: if this number on the board report is wrong, where did it go wrong? If we change this source field, which reports and models break? If a customer's data must be deleted, which downstream copies hold it?</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 260" role="img" aria-labelledby="fig3-t fig3-d">
+      <title id="fig3-t">Lineage of the on-time delivery figure</title>
+      <desc id="fig3-d">Left to right: two sources, the shipment platform and the warehouse management system, feed an ingestion step into the analytics warehouse's raw layer. A transformation step joins and cleans them into a curated delivery events table, which feeds three consumers: the board on-time delivery report, the customer service dashboard and a delivery-time prediction model. A dashed annotation marks the transformation as where the glossary definition is applied.</desc>
+      <defs>
+        <marker id="fig3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">SOURCES</text>
+        <text x="250" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">WAREHOUSE</text>
+        <text x="590" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">CONSUMERS</text>
+        <g fill="rgba(0,209,255,.08)" stroke="#00d1ff">
+          <rect x="20" y="44" width="160" height="48" rx="10"/>
+          <rect x="20" y="132" width="160" height="48" rx="10"/>
+        </g>
+        <text x="100" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Shipment platform</text>
+        <text x="100" y="161" text-anchor="middle" fill="#eef2f8" font-weight="600">Warehouse system</text>
+        <rect x="230" y="88" width="130" height="48" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="295" y="110" text-anchor="middle" fill="#eef2f8" font-weight="600">Raw layer</text>
+        <text x="295" y="126" text-anchor="middle" font-size="11">as ingested</text>
+        <rect x="400" y="88" width="150" height="48" rx="10" fill="rgba(46,229,157,.08)" stroke="#2ee59d"/>
+        <text x="475" y="110" text-anchor="middle" fill="#eef2f8" font-weight="600">delivery_events</text>
+        <text x="475" y="126" text-anchor="middle" font-size="11">curated, joined</text>
+        <g fill="rgba(255,196,107,.08)" stroke="#ffc46b">
+          <rect x="590" y="36" width="160" height="40" rx="10"/>
+          <rect x="590" y="92" width="160" height="40" rx="10"/>
+          <rect x="590" y="148" width="160" height="40" rx="10"/>
+        </g>
+        <g text-anchor="middle" fill="#eef2f8">
+          <text x="670" y="61">Board report</text>
+          <text x="670" y="117">Service dashboard</text>
+          <text x="670" y="173">Prediction model</text>
+        </g>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none">
+          <path d="M180 68 L228 104" marker-end="url(#fig3-arrow)"/>
+          <path d="M180 156 L228 122" marker-end="url(#fig3-arrow)"/>
+          <path d="M360 112 L398 112" marker-end="url(#fig3-arrow)"/>
+          <path d="M550 104 L588 58" marker-end="url(#fig3-arrow)"/>
+          <path d="M550 112 L588 112" marker-end="url(#fig3-arrow)"/>
+          <path d="M550 120 L588 166" marker-end="url(#fig3-arrow)"/>
+        </g>
+        <path d="M380 112 L380 210 L470 210" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <text x="478" y="214" fill="#a78bfa">glossary rule for on-time delivery applied here</text>
+        <text x="20" y="246" fill="#7f8a9d">Trace back from any consumer to find the source; trace forward from any source to find what breaks.</text>
+      </g>
+    </svg>
+    <figcaption>Lineage connects the glossary to the systems. Without it, a wrong figure on the board report means days of reverse engineering.</figcaption>
+  </figure>
+  <p>Lineage can be captured automatically from pipeline code, query logs and integration tools, at table or column level, or documented by hand for critical flows. Automated lineage is broader; manual lineage often captures business logic that code alone does not reveal. Most programs combine the two and focus manual effort on critical data elements.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's board report showed on-time delivery jumping in one month. Lineage traced the change to a pipeline update that had started excluding shipments with missing timestamps. The steward restored the glossary rule, and the figure was restated with a note to the board.</p></aside>
+</section>
+
+<section class="lx-sec" id="unstructured">
+  <h2><span class="lx-n">6</span>Discovering unstructured information, and organizing it</h2>
+  <p>Structured databases are the easy part. Most of an organization's information sits in documents, email, chat, recordings and file shares, where no schema says what is inside. Discovery here combines interviews with owners and automated scanning that indexes content, finds duplicates, flags age and last access, and detects sensitive patterns. The privacy course covers scanning for personal data; for information management the same scans answer different questions: how much is ROT, which repositories are orphaned, and which hold records that belong in a governed system.</p>
+  <p>Finding information once is not enough; people need to find it every day. That is the job of <strong>information architecture</strong>: how repositories, sites, folders and metadata are organized so that content lands in the right place and can be found again.</p>
+  <ul class="lx-list">
+    <li><strong>Taxonomy:</strong> a controlled, usually hierarchical set of terms, such as functions, activities and document types, used to classify content consistently.</li>
+    <li><strong>Functional file plan:</strong> a records taxonomy organized by what the organization does (finance, then accounts payable, then supplier invoices), not by department, so it survives reorganizations.</li>
+    <li><strong>Controlled vocabularies:</strong> agreed lists for customers, sites, products and projects, often fed from master data, covered in lesson 6.</li>
+  </ul>
+  <p>Keep taxonomies shallow and tied to retention. If every node in the file plan maps to a record class, classifying a document for findability also sets its retention, and users make one choice instead of two.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: register one information asset end to end</h2>
+  <p>Choose one asset that matters to your organization and that you can reach in a week.</p>
+  <ol class="lx-steps">
+    <li><strong>Fill in the register row:</strong> description, owner, steward, systems, classification, record class, criticality and recipients.</li>
+    <li><strong>List its datasets</strong> and the repositories that hold copies, including extracts and analytics layers.</li>
+    <li><strong>Define three critical terms</strong> in the glossary and link each to the fields that carry it.</li>
+    <li><strong>Trace lineage</strong> for one figure a leader relies on, from source to report.</li>
+    <li><strong>Check the metadata</strong> on a sample of its documents or records. Can retention be applied automatically from what is there? If not, note what is missing.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Information asset register</dt><dd>A list of the organization's information assets with owners, locations, classification, retention and criticality.</dd></div>
+    <div><dt>Data inventory</dt><dd>A detailed list of the datasets and stores within each asset, shared by security, privacy and records work.</dd></div>
+    <div><dt>Data catalog</dt><dd>A searchable index of data assets, built from technical metadata and enriched with descriptions and ownership.</dd></div>
+    <div><dt>Business glossary</dt><dd>The agreed definitions of business terms, each with an owner and links to the fields that carry it.</dd></div>
+    <div><dt>Metadata</dt><dd>Data about data: descriptive, structural and administrative information that lets content be found, understood and governed.</dd></div>
+    <div><dt>Data lineage</dt><dd>The traced path of data from source through transformations to its consumers.</dd></div>
+    <div><dt>Taxonomy</dt><dd>A controlled, usually hierarchical set of terms used to classify content consistently.</dd></div>
+    <div><dt>File plan</dt><dd>A records classification scheme, ideally organized by business function, that maps content to record classes.</dd></div>
+  </dl>
+</section>

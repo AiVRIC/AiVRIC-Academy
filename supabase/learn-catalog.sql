@@ -9,6 +9,7 @@ INSERT INTO public.learn_courses (course_slug, title, pass_pct, certifiable, upd
   ('security-operations', 'Security Operations Fundamentals', 80, TRUE, NOW()),
   ('devsecops', 'DevSecOps Fundamentals', 80, TRUE, NOW()),
   ('data-privacy', 'Data Security and Privacy Fundamentals', 80, TRUE, NOW()),
+  ('information-management', 'Information Management Fundamentals', 80, TRUE, NOW()),
   ('ai-auditing', 'AI Auditing & Security Architecture', 80, TRUE, NOW()),
   ('enterprise-vision', 'AiVRIC Enterprise Vision', 80, TRUE, NOW()),
   ('cloudsignals', 'CloudSignals: Cloud Posture & Compliance', 80, TRUE, NOW()),
@@ -23,10 +24,10 @@ ON CONFLICT (course_slug) DO UPDATE
   SET title = EXCLUDED.title, pass_pct = EXCLUDED.pass_pct, certifiable = TRUE, updated_at = NOW();
 
 UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
-  WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+  WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
-DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
-DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
 
 INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
   ('grc-management', 'what-grc-is', 1, 'What GRC is, and why it exists', '{1,2,2,1}'),
@@ -62,6 +63,13 @@ INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, ans
   ('data-privacy', 'controls', 4, 'Technical data security controls', '{3,0,1,2,3}'),
   ('data-privacy', 'operations', 5, 'Privacy program operations', '{0,3,1,2,0}'),
   ('data-privacy', 'by-design', 6, 'Privacy by design and third-party risk', '{1,3,0,2,1}'),
+  ('information-management', 'what-im-is', 1, 'What information management is', '{1,3,0,2,3}'),
+  ('information-management', 'governance', 2, 'Data governance: decisions, owners and stewards', '{2,0,3,1,2}'),
+  ('information-management', 'knowing', 3, 'Knowing what you hold', '{1,3,0,2,1}'),
+  ('information-management', 'classification', 4, 'Classification and handling', '{1,2,0,3,1}'),
+  ('information-management', 'records', 5, 'Records management and retention', '{2,0,3,1,0}'),
+  ('information-management', 'quality', 6, 'Data quality and master data', '{3,1,0,2,3}'),
+  ('information-management', 'program', 7, 'Running the program, AI included', '{3,0,2,1,3}'),
   ('ai-auditing', 'attack-surface', 1, 'How AI systems fail and get attacked', '{2,0,3,1,2}'),
   ('ai-auditing', 'data-and-models', 2, 'Data and training risks', '{2,1,0,3,1}'),
   ('ai-auditing', 'llm-threats', 3, 'LLM application threats', '{2,0,3,1,2}'),

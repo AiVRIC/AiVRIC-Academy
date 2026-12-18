@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Build an information asset register and data inventory that stay current",
+    "Explain how a data catalog, business glossary and metadata work together",
+    "Use data lineage to trace a figure back to its source and forward to its consumers",
+    "Organize unstructured information with a taxonomy and a functional file plan"
+  ],
+  "checks": [
+    {
+      "q": "Big Venture's security, privacy and records teams each keep their own list of systems and datasets, and the three disagree. What is the best approach?",
+      "options": [
+        "Keep three lists, but reconcile them once a year in a joint workshop",
+        "One shared inventory with the fields each team needs, updated on change",
+        "Let the security inventory win, since the ISO 27001 audit relies on it",
+        "Replace all three with a scan of the network that runs every month"
+      ],
+      "answer": 1,
+      "why": "Separate lists drift apart. One inventory with fields for each purpose, updated through events such as procurement, architecture review and system retirement, keeps everyone working from the same facts."
+    },
+    {
+      "q": "A board figure for on-time delivery suddenly jumps. Which capability lets the steward find the cause fastest?",
+      "options": [
+        "A complete information asset register listing every system the company runs",
+        "A taxonomy that organizes all delivery documents by business function",
+        "Descriptive metadata such as titles and keywords on each board report",
+        "Lineage tracing the figure through its transformations back to source"
+      ],
+      "answer": 3,
+      "why": "Lineage traces data from source through each transformation to the report, so a change in logic or source can be located. The other tools help find information but not trace how a number was produced."
+    },
+    {
+      "q": "The records manager wants retention applied automatically to every document in a new contract repository. Which type of metadata makes that possible?",
+      "options": [
+        "Administrative metadata such as record class, owner and creation date",
+        "Descriptive metadata such as title, customer name and keywords",
+        "Structural metadata such as page order and attachment relationships",
+        "Operational metadata such as the time the last backup job completed"
+      ],
+      "answer": 0,
+      "why": "Retention rules key off administrative metadata: the record class sets the period and a date starts the clock. Applying it by default at capture is far cheaper than asking users later."
+    },
+    {
+      "q": "What is the main difference between a business glossary and a data catalog?",
+      "options": [
+        "The glossary is built by scanning systems, while the catalog is written entirely by hand",
+        "The glossary covers only structured data, while the catalog covers only documents",
+        "The glossary holds agreed meanings of terms; the catalog indexes the data assets that carry them",
+        "The glossary is a security tool, while the catalog is used only by the records team"
+      ],
+      "answer": 2,
+      "why": "The glossary defines business terms independently of systems. The catalog indexes actual tables, files and fields, and links them to glossary terms so people can find data with known meaning."
+    },
+    {
+      "q": "Big Venture reorganizes every two years, and its folder structures, built around departments, break each time. What would make the records structure more durable?",
+      "options": [
+        "Name folders after the current managers so that ownership is always obvious",
+        "A functional file plan based on what the organization does, mapped to record classes",
+        "A single flat folder for each year, with documents found only through full-text search",
+        "Let each team design its own structure after every reorganization takes effect"
+      ],
+      "answer": 1,
+      "why": "Functions such as accounts payable persist when departments change. A functional file plan mapped to record classes also means classifying a document sets its retention at the same time."
+    }
+  ]
+}
