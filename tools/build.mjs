@@ -5,6 +5,7 @@
 // content/<school>/<course>/course.json   a course: summary, outcomes, lessons, assessment
 // content/<school>/<course>/<lesson>.html + .json   a written lesson (sections) and its objectives, checks and product bridge
 // A lesson listed in course.json without its .html is shown as "in writing" and not linked.
+// content/labs/<slug>/lab.json   a lab: a tabletop exercise played by assets/learn/labs.js (check with tools/review-labs.mjs)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
@@ -37,7 +38,33 @@ const COURSES = Object.keys(catalog.courses).map(course);
 const bySlug = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
 const schoolOf = (c) => catalog.schools.find((s) => s.key === c.school) || { key: c.school, name: c.school };
 
-function page({ path, title, desc, body, data, ld, crumbs, image, noindex }) {
+// Labs: exercises that put several courses to work at once (content/labs/<slug>/lab.json; tools/review-labs.mjs checks them).
+const LABS = (catalog.labs || []).filter((k) => existsSync(join(repo, `content/labs/${k}/lab.json`))).map((k) => {
+  const lab = json(`content/labs/${k}/lab.json`);
+  lab.url = `labs/${k}/`;
+  lab.nDecisions = lab.stages.reduce((n, st) => n + st.decisions.length, 0);
+  // a reference to a lesson becomes the title and URL the player links to
+  for (const st of lab.stages) for (const d of st.decisions) d.refs = (d.refs || []).filter((r) => bySlug[r.course]).map((r) => {
+    const c = bySlug[r.course], l = c.lessons.find((x) => x.slug === r.lesson);
+    return { title: `${c.short || c.title}: ${l ? l.title : r.lesson}`, url: `${c.url}${r.lesson}/` };
+  });
+  return lab;
+});
+const labChips = (lab) => `<span class="lx-chip"><b>${esc(lab.level)}</b></span><span class="lx-chip">About ${lab.minutes} min</span><span class="lx-chip">${lab.nDecisions} decisions</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>`;
+const labCard = (lab, root) => `<a class="lab-card sx-card" href="${root}${lab.url}" data-reveal data-lab-card="${lab.slug}">
+            <p class="sx-eyebrow">${esc(lab.eyebrow)}</p>
+            <h3>${esc(lab.title)}</h3>
+            <p>${esc(lab.summary)}</p>
+            <div class="lx-meta">${labChips(lab)}</div>
+          </a>`;
+const labSoon = (x) => `<div class="lab-card sx-card is-soon" data-reveal>
+            <p class="sx-eyebrow">${esc(x.eyebrow)}</p>
+            <h3>${esc(x.title)}</h3>
+            <p>${esc(x.summary)}</p>
+            <div class="lx-meta"><span class="lx-chip is-soon"><span class="lx-dot"></span>In development</span></div>
+          </div>`;
+
+function page({ path, title, desc, body, data, ld, crumbs, image, noindex, css = [], js = [] }) {
   const depth = path.split('/').length - 1;
   const root = '../'.repeat(depth);
   const canonical = SITE + path.replace(/index\.html$/, '');
@@ -77,7 +104,7 @@ ${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name
     <link rel="stylesheet" href="${root}assets/learn/learn.css" />
     <link rel="stylesheet" href="${root}assets/learn/tools.css" />
     <link rel="stylesheet" href="${root}assets/learn/theme.css" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+${css.map((f) => `    <link rel="stylesheet" href="${root}assets/learn/${f}.css" />\n`).join('')}    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
   </head>
   <body class="is-nav-solid">
@@ -96,7 +123,7 @@ ${data ? `    <script type="application/json" id="lx-data">${JSON.stringify(data
     <script defer src="${root}assets/learn/account.js"></script>
     <script defer src="${root}assets/learn/tools.js"></script>
 ${data && data.activities && data.activities.length ? `    <script defer src="${root}assets/learn/activities.js"></script>
-` : ''}  </body>
+` : ''}${js.map((f) => `    <script defer src="${root}assets/learn/${f}.js"></script>\n`).join('')}  </body>
 </html>
 `;
   mkdirSync(dirname(join(repo, path)), { recursive: true });
@@ -153,7 +180,7 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
     path: 'index.html',
     title: 'AiVRIC Learning — security, risk and compliance, taught by practitioners',
     desc: 'Free courses in GRC management, AI governance, AI auditing, security operations, DevSecOps, data privacy and information management, plus training and certification for the AiVRIC platform.',
-    data: catalogData(), ld: [orgLd],
+    data: catalogData(), ld: [orgLd], css: LABS.length ? ['labs'] : [],
     body: `
       <section class="sx-hero center" aria-labelledby="lx-h1">
         <div class="sx-wrap">
@@ -213,7 +240,31 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
         </div>
       </section>
 
-      <section class="sx-section" aria-labelledby="lx-how-h">
+${LABS.length ? `      <section class="sx-section" aria-labelledby="lx-labs-h">
+        <div class="sx-wrap">
+          <div class="sx-head" data-reveal>
+            <p class="sx-eyebrow" style="color:var(--lx-amber-ink)">Labs</p>
+            <h2 class="sx-h" id="lx-labs-h">Know it. <span class="sx-grad">Then run it under pressure.</span></h2>
+            <p class="sx-lede">Tabletop exercises and simulations that put several courses to work at once. Make the calls, watch the consequences carry forward, and leave with an after-action report.</p>
+          </div>
+          <div class="lab-feature" data-reveal>
+            <div>
+              <div class="lx-meta" style="margin-top:0">${labChips(LABS[0])}</div>
+              <h3>${esc(LABS[0].title)}</h3>
+              <p>${esc(LABS[0].summary)}</p>
+              <div class="sx-actions" style="margin-top:24px">
+                <a class="sx-btn sx-btn-primary" href="${LABS[0].url}">Open the exercise <span class="sx-arrow" aria-hidden="true">→</span></a>
+                <a class="sx-btn sx-btn-ghost" href="labs/">All labs</a>
+              </div>
+            </div>
+            <ol class="lx-feature-list">
+              ${LABS[0].stages.map((st) => `<li>${esc(st.phase)}<small>${esc(st.clock)}</small></li>`).join('\n              ')}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+` : ''}      <section class="sx-section" aria-labelledby="lx-how-h">
         <div class="sx-wrap">
           <div class="sx-head" data-reveal>
             <p class="sx-eyebrow">How it works</p>
@@ -260,6 +311,9 @@ for (const s of catalog.schools) {
   if (s.key === 'foundations') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>`;
   if (s.key === 'platform') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>
           <div class="lx-soon" data-reveal><h2>Need the app in front of you?</h2><p>The <a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a> covers setup and connectors, and the <a href="https://aivric.com/compliance/">compliance pages</a> walk through Enterprise Vision screen by screen. Want a guided tour? <a href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=academy&utm_medium=web&utm_campaign=learning&utm_content=platform_school">Book a walkthrough</a>.</p></div>`;
+  if (s.key === 'labs') inner = `<div class="lab-cards">${LABS.map((l) => labCard(l, root)).join('\n          ')}
+          ${(catalog.labs_planned || []).map(labSoon).join('\n          ')}</div>
+          <div class="lx-soon" data-reveal><h2>Running one with your team?</h2><p>Every lab has a facilitator guide with the injects, the options, the reasoning and discussion questions on one printable page. Use it to run the exercise in a room, then compare your team's choices with the after-action report.</p></div>`;
   if (s.key === 'paths') inner = `<div class="lx-paths">
             ${catalog.paths.map((p) => `<div class="lx-path" data-reveal><h3>${esc(p.role)}</h3><ol>${p.steps.map(([t, k]) => `<li${!k || bySlug[k]?.status !== 'live' ? ' class="is-soon"' : ''}>${k && bySlug[k]?.status === 'live' ? `<a href="../${bySlug[k].url}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol></div>`).join('\n            ')}
           </div>`;
@@ -267,6 +321,7 @@ for (const s of catalog.schools) {
     path: `${s.key}/index.html`,
     title: `${s.name} — AiVRIC Learning`,
     desc: s.tagline, data: catalogData(),
+    css: s.key === 'labs' ? ['labs'] : [], js: s.key === 'labs' ? ['labs'] : [],
     crumbs: [['AiVRIC Learning', ''], [s.name, `${s.key}/`]],
     body: `
       <section class="sx-hero" aria-labelledby="lx-h1">
@@ -285,6 +340,115 @@ for (const s of catalog.schools) {
           ${inner}
         </div>
       </section>`,
+  });
+}
+
+/* ================================ lab pages ================================ */
+for (const lab of LABS) {
+  const root = '../../';
+  const sch = catalog.schools.find((s) => s.key === 'labs') || { name: 'Labs', tone: '#ffc46b' };
+  const courses = (lab.draws_on || []).map((k) => bySlug[k]).filter((c) => c && c.status === 'live');
+  const KIND = { log: 'Log', email: 'Email', chat: 'Chat', ticket: 'Ticket', note: 'Note' };
+  const { url, nDecisions, ...playable } = lab;
+  // the exercise: the briefing as plain HTML, then assets/learn/labs.js runs it in place
+  page({
+    path: `${lab.url}index.html`,
+    title: `${lab.title} — ${lab.eyebrow} | AiVRIC Learning`,
+    desc: lab.summary, css: ['labs'], js: ['labs'],
+    data: { lab: playable, root },
+    crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url]],
+    ld: [{ '@type': 'LearningResource', name: lab.title, description: lab.summary, url: SITE + lab.url, isAccessibleForFree: true, timeRequired: `PT${lab.minutes}M`, learningResourceType: 'Simulation', educationalLevel: lab.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
+    body: `
+      <div id="lab-brief">
+      <section class="sx-hero" aria-labelledby="lx-h1">
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="${root}">AiVRIC Learning</a></li><li><a href="../">${esc(sch.name)}</a></li><li><span aria-current="page">${esc(lab.title)}</span></li></ol></nav>
+        <div class="sx-wrap">
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" data-reveal style="color:${sch.tone}">${esc(lab.eyebrow)}</p>
+            <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">${esc(lab.title)}</h1>
+            <p class="sx-lede" data-reveal style="--d:.16s">${esc(lab.summary)}</p>
+            <div class="lx-meta" data-reveal style="--d:.2s">${labChips(lab)}</div>
+            <div class="sx-actions" data-reveal style="--d:.24s">
+              <a class="sx-btn sx-btn-primary" href="#lab-app" data-lab-start>Start the exercise <span class="sx-arrow" aria-hidden="true">→</span></a>
+              <a class="sx-btn sx-btn-ghost" href="facilitator/">Facilitator guide</a>
+            </div>
+            <label class="lab-team" data-reveal style="--d:.28s"><input type="checkbox" data-lab-team /><span>We're running this as a team. Show the discussion questions at each inject.</span></label>
+            <div class="lab-status" data-lab-status></div>
+            <noscript><p>The exercise needs JavaScript. The <a href="facilitator/">facilitator guide</a> has every inject and decision on one page.</p></noscript>
+          </div>
+        </div>
+      </section>
+      <section class="sx-section" style="padding-top:0">
+        <div class="sx-wrap lab-brief-grid">
+          <div class="lab-brief-body">
+            <p class="lab-role"><b>Your role</b>${esc(lab.role)}</p>
+            <h2>The situation</h2>
+            ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
+            <h2>Ground rules</h2>
+            <ul class="lab-rules">${lab.ground_rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+            <h2>What the report scores</h2>
+            <ul class="lab-rules">${lab.competencies.map((c) => `<li><b style="color:var(--sx-ink)">${esc(c.label)}.</b> ${esc(c.blurb || '')}</li>`).join('')}</ul>
+          </div>
+          <aside class="lab-side" aria-label="About this lab">
+            <h3>Puts these courses to work</h3>
+            <ul>${courses.map((c) => `<li><a href="${root}${c.url}">${esc(c.title)}</a><small>${esc(schoolOf(c).name)}</small></li>`).join('')}</ul>
+            <h3>How it runs</h3>
+            <ul><li>${lab.stages.length} injects on a scenario clock</li><li>${lab.nDecisions} decisions that stand once made</li><li>Consequences that carry into later injects</li><li>An after-action report you can print</li></ul>
+          </aside>
+        </div>
+      </section>
+      </div>
+      <div id="lab-app" hidden></div>`,
+  });
+  // the facilitator guide: everything on one page, made to print
+  const letter = (i) => 'ABCDEFGH'[i];
+  page({
+    path: `${lab.url}facilitator/index.html`,
+    title: `Facilitator guide: ${lab.title} | AiVRIC Learning`,
+    desc: `How to run "${lab.title}" with a team: every inject, option and discussion question on one printable page.`,
+    css: ['labs'], noindex: true,
+    crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url], ['Facilitator guide', `${lab.url}facilitator/`]],
+    body: `
+      <section class="sx-hero" aria-labelledby="lx-h1">
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="../../../">AiVRIC Learning</a></li><li><a href="../../">${esc(sch.name)}</a></li><li><a href="../">${esc(lab.title)}</a></li><li><span aria-current="page">Facilitator guide</span></li></ol></nav>
+        <div class="sx-wrap">
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" style="color:${sch.tone}">Facilitator guide</p>
+            <h1 class="sx-h1" id="lx-h1">${esc(lab.title)}</h1>
+            <p class="sx-lede">Everything you need to run this exercise in a room: the injects in order, the options with their scores and consequences, what strong teams do, and questions to put to the group.</p>
+            <div class="sx-actions lab-print-hide"><a class="sx-btn sx-btn-primary" href="#" onclick="window.print();return false">Print this guide <span class="sx-arrow" aria-hidden="true">→</span></a><a class="sx-btn sx-btn-ghost" href="../">Open the exercise</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="sx-section" style="padding-top:0"><div class="sx-wrap lab-guide">
+        <h2 style="margin-top:0">Running it</h2>
+        <ul>
+          <li>Allow ${Math.round(lab.minutes * 2 / 15) * 15} minutes for a team: about ${Math.max(5, Math.round(lab.minutes * 1.5 / lab.stages.length))} minutes an inject, and fifteen for the debrief.</li>
+          <li>Invite the people who would really be in the room: security, IT operations, legal or privacy, communications, and someone who can decide for the business.</li>
+          <li>Put the <a href="../">exercise</a> on a shared screen with the team option ticked. Read each inject aloud, let the group discuss, and commit the decision the group makes, not the one you would make.</li>
+          <li>Name one person to write down gaps as they appear: a contact nobody had, a decision nobody owned, a plan nobody had read.</li>
+          <li>Finish on the after-action report. Turn each gap into an action with an owner and a date.</li>
+        </ul>
+        <h2>The situation</h2>
+        <p><b>The role.</b> ${esc(lab.role)}</p>
+        ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
+        <h2>The injects</h2>
+        ${lab.stages.map((st, si) => `<div class="lab-g-stage">
+          <p class="lab-clock"><span>${esc(st.clock)}</span>${esc(st.phase)} · Inject ${si + 1} of ${lab.stages.length}</p>
+          <h3>${esc(st.title)}</h3>
+          ${st.inject.map((p) => `<p>${esc(p)}</p>`).join('')}
+          ${(st.variants || []).map((v) => `<p class="lab-g-if"><b>${v.when ? `If "${esc(v.when)}" happened earlier` : `Unless "${esc(v.unless)}" happened earlier`}:</b> ${v.text.map(esc).join(' ')}</p>`).join('')}
+          ${(st.artifacts || []).map((a) => `<figure class="lab-art lx-island" data-kind="${esc(a.kind)}"><figcaption><span>${KIND[a.kind] || 'Note'}</span>${esc(a.title)}${a.from ? `<small>${esc(a.from)}</small>` : ''}</figcaption><pre>${esc(a.body)}</pre></figure>`).join('')}
+          <h4>Ask the group</h4>
+          <ul class="lab-g-q">${(st.discuss || []).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+          ${st.decisions.map((d) => `<h4>Decision: ${esc(d.prompt)}${d.pick > 1 ? ` (choose ${d.pick})` : ''}</h4>
+          <ol class="lab-g-opts">${d.options.map((o, oi) => `<li${o.points === 3 ? ' class="is-top"' : ''}><b>${letter(oi)} · ${o.points}</b><span>${esc(o.text)} <i>${esc(o.result)}</i>${(o.flags || []).length ? ` <small>(sets "${o.flags.map(esc).join('", "')}")</small>` : ''}</span></li>`).join('')}</ol>
+          <p><b>What strong teams do.</b> ${esc(d.coach)}</p>`).join('\n          ')}
+        </div>`).join('\n        ')}
+        <h2>The debrief</h2>
+        <ul>${lab.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="lab-sources"><b>Sources.</b> ${lab.sources.map(esc).join(' · ')}. This exercise is training, not legal advice.</p>
+      </div></section>`,
   });
 }
 
