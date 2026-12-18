@@ -152,7 +152,7 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
   page({
     path: 'index.html',
     title: 'AiVRIC Learning — security, risk and compliance, taught by practitioners',
-    desc: 'Free courses in GRC management, AI governance, security operations, DevSecOps and data privacy, plus training and certification for the AiVRIC platform.',
+    desc: 'Free courses in GRC management, AI governance, AI auditing, security operations, DevSecOps and data privacy, plus training and certification for the AiVRIC platform.',
     data: catalogData(), ld: [orgLd],
     body: `
       <section class="sx-hero center" aria-labelledby="lx-h1">
@@ -179,7 +179,7 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
             <p class="sx-lede">Foundations teaches the work any security, risk or compliance professional needs. The Platform school teaches doing it in AiVRIC. Paths string them together for the job you have.</p>
           </div>
           <div class="lx-schools">
-            ${[[fnd, 'foundations/', ['GRC Management', 'AI Governance', 'Security Operations', 'DevSecOps', 'Data Security & Privacy']],
+            ${[[fnd, 'foundations/', ['GRC Management', 'AI Governance', 'AI Auditing & Security', 'Security Operations', 'DevSecOps', 'Data Security & Privacy']],
                [plat, 'platform/', ['AiVRIC Enterprise Vision', 'CloudSignals', 'RiskOps', 'Client Vision']],
                [paths, 'paths/', catalog.paths.map((p) => p.role).slice(0, 4)]].map(([s, href, items], i) => `<a class="lx-school" href="${href}" style="--tone:${s.tone};--glow:${s.glow};--d:${(i * 0.08).toFixed(2)}s" data-reveal>
               <p class="lx-school-k">${esc(s.name)}</p>

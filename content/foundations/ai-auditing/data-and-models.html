@@ -1,0 +1,121 @@
+<section class="lx-sec" id="data-is-code">
+  <h2><span class="lx-n">1</span>Data is part of the program</h2>
+  <p>In ordinary software, data is what the program processes. In machine learning, data is also what writes the program. Training turns examples into weights, and the weights decide the behaviour. That makes every dataset that reaches training, fine-tuning or a feedback loop a kind of source code, and it should be protected like source code: known origin, controlled changes, restricted access and a record of what went into each release.</p>
+  <p>AI Governance Fundamentals covered data provenance as a governance requirement: the rights to use data and its fitness for purpose. This lesson looks at the same data as an attacker would. There are two broad risks. Someone can <strong>change what the model learns</strong>, through poisoning and backdoors. Or someone can <strong>learn what the model learned</strong>, through privacy and extraction attacks. A third risk, ordinary <strong>leakage</strong>, is often the most likely of all.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Integrity</p>
+      <p class="lx-trio-q">Can they change what it learns?</p>
+      <p>Poisoned or tampered data produces a model that fails on purpose, in general or only when a trigger appears.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Confidentiality</p>
+      <p class="lx-trio-q">Can they learn what it learned?</p>
+      <p>Queries to a model can reveal whether a record was in training, reconstruct sensitive features, or copy the model.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Exposure</p>
+      <p class="lx-trio-q">Did it go somewhere it shouldn't?</p>
+      <p>Data copied into notebooks, prompts, logs and vendor systems outside the controls of its source.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lx-sec" id="poisoning">
+  <h2><span class="lx-n">2</span>Poisoning and backdoors</h2>
+  <p><strong>Data poisoning</strong> is the deliberate manipulation of training data to change a model's behaviour. NIST AI 100-2 distinguishes several forms by the attacker's goal.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Availability poisoning</p><p>Degrades the model across the board, so it becomes useless. Noisy and often noticed, because accuracy drops in testing.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Targeted poisoning</p><p>Changes the output for specific inputs only, such as making one supplier's invoices always look legitimate. Overall accuracy barely moves.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Backdoor poisoning</p><p>Plants a hidden trigger. The model behaves normally until an input contains the trigger, a phrase, pattern or token, and then does what the attacker chose.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Model poisoning</p><p>Tampers with the model itself rather than the data, for example by modifying weights in a pre-trained model published to a public hub.</p></div>
+  </div>
+  <p>Backdoors are the hardest to catch, because standard evaluation uses clean test data and the model scores well on it. Research has also shown that some backdoors in language models can survive the safety fine-tuning that providers apply afterwards, and work published in 2025 suggested that the number of poisoned documents needed to plant a backdoor may not grow in proportion to the size of the model or its training set. The research is still developing, but the practical message is clear: a small amount of hostile data in a large corpus should not be assumed harmless.</p>
+  <p>Where does poisoned data come from? Rarely from an attacker breaking into the training cluster. More often it arrives through routes the organization treats as normal:</p>
+  <ul class="lx-list">
+    <li><strong>Web-scale or open datasets</strong>, where an attacker can publish or edit content that will be collected later. Researchers have shown that content behind expired domains listed in public datasets can be bought and replaced.</li>
+    <li><strong>Pre-trained and fine-tuned models</strong> downloaded from public hubs, where the training data is unknown.</li>
+    <li><strong>Feedback loops</strong>, where user ratings, corrections or conversations flow back into training. Anyone who can use the system can then shape it.</li>
+    <li><strong>Labelling suppliers and insiders</strong> with write access to labels or datasets.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's fraud team proposed retraining the fraud-scoring model monthly on claims that adjusters had marked "not fraud". An architecture review pointed out that a fraud ring able to get a handful of claims through would also be teaching the model that their pattern was legitimate. Larkspur kept monthly retraining but added a hold period before closed claims entered the training set, a cap on how many examples any one repair shop or broker could contribute, and a review of feature shifts between versions.</p></aside>
+</section>
+
+<section class="lx-sec" id="provenance">
+  <h2><span class="lx-n">3</span>Provenance as a security control</h2>
+  <p>You cannot defend data whose origin you do not know. Provenance, for security purposes, means being able to answer four questions about any model in production: what data trained it, where that data came from, who could change it, and whether it is the same data that was approved.</p>
+  <ul class="lx-checklist">
+    <li><strong>Dataset documentation.</strong> A datasheet or data card for each significant dataset: source, collection method, time range, known gaps, personal data, licence and permitted uses.</li>
+    <li><strong>Lineage.</strong> A record linking each model version to the exact dataset versions, code and parameters used to train it.</li>
+    <li><strong>Integrity.</strong> Immutable, versioned snapshots of training data with cryptographic hashes, so a later change is detectable.</li>
+    <li><strong>Access control.</strong> Write access to training data, labels and pipelines limited and logged like access to production code.</li>
+    <li><strong>Source vetting.</strong> A rule for which external datasets and base models may be used, and a review before a new one is added.</li>
+    <li><strong>Data checks.</strong> Statistical checks for outliers, duplicates, label anomalies and sudden shifts in a source's contribution before training.</li>
+  </ul>
+  <p>For models bought through an API, the organization cannot see the training data. What it can do is ask for the provider's documentation and, where the provider is a general-purpose AI model provider under the EU AI Act, the public summary of training content that the Act requires. Lesson 8 returns to what that kind of evidence can and cannot tell you.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Retrieval data is training data's quieter sibling. Documents indexed for retrieval-augmented generation never change the weights, but they change the answers just as surely. A poisoned page in a knowledge base is a poisoning attack. Apply the same provenance and change control to retrieval content, as Larkspur learned when an unreviewed knowledge base update led its chatbot to misstate a flood exclusion.</p></aside>
+</section>
+
+<section class="lx-sec" id="privacy">
+  <h2><span class="lx-n">4</span>Privacy and extraction attacks</h2>
+  <p>A model trained on personal data can leak it, even though no table of records is ever exposed. The attacks below need only query access in many cases.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Attack</th><th>What the attacker learns</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Membership inference</td><td>Whether a specific person's record was in the training set</td><td>Membership alone can be sensitive: being in a dataset of claimants with a particular condition reveals the condition</td></tr>
+        <tr><td>Model inversion and attribute inference</td><td>Sensitive features of people in the training data, reconstructed from outputs</td><td>Can expose attributes the organization never intended to disclose</td></tr>
+        <tr><td>Training data extraction</td><td>Verbatim text or records the model memorized</td><td>Language models can reproduce rare strings seen in training, such as names, addresses or account numbers</td></tr>
+        <tr><td>Model extraction</td><td>A working copy of the model's behaviour, built from many queries</td><td>Theft of intellectual property, and a private copy on which to develop evasion and other attacks offline</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These attacks work best against models that <strong>overfit</strong>, memorizing training examples rather than generalizing, and against endpoints that return rich output such as full probability scores. That points to the controls:</p>
+  <ul class="lx-checklist">
+    <li><strong>Minimize what goes in.</strong> Remove or tokenize personal data before training when the task does not need it. Deduplicate, because repeated records are memorized more readily.</li>
+    <li><strong>Train for privacy.</strong> Regularization reduces overfitting. Differential privacy gives a mathematical bound on what any one record can reveal, at some cost to accuracy.</li>
+    <li><strong>Return less.</strong> Return a label or a band rather than a raw score where the consumer does not need precision.</li>
+    <li><strong>Watch the queries.</strong> Rate limits, quotas per user and detection of systematic probing, such as many near-identical queries.</li>
+    <li><strong>Test for memorization.</strong> Before release, probe a generative model for verbatim recall of known sensitive training strings.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur fine-tuned a model to draft claim decision letters, using ten years of past letters. A pre-release test prompted it with the first lines of real letters and found it sometimes completed them with the original claimant's name and medical details. Larkspur rebuilt the training set with names, addresses and health details replaced by placeholders, retrained, and added the memorization probe to its release tests.</p></aside>
+  <p>Removing data from a trained model is hard. "Machine unlearning" methods exist but are not yet reliable enough to rely on for legal deletion duties, so the dependable answer to an erasure request is often to retrain without the record. Plan for that when deciding what data to train on.</p>
+</section>
+
+<section class="lx-sec" id="leakage">
+  <h2><span class="lx-n">5</span>Everyday data leakage</h2>
+  <p>The exotic attacks get attention, but the most common AI data incidents are ordinary leaks along the AI pipeline:</p>
+  <ul class="lx-list">
+    <li>Training extracts copied to notebooks, laptops or shared storage with weaker controls than the source system.</li>
+    <li>Prompts and responses, including personal data, kept in application logs readable by a wide group of engineers.</li>
+    <li>Data sent to a model provider whose retention or training terms were not reviewed.</li>
+    <li>Fine-tuned models, which embed their training data, stored and shared as if they were harmless code.</li>
+  </ul>
+  <p>Treat each copy of data and each model trained on sensitive data as carrying the classification of its most sensitive input, and apply the same access control, retention and deletion rules.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: trace one model's data</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick a model you train or fine-tune.</strong> Ask its owner for the lineage record of the version in production.</li>
+    <li><strong>List every source.</strong> Internal systems, external datasets, base models, labelling suppliers and feedback loops.</li>
+    <li><strong>Check integrity.</strong> Can the team show, with hashes or versioned snapshots, that production was trained on the approved data?</li>
+    <li><strong>Find who can write.</strong> List the people and services with write access to each source and to the pipeline.</li>
+    <li><strong>Check for personal data.</strong> Ask whether it was minimized before training, and whether a memorization or membership test was run.</li>
+    <li><strong>Follow the copies.</strong> Find where extracts, logs and model files are kept, and whether their access matches the source data.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data poisoning</dt><dd>Deliberate manipulation of training data to change what a model learns.</dd></div>
+    <div><dt>Backdoor</dt><dd>A hidden behaviour planted in a model that is activated only when an input contains a specific trigger.</dd></div>
+    <div><dt>Data lineage</dt><dd>A record linking a model version to the exact data, code and parameters used to produce it.</dd></div>
+    <div><dt>Membership inference</dt><dd>An attack that determines whether a particular record was in a model's training data.</dd></div>
+    <div><dt>Model inversion</dt><dd>An attack that reconstructs sensitive features of training data from a model's outputs.</dd></div>
+    <div><dt>Model extraction</dt><dd>An attack that builds a working copy of a model's behaviour by querying it many times.</dd></div>
+    <div><dt>Differential privacy</dt><dd>A training technique that limits, mathematically, how much any single record can influence a model and so what it can reveal.</dd></div>
+    <div><dt>Memorization</dt><dd>A model reproducing specific training examples rather than general patterns, the root of most extraction risk.</dd></div>
+  </dl>
+</section>

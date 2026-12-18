@@ -1,0 +1,146 @@
+<section class="lx-sec" id="what">
+  <h2><span class="lx-n">1</span>What an AI audit is</h2>
+  <p>An AI audit is an independent, evidence-based evaluation of whether AI systems, and the controls around them, meet agreed criteria. It can be run by internal audit, by an external firm engaged by the organization or a customer, by a certification body assessing an AI management system, or by a regulator or its delegate. The principles are the ones every auditor knows: agreed criteria, sufficient and appropriate evidence, independence and a documented conclusion.</p>
+  <p>AI Governance Fundamentals covered how to prepare a program for audit, and what an ISO/IEC 42001 certification audit involves. This lesson is written from the auditor's side of the table. AI audits come in a few common shapes:</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Governance audit</p><p>Is the AI governance framework designed and working: policy, committee, inventory, intake, risk and impact assessment? Often the first AI audit an organization runs.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">System audit</p><p>Does one AI system, from data to monitoring, have the controls its risk needs, and do they operate? Usually chosen for the highest-risk systems in the register.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Thematic audit</p><p>One control theme across many systems, such as human oversight, vendor model changes or generative AI data leakage.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Readiness review</p><p>An advisory review against a standard or law before an external assessment. Useful, but it is consulting rather than assurance, and should be labelled that way.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec" id="criteria">
+  <h2><span class="lx-n">2</span>Scope and criteria</h2>
+  <p>Every audit conclusion is a comparison between what is and what should be. The "should be" is the <strong>criteria</strong>, and choosing them is the most consequential planning decision. Criteria must be relevant, reliable and agreed with management before fieldwork, so that findings cannot later be dismissed as the auditor's opinion.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Source of criteria</th><th>What it gives the auditor</th><th>Caution</th></tr></thead>
+      <tbody>
+        <tr><td>ISO/IEC 42001:2023</td><td>Requirements for an AI management system in clauses 4 to 10, and Annex A reference controls in groups covering AI policies, internal organization, resources, impact assessment, the AI system lifecycle, data, information for interested parties, use of AI systems and third-party relationships</td><td>Annex A controls apply only as selected in the statement of applicability; check the exclusions and their justification</td></tr>
+        <tr><td>NIST AI RMF 1.0</td><td>Outcomes under its four functions, Govern, Map, Measure and Manage, with suggested actions in its playbook and the Generative AI Profile</td><td>Voluntary and outcome-based; turn the chosen outcomes into testable control statements and agree them first</td></tr>
+        <tr><td>Internal policy and standards</td><td>The organization's own AI policy, acceptable use rules, security standards and model risk requirements</td><td>The most directly enforceable criteria; also test whether the policy itself is adequate</td></tr>
+        <tr><td>EU AI Act</td><td>For high-risk systems, provider requirements on risk management, data governance, technical documentation, record-keeping, transparency, human oversight, and accuracy, robustness and cybersecurity, and separate duties for deployers</td><td>Application dates for high-risk duties were under amendment at the time of writing; confirm the consolidated text and legal advice before treating a requirement as in force</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Scope should name the systems, entities, lifecycle stages and period covered, and say plainly what is excluded. A common and dangerous exclusion is third-party models: an audit that scopes out "the vendor's model" may leave the riskiest part of the system unexamined. Better to scope in the organization's controls over the vendor, even when the vendor itself cannot be audited.</p>
+</section>
+
+<section class="lx-sec" id="guidance">
+  <h2><span class="lx-n">3</span>Professional guidance</h2>
+  <p>Internal auditors work under the IIA's <strong>Global Internal Audit Standards</strong>, issued in 2024 and effective from January 2025, which apply to AI engagements as to any other. The IIA also publishes an <strong>Artificial Intelligence Auditing Framework</strong>, updated since its first edition to address generative AI, which organizes the work around AI governance, management of AI risk and the role of internal audit itself. ISACA publishes AI audit guidance and audit programs built on its IT audit standards, and both bodies offer AI audit training. Their materials change frequently, so use the current editions rather than quoting older versions.</p>
+  <p>What these sources share is a risk-based approach: start from the AI register and the organization's risk assessment, audit where the risk is highest, understand the system before testing it, and test both whether controls are well designed and whether they actually operate. They also stress <strong>competence</strong>. An audit team that cannot read an evaluation report or question a data scientist will fall back on checking that documents exist. Bring in specialists, internal or external, and plan their involvement from the start.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Independence is easy to lose in AI work. Auditors are often asked to help design the AI governance framework because they understand controls. Advising is permitted with safeguards, but an auditor who designed a control should not later be the one who audits it.</p></aside>
+</section>
+
+<section class="lx-sec" id="flow">
+  <h2><span class="lx-n">4</span>The audit, step by step</h2>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 240" role="img" aria-labelledby="fig7-t fig7-d">
+      <title id="fig7-t">The flow of an AI system audit</title>
+      <desc id="fig7-d">Six stages left to right: plan, with risk-based selection, scope and criteria; understand, with walkthroughs and architecture review; assess design, mapping risks to controls; test operating effectiveness, with sampling, reperformance and independent testing; evaluate and report findings; and follow up on remediation. A dashed arrow from follow up back to plan reads results inform next year's plan.</desc>
+      <defs>
+        <marker id="fig7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="40" width="110" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="65" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Plan</text>
+        <rect x="136" y="40" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="191" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Understand</text>
+        <rect x="262" y="40" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="317" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Assess</text>
+        <text x="317" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">design</text>
+        <rect x="388" y="40" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="443" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Test</text>
+        <text x="443" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">operation</text>
+        <rect x="514" y="40" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="569" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Evaluate</text>
+        <text x="569" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">and report</text>
+        <rect x="640" y="40" width="110" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="695" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Follow up</text>
+        <text x="65" y="122" text-anchor="middle">risk-based</text>
+        <text x="65" y="138" text-anchor="middle">scope, criteria</text>
+        <text x="191" y="122" text-anchor="middle">walkthroughs,</text>
+        <text x="191" y="138" text-anchor="middle">architecture</text>
+        <text x="317" y="122" text-anchor="middle">risks mapped</text>
+        <text x="317" y="138" text-anchor="middle">to controls</text>
+        <text x="443" y="122" text-anchor="middle">sampling,</text>
+        <text x="443" y="138" text-anchor="middle">reperformance</text>
+        <text x="569" y="122" text-anchor="middle">findings, root</text>
+        <text x="569" y="138" text-anchor="middle">cause, rating</text>
+        <text x="695" y="122" text-anchor="middle">remediation</text>
+        <text x="695" y="138" text-anchor="middle">validated</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M120 68 L134 68" marker-end="url(#fig7-arrow)"/>
+          <path d="M246 68 L260 68" marker-end="url(#fig7-arrow)"/>
+          <path d="M372 68 L386 68" marker-end="url(#fig7-arrow)"/>
+          <path d="M498 68 L512 68" marker-end="url(#fig7-arrow)"/>
+          <path d="M624 68 L638 68" marker-end="url(#fig7-arrow)"/>
+          <path d="M695 150 L695 195 L65 195 L65 152" stroke-dasharray="4 4" marker-end="url(#fig7-arrow)"/>
+        </g>
+        <text x="380" y="218" text-anchor="middle" fill="#eef2f8">results inform next year's risk-based plan</text>
+      </g>
+    </svg>
+    <figcaption>An AI audit follows the familiar sequence. What changes is the evidence at each step and the skills needed to read it.</figcaption>
+  </figure>
+  <p>The <strong>walkthrough</strong> matters more for AI than for most systems, because documentation often describes the intended design rather than what was built. Follow one real transaction end to end: for Larkspur's claims-triage model, one claim from intake, through the score and the handler's review, to the outcome and the log entry. For the chatbot, one conversation from the user's message through the gateway, retrieval, model and filters to the logged response. Walkthroughs routinely find that a control described in the model card, such as "outputs are reviewed before use", happens only for some cases.</p>
+  <p>Then <strong>assess design</strong>. Map each significant risk from lessons 1 to 4 that applies to the system to the controls meant to address it, and ask whether those controls, if they worked as described, would reduce the risk to the accepted level. Gaps here are design findings, and there is no point testing the operation of a control that could not work.</p>
+</section>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">5</span>The evidence to ask for</h2>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Evidence</th><th>What it can show</th><th>What to check</th></tr></thead>
+      <tbody>
+        <tr><td>Model card and datasheets</td><td>Intended use, data sources, evaluation results, limitations</td><td>Matches the deployed version; limitations reflected in how the system is used</td></tr>
+        <tr><td>Evaluation and red team results</td><td>Performance, fairness and security testing before release</td><td>Criteria set in advance; tied to version identifiers; failures resolved or accepted by someone with authority</td></tr>
+        <tr><td>Change and release logs</td><td>What changed and who approved it</td><td>Model, prompt, retrieval and guardrail changes all covered, including provider-side model updates</td></tr>
+        <tr><td>Monitoring records</td><td>Metrics, thresholds, alerts and responses</td><td>Thresholds breached and what happened next, not just the dashboard</td></tr>
+        <tr><td>Human oversight records</td><td>Reviews, overrides and escalations</td><td>Override rates, time spent per review, reviewers' authority and training</td></tr>
+        <tr><td>Incident and complaint logs</td><td>AI failures in the period and their handling</td><td>Root cause analysis and whether controls changed afterwards</td></tr>
+        <tr><td>Configuration and access</td><td>Gateway, guardrail, retrieval and tool settings; who can change them</td><td>Settings match design; privileged access reviewed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Prefer evidence generated by systems during normal work, such as logs, tickets and pipeline records, over documents written for the audit. A model card updated the week before fieldwork is a weaker source than a release pipeline that refuses to deploy without an evaluation record.</p>
+</section>
+
+<section class="lx-sec" id="testing">
+  <h2><span class="lx-n">6</span>Testing operating effectiveness</h2>
+  <p><strong>Design effectiveness</strong> asks whether a control would address the risk if it worked as described. <strong>Operating effectiveness</strong> asks whether it did work, consistently, over the audit period. AI controls are tested with the usual techniques, adapted:</p>
+  <ul class="lx-checklist">
+    <li><strong>Sampling manual controls.</strong> For a release approval control, take the population of model and prompt releases in the period and sample them; each should have an evaluation record, a sign-off by the right person and a link to the deployed version. For human oversight, sample decisions and look at what the reviewer saw and did.</li>
+    <li><strong>Reperformance.</strong> Rerun the team's evaluation or regression suite against the production version and compare results with what was reported.</li>
+    <li><strong>Independent testing.</strong> Run your own small set of test prompts, for example a permission test against retrieval, under an agreed protocol. Auditors do not need to be red teamers, but a few targeted tests are strong evidence.</li>
+    <li><strong>Analytics on logs.</strong> Test whole populations where data allows: every request that bypassed the gateway, every tool call to an external address, every override in the quarter.</li>
+  </ul>
+  <p>Automated controls are often tested once, with reliance on change control to show they did not change. Be careful applying that to AI. A deterministic filter fits the pattern; a model-based guardrail does not, because its behaviour depends on a model that may have been updated. Test it with a set of cases, and check how its version is controlled.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's internal audit sampled eight of the year's twelve monthly fraud-scoring releases and found evaluation records for all of them. Reperformance told a different story: two releases had been evaluated on a test set that overlapped with their training data, so the reported accuracy was inflated. The control existed and ran; the design flaw was that nobody checked the test set's independence.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: write an AI audit plan</h2>
+  <ol class="lx-steps">
+    <li><strong>Choose a system</strong> from the register using its risk rating, and write one paragraph explaining the choice.</li>
+    <li><strong>Set the criteria.</strong> List the specific policy requirements, 42001 controls or RMF outcomes you will test, and get management to agree them.</li>
+    <li><strong>Plan the walkthroughs</strong>: one transaction, one release and one incident, end to end.</li>
+    <li><strong>Build a risk and control matrix</strong> linking each risk to its controls and a test for design and operation.</li>
+    <li><strong>Write the evidence request</strong> from the table above, naming the period and versions.</li>
+    <li><strong>Name the specialists</strong> you need and when they join.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Audit criteria</dt><dd>The agreed requirements against which evidence is compared, such as policy, a standard or a law.</dd></div>
+    <div><dt>Walkthrough</dt><dd>Following one real transaction through a process and its controls to confirm understanding of how it works.</dd></div>
+    <div><dt>Design effectiveness</dt><dd>Whether a control, operating as described, would address the risk it is meant to address.</dd></div>
+    <div><dt>Operating effectiveness</dt><dd>Whether a control actually operated as designed, consistently, over the period audited.</dd></div>
+    <div><dt>Reperformance</dt><dd>The auditor independently carrying out a control or test to check the result reported.</dd></div>
+    <div><dt>Risk and control matrix</dt><dd>A table linking each risk in scope to its controls and the tests planned for each.</dd></div>
+    <div><dt>Statement of applicability</dt><dd>The ISO/IEC 42001 record of which Annex A controls apply, which are excluded and why.</dd></div>
+  </dl>
+</section>

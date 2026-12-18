@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Apply three design principles: assume steering, enforce outside the model, and layer and observe",
+    "Describe a reference architecture with an AI gateway, guardrails, permission-aware retrieval, a tool gateway and telemetry",
+    "Secure the model supply chain with a registry, safe formats, scanning, signing and an AI bill of materials",
+    "Compare the security responsibilities of API and self-hosted models"
+  ],
+  "checks": [
+    {
+      "q": "An organization has an AI gateway with input and output filters, but an audit finds that two teams call a model API directly from their own code with their own keys. Why does this matter most?",
+      "options": [
+        "Direct calls are slower, so the two teams' applications will have poorer response times",
+        "The gateway's controls become optional, so those applications run without them",
+        "The provider will charge a higher price for calls that do not come through a gateway",
+        "Direct calls cannot use retrieval, so the teams' applications will give worse answers"
+      ],
+      "answer": 1,
+      "why": "The architecture relies on one path to a model. Any route that skips the gateway skips its authentication, filtering, redaction and logging, and the bypassing application is often the most sensitive."
+    },
+    {
+      "q": "A team needs to stop account numbers appearing in chatbot output. Which guardrail design is most appropriate?",
+      "options": [
+        "A deterministic pattern check on output, tested and owned, with a classifier for other sensitive data",
+        "An instruction in the system prompt telling the model never to reveal account numbers to anyone",
+        "A model-based classifier alone, because classifiers catch more variety than any fixed rule",
+        "No filter, because the provider's built-in safety settings already block financial data"
+      ],
+      "answer": 0,
+      "why": "Where a rule can be written, a deterministic check is predictable and testable. Classifiers suit varied content but can be fooled. Prompts do not enforce, and provider safety settings are not designed for your data."
+    },
+    {
+      "q": "A data science team downloads a fine-tuned model from a public hub in a pickle-based format and plans to load it on a shared training server. What is the most important first step?",
+      "options": [
+        "Check the model's benchmark scores to confirm it performs as well as the hub page claims",
+        "Add the model's licence to the AI bill of materials before anyone uses it in production",
+        "Run it behind the AI gateway so that its outputs pass through the existing filters",
+        "Scan it and load it only in a sandbox, or convert it to a weights-only format first"
+      ],
+      "answer": 3,
+      "why": "Pickle files can execute code when loaded, so an untrusted file can compromise the server before any output exists. Scanning, sandboxed loading and weights-only formats address that. The other steps matter later."
+    },
+    {
+      "q": "An internal assistant summarized a confidential HR file for an employee in another department. The file sat in a folder accidentally shared with everyone. What is the right fix?",
+      "options": [
+        "Tell the model in its system prompt not to summarize documents about HR matters",
+        "Remove all HR documents from the index and keep the rest of the design as it is",
+        "Filter retrieval by the user's rights and fix the over-shared folder at its source",
+        "Add an output classifier that blocks any answer that mentions an investigation"
+      ],
+      "answer": 2,
+      "why": "Retrieval must enforce the user's own rights, and RAG makes existing over-sharing searchable, so the source permissions must be fixed too. Prompt rules and topic filters treat symptoms."
+    },
+    {
+      "q": "A security lead says moving from a provider's API to a self-hosted open-weight model will make the system safer. What is the most accurate response?",
+      "options": [
+        "Correct, because self-hosted models cannot be affected by prompt injection at all",
+        "Incorrect, because API providers are always more secure than any in-house team",
+        "Correct, because the provider's assurance reports will then cover the whole system",
+        "It depends: data stays in-house, but model integrity, infrastructure and filtering become yours"
+      ],
+      "answer": 3,
+      "why": "Self-hosting removes a third party but moves model integrity, infrastructure security and safety filtering to the organization. Prompt injection affects both. Neither option is inherently safer."
+    }
+  ]
+}

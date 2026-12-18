@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Reporting findings and continuous assurance — AI Auditing &amp; Security | AiVRIC Learning</title>
+    <meta name="description" content="Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/ai-auditing/reporting/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reporting findings and continuous assurance — AI Auditing &amp; Security | AiVRIC Learning" />
+    <meta property="og:description" content="Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/ai-auditing/reporting/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reporting findings and continuous assurance — AI Auditing &amp; Security | AiVRIC Learning" />
+    <meta name="twitter:description" content="Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations to Practitioner · AI Auditing &amp; Security</small><b>AI Auditing &amp; Security Architecture</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="ai-auditing" data-total="8"><span></span></div></a>
+          <ol><li><a href="../attack-surface/" data-course="ai-auditing" data-lesson="attack-surface"><span class="lx-rail-n"><span>1</span></span><span>How AI systems fail and get attacked</span></a></li><li><a href="../data-and-models/" data-course="ai-auditing" data-lesson="data-and-models"><span class="lx-rail-n"><span>2</span></span><span>Data and training risks</span></a></li><li><a href="../llm-threats/" data-course="ai-auditing" data-lesson="llm-threats"><span class="lx-rail-n"><span>3</span></span><span>LLM application threats</span></a></li><li><a href="../agentic/" data-course="ai-auditing" data-lesson="agentic"><span class="lx-rail-n"><span>4</span></span><span>Agentic AI security</span></a></li><li><a href="../architecture/" data-course="ai-auditing" data-lesson="architecture"><span class="lx-rail-n"><span>5</span></span><span>AI security architecture</span></a></li><li><a href="../testing/" data-course="ai-auditing" data-lesson="testing"><span class="lx-rail-n"><span>6</span></span><span>Testing AI systems</span></a></li><li><a href="../audit/" data-course="ai-auditing" data-lesson="audit"><span class="lx-rail-n"><span>7</span></span><span>Planning and running an AI audit</span></a></li><li><a href="../reporting/" data-course="ai-auditing" data-lesson="reporting" aria-current="page"><span class="lx-rail-n"><span>8</span></span><span>Reporting findings and continuous assurance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#findings">Writing an AI finding</a><a href="#rating">Rating and remediation</a><a href="#third-party">Assurance over third-party models</a><a href="#continuous">Continuous control monitoring</a><a href="#good-evidence">What good evidence looks like over time</a><a href="#practice">In practice: rewrite one finding and plan its monitor</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">AI Auditing &amp; Security</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 8 of 8 · 50 min</p>
+            <h1>Reporting findings and continuous assurance</h1>
+            <p class="sx-lede">Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Write an AI finding with condition, criteria, root cause, effect and recommendation</li><li>Rate AI findings using scale, affected people, reversibility, detectability and regulatory exposure, and validate remediation</li><li>Judge what SOC 2 reports, ISO certificates and provider documentation do and do not prove about AI</li><li>Design continuous control monitoring for AI and describe what strong evidence looks like over time</li></ul></div>
+          </header>
+<section class="lx-sec" id="findings">
+  <h2><span class="lx-n">1</span>Writing an AI finding</h2>
+  <p>An audit is judged by its findings. A finding that management cannot understand, cannot act on or can easily dispute changes nothing. AI findings are especially prone to this, because they can drift into technical detail ("the classifier misses Base64-encoded payloads") or into vague concern ("AI risk is not well managed"). The discipline that fixes both is the standard structure every internal auditor learns:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Condition</p><p>What the auditor found, stated as fact, with the evidence and its extent: how many cases, over what period, which systems.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Criteria</p><p>What should be, citing the agreed source: the policy clause, the control in the statement of applicability, the requirement.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Cause</p><p>Why the gap exists. Not "the filter was misconfigured", but why nobody noticed or prevented it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Effect</p><p>The risk in business terms: who could be harmed, how, and how badly, with any harm that has already happened.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Recommendation</p><p>What would fix the cause, not only the symptom, agreed with management as an action with an owner and a date.</p></div>
+  </div>
+  <p><strong>Root cause</strong> is where AI findings most often fall short. Technical symptoms usually trace back to a small number of organizational causes: no clear owner for a component such as the retrieval index; a process that covers model changes but not prompt or content changes; a vendor change that nobody was notified of; a control that depends on one person's diligence. Fixing the symptom closes one finding. Fixing the cause prevents the next five. Ask "why" until you reach a process, ownership or design decision someone can change.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's audit of its customer chatbot produced this finding. <strong>Condition:</strong> in independent testing, a low-privilege test account retrieved content from three internal underwriting guidelines through the chatbot; the retrieval index contained 412 internal documents not approved for customer use. <strong>Criteria:</strong> the AI security standard requires retrieval to return only content the requesting user is entitled to see, and the customer content policy requires approval before publication. <strong>Cause:</strong> the index was populated by a scheduled job from a shared folder, which had no owner and no approval step; the chatbot's go-live review checked the model and filters but not the index. <strong>Effect:</strong> customers could obtain internal underwriting rules, enabling gaming of applications and creating regulatory and reputational exposure; no evidence of external access was found in the logs reviewed. <strong>Recommendation:</strong> assign an owner to customer-facing retrieval content, require approval before content is indexed, add retrieval permission tests to the release suite, and extend go-live reviews to cover retrieval sources.</p></aside>
+</section>
+
+<section class="lx-sec" id="rating">
+  <h2><span class="lx-n">2</span>Rating and remediation</h2>
+  <p>Use the organization's existing finding rating scale, so AI findings compete for attention on the same terms as any other. Within that scale, a few factors weigh more heavily for AI than for many systems:</p>
+  <ul class="lx-checklist">
+    <li><strong>Scale.</strong> An automated decision repeats at machine speed. A flaw that affects one case in a thousand still affects many people at volume.</li>
+    <li><strong>Who bears the harm.</strong> Customers, applicants or the public, who cannot see or contest the system, raise severity.</li>
+    <li><strong>Reversibility.</strong> A wrong chatbot answer can be corrected; a declined claim, a sent email or a deleted record may not.</li>
+    <li><strong>Detectability.</strong> A failure that would surface in monitoring is less severe than one that would stay silent, such as a backdoor or a slow evasion campaign.</li>
+    <li><strong>Regulatory exposure.</strong> Whether the system falls under specific obligations, such as a high-risk category under the EU AI Act or sector rules.</li>
+  </ul>
+  <p>Resist rating by novelty. A clever jailbreak against an internal summarizer with no tools and no sensitive data is interesting and usually low. A missing owner for a customer-facing index is dull and may be high.</p>
+  <p>Remediation follows the usual pattern: management action plans with owners and dates, interim mitigations where the full fix takes time, and formal risk acceptance, by someone with the authority to accept that level of risk, where management chooses not to fix. What is different for AI is <strong>validation</strong>. Close a finding only after retesting the condition: rerun the attack, repeat the permission test, check the next release record. Because behaviour varies, validate with the same number of attempts used to find the issue, not a single try.</p>
+</section>
+
+<section class="lx-sec" id="third-party">
+  <h2><span class="lx-n">3</span>Assurance over third-party models</h2>
+  <p>Most organizations rely on models they did not build, and their providers rarely allow customer audits. Assurance then rests on what providers publish or share. AI Governance Fundamentals covered vendor due diligence and contract terms. The auditor's question is narrower: what does each piece of third-party evidence actually prove?</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Evidence</th><th>What it covers</th><th>What it usually does not</th></tr></thead>
+      <tbody>
+        <tr><td>SOC 2 Type II report</td><td>Whether controls relevant to the Trust Services Criteria (security, and optionally availability, processing integrity, confidentiality and privacy) were suitably designed and operated over a period, for a described system</td><td>Model accuracy, bias, robustness or behaviour; how customer data is used in training, unless specifically in scope; anything outside the system description</td></tr>
+        <tr><td>ISO/IEC 42001 certificate</td><td>That the provider's AI management system met the standard's requirements within the certificate's scope, at the time of audit and surveillance</td><td>The performance or safety of a particular model; systems outside scope; any legal requirement</td></tr>
+        <tr><td>ISO/IEC 27001 certificate</td><td>The information security management system within scope</td><td>AI-specific risks unless the provider has extended its scope and controls to cover them</td></tr>
+        <tr><td>Model cards, system cards, red team summaries</td><td>The provider's own account of evaluations, limitations and mitigations</td><td>Independent verification; your use case; your prompts, data and tools</td></tr>
+        <tr><td>EU AI Act documentation for general-purpose models</td><td>Information that providers must give downstream providers, and the public summary of training content</td><td>Assurance by a third party; fitness for your purpose</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When reading a SOC 2 report from an AI provider, check four things. First, the <strong>system description</strong>: does it include the model service you use, or only the platform around it? Second, <strong>carve-outs</strong>: subservice organizations, such as the cloud provider hosting the models, may be excluded and need their own reports. Third, <strong>complementary user entity controls</strong>: the controls the provider assumes you run, such as managing your API keys and reviewing outputs, which become your responsibility to evidence. Fourth, the <strong>period</strong>: if it ended months ago, ask for a bridge letter covering the gap.</p>
+  <p>Industry efforts to fill the gap are under way. The Cloud Security Alliance released an AI Controls Matrix in 2025 with a related assurance program, and auditing and standards bodies continue to discuss how attestation should cover AI. None yet gives the deployer assurance about model behaviour in its own context. That assurance comes from your own testing, monitoring and controls over the vendor, which is why lessons 6 and 7 matter even for systems you only buy.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Check that an ISO/IEC 42001 certificate was issued by a certification body accredited for that standard, and read its scope statement. A certificate covering "the development of internal AI tools" says nothing about the customer-facing model service you are buying.</p></aside>
+</section>
+
+<section class="lx-sec" id="continuous">
+  <h2><span class="lx-n">4</span>Continuous control monitoring</h2>
+  <p>An annual audit samples a year of activity once. AI systems change weekly. <strong>Continuous control monitoring</strong> uses automated tests that run on a schedule, or on every change, and report control failures as they occur. For AI, good candidates are:</p>
+  <ul class="lx-list">
+    <li><strong>Gateway coverage</strong>: model API calls or keys found outside the approved gateway.</li>
+    <li><strong>Release gates</strong>: deployments of models, prompts or guardrails without a linked evaluation record and approval.</li>
+    <li><strong>Guardrail regression rates</strong>: attack and benign suite results after each change, against thresholds.</li>
+    <li><strong>Retrieval permission tests</strong>: scheduled queries from low-privilege test accounts that should return nothing sensitive.</li>
+    <li><strong>Inventory reconciliation</strong>: AI systems or vendor AI features found in network, expense or cloud data but missing from the register.</li>
+    <li><strong>Oversight signals</strong>: override rates and review times for human review controls, with alerts when they fall to levels that suggest rubber-stamping.</li>
+    <li><strong>Agent limits</strong>: tool calls to external destinations, approvals bypassed, caps reached.</li>
+  </ul>
+  <p>These monitors belong to the first and second lines. Internal audit's role is to assess whether the monitoring itself is reliable: whether the tests are complete and accurate, whether alerts are acted on, and whether anyone could switch a test off without notice. Once that is established, audit can rely on the monitoring and spend its own effort on judgement-heavy areas such as risk assessment quality and oversight design.</p>
+</section>
+
+<section class="lx-sec" id="good-evidence">
+  <h2><span class="lx-n">5</span>What good evidence looks like over time</h2>
+  <p>The test of an assurance program is not whether it passes one audit but whether each year's evidence is easier to produce and more convincing than the last.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Quality</th><th>Weak</th><th>Strong</th></tr></thead>
+      <tbody>
+        <tr><td>Origin</td><td>Documents written for the audit</td><td>Records generated by pipelines, gateways and ticketing during normal work</td></tr>
+        <tr><td>Traceability</td><td>"The model was tested"</td><td>Test results linked to the model, prompt, retrieval and guardrail versions that were deployed</td></tr>
+        <tr><td>Coverage</td><td>A sample of releases, chosen by the team</td><td>The full population, or a sample the auditor selects from a complete list</td></tr>
+        <tr><td>Timeliness</td><td>Assembled before fieldwork</td><td>Produced when the control operated, with timestamps</td></tr>
+        <tr><td>Integrity</td><td>Editable spreadsheets and screenshots</td><td>Logs and records with access controls and change history</td></tr>
+        <tr><td>Outcome</td><td>Shows a control exists</td><td>Shows the control caught something, and what happened next</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last row matters most. A guardrail log that shows blocked attacks, a monitoring record that shows a threshold breach and the response, an override record that shows a reviewer disagreeing: these show a control doing its job, not just existing.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: rewrite one finding and plan its monitor</h2>
+  <ol class="lx-steps">
+    <li><strong>Take one AI finding</strong> from a past audit, assessment or red team report.</li>
+    <li><strong>Rewrite it</strong> in condition, criteria, cause, effect and recommendation form, with the extent of the condition stated.</li>
+    <li><strong>Ask "why" three times</strong> about the cause, until you reach an ownership, process or design decision.</li>
+    <li><strong>Rate it</strong> using your organization's scale and the AI factors above, and write one sentence justifying the rating.</li>
+    <li><strong>Design the validation test</strong> that would show it is fixed, including how many attempts.</li>
+    <li><strong>Turn that test into a monitor</strong>: how often it should run, who sees the result and what happens on failure.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Condition, criteria, cause, effect</dt><dd>The standard structure of an audit finding: what is, what should be, why the gap exists and what it could lead to.</dd></div>
+    <div><dt>Root cause</dt><dd>The underlying ownership, process or design reason a control gap exists, which if fixed prevents recurrence.</dd></div>
+    <div><dt>Validation</dt><dd>Retesting a remediated condition to confirm the fix works before closing the finding.</dd></div>
+    <div><dt>SOC 2 Type II</dt><dd>An attestation report on whether a service organization's controls relevant to the Trust Services Criteria were designed and operated effectively over a period.</dd></div>
+    <div><dt>Complementary user entity controls</dt><dd>Controls a service provider assumes its customers operate, listed in its SOC report.</dd></div>
+    <div><dt>Bridge letter</dt><dd>A provider's statement covering the period between the end of its last report and the present.</dd></div>
+    <div><dt>Continuous control monitoring</dt><dd>Automated, frequent testing of controls that reports failures as they occur.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A draft finding says: 'The output filter missed several encoded prompts. Recommendation: update the filter rules.' What is the most important improvement?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Add the exact encoded prompts to the report so that readers can reproduce the issue</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Raise the rating to high, because any filter weakness on an AI system is serious</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Remove the finding, because no filter can block every prompt injection attempt</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Find the root cause, such as no owner or no regression testing for the filter</span></button></div>
+              <p class="lx-why" data-why="Fixing the rule closes one symptom. The finding should say why the gap went unnoticed, such as missing ownership or regression testing, so the recommendation prevents recurrence. It also needs criteria and effect." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>Two findings: a clever jailbreak against an internal meeting summarizer with no tools or sensitive data, and a customer chatbot index with no owner that contains unapproved internal documents. How should they be rated?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The jailbreak higher, because it shows a new technique the team has not seen before</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Both the same, because both involve a generative AI system used by the organization</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The index higher, because it exposes internal content to customers at scale</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Neither, because AI findings should be reported separately from the rating scale</span></button></div>
+              <p class="lx-why" data-why="Ratings should follow risk, not novelty. The ownerless index exposes content to customers who cannot be controlled, while the jailbreak affects an internal tool with little to reach." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>An AI provider shares a clean SOC 2 Type II report. A procurement lead concludes that the provider's model is accurate and unbiased for the insurer's use. What is the flaw in this reasoning?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>SOC 2 covers controls in the system description, not model accuracy, bias or fit for a use</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>SOC 2 Type II reports only cover a single point in time, so they say nothing about operation</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>SOC 2 reports are written by the provider itself, so they cannot be relied on for anything</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>SOC 2 applies only to providers based in the United States, so it does not apply here</span></button></div>
+              <p class="lx-why" data-why="A SOC 2 Type II report addresses whether controls relevant to the Trust Services Criteria were designed and operated over a period for the described system. It does not test model behaviour, accuracy or bias, or fitness for the customer's use." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A provider's SOC 2 report lists complementary user entity controls, including 'customers manage and rotate their API keys' and 'customers review outputs before use in decisions'. What does this mean for the customer's auditor?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing, because these controls are covered by the provider's own testing in the report</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The customer must operate and evidence these controls for the provider's assurance to hold</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The provider has failed those controls, so the report should be treated as qualified</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The customer should ask the provider to remove them before signing the contract</span></button></div>
+              <p class="lx-why" data-why="Complementary user entity controls are controls the provider assumes its customers run. The provider's report relies on them, so the customer must operate and evidence them." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>The second line runs a daily automated test that queries the customer chatbot from a low-privilege account and alerts if internal content is returned. How should internal audit use it?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Ignore it, because internal audit must always collect its own evidence independently</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Take over running the test, so that the results are independent of management</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Rely on it fully from the start, because automated tests cannot be wrong</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Assess whether the monitor is complete, accurate and acted on, then rely on it</span></button></div>
+              <p class="lx-why" data-why="Continuous monitoring belongs to the first and second lines. Internal audit assesses whether it is reliable, including completeness, accuracy, response to alerts and protection from being switched off, and can then rely on it." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../audit/"><small>← Previous</small><b>Planning and running an AI audit</b></a>
+            <a class="is-next" href="../"><small>Course complete →</small><b>Back to the course</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"ai-auditing","lesson":"reporting","title":"Reporting findings and continuous assurance","checks":[{"answer":3},{"answer":2},{"answer":0},{"answer":1},{"answer":3}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AI Auditing & Security Architecture","item":"https://academy.aivric.com/foundations/ai-auditing/"},{"@type":"ListItem","position":4,"name":"Reporting findings and continuous assurance","item":"https://academy.aivric.com/foundations/ai-auditing/reporting/"}]},{"@type":"LearningResource","name":"Reporting findings and continuous assurance","description":"Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring.","url":"https://academy.aivric.com/foundations/ai-auditing/reporting/","isAccessibleForFree":true,"timeRequired":"PT50M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AI Auditing & Security Architecture","url":"https://academy.aivric.com/foundations/ai-auditing/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

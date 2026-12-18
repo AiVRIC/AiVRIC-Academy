@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why learned behaviour, instructions mixed with data and probabilistic output change the threat model",
+    "Map an AI system's attack surface across data, model, application, infrastructure and supply chain",
+    "Use MITRE ATLAS, the OWASP Top 10 for LLM Applications 2025 and NIST AI 100-2 for their different purposes",
+    "Identify which classic security controls carry over to AI and where they fall short"
+  ],
+  "checks": [
+    {
+      "q": "A fraud ring repeatedly submits claims through the normal portal, varying details until it finds combinations the fraud model scores as low risk. Nobody has accessed the model or its training data. What kind of attack is this?",
+      "options": [
+        "Data poisoning, because the claims the ring submits will end up in the model's next training set",
+        "Model extraction, because the ring is building its own copy of the model from the scores it sees",
+        "Evasion, because the ring is crafting inputs at inference time to get a wrong output from the model",
+        "Prompt injection, because the claim text the ring submits contains instructions aimed at the model"
+      ],
+      "answer": 2,
+      "why": "Evasion crafts inputs at inference time to produce a wrong output without changing the model. Poisoning would need the data to reach training, extraction aims to copy the model, and prompt injection applies to models that follow text instructions."
+    },
+    {
+      "q": "A security architect is writing a red team plan that describes how an attacker would move from reconnaissance to access to impact against an AI system, and wants to link it to the team's existing ATT&CK-based detections. Which reference fits best?",
+      "options": [
+        "MITRE ATLAS, because it lays out adversary tactics and techniques against AI in the ATT&CK style",
+        "The OWASP Top 10 for LLM Applications, because it ranks the most important LLM application risks",
+        "NIST AI 100-2, because it defines the attacker goals and knowledge levels used across the field",
+        "ISO/IEC 42001 Annex A, because it lists the reference controls an AI management system should use"
+      ],
+      "answer": 0,
+      "why": "ATLAS is built like ATT&CK and links to it, so it suits describing attack sequences and planning red team scenarios and detections. OWASP is a risk checklist for LLM applications, NIST AI 100-2 is a taxonomy, and 42001 Annex A lists management controls, not attacks."
+    },
+    {
+      "q": "A product owner argues that their chatbot is safe from serious attack because the model weights are hosted by the provider and no attacker could ever obtain them. What is the best response?",
+      "options": [
+        "Agree, because almost every effective attack on AI needs white-box access to a model's weights",
+        "Agree in part, because without the weights the only remaining risk is a denial of service on the API",
+        "Disagree, because the provider will share the weights with researchers who might then publish them",
+        "Disagree, because most attacks on deployed systems, such as prompt injection, need only black-box access"
+      ],
+      "answer": 3,
+      "why": "Most attacks against deployed business systems are black-box: they need only the inputs and outputs that any user has. Prompt injection, jailbreaks, evasion and extraction all work through the normal interface."
+    },
+    {
+      "q": "An internal auditor's work paper says an LLM application was 'tested against the OWASP Top 10'. Why should the paper also record the version used?",
+      "options": [
+        "Because OWASP requires every citation of its lists to name a version, or the citation is invalid",
+        "Because the list is revised, so the version shows what 'covered' meant when the work was done",
+        "Because older versions of the list cover only predictive models and not language models at all",
+        "Because a version number lets the auditor claim the application meets an external certification"
+      ],
+      "answer": 1,
+      "why": "OWASP issued its LLM list in 2023 and reworked it for 2025, adding and merging entries. Naming the version tells a later reader exactly which risks were in scope."
+    },
+    {
+      "q": "Which statement best describes how classic application security relates to AI systems?",
+      "options": [
+        "It no longer applies, because AI behaviour comes from training data rather than from code",
+        "It applies in full, because AI systems are only software and need no different treatment",
+        "It still applies to the infrastructure and code, but some AI weaknesses have no complete fix at the model",
+        "It applies only to self-hosted models, because the provider secures everything behind an API"
+      ],
+      "answer": 2,
+      "why": "AI systems still run on infrastructure and code that need classic controls, and many incidents involve ordinary weaknesses. AI adds new paths, and some, such as prompt injection, cannot today be fully closed at the model, so the architecture must limit their effect."
+    }
+  ]
+}

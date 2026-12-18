@@ -1,0 +1,106 @@
+<section class="lx-sec" id="findings">
+  <h2><span class="lx-n">1</span>Writing an AI finding</h2>
+  <p>An audit is judged by its findings. A finding that management cannot understand, cannot act on or can easily dispute changes nothing. AI findings are especially prone to this, because they can drift into technical detail ("the classifier misses Base64-encoded payloads") or into vague concern ("AI risk is not well managed"). The discipline that fixes both is the standard structure every internal auditor learns:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Condition</p><p>What the auditor found, stated as fact, with the evidence and its extent: how many cases, over what period, which systems.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Criteria</p><p>What should be, citing the agreed source: the policy clause, the control in the statement of applicability, the requirement.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Cause</p><p>Why the gap exists. Not "the filter was misconfigured", but why nobody noticed or prevented it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Effect</p><p>The risk in business terms: who could be harmed, how, and how badly, with any harm that has already happened.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">Recommendation</p><p>What would fix the cause, not only the symptom, agreed with management as an action with an owner and a date.</p></div>
+  </div>
+  <p><strong>Root cause</strong> is where AI findings most often fall short. Technical symptoms usually trace back to a small number of organizational causes: no clear owner for a component such as the retrieval index; a process that covers model changes but not prompt or content changes; a vendor change that nobody was notified of; a control that depends on one person's diligence. Fixing the symptom closes one finding. Fixing the cause prevents the next five. Ask "why" until you reach a process, ownership or design decision someone can change.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's audit of its customer chatbot produced this finding. <strong>Condition:</strong> in independent testing, a low-privilege test account retrieved content from three internal underwriting guidelines through the chatbot; the retrieval index contained 412 internal documents not approved for customer use. <strong>Criteria:</strong> the AI security standard requires retrieval to return only content the requesting user is entitled to see, and the customer content policy requires approval before publication. <strong>Cause:</strong> the index was populated by a scheduled job from a shared folder, which had no owner and no approval step; the chatbot's go-live review checked the model and filters but not the index. <strong>Effect:</strong> customers could obtain internal underwriting rules, enabling gaming of applications and creating regulatory and reputational exposure; no evidence of external access was found in the logs reviewed. <strong>Recommendation:</strong> assign an owner to customer-facing retrieval content, require approval before content is indexed, add retrieval permission tests to the release suite, and extend go-live reviews to cover retrieval sources.</p></aside>
+</section>
+
+<section class="lx-sec" id="rating">
+  <h2><span class="lx-n">2</span>Rating and remediation</h2>
+  <p>Use the organization's existing finding rating scale, so AI findings compete for attention on the same terms as any other. Within that scale, a few factors weigh more heavily for AI than for many systems:</p>
+  <ul class="lx-checklist">
+    <li><strong>Scale.</strong> An automated decision repeats at machine speed. A flaw that affects one case in a thousand still affects many people at volume.</li>
+    <li><strong>Who bears the harm.</strong> Customers, applicants or the public, who cannot see or contest the system, raise severity.</li>
+    <li><strong>Reversibility.</strong> A wrong chatbot answer can be corrected; a declined claim, a sent email or a deleted record may not.</li>
+    <li><strong>Detectability.</strong> A failure that would surface in monitoring is less severe than one that would stay silent, such as a backdoor or a slow evasion campaign.</li>
+    <li><strong>Regulatory exposure.</strong> Whether the system falls under specific obligations, such as a high-risk category under the EU AI Act or sector rules.</li>
+  </ul>
+  <p>Resist rating by novelty. A clever jailbreak against an internal summarizer with no tools and no sensitive data is interesting and usually low. A missing owner for a customer-facing index is dull and may be high.</p>
+  <p>Remediation follows the usual pattern: management action plans with owners and dates, interim mitigations where the full fix takes time, and formal risk acceptance, by someone with the authority to accept that level of risk, where management chooses not to fix. What is different for AI is <strong>validation</strong>. Close a finding only after retesting the condition: rerun the attack, repeat the permission test, check the next release record. Because behaviour varies, validate with the same number of attempts used to find the issue, not a single try.</p>
+</section>
+
+<section class="lx-sec" id="third-party">
+  <h2><span class="lx-n">3</span>Assurance over third-party models</h2>
+  <p>Most organizations rely on models they did not build, and their providers rarely allow customer audits. Assurance then rests on what providers publish or share. AI Governance Fundamentals covered vendor due diligence and contract terms. The auditor's question is narrower: what does each piece of third-party evidence actually prove?</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Evidence</th><th>What it covers</th><th>What it usually does not</th></tr></thead>
+      <tbody>
+        <tr><td>SOC 2 Type II report</td><td>Whether controls relevant to the Trust Services Criteria (security, and optionally availability, processing integrity, confidentiality and privacy) were suitably designed and operated over a period, for a described system</td><td>Model accuracy, bias, robustness or behaviour; how customer data is used in training, unless specifically in scope; anything outside the system description</td></tr>
+        <tr><td>ISO/IEC 42001 certificate</td><td>That the provider's AI management system met the standard's requirements within the certificate's scope, at the time of audit and surveillance</td><td>The performance or safety of a particular model; systems outside scope; any legal requirement</td></tr>
+        <tr><td>ISO/IEC 27001 certificate</td><td>The information security management system within scope</td><td>AI-specific risks unless the provider has extended its scope and controls to cover them</td></tr>
+        <tr><td>Model cards, system cards, red team summaries</td><td>The provider's own account of evaluations, limitations and mitigations</td><td>Independent verification; your use case; your prompts, data and tools</td></tr>
+        <tr><td>EU AI Act documentation for general-purpose models</td><td>Information that providers must give downstream providers, and the public summary of training content</td><td>Assurance by a third party; fitness for your purpose</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When reading a SOC 2 report from an AI provider, check four things. First, the <strong>system description</strong>: does it include the model service you use, or only the platform around it? Second, <strong>carve-outs</strong>: subservice organizations, such as the cloud provider hosting the models, may be excluded and need their own reports. Third, <strong>complementary user entity controls</strong>: the controls the provider assumes you run, such as managing your API keys and reviewing outputs, which become your responsibility to evidence. Fourth, the <strong>period</strong>: if it ended months ago, ask for a bridge letter covering the gap.</p>
+  <p>Industry efforts to fill the gap are under way. The Cloud Security Alliance released an AI Controls Matrix in 2025 with a related assurance program, and auditing and standards bodies continue to discuss how attestation should cover AI. None yet gives the deployer assurance about model behaviour in its own context. That assurance comes from your own testing, monitoring and controls over the vendor, which is why lessons 6 and 7 matter even for systems you only buy.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Check that an ISO/IEC 42001 certificate was issued by a certification body accredited for that standard, and read its scope statement. A certificate covering "the development of internal AI tools" says nothing about the customer-facing model service you are buying.</p></aside>
+</section>
+
+<section class="lx-sec" id="continuous">
+  <h2><span class="lx-n">4</span>Continuous control monitoring</h2>
+  <p>An annual audit samples a year of activity once. AI systems change weekly. <strong>Continuous control monitoring</strong> uses automated tests that run on a schedule, or on every change, and report control failures as they occur. For AI, good candidates are:</p>
+  <ul class="lx-list">
+    <li><strong>Gateway coverage</strong>: model API calls or keys found outside the approved gateway.</li>
+    <li><strong>Release gates</strong>: deployments of models, prompts or guardrails without a linked evaluation record and approval.</li>
+    <li><strong>Guardrail regression rates</strong>: attack and benign suite results after each change, against thresholds.</li>
+    <li><strong>Retrieval permission tests</strong>: scheduled queries from low-privilege test accounts that should return nothing sensitive.</li>
+    <li><strong>Inventory reconciliation</strong>: AI systems or vendor AI features found in network, expense or cloud data but missing from the register.</li>
+    <li><strong>Oversight signals</strong>: override rates and review times for human review controls, with alerts when they fall to levels that suggest rubber-stamping.</li>
+    <li><strong>Agent limits</strong>: tool calls to external destinations, approvals bypassed, caps reached.</li>
+  </ul>
+  <p>These monitors belong to the first and second lines. Internal audit's role is to assess whether the monitoring itself is reliable: whether the tests are complete and accurate, whether alerts are acted on, and whether anyone could switch a test off without notice. Once that is established, audit can rely on the monitoring and spend its own effort on judgement-heavy areas such as risk assessment quality and oversight design.</p>
+</section>
+
+<section class="lx-sec" id="good-evidence">
+  <h2><span class="lx-n">5</span>What good evidence looks like over time</h2>
+  <p>The test of an assurance program is not whether it passes one audit but whether each year's evidence is easier to produce and more convincing than the last.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Quality</th><th>Weak</th><th>Strong</th></tr></thead>
+      <tbody>
+        <tr><td>Origin</td><td>Documents written for the audit</td><td>Records generated by pipelines, gateways and ticketing during normal work</td></tr>
+        <tr><td>Traceability</td><td>"The model was tested"</td><td>Test results linked to the model, prompt, retrieval and guardrail versions that were deployed</td></tr>
+        <tr><td>Coverage</td><td>A sample of releases, chosen by the team</td><td>The full population, or a sample the auditor selects from a complete list</td></tr>
+        <tr><td>Timeliness</td><td>Assembled before fieldwork</td><td>Produced when the control operated, with timestamps</td></tr>
+        <tr><td>Integrity</td><td>Editable spreadsheets and screenshots</td><td>Logs and records with access controls and change history</td></tr>
+        <tr><td>Outcome</td><td>Shows a control exists</td><td>Shows the control caught something, and what happened next</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last row matters most. A guardrail log that shows blocked attacks, a monitoring record that shows a threshold breach and the response, an override record that shows a reviewer disagreeing: these show a control doing its job, not just existing.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: rewrite one finding and plan its monitor</h2>
+  <ol class="lx-steps">
+    <li><strong>Take one AI finding</strong> from a past audit, assessment or red team report.</li>
+    <li><strong>Rewrite it</strong> in condition, criteria, cause, effect and recommendation form, with the extent of the condition stated.</li>
+    <li><strong>Ask "why" three times</strong> about the cause, until you reach an ownership, process or design decision.</li>
+    <li><strong>Rate it</strong> using your organization's scale and the AI factors above, and write one sentence justifying the rating.</li>
+    <li><strong>Design the validation test</strong> that would show it is fixed, including how many attempts.</li>
+    <li><strong>Turn that test into a monitor</strong>: how often it should run, who sees the result and what happens on failure.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Condition, criteria, cause, effect</dt><dd>The standard structure of an audit finding: what is, what should be, why the gap exists and what it could lead to.</dd></div>
+    <div><dt>Root cause</dt><dd>The underlying ownership, process or design reason a control gap exists, which if fixed prevents recurrence.</dd></div>
+    <div><dt>Validation</dt><dd>Retesting a remediated condition to confirm the fix works before closing the finding.</dd></div>
+    <div><dt>SOC 2 Type II</dt><dd>An attestation report on whether a service organization's controls relevant to the Trust Services Criteria were designed and operated effectively over a period.</dd></div>
+    <div><dt>Complementary user entity controls</dt><dd>Controls a service provider assumes its customers operate, listed in its SOC report.</dd></div>
+    <div><dt>Bridge letter</dt><dd>A provider's statement covering the period between the end of its last report and the present.</dd></div>
+    <div><dt>Continuous control monitoring</dt><dd>Automated, frequent testing of controls that reports failures as they occur.</dd></div>
+  </dl>
+</section>

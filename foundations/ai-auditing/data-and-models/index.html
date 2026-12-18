@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Data and training risks — AI Auditing &amp; Security | AiVRIC Learning</title>
+    <meta name="description" content="Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/ai-auditing/data-and-models/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Data and training risks — AI Auditing &amp; Security | AiVRIC Learning" />
+    <meta property="og:description" content="Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/ai-auditing/data-and-models/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Data and training risks — AI Auditing &amp; Security | AiVRIC Learning" />
+    <meta name="twitter:description" content="Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav" data-mnav>
+      <div class="mnav-bar">
+        <a class="mnav-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <nav class="mnav-menus" aria-label="Primary"><ul><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel">Platform<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="portfolio" aria-expanded="false" aria-controls="mnav-panel">Portfolio<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="resources" aria-expanded="false" aria-controls="mnav-panel">Resources<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><a class="mnav-trigger mnav-plain" href="https://aivric.com/integrations.html">Integrations</a></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+          <a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true"><div class="mnav-view" data-mnav-view="platform" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="portfolio" hidden><div class="mnav-grid mnav-cols-3"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-view" data-mnav-view="resources" hidden><div class="mnav-grid mnav-cols-2"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div></div>
+    </header>
+    <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+      <div class="mnav-sheet-head">
+        <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+        <a class="mnav-brand mnav-sheet-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+        <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="mnav-sheet-body">
+        <ul class="mnav-sheet-list"><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="portfolio">Portfolio<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="resources">Resources<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="https://aivric.com/integrations.html">Integrations</a></li></ul>
+        <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">The AiVRIC platform</p><p class="mnav-col-desc">One job each, every decision on the record.</p><p class="mnav-label">How it works</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#apps">How the apps fit</a></li><li><a href="https://aivric.com/platform/#record">The record</a></li><li><a href="https://aivric.com/platform/#ai">AI that shows its work</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Inside the platform</p><p class="mnav-col-desc">Hosted on Google Cloud in the US.</p><p class="mnav-label">Capabilities and operations</p><ul class="mnav-links"><li><a href="https://aivric.com/platform/#aire">Governed remediation</a></li><li><a href="https://aivric.com/platform/#aisignals">AI security</a></li><li><a href="https://aivric.com/platform/#scale">How it runs</a></li><li><a href="https://aivric.com/platform/#data">Where data lives</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/platform/">Platform overview <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="portfolio" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Two apps</p><p class="mnav-col-desc">One for your company, one for your clients. Every capability runs inside them.</p><p class="mnav-label">For your company</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a></li></ul><p class="mnav-label">For your clients</p><ul class="mnav-links"><li><a href="https://aivric.com/providers/">Client Vision for Providers</a></li><li><a href="https://aivric.com/cloudsignals-msp.html">Managed Service Providers</a></li><li><a href="https://aivric.com/cloudsignals-private-equity.html">Private Equity &amp; Holdings</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Capabilities</p><p class="mnav-col-desc">Switched on from inside the app.</p><p class="mnav-label">Available now</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a></li><li><a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a></li></ul><p class="mnav-label">In build</p><ul class="mnav-links"><li><a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Use cases</p><p class="mnav-col-desc">Frameworks and the people who answer for them.</p><p class="mnav-label">Compliance</p><ul class="mnav-links"><li><a href="https://aivric.com/compliance/">Compliance overview</a></li><li><a href="https://aivric.com/compliance/hipaa/">HIPAA</a></li><li><a href="https://aivric.com/compliance/soc2/">SOC 2</a></li><li><a href="https://aivric.com/compliance/cmmc/">CMMC</a></li><li><a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a></li></ul><p class="mnav-label">Leadership</p><ul class="mnav-links"><li><a href="https://aivric.com/enterprise/ciso/">For the CISO</a></li></ul></div></div><a class="mnav-foot" href="https://aivric.com/solutions-portal.html">View all products <span aria-hidden="true">→</span></a></div><div class="mnav-sub" data-mnav-subview="resources" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Learn</p><p class="mnav-col-desc">Guides, courses and the Academy.</p><p class="mnav-label">Learn</p><ul class="mnav-links"><li><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a></li><li><a href="../../../">Academy</a></li><li><a href="https://aivric.com/blog-portal.html">Blog</a></li></ul></div><div class="mnav-col"><p class="mnav-col-title">Company</p><p class="mnav-col-desc">Who we are and how we build.</p><p class="mnav-label">Company</p><ul class="mnav-links"><li><a href="https://aivric.com/about.html">About Us</a></li><li><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a></li><li><a href="https://aivric.com/pricing.html">Pricing</a></li><li><a href="https://aivric.com/trust/">Trust Center</a></li></ul></div></div></div>
+      </div>
+      <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=aivric_com&utm_medium=web&utm_campaign=enterprise_vision&utm_content=academy_header">Book a call</a><a class="mnav-login-btn" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+    </div>
+
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Foundations to Practitioner · AI Auditing &amp; Security</small><b>AI Auditing &amp; Security Architecture</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="ai-auditing" data-total="8"><span></span></div></a>
+          <ol><li><a href="../attack-surface/" data-course="ai-auditing" data-lesson="attack-surface"><span class="lx-rail-n"><span>1</span></span><span>How AI systems fail and get attacked</span></a></li><li><a href="../data-and-models/" data-course="ai-auditing" data-lesson="data-and-models" aria-current="page"><span class="lx-rail-n"><span>2</span></span><span>Data and training risks</span></a></li><li><a href="../llm-threats/" data-course="ai-auditing" data-lesson="llm-threats"><span class="lx-rail-n"><span>3</span></span><span>LLM application threats</span></a></li><li><a href="../agentic/" data-course="ai-auditing" data-lesson="agentic"><span class="lx-rail-n"><span>4</span></span><span>Agentic AI security</span></a></li><li><a href="../architecture/" data-course="ai-auditing" data-lesson="architecture"><span class="lx-rail-n"><span>5</span></span><span>AI security architecture</span></a></li><li><a href="../testing/" data-course="ai-auditing" data-lesson="testing"><span class="lx-rail-n"><span>6</span></span><span>Testing AI systems</span></a></li><li><a href="../audit/" data-course="ai-auditing" data-lesson="audit"><span class="lx-rail-n"><span>7</span></span><span>Planning and running an AI audit</span></a></li><li><a href="../reporting/" data-course="ai-auditing" data-lesson="reporting"><span class="lx-rail-n"><span>8</span></span><span>Reporting findings and continuous assurance</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#data-is-code">Data is part of the program</a><a href="#poisoning">Poisoning and backdoors</a><a href="#provenance">Provenance as a security control</a><a href="#privacy">Privacy and extraction attacks</a><a href="#leakage">Everyday data leakage</a><a href="#practice">In practice: trace one model's data</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">AI Auditing &amp; Security</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 2 of 8 · 50 min</p>
+            <h1>Data and training risks</h1>
+            <p class="sx-lede">Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Distinguish availability, targeted and backdoor poisoning and the routes poisoned data takes</li><li>Apply provenance, lineage and integrity controls to training and retrieval data</li><li>Explain membership inference, model inversion, training data extraction and model extraction, and the controls that limit them</li><li>Recognize everyday data leakage along the AI pipeline</li></ul></div>
+          </header>
+<section class="lx-sec" id="data-is-code">
+  <h2><span class="lx-n">1</span>Data is part of the program</h2>
+  <p>In ordinary software, data is what the program processes. In machine learning, data is also what writes the program. Training turns examples into weights, and the weights decide the behaviour. That makes every dataset that reaches training, fine-tuning or a feedback loop a kind of source code, and it should be protected like source code: known origin, controlled changes, restricted access and a record of what went into each release.</p>
+  <p>AI Governance Fundamentals covered data provenance as a governance requirement: the rights to use data and its fitness for purpose. This lesson looks at the same data as an attacker would. There are two broad risks. Someone can <strong>change what the model learns</strong>, through poisoning and backdoors. Or someone can <strong>learn what the model learned</strong>, through privacy and extraction attacks. A third risk, ordinary <strong>leakage</strong>, is often the most likely of all.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Integrity</p>
+      <p class="lx-trio-q">Can they change what it learns?</p>
+      <p>Poisoned or tampered data produces a model that fails on purpose, in general or only when a trigger appears.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Confidentiality</p>
+      <p class="lx-trio-q">Can they learn what it learned?</p>
+      <p>Queries to a model can reveal whether a record was in training, reconstruct sensitive features, or copy the model.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Exposure</p>
+      <p class="lx-trio-q">Did it go somewhere it shouldn't?</p>
+      <p>Data copied into notebooks, prompts, logs and vendor systems outside the controls of its source.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lx-sec" id="poisoning">
+  <h2><span class="lx-n">2</span>Poisoning and backdoors</h2>
+  <p><strong>Data poisoning</strong> is the deliberate manipulation of training data to change a model's behaviour. NIST AI 100-2 distinguishes several forms by the attacker's goal.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Availability poisoning</p><p>Degrades the model across the board, so it becomes useless. Noisy and often noticed, because accuracy drops in testing.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Targeted poisoning</p><p>Changes the output for specific inputs only, such as making one supplier's invoices always look legitimate. Overall accuracy barely moves.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Backdoor poisoning</p><p>Plants a hidden trigger. The model behaves normally until an input contains the trigger, a phrase, pattern or token, and then does what the attacker chose.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Model poisoning</p><p>Tampers with the model itself rather than the data, for example by modifying weights in a pre-trained model published to a public hub.</p></div>
+  </div>
+  <p>Backdoors are the hardest to catch, because standard evaluation uses clean test data and the model scores well on it. Research has also shown that some backdoors in language models can survive the safety fine-tuning that providers apply afterwards, and work published in 2025 suggested that the number of poisoned documents needed to plant a backdoor may not grow in proportion to the size of the model or its training set. The research is still developing, but the practical message is clear: a small amount of hostile data in a large corpus should not be assumed harmless.</p>
+  <p>Where does poisoned data come from? Rarely from an attacker breaking into the training cluster. More often it arrives through routes the organization treats as normal:</p>
+  <ul class="lx-list">
+    <li><strong>Web-scale or open datasets</strong>, where an attacker can publish or edit content that will be collected later. Researchers have shown that content behind expired domains listed in public datasets can be bought and replaced.</li>
+    <li><strong>Pre-trained and fine-tuned models</strong> downloaded from public hubs, where the training data is unknown.</li>
+    <li><strong>Feedback loops</strong>, where user ratings, corrections or conversations flow back into training. Anyone who can use the system can then shape it.</li>
+    <li><strong>Labelling suppliers and insiders</strong> with write access to labels or datasets.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's fraud team proposed retraining the fraud-scoring model monthly on claims that adjusters had marked "not fraud". An architecture review pointed out that a fraud ring able to get a handful of claims through would also be teaching the model that their pattern was legitimate. Larkspur kept monthly retraining but added a hold period before closed claims entered the training set, a cap on how many examples any one repair shop or broker could contribute, and a review of feature shifts between versions.</p></aside>
+</section>
+
+<section class="lx-sec" id="provenance">
+  <h2><span class="lx-n">3</span>Provenance as a security control</h2>
+  <p>You cannot defend data whose origin you do not know. Provenance, for security purposes, means being able to answer four questions about any model in production: what data trained it, where that data came from, who could change it, and whether it is the same data that was approved.</p>
+  <ul class="lx-checklist">
+    <li><strong>Dataset documentation.</strong> A datasheet or data card for each significant dataset: source, collection method, time range, known gaps, personal data, licence and permitted uses.</li>
+    <li><strong>Lineage.</strong> A record linking each model version to the exact dataset versions, code and parameters used to train it.</li>
+    <li><strong>Integrity.</strong> Immutable, versioned snapshots of training data with cryptographic hashes, so a later change is detectable.</li>
+    <li><strong>Access control.</strong> Write access to training data, labels and pipelines limited and logged like access to production code.</li>
+    <li><strong>Source vetting.</strong> A rule for which external datasets and base models may be used, and a review before a new one is added.</li>
+    <li><strong>Data checks.</strong> Statistical checks for outliers, duplicates, label anomalies and sudden shifts in a source's contribution before training.</li>
+  </ul>
+  <p>For models bought through an API, the organization cannot see the training data. What it can do is ask for the provider's documentation and, where the provider is a general-purpose AI model provider under the EU AI Act, the public summary of training content that the Act requires. Lesson 8 returns to what that kind of evidence can and cannot tell you.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Retrieval data is training data's quieter sibling. Documents indexed for retrieval-augmented generation never change the weights, but they change the answers just as surely. A poisoned page in a knowledge base is a poisoning attack. Apply the same provenance and change control to retrieval content, as Larkspur learned when an unreviewed knowledge base update led its chatbot to misstate a flood exclusion.</p></aside>
+</section>
+
+<section class="lx-sec" id="privacy">
+  <h2><span class="lx-n">4</span>Privacy and extraction attacks</h2>
+  <p>A model trained on personal data can leak it, even though no table of records is ever exposed. The attacks below need only query access in many cases.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Attack</th><th>What the attacker learns</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Membership inference</td><td>Whether a specific person's record was in the training set</td><td>Membership alone can be sensitive: being in a dataset of claimants with a particular condition reveals the condition</td></tr>
+        <tr><td>Model inversion and attribute inference</td><td>Sensitive features of people in the training data, reconstructed from outputs</td><td>Can expose attributes the organization never intended to disclose</td></tr>
+        <tr><td>Training data extraction</td><td>Verbatim text or records the model memorized</td><td>Language models can reproduce rare strings seen in training, such as names, addresses or account numbers</td></tr>
+        <tr><td>Model extraction</td><td>A working copy of the model's behaviour, built from many queries</td><td>Theft of intellectual property, and a private copy on which to develop evasion and other attacks offline</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These attacks work best against models that <strong>overfit</strong>, memorizing training examples rather than generalizing, and against endpoints that return rich output such as full probability scores. That points to the controls:</p>
+  <ul class="lx-checklist">
+    <li><strong>Minimize what goes in.</strong> Remove or tokenize personal data before training when the task does not need it. Deduplicate, because repeated records are memorized more readily.</li>
+    <li><strong>Train for privacy.</strong> Regularization reduces overfitting. Differential privacy gives a mathematical bound on what any one record can reveal, at some cost to accuracy.</li>
+    <li><strong>Return less.</strong> Return a label or a band rather than a raw score where the consumer does not need precision.</li>
+    <li><strong>Watch the queries.</strong> Rate limits, quotas per user and detection of systematic probing, such as many near-identical queries.</li>
+    <li><strong>Test for memorization.</strong> Before release, probe a generative model for verbatim recall of known sensitive training strings.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur fine-tuned a model to draft claim decision letters, using ten years of past letters. A pre-release test prompted it with the first lines of real letters and found it sometimes completed them with the original claimant's name and medical details. Larkspur rebuilt the training set with names, addresses and health details replaced by placeholders, retrained, and added the memorization probe to its release tests.</p></aside>
+  <p>Removing data from a trained model is hard. "Machine unlearning" methods exist but are not yet reliable enough to rely on for legal deletion duties, so the dependable answer to an erasure request is often to retrain without the record. Plan for that when deciding what data to train on.</p>
+</section>
+
+<section class="lx-sec" id="leakage">
+  <h2><span class="lx-n">5</span>Everyday data leakage</h2>
+  <p>The exotic attacks get attention, but the most common AI data incidents are ordinary leaks along the AI pipeline:</p>
+  <ul class="lx-list">
+    <li>Training extracts copied to notebooks, laptops or shared storage with weaker controls than the source system.</li>
+    <li>Prompts and responses, including personal data, kept in application logs readable by a wide group of engineers.</li>
+    <li>Data sent to a model provider whose retention or training terms were not reviewed.</li>
+    <li>Fine-tuned models, which embed their training data, stored and shared as if they were harmless code.</li>
+  </ul>
+  <p>Treat each copy of data and each model trained on sensitive data as carrying the classification of its most sensitive input, and apply the same access control, retention and deletion rules.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: trace one model's data</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick a model you train or fine-tune.</strong> Ask its owner for the lineage record of the version in production.</li>
+    <li><strong>List every source.</strong> Internal systems, external datasets, base models, labelling suppliers and feedback loops.</li>
+    <li><strong>Check integrity.</strong> Can the team show, with hashes or versioned snapshots, that production was trained on the approved data?</li>
+    <li><strong>Find who can write.</strong> List the people and services with write access to each source and to the pipeline.</li>
+    <li><strong>Check for personal data.</strong> Ask whether it was minimized before training, and whether a memorization or membership test was run.</li>
+    <li><strong>Follow the copies.</strong> Find where extracts, logs and model files are kept, and whether their access matches the source data.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data poisoning</dt><dd>Deliberate manipulation of training data to change what a model learns.</dd></div>
+    <div><dt>Backdoor</dt><dd>A hidden behaviour planted in a model that is activated only when an input contains a specific trigger.</dd></div>
+    <div><dt>Data lineage</dt><dd>A record linking a model version to the exact data, code and parameters used to produce it.</dd></div>
+    <div><dt>Membership inference</dt><dd>An attack that determines whether a particular record was in a model's training data.</dd></div>
+    <div><dt>Model inversion</dt><dd>An attack that reconstructs sensitive features of training data from a model's outputs.</dd></div>
+    <div><dt>Model extraction</dt><dd>An attack that builds a working copy of a model's behaviour by querying it many times.</dd></div>
+    <div><dt>Differential privacy</dt><dd>A training technique that limits, mathematically, how much any single record can influence a model and so what it can reveal.</dd></div>
+    <div><dt>Memorization</dt><dd>A model reproducing specific training examples rather than general patterns, the root of most extraction risk.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>A document classifier scores well on every clean test set, but classifies any invoice containing a rare phrase as approved. The phrase appeared in a few hundred examples added by a labelling supplier. What is the most likely cause?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Availability poisoning, which degrades accuracy across all inputs</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Model extraction, which copies behaviour from repeated queries</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A backdoor, planted through poisoned training examples with a trigger</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Overfitting, caused by training on too few clean examples overall</span></button></div>
+              <p class="lx-why" data-why="A backdoor leaves normal behaviour intact and activates only on a trigger, which is why clean test sets miss it. Availability poisoning would lower accuracy generally, and extraction copies a model rather than changing it." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A team retrains a chatbot's ranking model weekly on user thumbs-up and thumbs-down ratings. What is the main security concern with this design?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Ratings take too long to collect, so the model will always lag behind what customers want</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Anyone who can use the chatbot can shape what the model learns, so it is open to poisoning</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Weekly retraining breaks the EU AI Act, which forbids retraining a model more than monthly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>User ratings count as personal data, so they can never be used in training under any law</span></button></div>
+              <p class="lx-why" data-why="A feedback loop turns every user into a contributor to training data, so coordinated ratings can poison the model. Controls include hold periods, caps on any one source's contribution and review of changes between versions." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>Before releasing a model fine-tuned on past claim letters, testers prompt it with the opening lines of real letters and it completes some with the original claimants' details. Which control most directly addresses the root cause?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Remove or replace personal details in the training set before retraining the model</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Add a rate limit on the endpoint so that each user can send fewer requests per hour</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Return a confidence band instead of the generated text to the users of the system</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Ask the model provider to confirm in writing that it will not train on the letters</span></button></div>
+              <p class="lx-why" data-why="The model memorized personal data from training. Minimizing that data before training removes what can be extracted. Rate limits slow extraction but do not remove the memorized data, and the other options do not fit a text generator." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>A pricing model's API returns full probability scores to brokers. A security reviewer recommends returning only a price band. Which attacks does this mainly make harder?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Prompt injection and jailbreaks, which rely on detailed scores to work</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Backdoor poisoning, which needs scores to plant its hidden trigger</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Denial of service, because shorter responses use less compute per call</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Membership inference and model extraction, which use rich outputs</span></button></div>
+              <p class="lx-why" data-why="Privacy and extraction attacks learn more from detailed outputs such as full probabilities. Returning less precision, alongside rate limits and probing detection, makes them harder." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>A retrieval-augmented assistant gave wrong answers after an unreviewed page was added to its knowledge base. The model's weights had not changed. How should an auditor classify the control gap?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Not a security matter, because poisoning can only happen during model training</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A gap in provenance and change control for retrieval content, which steers answers as data does</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A model drift issue, to be fixed by retraining the underlying model on fresher data</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>A vendor issue, because the provider is responsible for every answer the model gives</span></button></div>
+              <p class="lx-why" data-why="Retrieval content changes answers as surely as training data changes weights, so it needs the same provenance, review and change control. Retraining would not fix content that is fed in at query time." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../attack-surface/"><small>← Previous</small><b>How AI systems fail and get attacked</b></a>
+            <a class="is-next" href="../llm-threats/"><small>Next lesson →</small><b>LLM application threats</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"ai-auditing","lesson":"data-and-models","title":"Data and training risks","checks":[{"answer":2},{"answer":1},{"answer":0},{"answer":3},{"answer":1}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"AI Auditing & Security Architecture","item":"https://academy.aivric.com/foundations/ai-auditing/"},{"@type":"ListItem","position":4,"name":"Data and training risks","item":"https://academy.aivric.com/foundations/ai-auditing/data-and-models/"}]},{"@type":"LearningResource","name":"Data and training risks","description":"Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models.","url":"https://academy.aivric.com/foundations/ai-auditing/data-and-models/","isAccessibleForFree":true,"timeRequired":"PT50M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"AI Auditing & Security Architecture","url":"https://academy.aivric.com/foundations/ai-auditing/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

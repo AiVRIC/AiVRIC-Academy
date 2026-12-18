@@ -1,0 +1,168 @@
+<section class="lx-sec" id="principles">
+  <h2><span class="lx-n">1</span>Design principles</h2>
+  <p>Lessons 1 to 4 described attacks. This lesson assembles the defences into an architecture. Three principles shape every decision in it.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Assume steering</p>
+      <p class="lx-trio-q">What if the model obeys the attacker?</p>
+      <p>Design as if any model that reads untrusted text can be made to follow it. Then ask what the worst result would be, and limit that.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Enforce outside the model</p>
+      <p class="lx-trio-q">Where does the rule really live?</p>
+      <p>Permissions, limits and approvals belong in code and infrastructure the model cannot talk its way past. Prompts guide; they do not enforce.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Layer and observe</p>
+      <p class="lx-trio-q">If one layer fails, what catches it?</p>
+      <p>No single filter is reliable. Combine several imperfect ones, and log enough to see what got through.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lx-sec" id="reference">
+  <h2><span class="lx-n">2</span>A reference architecture</h2>
+  <p>The figure shows a reference architecture for an LLM application with retrieval and tools. Names vary between organizations and cloud platforms, but the components recur.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 360" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">Reference architecture for a secured LLM application</title>
+      <desc id="fig5-d">A user reaches the application through normal authentication. The application sends every model request through an AI gateway, which applies authentication, quotas, input filters, data redaction and routing, then forwards to either an API model or a self-hosted model. Responses return through output filters in the same gateway. The application's retrieval service queries a vector store, filtered by the user's permissions. A tool gateway executes tool calls with scoped credentials from a secrets service, in a sandbox with restricted network egress. A model registry supplies signed, scanned model artifacts with a bill of materials to the self-hosted runtime. All components send logs to a telemetry pipeline that feeds security monitoring.</desc>
+      <defs>
+        <marker id="fig5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="40" width="100" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="60" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">User</text>
+        <rect x="150" y="40" width="140" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="220" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Application</text>
+        <text x="220" y="82" text-anchor="middle">user identity kept</text>
+        <rect x="330" y="20" width="200" height="96" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="430" y="42" text-anchor="middle" fill="#eef2f8" font-weight="600">AI gateway</text>
+        <text x="430" y="62" text-anchor="middle">auth, quotas, routing</text>
+        <text x="430" y="80" text-anchor="middle">input and output filters</text>
+        <text x="430" y="98" text-anchor="middle">redaction, logging</text>
+        <rect x="580" y="20" width="170" height="44" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="665" y="47" text-anchor="middle" fill="#eef2f8">API model</text>
+        <rect x="580" y="76" width="170" height="44" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="665" y="103" text-anchor="middle" fill="#eef2f8">Self-hosted model</text>
+        <rect x="150" y="150" width="140" height="64" rx="10" fill="rgba(0,209,255,.06)" stroke="#00d1ff"/>
+        <text x="220" y="176" text-anchor="middle" fill="#eef2f8" font-weight="600">Retrieval</text>
+        <text x="220" y="196" text-anchor="middle">filtered by user rights</text>
+        <rect x="10" y="150" width="110" height="64" rx="10" fill="rgba(127,138,157,.10)" stroke="#7f8a9d"/>
+        <text x="65" y="176" text-anchor="middle" fill="#eef2f8">Vector store</text>
+        <text x="65" y="196" text-anchor="middle">chunk permissions</text>
+        <rect x="330" y="150" width="200" height="64" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/>
+        <text x="430" y="174" text-anchor="middle" fill="#eef2f8" font-weight="600">Tool gateway</text>
+        <text x="430" y="194" text-anchor="middle">scoped credentials, approvals</text>
+        <rect x="580" y="150" width="140" height="64" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="650" y="174" text-anchor="middle" fill="#eef2f8">Sandbox</text>
+        <text x="650" y="194" text-anchor="middle">egress allow-list</text>
+        <rect x="580" y="236" width="170" height="54" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="665" y="259" text-anchor="middle" fill="#eef2f8" font-weight="600">Model registry</text>
+        <text x="665" y="277" text-anchor="middle">signed, scanned, BOM</text>
+        <rect x="330" y="236" width="200" height="54" rx="10" fill="rgba(127,138,157,.10)" stroke="#7f8a9d"/>
+        <text x="430" y="268" text-anchor="middle" fill="#eef2f8">Secrets service</text>
+        <rect x="10" y="316" width="740" height="34" rx="8" fill="rgba(167,139,250,.06)" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <text x="380" y="338" text-anchor="middle">telemetry: prompts, retrieved sources, tool calls, filter decisions, outputs, to security monitoring</text>
+        <g fill="none" stroke="#b6bfce" stroke-width="1.4">
+          <path d="M110 68 L148 68" marker-end="url(#fig5-arrow)"/>
+          <path d="M290 68 L328 68" marker-end="url(#fig5-arrow)"/>
+          <path d="M530 46 L578 42" marker-end="url(#fig5-arrow)"/>
+          <path d="M530 90 L578 98" marker-end="url(#fig5-arrow)"/>
+          <path d="M220 96 L220 148" marker-end="url(#fig5-arrow)"/>
+          <path d="M150 182 L122 182" marker-end="url(#fig5-arrow)"/>
+          <path d="M290 96 Q 320 130 360 148" marker-end="url(#fig5-arrow)"/>
+          <path d="M530 182 L578 182" marker-end="url(#fig5-arrow)"/>
+          <path d="M430 236 L430 216" marker-end="url(#fig5-arrow)"/>
+          <path d="M738 236 L738 122" marker-end="url(#fig5-arrow)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every model request passes through one gateway; retrieval and tools enforce the user's rights in code; models come only from a controlled registry; everything is logged.</figcaption>
+  </figure>
+  <p>The key property is that there is <strong>one path</strong> to a model. If teams can call model APIs directly from their own code, with their own keys, the gateway's controls are optional, and an auditor will find that the most sensitive application is the one that bypasses them.</p>
+</section>
+
+<section class="lx-sec" id="gateway">
+  <h2><span class="lx-n">3</span>The AI gateway and guardrails</h2>
+  <p>An <strong>AI gateway</strong> is a proxy between applications and models. It centralizes controls that every application needs: authentication and quotas, routing to approved models only, redaction of sensitive data before it leaves the organization, logging, and the filters often called <strong>guardrails</strong>.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Input filters</p><p>Detect likely prompt injection or jailbreak attempts, block prohibited topics, cap length, and find personal or confidential data so it can be masked or the request refused.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Output filters</p><p>Check responses for sensitive data patterns, harmful content, links and markup that should not render, and claims that conflict with approved sources. Validate structured output against its schema.</p></div>
+  </div>
+  <p>Guardrails come in two kinds. <strong>Deterministic checks</strong>, such as a regular expression for account numbers, a schema validation or an allow-list of domains, are predictable and testable. <strong>Model-based classifiers</strong> catch more varied attacks but can themselves be fooled, add latency, and produce false positives that frustrate users. Prefer deterministic checks where a rule can be written, use classifiers for the rest, and test both against a regression suite (lesson 6).</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A guardrail is a control, so it needs what any control needs: an owner, a defined purpose, thresholds, change control and evidence that it works. "We use the provider's safety filter" is not a design. Ask what it blocks, what it misses, how anyone would know, and who changes its settings.</p></aside>
+</section>
+
+<section class="lx-sec" id="enforcement">
+  <h2><span class="lx-n">4</span>Permissions, secrets and isolation</h2>
+  <p>The controls that limit damage when a model is steered all sit in this layer.</p>
+  <ul class="lx-checklist">
+    <li><strong>Permission-aware retrieval.</strong> Carry the user's identity from the application to retrieval, store access rights with each indexed chunk, and filter at query time. Re-sync rights when they change at the source. The model should never see a document the user could not open directly.</li>
+    <li><strong>Scoped tool credentials.</strong> Tools act with short-lived, narrowly scoped credentials issued per task, ideally on behalf of the user, as in lesson 4.</li>
+    <li><strong>Secrets outside the context.</strong> API keys, database passwords and tokens live in a secrets service used by the application and tool gateway, never in prompts, retrieved text or model-visible configuration.</li>
+    <li><strong>Sandboxing.</strong> Code the model writes or a tool runs executes in an isolated environment, such as a locked-down container or lightweight virtual machine, with no standing credentials and network egress limited to an allow-list.</li>
+    <li><strong>Tenant separation.</strong> Separate indexes, memory stores and caches per customer or business unit where data must not mix.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Larkspur's internal assistant could originally answer from any document in the shared intranet. After a test showed it summarizing an HR investigation file for an employee in another department, Larkspur rebuilt the index to carry document permissions, filtered retrieval by the signed-in user, and found and fixed the folder that had been shared with everyone by mistake.</p></aside>
+</section>
+
+<section class="lx-sec" id="telemetry">
+  <h2><span class="lx-n">5</span>Logging and telemetry</h2>
+  <p>AI incidents are hard to investigate without the right logs, because the cause is often text: a retrieved paragraph, a tool's output, a phrase in a prompt. Log, for each interaction, the user and application identity, the model and version, the prompt and system prompt version, the sources retrieved, every tool call with its arguments and result, each guardrail decision, and the final output. Feed these to security monitoring with detections for patterns such as repeated filter hits from one user, unusual tool sequences, outbound data in tool arguments, and spikes in volume or cost. Shared conventions for AI telemetry are emerging in open observability projects, but are still changing.</p>
+  <p>These logs contain personal and confidential data, so they need their own access controls, retention limits and redaction. Decide retention deliberately: long enough for investigation and any legal duty, such as the EU AI Act's requirement for deployers of high-risk systems to keep the logs under their control for at least six months, and no longer.</p>
+</section>
+
+<section class="lx-sec" id="supply-chain">
+  <h2><span class="lx-n">6</span>The model and artifact supply chain</h2>
+  <p>A model file is an executable dependency. Treat models, adapters and datasets the way mature teams treat software packages.</p>
+  <ul class="lx-checklist">
+    <li><strong>A model registry</strong> as the only source for production models, with approval before a model enters and a record of who approved it.</li>
+    <li><strong>Safe formats and scanning.</strong> Some common serialization formats, notably Python's pickle, can execute arbitrary code when a file is loaded. Prefer formats that store only weights, such as safetensors, scan files from outside sources before use, and load untrusted models only in a sandbox.</li>
+    <li><strong>Signing and verification.</strong> Sign models when they are produced and verify signatures before loading. Open specifications for model signing, such as the OpenSSF model signing work released in 2025, build on the same tooling used to sign software.</li>
+    <li><strong>An AI bill of materials.</strong> An ML-BOM or AI-BOM records a model's base model, datasets, libraries and licences. CycloneDX supports ML-BOMs and SPDX 3.0 includes AI and dataset profiles. It lets you answer "which systems use that model?" when a weakness is published.</li>
+    <li><strong>Dependency hygiene</strong> for ML libraries, inference servers and notebooks, which have had serious vulnerabilities of their own.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="deployment">
+  <h2><span class="lx-n">7</span>Self-hosted versus API models</h2>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Concern</th><th>Model through a provider API</th><th>Self-hosted model</th></tr></thead>
+      <tbody>
+        <tr><td>Data leaving the organization</td><td>Prompts and outputs go to the provider; contract terms on retention and training use are the main control</td><td>Data stays in your environment, if the deployment is configured to keep it there</td></tr>
+        <tr><td>Model integrity</td><td>The provider's responsibility, and the model can change behind the API</td><td>Yours: registry, signing, scanning, safe formats</td></tr>
+        <tr><td>Infrastructure security</td><td>Largely the provider's, evidenced through their assurance reports</td><td>Yours: GPU hosts, inference servers, endpoints, patching</td></tr>
+        <tr><td>Safety and filtering</td><td>Provider filters plus your gateway</td><td>Only what you build or deploy</td></tr>
+        <tr><td>Version control</td><td>Pin model versions where the provider allows, and watch deprecation notices</td><td>Full control over when versions change</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Neither option is inherently safer. Self-hosting removes a third party and adds a large set of controls you must now run. Many organizations use both, which is another reason to put one gateway in front of all of them.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: run an architecture review</h2>
+  <ol class="lx-steps">
+    <li><strong>Find every path to a model.</strong> Search for model API keys in code and secrets stores. Any path that skips the gateway is a finding.</li>
+    <li><strong>Trace the user's identity</strong> from sign-in to retrieval and tools. Note any point where it is replaced by a service account.</li>
+    <li><strong>List the guardrails</strong>, with owner, purpose and the last test result for each.</li>
+    <li><strong>Check one model's origin.</strong> From the production model, trace back to registry entry, signature, scan result and bill of materials.</li>
+    <li><strong>Read one interaction's logs.</strong> Could you reconstruct what the model saw and did?</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>AI gateway</dt><dd>A proxy between applications and models that centralizes authentication, quotas, routing, filtering and logging.</dd></div>
+    <div><dt>Guardrail</dt><dd>A check applied to model input or output to block or modify unwanted content or actions.</dd></div>
+    <div><dt>Permission-aware retrieval</dt><dd>Retrieval that returns only content the requesting user is entitled to see, enforced at query time.</dd></div>
+    <div><dt>Sandbox</dt><dd>An isolated environment with restricted credentials and network access in which untrusted code or tools run.</dd></div>
+    <div><dt>Model registry</dt><dd>A controlled store of approved model versions with their metadata, approvals and provenance.</dd></div>
+    <div><dt>Model signing</dt><dd>Cryptographically signing a model artifact so its origin and integrity can be verified before it is loaded.</dd></div>
+    <div><dt>ML-BOM / AI-BOM</dt><dd>A bill of materials listing a model's components, such as base model, datasets, libraries and licences.</dd></div>
+    <div><dt>Pickle</dt><dd>A Python serialization format that can execute code when a file is loaded, which makes untrusted model files in it dangerous.</dd></div>
+  </dl>
+</section>
