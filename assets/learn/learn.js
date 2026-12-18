@@ -53,7 +53,10 @@
         if (!best || (c.t || 0) > (best.t || 0)) best = { k: k, next: next, n: c.done.length, t: c.t || 0 };
       });
       if (best) {
-        card.href = best.k.url + best.next.slug + '/';
+        // course URLs are relative to the site root, not to this page (school pages sit one level down)
+        var me = document.querySelector('script[src*="assets/learn/learn.js"]');
+        var root = me ? me.src.replace(/assets\/learn\/learn\.js.*$/, '') : location.origin + '/';
+        card.href = root + best.k.url + best.next.slug + '/';
         $('[data-continue-course]', card).textContent = best.k.title;
         $('[data-continue-lesson]', card).textContent = best.next.title;
         var ring = $('.lx-continue-ring', card); var pct = Math.round(100 * best.n / best.k.lessons.length);
