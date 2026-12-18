@@ -1,0 +1,182 @@
+<section class="lx-sec" id="what">
+  <h2><span class="lx-n">1</span>What data governance is, and is not</h2>
+  <p>Data governance is the exercise of authority and control over how data and information are managed: who makes which decisions, by what rules, and how anyone knows the rules are being followed. It is not the same as data management. Management does the work of building pipelines, fixing records and running repositories. Governance decides what that work should achieve and holds people to account for it.</p>
+  <p>The distinction mirrors security governance in the GRC Management course, and the same pattern applies: direction, accountability and oversight. What changes is the subject. Data governance answers questions such as these.</p>
+  <ul class="lx-list">
+    <li>What does "active customer" mean, and which system holds the authoritative list?</li>
+    <li>Who may approve a new use of shipment data, such as sharing it with a partner or using it to train a model?</li>
+    <li>What quality is good enough for invoicing, and who fixes it when it falls short?</li>
+    <li>How long is each type of information kept, and who signs off on disposal?</li>
+  </ul>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Data governance</strong> is the system of decision rights, policies, roles and oversight that determines how an organization's data and information are defined, used, protected, kept and disposed of.</p></aside>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A governance program that produces policies but changes no decisions is theatre. The test of governance is whether a contested question, such as two departments with different revenue figures, gets settled by a named person through a known process.</p></aside>
+</section>
+
+<section class="lx-sec" id="model">
+  <h2><span class="lx-n">2</span>Choosing an operating model</h2>
+  <p>The operating model describes where decisions are made and where the work is done. There are three broad shapes, and most organizations settle on a mix.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Centralized</p>
+      <p class="lx-trio-q">One team decides and does</p>
+      <p>A central data office sets every standard and owns most stewardship. Consistent and quick to start, but distant from the business and easily overloaded.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Federated</p>
+      <p class="lx-trio-q">Domains decide within shared rules</p>
+      <p>Business domains own their data and stewards, under enterprise-wide standards. Close to the work, but needs strong coordination to avoid drift.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Hybrid</p>
+      <p class="lx-trio-q">Central rules, local ownership</p>
+      <p>A small central office sets policy, tooling and shared definitions, while domain owners and stewards make day-to-day decisions. The most common result.</p>
+    </div>
+  </div>
+  <p>Architectural ideas such as data mesh push hard toward the federated end, treating each domain's data as a product with its own owner. They still need a shared layer of governance for definitions, interoperability, security and retention. Decentralizing the work does not remove the need for common rules; it raises it.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">Big Venture's hybrid data governance operating model</title>
+      <desc id="fig2-d">Three tiers. At the top, the executive sponsor, the CIO. Below, the data governance council, which sets policy, resolves disputes and approves standards. Beside the council, a small data governance office that runs the program. At the bottom, three domains, operations, finance and customer, each with a data owner and stewards, supported by custodians in engineering and IT. Arrows show escalation going up and policy and standards going down.</desc>
+      <defs>
+        <marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="280" y="16" width="200" height="44" rx="10" fill="rgba(167,139,250,.10)" stroke="#a78bfa"/>
+        <text x="380" y="36" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Executive sponsor</text>
+        <text x="380" y="52" text-anchor="middle">CIO</text>
+        <rect x="200" y="96" width="360" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="118" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Data governance council</text>
+        <text x="380" y="138" text-anchor="middle">sets policy, approves standards, settles disputes</text>
+        <rect x="590" y="96" width="150" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/>
+        <text x="665" y="118" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Governance office</text>
+        <text x="665" y="138" text-anchor="middle">runs the program</text>
+        <g fill="rgba(46,229,157,.08)" stroke="#2ee59d">
+          <rect x="40" y="196" width="200" height="62" rx="10"/>
+          <rect x="280" y="196" width="200" height="62" rx="10"/>
+          <rect x="520" y="196" width="200" height="62" rx="10"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="140" y="218" fill="#eef2f8" font-size="13" font-weight="600">Operations domain</text>
+          <text x="140" y="238">owner: VP of Operations</text>
+          <text x="140" y="252" font-size="11" fill="#7f8a9d">stewards: shipments, sites</text>
+          <text x="380" y="218" fill="#eef2f8" font-size="13" font-weight="600">Finance domain</text>
+          <text x="380" y="238">owner: CFO</text>
+          <text x="380" y="252" font-size="11" fill="#7f8a9d">stewards: billing, ledger</text>
+          <text x="620" y="218" fill="#eef2f8" font-size="13" font-weight="600">Customer domain</text>
+          <text x="620" y="238">owner: VP of Sales</text>
+          <text x="620" y="252" font-size="11" fill="#7f8a9d">stewards: accounts, contracts</text>
+        </g>
+        <g stroke="#b6bfce" stroke-width="1.2" fill="none">
+          <path d="M380 62 L380 94" marker-end="url(#fig2-arrow)"/>
+          <path d="M560 123 L588 123" marker-end="url(#fig2-arrow)"/>
+          <path d="M300 152 L160 194" marker-end="url(#fig2-arrow)"/>
+          <path d="M380 152 L380 194" marker-end="url(#fig2-arrow)"/>
+          <path d="M460 152 L600 194" marker-end="url(#fig2-arrow)"/>
+        </g>
+        <text x="380" y="286" text-anchor="middle" fill="#7f8a9d">custodians in platform engineering and IT run the systems for every domain</text>
+        <text x="170" y="170" fill="#7f8a9d" font-size="11">policy and standards down, escalation up</text>
+      </g>
+    </svg>
+    <figcaption>A small central office and council set shared rules; domain owners and stewards make most decisions close to the work.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="council">
+  <h2><span class="lx-n">3</span>The council, policies and decision rights</h2>
+  <p>Most programs anchor on a <strong>data governance council</strong>: the data owners for each major domain, the records manager, and representatives from legal, privacy, security and enterprise architecture, with a sponsor in the chair. Like any steering committee, it needs a charter that sets its purpose, membership, quorum, decision rights and escalation route. Big Venture's council meets monthly, chaired by the CIO, with internal audit attending without a vote.</p>
+  <p>The council approves a small set of documents. Keep the hierarchy short; most organizations need far fewer than they think.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Information management policy</p><p>Principles and accountability: information is an asset, every domain has an owner, records are kept in approved repositories, retention is set by the schedule.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Standards</p><p>Specific, testable rules: required metadata, naming conventions, quality thresholds for critical data, approved repositories by information type.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Retention schedule</p><p>The approved periods for each record class, covered in lesson 5. Often approved by legal and the council together.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Procedures</p><p>How to request access, raise a data issue, place a legal hold or retire a system. Owned by the teams that do the work.</p></div>
+  </div>
+  <p>Decision rights turn the policy into action. A short RACI for recurring information decisions prevents the most common argument, which is about who gets to decide.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Decision</th><th>Council</th><th>Data owner</th><th>Steward</th><th>Records manager</th><th>Custodian</th></tr></thead>
+      <tbody>
+        <tr><td>Agree an enterprise definition</td><td>A</td><td>C</td><td>R</td><td>I</td><td>I</td></tr>
+        <tr><td>Approve a new use of a dataset</td><td>I</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+        <tr><td>Set a retention period</td><td>A</td><td>C</td><td>I</td><td>R</td><td>I</td></tr>
+        <tr><td>Fix a data quality defect</td><td>I</td><td>A</td><td>R</td><td>I</td><td>R</td></tr>
+        <tr><td>Approve disposition of a record series</td><td>I</td><td>A</td><td>I</td><td>R</td><td>R</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">4</span>Owners, stewards and custodians</h2>
+  <p>The three roles introduced in lesson 1 are where governance meets daily work. The Data Security and Privacy course describes them from a protection angle; here the focus is on what each does for the information itself.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Data owner</p><p>A senior business leader accountable for a domain. Approves definitions, access and new uses, sets quality expectations and signs off retention and disposition. Owners are accountable; they rarely do the hands-on work.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Business steward</p><p>A subject-matter expert in the domain who maintains definitions in the glossary, writes quality rules, triages issues and answers "what does this field mean?"</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Technical steward</p><p>An engineer or analyst who knows how the data is stored, moved and transformed, and maintains the technical metadata and lineage.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Custodian</p><p>The team operating the system: backups, access provisioning, retention settings and deletion jobs, carried out as the owner directs.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture's sales and finance teams reported different counts of active customers to the board. The council asked the customer domain owner to decide. The steward drafted a definition (an account with at least one billed shipment in the last twelve months), finance and sales were consulted, the owner approved it, and both reports switched to it the following quarter.</p></aside>
+  <p>Stewardship is usually part of an existing job, not a new one. Write it into role descriptions and objectives, and give stewards time for it. Unrecognized stewardship quietly stops.</p>
+</section>
+
+<section class="lx-sec" id="dmbok">
+  <h2><span class="lx-n">5</span>The DAMA-DMBOK knowledge areas</h2>
+  <p>The Data Management Body of Knowledge, published by DAMA International and now in its second edition (DAMA-DMBOK 2, since reissued as a revised edition), is the most widely used map of the field. It places data governance at the center of a wheel of knowledge areas that governance oversees.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Knowledge area</th><th>In one line</th><th>Where in this course</th></tr></thead>
+      <tbody>
+        <tr><td>Data governance</td><td>Authority and control over data management</td><td>This lesson</td></tr>
+        <tr><td>Data architecture</td><td>The blueprint of data across the enterprise</td><td>Lesson 3</td></tr>
+        <tr><td>Data modeling and design</td><td>Structuring data in models and schemas</td><td>Outside scope</td></tr>
+        <tr><td>Data storage and operations</td><td>Running the databases and stores</td><td>Lesson 7</td></tr>
+        <tr><td>Data security</td><td>Protecting data from misuse</td><td>Data Security and Privacy course</td></tr>
+        <tr><td>Data integration and interoperability</td><td>Moving and combining data between systems</td><td>Lesson 3, lineage</td></tr>
+        <tr><td>Document and content management</td><td>Unstructured information and records</td><td>Lesson 5</td></tr>
+        <tr><td>Reference and master data</td><td>Shared, consistent core entities and codes</td><td>Lesson 6</td></tr>
+        <tr><td>Data warehousing and business intelligence</td><td>Data for reporting and analysis</td><td>Outside scope</td></tr>
+        <tr><td>Metadata management</td><td>Data about data: catalogs, glossaries, lineage</td><td>Lesson 3</td></tr>
+        <tr><td>Data quality</td><td>Fitness of data for its use</td><td>Lesson 6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Use the wheel as a checklist of what governance must eventually cover, not as a sequence to implement. Most programs start with the two or three areas causing the most pain.</p>
+</section>
+
+<section class="lx-sec" id="metrics">
+  <h2><span class="lx-n">6</span>Showing governance works</h2>
+  <p>Governance competes for executive attention, so it needs evidence. Good measures show coverage, activity and outcome.</p>
+  <ul class="lx-checklist">
+    <li><strong>Coverage:</strong> the share of critical data elements with an owner, a steward and an approved definition.</li>
+    <li><strong>Activity:</strong> issues raised and resolved, decisions made by the council, and average time to settle a definition dispute.</li>
+    <li><strong>Outcome:</strong> quality scores on critical data, reports reconciled without manual adjustment, and time saved finding information.</li>
+    <li><strong>Lifecycle:</strong> record series with an applied retention rule, and volume disposed of on schedule.</li>
+  </ul>
+  <p>Report a handful of these to the council every month and to the executive sponsor every quarter, with the decisions you need from them.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: settle one contested definition</h2>
+  <p>Choose a term that two teams report differently, such as active customer, on-time delivery or headcount.</p>
+  <ol class="lx-steps">
+    <li><strong>Collect the versions.</strong> Write down each team's definition, the system it comes from and the number it produces.</li>
+    <li><strong>Find the owner.</strong> Identify the business leader with authority over the domain. If no one does, that is your first council agenda item.</li>
+    <li><strong>Draft one definition</strong> with a steward, including the calculation, the source system and any exclusions.</li>
+    <li><strong>Consult and decide.</strong> Circulate the draft to affected teams, then have the owner approve it and record the decision.</li>
+    <li><strong>Publish and switch.</strong> Add it to the glossary and set a date when every report must use it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Data governance</dt><dd>The decision rights, policies, roles and oversight that determine how data and information are managed.</dd></div>
+    <div><dt>Operating model</dt><dd>Where governance decisions are made and work is done: centralized, federated or hybrid.</dd></div>
+    <div><dt>Data governance council</dt><dd>The standing body of owners and partners that approves policy and standards and settles disputes.</dd></div>
+    <div><dt>Decision rights</dt><dd>The agreed allocation of who decides, does, is consulted and is informed for each recurring information decision.</dd></div>
+    <div><dt>Business steward</dt><dd>A domain expert who maintains definitions and quality rules and triages issues for the data owner.</dd></div>
+    <div><dt>Technical steward</dt><dd>A specialist who maintains technical metadata and lineage for a domain's data.</dd></div>
+    <div><dt>DAMA-DMBOK</dt><dd>DAMA International's Data Management Body of Knowledge, which maps data management into knowledge areas around governance.</dd></div>
+    <div><dt>Critical data element</dt><dd>A data item important enough to the business that it gets an owner, a definition and quality monitoring.</dd></div>
+  </dl>
+</section>

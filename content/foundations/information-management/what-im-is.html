@@ -1,0 +1,150 @@
+<section class="lx-sec" id="asset">
+  <h2><span class="lx-n">1</span>Information as an asset</h2>
+  <p>Every organization runs on information: contracts, customer records, designs, invoices, emails, chat threads, logs and the databases behind its products. Most treat that information as a by-product of work rather than something to be managed. Information management is the discipline that treats it as an asset: something with value, cost and risk, which someone owns and which is looked after for as long as it is worth keeping and no longer.</p>
+  <p>Thinking of information as an asset changes the questions people ask. A finance team would never accept "we're not sure how many trucks we own or where they are." Yet most organizations cannot say with confidence what information they hold, which copy is the authoritative one, who may use it or when it may be deleted. Those four questions run through this whole course.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Value</p>
+      <p class="lx-trio-q">What does it let us do?</p>
+      <p>Serve customers, make decisions, prove what happened, meet obligations and, increasingly, train and ground AI systems.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Cost</p>
+      <p class="lx-trio-q">What does it take to keep?</p>
+      <p>Storage, backups, licences, migration effort, and the staff time spent searching for things or reconciling conflicting copies.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Risk</p>
+      <p class="lx-trio-q">What could it cost us?</p>
+      <p>Exposure in a breach, discovery in litigation, wrong decisions made on bad data, and failure to produce a record a regulator or court asks for.</p>
+    </div>
+  </div>
+  <p>The examples in this course follow Big Venture Incorporated, a fictional freight-software company of about 600 people. Its customers book and track shipments on its web platform, and its four distribution centers run on a warehouse management system. You may know it from the GRC Management and Data Security and Privacy courses.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Information management</strong> is the discipline of governing information across its whole life, so the organization knows what it holds, can find and trust it, uses it appropriately, keeps what it must, and disposes of the rest on purpose.</p></aside>
+</section>
+
+<section class="lx-sec" id="dir">
+  <h2><span class="lx-n">2</span>Data, information and records</h2>
+  <p>Three words are used loosely in most organizations. The distinction matters, because each one is managed in a different way.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Data</p><p>Facts in raw form, usually structured: a row in the shipments table with a weight, a postal code and a timestamp. Data on its own carries little meaning until it is put in context.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Information</p><p>Data given context and meaning so people can act on it: the weekly report showing late deliveries by depot, or a customer's account history on one screen.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Records</p><p>Information created or received in the course of business and kept as evidence of what was done or decided: the signed customer contract, the approved invoice, the board minutes, the delivery confirmation.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Content</p><p>A practical umbrella for unstructured information: documents, emails, chat, images and recordings. Much of it is transitory; some of it is a record.</p></div>
+  </div>
+  <p>The test for a record is not its format but its purpose. A chat message in which a sales director agrees a price change with a customer is a record, even though it lives in a collaboration tool. A draft contract circulated for comments is usually not, but the signed version is. ISO 15489-1:2016, the international standard for records management, defines records as information created, received and maintained as evidence and as an asset by an organization, in pursuit of legal obligations or in the course of business. Lesson 5 builds on that definition.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Data teams and records teams often use different vocabularies for the same thing. A data engineer's "table retention setting" and a records manager's "retention period" should be the same decision. Where they are not, one of them is wrong.</p></aside>
+</section>
+
+<section class="lx-sec" id="lifecycle">
+  <h2><span class="lx-n">3</span>The information lifecycle</h2>
+  <p>Information passes through a predictable set of stages. The Data Security and Privacy Fundamentals course looks at the lifecycle through a security and privacy lens: is each stage lawful and protected? Here the question at each stage is different: is the information captured properly, findable, trustworthy and kept for the right length of time?</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 270" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The information lifecycle</title>
+      <desc id="fig1-d">Six stages in a row joined by arrows: create or capture, use, share, store, retain and dispose. Under each stage is the information management question it raises: captured with metadata, the trusted version, shared under agreed rules, in an approved repository, kept as the schedule says, and disposed of with evidence. A dashed line below shows that a legal hold can pause the path from retain to dispose.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="20" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE PIECE OF INFORMATION, SIX STAGES</text>
+        <g fill="rgba(0,209,255,.08)" stroke="#00d1ff">
+          <rect x="20" y="50" width="100" height="56" rx="10"/>
+          <rect x="145" y="50" width="100" height="56" rx="10"/>
+          <rect x="270" y="50" width="100" height="56" rx="10"/>
+          <rect x="395" y="50" width="100" height="56" rx="10"/>
+          <rect x="520" y="50" width="100" height="56" rx="10"/>
+        </g>
+        <rect x="645" y="50" width="100" height="56" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/>
+        <g fill="#eef2f8" font-size="13" font-weight="600" text-anchor="middle">
+          <text x="70" y="76">Create or</text><text x="70" y="92">capture</text>
+          <text x="195" y="83">Use</text>
+          <text x="320" y="83">Share</text>
+          <text x="445" y="83">Store</text>
+          <text x="570" y="83">Retain</text>
+          <text x="695" y="83">Dispose</text>
+        </g>
+        <g stroke="#7f8a9d" stroke-width="1.4" fill="none">
+          <path d="M120 78 L143 78"/><path d="M245 78 L268 78"/><path d="M370 78 L393 78"/><path d="M495 78 L518 78"/><path d="M620 78 L643 78"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="70" y="134">named, described,</text><text x="70" y="150">owner assigned</text>
+          <text x="195" y="134">the trusted</text><text x="195" y="150">version, in context</text>
+          <text x="320" y="134">under agreed</text><text x="320" y="150">rules and terms</text>
+          <text x="445" y="134">in an approved</text><text x="445" y="150">repository</text>
+          <text x="570" y="134">as long as the</text><text x="570" y="150">schedule says</text>
+          <text x="695" y="134">on time, with</text><text x="695" y="150">evidence</text>
+        </g>
+        <path d="M570 180 L570 204 L695 204 L695 180" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"/>
+        <text x="632" y="226" text-anchor="middle" fill="#a78bfa">a legal hold pauses this step</text>
+        <text x="20" y="256" fill="#7f8a9d">Records are fixed once declared; other information may change at every stage.</text>
+      </g>
+    </svg>
+    <figcaption>Most organizations manage the first three stages reasonably well and neglect the last two. Information that is never disposed of keeps its cost and risk forever.</figcaption>
+  </figure>
+  <ul class="lx-list">
+    <li><strong>Create or capture.</strong> Information is born in an application, a document, a message or a scan. Good capture gives it a name, basic metadata and an owner at the start, when it is cheap.</li>
+    <li><strong>Use.</strong> People and systems act on it. The question is whether they are using the authoritative version or a stale copy.</li>
+    <li><strong>Share.</strong> It moves inside the organization and out to customers, suppliers and regulators, ideally under rules set in advance.</li>
+    <li><strong>Store.</strong> It sits in a repository: a database, a document library, an email archive, a backup. Approved repositories have known owners and controls; shadow ones do not.</li>
+    <li><strong>Retain.</strong> It is kept for a defined period because the law, a contract or the business needs it.</li>
+    <li><strong>Dispose.</strong> At the end of the period it is destroyed, transferred or kept permanently as archives, and the decision is documented.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="fails">
+  <h2><span class="lx-n">4</span>Why it fails</h2>
+  <p>Storage is cheap and deleting feels risky, so the default in most organizations is to keep everything everywhere. That default produces a familiar set of problems.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Sprawl</p><p>The same information copied across file shares, email attachments, personal drives, collaboration sites and analytics extracts, with no one sure which copy is current.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">ROT</p><p>Redundant, obsolete and trivial information: duplicates, superseded versions, and content with no business value, often the bulk of unstructured storage. It costs money to keep and is still searchable in a lawsuit or breach.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Shadow repositories</p><p>Spreadsheets, team databases and unsanctioned cloud storage that hold real business information outside any governed system.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">SaaS and collaboration sprawl</p><p>Every business application, chat workspace and meeting tool becomes a new place where information is created, often with its own retention settings, or none.</p></div>
+    <div class="lx-line-row lx-line-gov"><p class="lx-line-k">No owner</p><p>Underneath all four: nobody is accountable for deciding what the information is, who may use it and when it should go.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>When Big Venture was asked by a customer's auditor for the signed version of a 2021 service agreement, legal found eleven copies across email, two file shares and the sales system. Three differed in their liability clause, and none was clearly the executed version. It took two weeks to establish which one the customer had signed.</p></aside>
+  <p>None of these is a technology problem at root. Tools help, but sprawl comes from the absence of decisions: no agreed repositories, no retention rules, no owner who can say "this copy is the record and the others can go."</p>
+</section>
+
+<section class="lx-sec" id="owners">
+  <h2><span class="lx-n">5</span>Who owns what</h2>
+  <p>Information management is a shared discipline. It works when each role knows its part and fails when everyone assumes someone else is handling it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Role</th><th>What it does</th><th>At Big Venture</th></tr></thead>
+      <tbody>
+        <tr><td>Executive sponsor (CIO or CDO)</td><td>Sets direction for information as an asset, funds the program and chairs or sponsors governance.</td><td>The CIO, who also chairs the data governance council</td></tr>
+        <tr><td>Records manager</td><td>Owns the records policy, retention schedule, legal hold process and disposition.</td><td>A records and information manager in the legal team</td></tr>
+        <tr><td>Information or data owner</td><td>A business leader accountable for an information domain: its definitions, access, quality and retention.</td><td>VP of Operations for shipment data; CFO for finance records</td></tr>
+        <tr><td>Data steward</td><td>Looks after definitions, quality and correct use day to day on the owner's behalf.</td><td>An operations analyst for shipment data</td></tr>
+        <tr><td>Custodian</td><td>Runs the systems that hold the information and applies the technical rules.</td><td>Platform engineering and IT</td></tr>
+        <tr><td>Partners</td><td>Legal, privacy, security and internal audit each bring obligations and oversight.</td><td>General counsel, privacy lead, CISO, internal audit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Some organizations have a chief data officer focused on data as a business resource and a separate records function in legal, with little contact between them. The result is two programs answering the same questions differently. The roles above can sit in different departments, but they need one governance forum, which is the subject of lesson 2.</p>
+  <p>Information management also overlaps with neighbouring disciplines without replacing them. Security protects information; privacy decides whether personal information should be processed at all; information management makes sure it is known, organized, trusted and kept for the right time. Each needs the others' answers.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: take stock of one team's information</h2>
+  <p>Pick one team you know well and spend an hour with its manager.</p>
+  <ol class="lx-steps">
+    <li><strong>List where its information lives.</strong> Applications, shared drives, document libraries, chat channels, email, spreadsheets and any personal or unsanctioned storage. Count the places.</li>
+    <li><strong>Find its records.</strong> Ask which items would be needed to prove what the team did or decided, and where the authoritative copy of each is kept.</li>
+    <li><strong>Estimate the ROT.</strong> Look at one shared location and judge roughly how much is duplicate, superseded or trivial.</li>
+    <li><strong>Name the owners.</strong> For each main type of information, write down who decides who may use it and when it can be deleted. Mark the blanks.</li>
+    <li><strong>Check the end of life.</strong> Ask what happens to the team's information when a project closes or a person leaves. If the answer is "nothing," you have found the first gap.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Information management</dt><dd>Governing information across its lifecycle so it is known, findable, trusted, appropriately used, retained as required and disposed of on purpose.</dd></div>
+    <div><dt>Data</dt><dd>Facts in raw form, often structured, that gain meaning when put in context.</dd></div>
+    <div><dt>Information</dt><dd>Data given context and meaning so that people can act on it.</dd></div>
+    <div><dt>Record</dt><dd>Information created, received and kept as evidence of business activity, whatever its format.</dd></div>
+    <div><dt>Information lifecycle</dt><dd>The stages information passes through: create or capture, use, share, store, retain and dispose.</dd></div>
+    <div><dt>ROT</dt><dd>Redundant, obsolete and trivial information that carries cost and risk but no business value.</dd></div>
+    <div><dt>Shadow repository</dt><dd>A store of business information outside any governed, approved system.</dd></div>
+    <div><dt>Data owner</dt><dd>The business leader accountable for an information domain's definitions, access, quality and retention.</dd></div>
+  </dl>
+</section>

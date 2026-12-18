@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Define data quality as fitness for an intended use and apply the six common dimensions",
+    "Write testable quality rules with owner-approved thresholds and monitor them",
+    "Fix quality problems at their root cause rather than downstream",
+    "Explain master and reference data management and the role of ISO 8000"
+  ],
+  "checks": [
+    {
+      "q": "The same Big Venture customer appears as three accounts with slightly different names, each with its own billing history. Which quality dimension has failed?",
+      "options": [
+        "Timeliness",
+        "Validity",
+        "Completeness",
+        "Uniqueness"
+      ],
+      "answer": 3,
+      "why": "Uniqueness asks whether each real-world thing is recorded once. Three accounts for one customer is a uniqueness failure, which master data management addresses through matching and merging."
+    },
+    {
+      "q": "Analysts clean missing shipment weights in the data warehouse every month before billing reports run. The problem never goes away. What should happen?",
+      "options": [
+        "Automate the warehouse cleansing so analysts no longer have to do it by hand",
+        "Trace the defect to where weights enter the system and fix it at that source",
+        "Lower the completeness threshold for weight so that the reports pass the rule",
+        "Remove the weight field from the billing reports and estimate the charges instead"
+      ],
+      "answer": 1,
+      "why": "Cleaning downstream treats the symptom while the cause keeps running. Finding the root cause, such as an integration that treats weight as optional, and fixing it there stops the defect."
+    },
+    {
+      "q": "Who should set the acceptable threshold for completeness of shipment weight used in billing?",
+      "options": [
+        "The data owner for the domain, based on what billing needs",
+        "The data engineers who build and run the billing pipelines",
+        "The vendor of the data quality monitoring tool, by default",
+        "The external auditor, as part of the annual financial audit"
+      ],
+      "answer": 0,
+      "why": "Quality is fitness for an intended use, so thresholds are business decisions. The owner sets them, working with the steward; engineers implement and run the checks."
+    },
+    {
+      "q": "One system records a shipment status as \"DLV\" and another as \"Delivered.\" What is the right approach?",
+      "options": [
+        "Treat it as master data and build a golden record for each individual shipment",
+        "Leave both values, since each system's users already understand their own codes",
+        "Manage one reference code set with an owner and map local values to it",
+        "Delete one of the two systems so that only a single code remains in use"
+      ],
+      "answer": 2,
+      "why": "Status codes are reference data. One managed list per code set, with an owner and change process, and mappings from local variants, keeps them consistent across systems."
+    },
+    {
+      "q": "Big Venture buys a master data tool for customer records, but the project stalls. Sales and finance disagree about what makes two records the same customer. What is missing?",
+      "options": [
+        "A faster matching algorithm with more tuning options in the tool",
+        "A full ISO 8000 implementation before any master data work can begin",
+        "More reference data, such as country and currency code lists",
+        "Governance decisions on ownership, definitions and survivorship rules"
+      ],
+      "answer": 3,
+      "why": "Master data programs fail when treated as technology projects. Who creates customers, what makes two records the same and whose attributes win are governance decisions the tool can only apply."
+    }
+  ]
+}

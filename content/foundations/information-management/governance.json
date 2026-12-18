@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Distinguish data governance from data management",
+    "Choose between centralized, federated and hybrid operating models",
+    "Set up a council, a short policy set and decision rights for recurring information decisions",
+    "Describe the DAMA-DMBOK knowledge areas and measure whether governance is working"
+  ],
+  "checks": [
+    {
+      "q": "Sales and finance report different numbers of active customers to the board. Under a working governance model, who should settle it?",
+      "options": [
+        "The data engineering team, because it builds the pipelines that both reports depend on",
+        "Whichever team presents to the board first, so that the figures stay consistent afterwards",
+        "The customer domain's data owner, using a definition drafted by a steward and recorded",
+        "The external auditor, because it is independent of both the sales and finance functions"
+      ],
+      "answer": 2,
+      "why": "A contested definition is a governance decision. The domain owner holds the authority, a steward does the drafting, affected teams are consulted, and the decision is recorded and published."
+    },
+    {
+      "q": "Big Venture is moving to a data mesh, with each domain owning its data as a product. What does this mean for central governance?",
+      "options": [
+        "Shared rules for definitions, interoperability, security and retention matter more, not less",
+        "Central governance can be retired, because each domain now governs itself independently",
+        "The governance council should take over the domains' stewardship work to keep consistency",
+        "Each domain should write its own retention schedule, without any reference to the others"
+      ],
+      "answer": 0,
+      "why": "Decentralizing the work does not remove the need for common rules. Domains that share nothing in definitions or retention cannot combine their data or answer enterprise obligations."
+    },
+    {
+      "q": "A governance office has published a dozen data policies. A year later, disputes over definitions are still settled by whoever is most senior in the room. What does this indicate?",
+      "options": [
+        "The policies are too short and need more detail on each knowledge area",
+        "The program needs a data catalog tool before decisions can be made",
+        "The council should meet weekly rather than monthly to increase pressure",
+        "Governance is producing documents without changing how decisions are made"
+      ],
+      "answer": 3,
+      "why": "The test of governance is whether contested questions are settled by a named person through a known process. Policies that change no decisions are theatre."
+    },
+    {
+      "q": "In the DAMA-DMBOK framework, where does data governance sit relative to the other knowledge areas?",
+      "options": [
+        "It is one area among equals, to be implemented after data architecture and modeling",
+        "At the center, providing authority and oversight across all the other knowledge areas",
+        "Within data security, as the policy element of the organization's protection program",
+        "At the end of the sequence, once data quality and metadata management are in place"
+      ],
+      "answer": 1,
+      "why": "DAMA-DMBOK places data governance at the center of its wheel. Governance exercises authority over how each of the other knowledge areas is carried out."
+    },
+    {
+      "q": "Which metric best shows whether governance is improving outcomes, rather than just activity?",
+      "options": [
+        "Number of governance council meetings held during the year",
+        "Number of policies and standards published by the governance office",
+        "Reports reconciled without manual adjustment on critical data elements",
+        "Number of stewards who attended the annual governance training session"
+      ],
+      "answer": 2,
+      "why": "Meetings, documents and training attendance are activity measures. Reports that reconcile without manual fixes show that agreed definitions and quality rules are working."
+    }
+  ]
+}

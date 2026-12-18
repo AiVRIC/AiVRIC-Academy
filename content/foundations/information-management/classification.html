@@ -1,0 +1,88 @@
+<section class="lx-sec" id="tool">
+  <h2><span class="lx-n">1</span>Classification as an information management tool</h2>
+  <p>Most people meet classification as a security measure: a label that decides how strongly something is protected. That is part of it, and the Data Security and Privacy Fundamentals course covers how to design the levels, how to discover sensitive data and how data loss prevention enforces the rules. This lesson looks at the other half: classification as a way of telling everyone who handles information what they may do with it, from the moment it is created to the moment it is destroyed.</p>
+  <p>Seen this way, a classification scheme is a set of handling instructions with a short name attached. "Confidential" is useful only if a new employee, a contractor or an automated workflow can turn it into concrete answers: where can I save this, who can I send it to, can I print it, and how do I get rid of it?</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>handling rule</strong> is a specific instruction, tied to a classification level, for how information at that level may be stored, shared, transmitted, printed, kept and disposed of.</p></aside>
+  <p>ISO/IEC 27001:2022 groups these expectations in its Annex A organizational controls: classification of information (5.12), labelling of information (5.13) and information transfer (5.14). The standard requires that rules exist and are followed; the content of the rules is the organization's to decide.</p>
+</section>
+
+<section class="lx-sec" id="levels">
+  <h2><span class="lx-n">2</span>One scheme across security, privacy and records</h2>
+  <p>Big Venture uses four levels: public, internal, confidential and restricted. The privacy course explains how they were defined, by the harm that exposure would cause. Two information management principles shape how the scheme is used day to day.</p>
+  <ul class="lx-list">
+    <li><strong>One scheme, many attributes.</strong> The classification level describes sensitivity. Record class, retention period and whether personal data is present are separate attributes recorded alongside it. Trying to fold them into the level ("Confidential-HR-7 years") produces labels no one can remember.</li>
+    <li><strong>Classification changes over time.</strong> A quarterly results pack is restricted until the announcement, then public. A tender is confidential until the contract is awarded. Owners should set review points and downgrade information when its sensitivity ends, or everything drifts to the highest level and the scheme loses meaning.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Over-classification looks safe but is not. If most documents are marked confidential, people stop reading the label, sharing becomes a constant exception process, and the restricted material that matters gets no more care than the rest.</p></aside>
+</section>
+
+<section class="lx-sec" id="handling">
+  <h2><span class="lx-n">3</span>Handling rules per level</h2>
+  <p>The handling matrix is the most-used page of an information management policy. It should fit on one screen, use plain verbs and avoid tool-specific instructions that go stale. Here is an abridged version of Big Venture's.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Activity</th><th>Internal</th><th>Confidential</th><th>Restricted</th></tr></thead>
+      <tbody>
+        <tr><td>Storage</td><td>Any approved company repository</td><td>Approved repositories for the information type; never on personal devices or accounts</td><td>Named systems only, listed in the asset register</td></tr>
+        <tr><td>Sharing internally</td><td>Any staff member or approved contractor</td><td>People whose role needs it; share links, not attachments</td><td>Named individuals approved by the owner</td></tr>
+        <tr><td>Sharing externally</td><td>With a business reason</td><td>Under contract or a sharing agreement; owner approval for new recipients</td><td>Owner approval each time; agreement required</td></tr>
+        <tr><td>Transmission</td><td>Company email and collaboration tools</td><td>Encrypted channels; no personal email or consumer messaging apps</td><td>Approved secure transfer only</td></tr>
+        <tr><td>Printing</td><td>Permitted</td><td>Only when needed; collect immediately</td><td>Avoid; if printed, numbered and logged</td></tr>
+        <tr><td>Retention</td><td>As the retention schedule sets for the record class</td><td>As the schedule sets</td><td>As the schedule sets</td></tr>
+        <tr><td>Disposal</td><td>Delete normally; paper in recycling</td><td>Secure deletion; paper shredded</td><td>Sanitized media, with a destruction record</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Public information needs only one rule, which is often forgotten: nothing becomes public without approval from its owner. Retention is the same at every level because it depends on what the record is, not how sensitive it is; the classification level governs how it is protected while it is kept and how it is destroyed.</p>
+  <p>Disposal deserves precision because it is where handling rules are most often skipped. NIST SP 800-88, now in Revision 2, is the usual reference for sanitizing media. It distinguishes clearing, purging and destroying, and stresses keeping a record of what was sanitized and how. Lesson 5 returns to disposition and certificates of destruction.</p>
+</section>
+
+<section class="lx-sec" id="labeling">
+  <h2><span class="lx-n">4</span>Labeling that people actually see</h2>
+  <p>A label is how classification travels with information. The privacy course covers metadata labels that let tools enforce rules. For handling, the question is whether a person picking up the information can tell what it is.</p>
+  <ul class="lx-checklist">
+    <li><strong>Default by repository.</strong> Everything in the HR case system is confidential; everything on the public website is public. Defaults cover most information without anyone choosing.</li>
+    <li><strong>Visible markings</strong> on documents, slide footers, email subject lines and report headers for confidential and restricted material.</li>
+    <li><strong>Labels on exports.</strong> Extracts and reports inherit the highest level of their sources. This is where labels most often fall off.</li>
+    <li><strong>Unlabeled means internal.</strong> State a default level for anything unmarked, so a missing label is never read as "public."</li>
+    <li><strong>Physical media and paper</strong> marked on the cover or casing, for the shrinking set of cases where they still exist.</li>
+  </ul>
+</section>
+
+<section class="lx-sec" id="sharing">
+  <h2><span class="lx-n">5</span>Information sharing agreements</h2>
+  <p>When information leaves the organization on a regular basis, a handling matrix is not enough. The other party is not bound by your policy. An <strong>information sharing agreement</strong> sets the terms for a defined, recurring flow of information between organizations, and turns your handling rules into obligations they accept.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Purpose and scope</p><p>Why the information is shared, exactly which fields or documents, and what the recipient may and may not use it for.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Handling and security</p><p>The classification of what is shared, how it is transmitted and stored, who at the recipient may access it, and onward sharing limits.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Quality and changes</p><p>Format, frequency, how errors are reported and corrected, and notice before either side changes the feed.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Retention and return</p><p>How long the recipient keeps it, what happens at the end of the agreement, and evidence of deletion or return.</p></div>
+  </div>
+  <p>Where the shared information is personal data, the agreement sits alongside the processor contracts and transfer mechanisms that privacy law requires, which the privacy course covers. Where it is not personal, as with carrier performance data or pricing, the agreement is often the only control.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Big Venture shares weekly lane volumes with three carrier partners to plan capacity. Before an agreement existed, one carrier had kept four years of files and passed some to a broker. The new agreement limits use to capacity planning, bars onward sharing, and requires deletion of files older than a rolling twelve months, confirmed each year.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">6</span>In practice: test the handling rules on a real day</h2>
+  <p>Pick one confidential information type, such as customer contracts, and follow it through a normal week.</p>
+  <ol class="lx-steps">
+    <li><strong>Read the rule.</strong> Find the handling matrix row for each activity. If staff cannot find the matrix in two minutes, that is a finding.</li>
+    <li><strong>Check storage.</strong> Search for copies outside the approved repository: email attachments, personal drives, exports.</li>
+    <li><strong>Follow one external share.</strong> Confirm the recipient is covered by a contract or sharing agreement and that the channel matches the rule.</li>
+    <li><strong>Check labels on exports.</strong> Open two reports built from the data and see whether they carry the right marking.</li>
+    <li><strong>Watch disposal.</strong> Ask how a retired laptop or a closed contract file is destroyed, and whether a record is kept.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">7</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Handling rule</dt><dd>An instruction tied to a classification level for how information may be stored, shared, transmitted, printed, kept and disposed of.</dd></div>
+    <div><dt>Handling matrix</dt><dd>The one-page table setting handling rules for each activity at each classification level.</dd></div>
+    <div><dt>Over-classification</dt><dd>Marking information at a higher level than its sensitivity warrants, which weakens the meaning of every label.</dd></div>
+    <div><dt>Downgrading</dt><dd>Lowering a classification when information's sensitivity ends, such as after a public announcement.</dd></div>
+    <div><dt>Default label</dt><dd>A classification applied automatically to everything in a repository, without per-item choice.</dd></div>
+    <div><dt>Information sharing agreement</dt><dd>A written agreement setting purpose, handling, quality and retention terms for a recurring flow of information to another organization.</dd></div>
+    <div><dt>Media sanitization</dt><dd>Making data on storage media unrecoverable by clearing, purging or destroying it.</dd></div>
+  </dl>
+</section>
