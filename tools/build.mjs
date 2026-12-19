@@ -16,7 +16,7 @@ const SITE = 'https://academy.aivric.com/';
 const read = (p) => readFileSync(join(repo, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const HEADER = read('partials/header.html'), FOOTER = read('partials/footer.html');
+const FOOTER = read('partials/footer.html');   // the header is the academy's own: see academyHeader()
 const catalog = json('content/catalog.json');
 const BADGES = createRequire(import.meta.url)('../assets/learn/badges.js');
 let written = 0;
@@ -64,6 +64,107 @@ const labSoon = (x) => `<div class="lab-card sx-card is-soon" data-reveal>
             <div class="lx-meta"><span class="lx-chip is-soon"><span class="lx-dot"></span>In development</span></div>
           </div>`;
 
+/* ============================ the academy's own navigation ============================
+   Replaces aivric.com's product menus on academy pages: one mega menu per school, listing every course and lab, with
+   a preview pane (a screenshot of the page, made by tools/previews.mjs) that follows the pointer or the keyboard.
+   It reuses the site header's shell and its script (assets/kit/mnav.*), so the bar, the sheet that opens beneath it
+   and the phone menu behave as they do on aivric.com. assets/learn/nav.js adds the previews and the learner's progress. */
+const CHEV = '<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LAUNCH = 'https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header';
+const pathId = (p) => p.role.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hasPreview = (key) => existsSync(join(repo, `assets/learn/previews/${key}.jpg`));
+function navMenus() {
+  const school = (key) => catalog.schools.find((s) => s.key === key);
+  const courseItem = (c) => ({
+    key: c.slug, href: c.status === 'live' ? c.url : null, title: c.short || c.title, full: c.title, summary: c.summary,
+    meta: c.status === 'live' ? `${c.lessons.length} lessons · ${c.hours}` : 'In writing',
+    chips: c.status === 'live' ? [c.level, c.hours, `${c.lessons.length} lessons`, 'Certificate'] : [c.level, 'In writing'],
+    course: c.status === 'live' ? c.slug : null, order: c.lessons.filter((l) => l.ready).map((l) => l.slug),
+  });
+  const menus = ['foundations', 'platform'].map((key) => {
+    const s = school(key);
+    return { key, label: s.name, tight: s.name.replace(/^AiVRIC /, ''), k: s.name, desc: s.tagline, all: [`All ${s.name} courses`, `${key}/`], cols: 2, items: s.courses.map((k) => courseItem(bySlug[k])) };
+  });
+  const labs = school('labs');
+  if (labs) menus.push({ key: 'labs', label: 'Labs', k: 'Labs', desc: labs.tagline, all: ['All labs', 'labs/'], cols: 1,
+    items: [...LABS.map((l) => ({ key: `lab-${l.slug}`, href: l.url, title: l.title, full: l.title, summary: l.summary, line: l.summary, meta: `${l.eyebrow} · about ${l.minutes} min`, kicker: l.eyebrow,
+      chips: [l.level, `About ${l.minutes} min`, `${l.nDecisions} decisions`, 'After-action report'], lab: l.slug })),
+    ...(catalog.labs_planned || []).map((x) => ({ key: null, href: null, title: x.title, full: x.title, summary: x.summary, line: x.summary, meta: 'In development', kicker: x.eyebrow, chips: ['In development'] }))] });
+  const paths = school('paths');
+  if (paths) menus.push({ key: 'paths', label: 'Paths', k: 'Paths by role', desc: paths.tagline, all: ['All paths', 'paths/'], cols: 2,
+    items: catalog.paths.map((p) => ({ key: `path-${pathId(p)}`, href: `paths/#${pathId(p)}`, title: p.role, full: p.role, summary: 'The order to take them in:', meta: `${p.steps.length} steps`, kicker: 'Path',
+      steps: p.steps.map(([t, k]) => (bySlug[k] ? bySlug[k].short || bySlug[k].title : t)), chips: [] })) });
+  return menus;
+}
+function academyHeader(root, path) {
+  const section = path.split('/')[0].replace(/\.html$/, '');
+  const menus = navMenus();
+  const brand = (cls) => `<a class="mnav-brand ${cls}" href="${root || './'}" aria-label="AiVRIC Learning home"><img src="${root}assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /><span>Learning</span></a>`;
+  const item = (m, it, i) => {
+    const shot = it.key && hasPreview(it.key) ? `${root}assets/learn/previews/${it.key}.jpg` : '';
+    const attrs = ` data-lxn-item data-shot="${shot}" data-k="${esc(it.kicker || m.k)}" data-title="${esc(it.full)}" data-summary="${esc(it.summary || '')}" data-chips="${esc(JSON.stringify(it.chips || []))}"` +
+      (it.steps ? ` data-steps="${esc(JSON.stringify(it.steps))}"` : '') + (it.href ? ` data-url="academy.aivric.com/${it.href}"` : '') +
+      (it.course ? ` data-course="${it.course}" data-order="${it.order.join(',')}"` : '') + (it.lab ? ` data-lab="${it.lab}"` : '');
+    const inner = `<span class="lxn-n">${String(i + 1).padStart(2, '0')}</span><span class="lxn-t"><b>${esc(it.title)}</b><small>${esc(it.meta)}</small>${it.line ? `<em>${esc(it.line)}</em>` : ''}</span><span class="lxn-state" data-lxn-state></span>`;
+    return it.href ? `<li><a class="lxn-item" href="${root}${it.href}"${attrs}>${inner}</a></li>` : `<li><span class="lxn-item is-soon"${attrs} tabindex="0">${inner}</span></li>`;
+  };
+  const view = (m) => {
+    const first = m.items[0], shot = first.key && hasPreview(first.key) ? `${root}assets/learn/previews/${first.key}.jpg` : '';
+    return `<div class="mnav-view lxn-view" data-mnav-view="${m.key}" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">${esc(m.k)}</p><p class="mnav-col-desc">${esc(m.desc)}</p>
+            <ul class="lxn-items lxn-cols-${m.cols}">${m.items.map((it, i) => item(m, it, i)).join('')}</ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>${first.href ? `academy.aivric.com/${first.href}` : 'academy.aivric.com'}</span></div>
+              <div class="lxn-shot${shot ? '' : ' is-empty'}"><img alt="" data-lxn-img data-src="${shot}" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>${esc(first.kicker || m.k)}</p><h3 data-lxn-title>${esc(first.full)}</h3><p class="lxn-sum" data-lxn-summary>${esc(first.summary || '')}</p>
+              <ol class="lxn-steps" data-lxn-steps${first.steps ? '' : ' hidden'}>${(first.steps || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+              <div class="lxn-chips" data-lxn-chips>${(first.chips || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="${root}${m.all[1]}">${esc(m.all[0])} <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>`;
+  };
+  const sub = (m) => `<div class="mnav-sub" data-mnav-subview="${m.key}" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">${esc(m.k)}</p><p class="mnav-col-desc">${esc(m.desc)}</p>
+            <ul class="mnav-links lxn-sheet-links">${m.items.map((it) => {
+              const thumb = it.key && hasPreview(`${it.key}.thumb`) ? `<img class="lxn-thumb" src="${root}assets/learn/previews/${it.key}.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" />` : '';
+              const inner = `${thumb}<span class="lxn-sl">${esc(it.title)}<small>${esc(it.meta)}</small></span>`;
+              return it.href ? `<li><a href="${root}${it.href}">${inner}</a></li>` : `<li><span class="lxn-soon">${inner}</span></li>`;
+            }).join('')}</ul></div></div>
+          <a class="mnav-foot" href="${root}${m.all[1]}">${esc(m.all[0])} <span aria-hidden="true">→</span></a></div>`;
+  return `<header class="site-header mnav lxn" data-mnav data-lxn data-root="${root}">
+      <div class="mnav-bar">
+        ${brand('lxn-brand')}
+        <nav class="mnav-menus" aria-label="Academy"><ul>${menus.map((m) => `<li><button class="mnav-trigger${m.key === section ? ' is-current' : ''}" type="button" data-mnav-trigger="${m.key}" aria-expanded="false" aria-controls="mnav-panel">${m.tight && m.tight !== m.label ? `<span class="lxn-wide">${esc(m.label)}</span><span class="lxn-tight">${esc(m.tight)}</span>` : esc(m.label)}${CHEV}</button></li>`).join('')}</ul></nav>
+        <div class="mnav-actions">
+          ${THEME_BTN}
+          <a class="mnav-login lx-acct-link" href="${root}account/" data-acct>Sign in</a>
+          <a class="mnav-login lxn-out" href="https://aivric.com/">aivric.com <span aria-hidden="true">↗</span></a>
+          <a class="mnav-cta" href="${LAUNCH}">Launch for Free</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true">
+      ${menus.map(view).join('\n      ')}
+      </div>
+      <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+        <div class="mnav-sheet-head">
+          <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+          ${brand('mnav-sheet-brand lxn-brand')}
+          <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+        </div>
+        <div class="mnav-sheet-body">
+          <ul class="mnav-sheet-list"><li data-lxn-continue-li><a class="mnav-sheet-item lxn-sheet-continue" data-lxn-continue hidden href="#"><div><small>Continue learning</small><b></b></div><span aria-hidden="true">→</span></a></li>${menus.map((m) => `<li><button type="button" class="mnav-sheet-item" data-mnav-sub="${m.key}">${esc(m.label)}<span aria-hidden="true">›</span></button></li>`).join('')}<li><a class="mnav-sheet-item" href="${root}account/">My profile</a></li><li><a class="mnav-sheet-item" href="https://aivric.com/">aivric.com</a></li></ul>
+          ${menus.map(sub).join('\n          ')}
+        </div>
+        <div class="mnav-sheet-cta">${THEME_BTN.replace('</button>', '<span></span></button>')}<a class="mnav-login-btn lx-acct-link" href="${root}account/" data-acct>Sign in</a><a class="mnav-cta" href="${LAUNCH}">Launch for Free</a></div>
+      </div>
+    </header>`;
+}
+
 function page({ path, title, desc, body, data, ld, crumbs, image, noindex, css = [], js = [] }) {
   const depth = path.split('/').length - 1;
   const root = '../'.repeat(depth);
@@ -104,14 +205,13 @@ ${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name
     <link rel="stylesheet" href="${root}assets/learn/learn.css" />
     <link rel="stylesheet" href="${root}assets/learn/tools.css" />
     <link rel="stylesheet" href="${root}assets/learn/theme.css" />
+    <link rel="stylesheet" href="${root}assets/learn/nav.css" />
 ${css.map((f) => `    <link rel="stylesheet" href="${root}assets/learn/${f}.css" />\n`).join('')}    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
   </head>
   <body class="is-nav-solid">
     <script src="${root}assets/kit/preloader.js" data-aivric-preloader></script>
-    ${HEADER.replace(/\{\{ROOT\}\}/g, root || './')
-      .replace('<div class="mnav-actions">', `<div class="mnav-actions">\n          ${THEME_BTN}\n          <a class="mnav-login lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)
-      .replace('<div class="mnav-sheet-cta">', `<div class="mnav-sheet-cta">${THEME_BTN.replace('</button>', '<span></span></button>')}<a class="mnav-login-btn lx-acct-link" href="${root}account/" data-acct>Sign in</a>`)}
+    ${academyHeader(root, path)}
     <main id="main" class="sx-page lx-page">
 ${body}
     </main>
@@ -119,6 +219,7 @@ ${body}
 ${data ? `    <script type="application/json" id="lx-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${graph.length ? `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : ''}    <script defer src="${root}assets/kit/mnav.js"></script>
     <script defer src="${root}assets/kit/site.js"></script>
     <script defer src="${root}assets/learn/theme.js"></script>
+    <script defer src="${root}assets/learn/nav.js"></script>
     <script defer src="${root}assets/learn/learn.js"></script>
     <script defer src="${root}assets/learn/account.js"></script>
     <script defer src="${root}assets/learn/tools.js"></script>
@@ -315,7 +416,7 @@ for (const s of catalog.schools) {
           ${(catalog.labs_planned || []).map(labSoon).join('\n          ')}</div>
           <div class="lx-soon" data-reveal><h2>Running one with your team?</h2><p>Every lab has a facilitator guide with the injects, the options, the reasoning and discussion questions on one printable page. Use it to run the exercise in a room, then compare your team's choices with the after-action report.</p></div>`;
   if (s.key === 'paths') inner = `<div class="lx-paths">
-            ${catalog.paths.map((p) => `<div class="lx-path" data-reveal><h3>${esc(p.role)}</h3><ol>${p.steps.map(([t, k]) => `<li${!k || bySlug[k]?.status !== 'live' ? ' class="is-soon"' : ''}>${k && bySlug[k]?.status === 'live' ? `<a href="../${bySlug[k].url}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol></div>`).join('\n            ')}
+            ${catalog.paths.map((p) => `<div class="lx-path" id="${pathId(p)}" data-reveal><h3>${esc(p.role)}</h3><ol>${p.steps.map(([t, k]) => `<li${!k || bySlug[k]?.status !== 'live' ? ' class="is-soon"' : ''}>${k && bySlug[k]?.status === 'live' ? `<a href="../${bySlug[k].url}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol></div>`).join('\n            ')}
           </div>`;
   page({
     path: `${s.key}/index.html`,
