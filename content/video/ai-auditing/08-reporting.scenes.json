@@ -1,0 +1,343 @@
+{
+  "_note": "What is on screen for each numbered section of 08-reporting.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one, \"Type II\" as \"type two\", for the SOC 2 Type II report. The lesson has no figure, so no segment uses the figure template. It is the last lesson of the course: there is no bridge, and the handoff ends on the certificate. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone: the lesson title in segments 1 and 2, four cards in segment 4 and one in segment 6.",
+  "lessonLabel": "Lesson 8 of 8",
+  "say": [
+    ["Type II", "type two"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 8",
+      "title": "Reporting findings and continuous\u00a0assurance",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "“The filter missed several encoded prompts”",
+          "sub": "A draft finding, on your desk",
+          "at": 0
+        },
+        {
+          "text": "Recommendation: update the filter rules",
+          "at": "0:Recommendation"
+        },
+        {
+          "text": "Why did the gap go unnoticed?",
+          "sub": "The finding doesn't say",
+          "at": "1:Nothing in"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 8 of 8",
+      "title": "Reporting findings and continuous\u00a0assurance",
+      "items": [
+        {
+          "text": "Write an AI finding, down to root cause",
+          "at": "1:write an AI finding"
+        },
+        {
+          "text": "Rate it, and validate the fix",
+          "at": "1:rate it"
+        },
+        {
+          "text": "Judge what third-party evidence proves",
+          "at": "1:judge"
+        },
+        {
+          "text": "Continuous control monitoring, with strong evidence",
+          "at": "1:design"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "Writing an AI finding",
+      "title": "An AI finding has <span class=\"grad\">five parts</span>",
+      "head": [
+        "Part",
+        "What it says"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Condition",
+            "The facts, with the evidence and its extent"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Criteria",
+            "What should be, from the agreed source"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Cause",
+            "Why nobody noticed or prevented the gap"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Effect",
+            "The risk in business terms: who could be harmed, and how badly"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Recommendation",
+            "A fix for the cause, with an owner and a date"
+          ],
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Fixing the symptom closes one finding. <b>Fixing the cause prevents the next five.</b>",
+        "at": "7:Fixing the symptom"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Rating and remediation",
+      "title": "What weighs more <span class=\"grad\">for AI findings</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Scale",
+          "p": "One case in a thousand is still many people at\u00a0volume",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Who bears the harm",
+          "p": "People who cannot see or contest the system",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Reversibility",
+          "p": "A declined claim, a sent email or a deleted\u00a0record",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Detectability",
+          "p": "Would it surface in monitoring, or stay silent?",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Regulatory exposure",
+          "p": "Such as a high-risk category under the EU\u00a0AI\u00a0Act",
+          "tone": "cyan",
+          "at": 5
+        },
+        {
+          "k": "Not novelty",
+          "p": "A clever jailbreak may be low; a missing owner may\u00a0be\u00a0high",
+          "tone": "amber",
+          "at": 6
+        }
+      ],
+      "note": {
+        "html": "Close a finding only after <b>retesting the condition</b>, with the same number of attempts.",
+        "at": "7:close a finding"
+      }
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Third-party models",
+      "title": "Assurance over <span class=\"grad\">third-party models</span>",
+      "left": {
+        "tag": "Third-party evidence",
+        "k": "What does it prove?",
+        "tone": "cyan",
+        "at": "0:Ask what each",
+        "items": [
+          {
+            "text": "SOC 2 Type II: controls over a period, not model behaviour",
+            "at": 1
+          },
+          {
+            "text": "ISO/IEC 42001: a management system, not a particular model",
+            "at": 2
+          },
+          {
+            "text": "Model cards: the provider's own account",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "tag": "Reading a SOC 2 report",
+        "k": "Check four things",
+        "tone": "amber",
+        "at": 4,
+        "items": [
+          {
+            "text": "System description",
+            "at": "4:The system description"
+          },
+          {
+            "text": "Carve-outs",
+            "at": "4:Carve-outs"
+          },
+          {
+            "text": "Complementary user entity controls",
+            "at": 5
+          },
+          {
+            "text": "Period, and a bridge letter",
+            "at": "5:And the period"
+          }
+        ]
+      },
+      "note": {
+        "html": "Assurance about model behaviour comes from <b>your own testing</b>, monitoring and vendor controls.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Continuous monitoring",
+      "title": "Continuous <span class=\"grad\">control monitoring</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Gateway coverage",
+          "p": "Model API calls or keys outside the approved\u00a0gateway",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Retrieval permission tests",
+          "p": "Low-privilege queries that should return nothing sensitive",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Oversight signals",
+          "p": "Override rates and review times that suggest rubber-stamping",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "First and second lines",
+          "p": "These monitors belong to them",
+          "tone": "violet",
+          "at": 5
+        },
+        {
+          "k": "Internal audit",
+          "p": "Is the monitoring itself reliable?",
+          "tone": "amber",
+          "at": "5:Internal audit"
+        },
+        {
+          "k": "Three questions",
+          "p": "Complete and accurate? Alerts acted on? Could a test be switched off?",
+          "tone": "amber",
+          "at": 6
+        }
+      ],
+      "note": {
+        "html": "Assess the monitoring, then <b>rely on it</b>.",
+        "at": 7
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Evidence over time",
+      "title": "Weak evidence, <span class=\"grad\">strong evidence</span>",
+      "head": [
+        "Quality",
+        "Weak",
+        "Strong"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Origin",
+            "Documents written for the audit",
+            "Records generated during normal work"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Traceability",
+            "“The model was tested”",
+            "Test results linked to the versions deployed"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Outcome",
+            "Shows a control exists",
+            "Shows the control caught something, and what happened next"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Strong evidence shows a control <b>doing its job</b>, not just existing.",
+        "at": "5:These show"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Find the root cause",
+          "sub": "Fixing the cause prevents the next five",
+          "at": 1
+        },
+        {
+          "text": "Know what third-party evidence proves",
+          "sub": "For model behaviour, your own testing",
+          "at": 2
+        },
+        {
+          "text": "Make assurance continuous",
+          "sub": "With evidence of a control doing its job",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Rewrite one finding and plan its monitor",
+          "sub": "Six steps, on one past finding",
+          "at": "0:then rewrite"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Claim your certificate",
+        "at": "1:Complete all"
+      }
+    }
+  }
+}

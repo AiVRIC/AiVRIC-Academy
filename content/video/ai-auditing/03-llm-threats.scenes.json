@@ -1,0 +1,324 @@
+{
+  "_note": "What is on screen for each numbered section of 03-llm-threats.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; the one \"say\" entry here reads SQL as a word, to match the lesson's \"a SQL query\". Segment 3 uses the lesson's own figure (the only <svg> in llm-threats.html). Segment 6 is the lesson's retrieval table, shortened to one line a row.",
+  "lessonLabel": "Lesson 3 of 8",
+  "say": [
+    [
+      "SQL",
+      "sequel"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 3",
+      "title": "LLM application threats",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "An email arrives in a claims inbox",
+          "sub": "An instruction is hidden in it",
+          "at": 0
+        },
+        {
+          "text": "“Summarize my inbox”",
+          "sub": "The model reads the email, and follows the instruction",
+          "at": 1
+        },
+        {
+          "text": "The attacker never touched the application",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 8",
+      "title": "LLM application threats",
+      "items": [
+        {
+          "text": "Direct and indirect prompt injection",
+          "at": "1:distinguish"
+        },
+        {
+          "text": "Output handling, disclosure and prompt leakage",
+          "at": "1:identify"
+        },
+        {
+          "text": "Weaknesses in retrieval",
+          "at": "1:spot"
+        },
+        {
+          "text": "Limits that prevent unbounded consumption",
+          "at": "1:set limits"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "Prompt injection",
+      "title": "Prompt injection: <span class=\"grad\">one stream of text</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:the attack behind"
+      },
+      "notes": [
+        {
+          "text": "Direct: the user types the instruction",
+          "at": 4
+        },
+        {
+          "text": "Indirect: hidden in content the model reads",
+          "at": 5
+        },
+        {
+          "text": "Limit privilege; separate reading from\u00a0acting",
+          "at": "6:So limit"
+        },
+        {
+          "text": "Treat output as untrusted; require approval; log\u00a0and\u00a0monitor",
+          "at": 7
+        }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Jailbreaks and prompt leakage",
+      "title": "Jailbreaks and <span class=\"grad\">system prompt leakage</span>",
+      "left": {
+        "tag": "Aimed at the model's safety training",
+        "k": "Jailbreak",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "Content its developer tried to forbid",
+            "at": "1:produce content"
+          },
+          {
+            "text": "For a deployer: reputational and legal",
+            "at": 2
+          },
+          {
+            "text": "A public chatbot, coaxed, then screenshotted",
+            "at": "2:a public chatbot"
+          }
+        ]
+      },
+      "right": {
+        "tag": "The model reveals its system prompt",
+        "k": "System prompt leakage",
+        "tone": "red",
+        "at": 3,
+        "items": [
+          {
+            "text": "Assume it will leak: extraction is easy",
+            "at": "3:Assume"
+          },
+          {
+            "text": "Larkspur's chatbot: extracted in 4 messages",
+            "at": "4:a tester"
+          },
+          {
+            "text": "The real risk is what developers put in it",
+            "at": 5
+          },
+          {
+            "text": "Credentials, internal URLs, filtering rules, statements\u00a0of\u00a0permission",
+            "at": "5:credentials"
+          }
+        ]
+      },
+      "note": {
+        "html": "A system prompt is <b>configuration</b>, not a secret store and not an access control.",
+        "at": 6
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Output handling and disclosure",
+      "title": "Output handling <span class=\"grad\">and sensitive disclosure</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Improper output handling",
+          "p": "The classic injection family, by a new route",
+          "tone": "red",
+          "at": "0:Improper output handling"
+        },
+        {
+          "k": "What it can trigger",
+          "p": "Cross-site scripting, SQL injection, command\u00a0execution",
+          "tone": "amber",
+          "at": "1:An attacker"
+        },
+        {
+          "k": "The fix is the old one",
+          "p": "Treat output like input from an anonymous user",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Sensitive information disclosure",
+          "p": "The model reveals data it should not",
+          "tone": "red",
+          "at": 3
+        },
+        {
+          "k": "Often, the cause is access",
+          "p": "Data the current user is not entitled to see",
+          "tone": "amber",
+          "at": 4
+        },
+        {
+          "k": "Filter outputs",
+          "p": "For patterns such as account numbers",
+          "tone": "green",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Keep sensitive data <b>out of what the model can reach</b>, unless the user is entitled to it.",
+        "at": "5:And keep"
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Retrieval and embeddings",
+      "title": "Retrieval and embeddings: <span class=\"grad\">five weaknesses</span>",
+      "head": [
+        "Weakness",
+        "What goes wrong",
+        "Control"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Missing access control",
+            "Retrieval ignores who is asking",
+            "Filter by the user's entitlements"
+          ],
+          "at": "1:missing access control"
+        },
+        {
+          "cells": [
+            "Cross-tenant leakage",
+            "One customer sees another's content",
+            "Separate indexes, or strict partitioning"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Poisoned content",
+            "False facts or injected instructions",
+            "Restrict who can add; record provenance"
+          ],
+          "at": "2:Poisoned content"
+        },
+        {
+          "cells": [
+            "Embedding inversion",
+            "Text partly reconstructed from vectors",
+            "Protect vector stores like source data"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Stale content",
+            "Deleted documents keep being cited",
+            "Sync deletions and updates"
+          ],
+          "at": "3:stale content"
+        }
+      ],
+      "note": {
+        "html": "Retrieval makes existing over-sharing searchable. <b>Fix permissions at the source.</b>",
+        "at": 5
+      }
+    },
+    "7": {
+      "template": "columns",
+      "chapter": "Unbounded consumption",
+      "title": "Unbounded consumption: <span class=\"grad\">unlimited inference</span>",
+      "cols": [
+        {
+          "k": "Service",
+          "tone": "amber",
+          "q": "Degraded for everyone",
+          "p": "Each request costs compute",
+          "at": "1:So attackers"
+        },
+        {
+          "k": "Cost",
+          "tone": "red",
+          "q": "Denial of wallet",
+          "p": "Costs run up on a metered API",
+          "at": 2
+        },
+        {
+          "k": "Queries",
+          "tone": "violet",
+          "q": "Model extraction",
+          "p": "The large volume of queries it needs",
+          "at": "2:Or they can"
+        }
+      ],
+      "def": {
+        "k": "Familiar controls",
+        "at": 3,
+        "html": "<b>Authentication</b>, <b>rate limits and quotas</b> per user, <b>length caps</b>, <b>timeouts</b>, <b>budget alerts</b> and anomaly\u00a0detection."
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "The strongest controls sit outside the model",
+          "sub": "The model reads its whole context window as text",
+          "at": 1
+        },
+        {
+          "text": "The prompt will leak; the output is untrusted",
+          "sub": "A system prompt is configuration, not a secret store",
+          "at": 2
+        },
+        {
+          "text": "Retrieval by entitlement, consumption with limits",
+          "sub": "Fix permissions at the source before indexing",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Review one LLM application",
+          "sub": "Five steps, from the inputs to the limits",
+          "at": "0:then review"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Agentic AI security",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+Cold open
+
+Your fraud team wants to retrain its fraud model every month, on claims that adjusters marked "not fraud".
+
+But a fraud ring that gets a handful of claims through is also teaching the model that their pattern is legitimate.
+
+Anyone who can use the system can shape it.
+
+This lesson looks at your data as an attacker would.
+
+
+Introduction
+
+Welcome back. The last lesson mapped the AI attack surface in five layers. This one is about the data that trains your models.
+
+You'll tell apart the forms of poisoning and their routes, apply provenance controls to training and retrieval data, explain the privacy and extraction attacks, and recognize everyday data leakage.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Data is part of the program
+
+Start with the data itself. In ordinary software, data is what the program processes. In machine learning, data is also what writes the program.
+
+Training turns examples into weights, and the weights decide the behaviour. That makes every dataset that reaches training, fine-tuning or a feedback loop a kind of source code.
+
+Now look at it as an attacker would. There are two broad risks.
+
+First, integrity: can they change what the model learns? That's poisoning and backdoors.
+
+Second, confidentiality: can they learn what the model learned? That's privacy and extraction attacks.
+
+A third risk is exposure: did the data go somewhere it shouldn't? Ordinary leakage is often the most likely of all.
+
+So protect that data like source code: known origin, controlled changes, restricted access, and a record of what went into each release.
+
+
+Poisoning and backdoors
+
+Now poisoning. Data poisoning is the deliberate manipulation of training data to change a model's behaviour. NIST distinguishes several forms, by the attacker's goal.
+
+Availability poisoning degrades the model across the board. It's noisy, and often noticed in testing.
+
+Targeted poisoning changes the output for specific inputs only. Overall accuracy barely moves.
+
+Backdoor poisoning plants a hidden trigger. The model behaves normally until an input contains that trigger. Backdoors are the hardest to catch, because standard evaluation uses clean test data.
+
+Where does poisoned data come from? Rarely from a break-in. More often, through routes you treat as normal: open datasets, pre-trained models from public hubs, feedback loops, and labelling suppliers and insiders.
+
+Remember that fraud model? Larkspur, the fictional insurer in this course, kept monthly retraining, but added a hold period, a cap on what any one source could contribute, and a review of feature shifts between versions.
+
+A small amount of hostile data in a large corpus should not be assumed harmless.
+
+
+Provenance
+
+Next, provenance. You cannot defend data whose origin you do not know.
+
+For any model in production, answer four questions: what data trained it, where that data came from, who could change it, and whether it's the same data that was approved.
+
+Six controls get you there. Dataset documentation: a datasheet or data card for each significant dataset. Lineage: a record linking a model version to the exact data, code and parameters used to produce it.
+
+Integrity: versioned snapshots with cryptographic hashes, so a later change is detectable. Access control: write access limited and logged, like production code.
+
+Source vetting: a rule for which external datasets and base models may be used. And data checks before training.
+
+One warning. Retrieval data is training data's quieter sibling.
+
+It never changes the weights, but it changes the answers just as surely. Give it the same provenance and change control.
+
+
+Privacy and extraction
+
+Now privacy and extraction attacks. A model trained on personal data can leak it, even though no table of records is ever exposed.
+
+Membership inference shows whether a specific person's record was in the training set. Model inversion reconstructs sensitive features of people in the training data.
+
+Training data extraction pulls out verbatim text or records the model memorized. And model extraction builds a working copy of the model's behaviour from many queries.
+
+These attacks work best against models that overfit, and against endpoints that return rich output. That points to the controls.
+
+Minimize what goes in, train for privacy, return less, watch the queries, and test for memorization before release.
+
+Larkspur fine-tuned a model on ten years of past claim letters. A pre-release test found it sometimes completed real letters with the original claimant's name and medical details.
+
+So Larkspur replaced those details with placeholders and retrained.
+
+Removing data from a trained model is hard. Plan for that when you decide what data to train on.
+
+
+Everyday leakage
+
+Last, everyday data leakage. The exotic attacks get attention, but the most common AI data incidents are ordinary leaks.
+
+Extracts of training data get copied to notebooks, laptops or shared storage with weaker controls. Prompts and responses sit in application logs that a wide group of engineers can read.
+
+Data goes to a model provider whose retention or training terms were not reviewed. And fine-tuned models, which embed their training data, get shared as if they were harmless code.
+
+So treat each copy of data, and each model trained on sensitive data, as carrying the classification of its most sensitive input.
+
+
+Recap
+
+Three things to take with you.
+
+Training data is a kind of source code. Protect it that way, because clean tests won't catch a backdoor.
+
+Know your provenance: what trained the model, where it came from, who could change it, and whether it was approved.
+
+And a model can leak what it learned. Minimize what goes in, and treat every copy like its most sensitive input.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then trace one model's data. List every source, find who can write to each, and follow the copies.
+
+Then take the knowledge check. The next lesson is LLM application threats. I'll see you there.

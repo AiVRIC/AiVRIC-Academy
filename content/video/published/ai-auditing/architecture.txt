@@ -1,0 +1,119 @@
+Cold open
+
+Your company's internal assistant can answer from any document on the shared intranet.
+
+Then a test shows it summarizing an HR investigation file, for an employee in another department.
+
+The folder had been shared with everyone by mistake. The assistant made that mistake searchable.
+
+This lesson shows you the architecture that contains it.
+
+
+Introduction
+
+Welcome back. The last lesson looked at how AI agents are attacked, and how their controls are built. This one assembles the defences into an architecture.
+
+You'll apply three design principles, describe a reference architecture, secure the model supply chain, and compare API and self-hosted models.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Design principles
+
+Start with the design principles. Three of them shape every decision in this architecture.
+
+One: assume steering. Design as if any model that reads untrusted text can be made to follow it. Then ask what the worst result would be, and limit that.
+
+Two: enforce outside the model. Permissions, limits and approvals belong in code and infrastructure the model cannot talk its way past.
+
+Three: layer and observe. No single filter is reliable. So combine several imperfect ones, and log enough to see what got through.
+
+Keep one line from this lesson. Prompts guide. They do not enforce.
+
+
+A reference architecture
+
+Here's a reference architecture for an LLM application with retrieval and tools. Names vary, but the components recur.
+
+A user reaches the application through normal authentication. The application sends every model request through an AI gateway, which forwards it to an API model or a self-hosted one.
+
+Retrieval is filtered by the user's permissions. Tool calls run through a tool gateway, with scoped credentials, in a sandbox.
+
+Models come only from a controlled registry. And everything is logged.
+
+The key property is that there is one path to a model. If teams can call a model API directly from their own code, with their own keys, the gateway's controls are optional.
+
+And an auditor will find that the most sensitive application is the one that bypasses them.
+
+
+Gateway and guardrails
+
+Now the AI gateway. It's a proxy between applications and models, and it centralizes controls that every application needs.
+
+It handles authentication and quotas, routing to approved models only, redaction of sensitive data before it leaves the organization, logging, and the filters often called guardrails.
+
+Guardrails come in two kinds. Deterministic checks, such as a regular expression for account numbers, a schema validation or an allow-list of domains, are predictable and testable.
+
+Model-based classifiers catch more varied attacks. But they can themselves be fooled, they add latency, and they produce false positives that frustrate users.
+
+So prefer deterministic checks where a rule can be written, and use classifiers for the rest. Then test both against a regression suite. That's the next lesson.
+
+One warning. A guardrail is a control, so it needs what any control needs: an owner, a defined purpose, thresholds, change control, and evidence that it works.
+
+"We use the provider's safety filter" is not a design.
+
+
+Permissions, secrets and isolation
+
+Next, permissions, secrets and isolation. The controls that limit damage when a model is steered all sit in this layer.
+
+First, permission-aware retrieval. Carry the user's identity from the application to retrieval, store access rights with each indexed chunk, and filter at query time.
+
+Second, scoped tool credentials. Tools act with short-lived, narrowly scoped credentials, issued per task.
+
+Third, secrets outside the context. API keys, database passwords and tokens live in a secrets service. Never in prompts, retrieved text or model-visible configuration.
+
+Fourth, sandboxing. Code the model writes, or a tool runs, executes in an isolated environment, with no standing credentials, and network egress limited to an allow-list.
+
+And fifth, tenant separation, where data must not mix.
+
+Remember that HR file? That test was at Larkspur. Larkspur rebuilt the index to carry document permissions, filtered retrieval by the signed-in user, and found and fixed the folder.
+
+Keep this rule. The model should never see a document the user could not open directly.
+
+
+The model supply chain
+
+Last, the model supply chain. A model file is an executable dependency. So treat models, adapters and datasets the way mature teams treat software packages.
+
+Make a model registry the only source for production models, with approval before a model enters.
+
+Use safe formats, and scan. Some common formats, notably Python's pickle, can execute arbitrary code when a file is loaded. So prefer formats that store only weights, scan files from outside sources, and load untrusted models only in a sandbox.
+
+Sign models when they're produced, and verify signatures before loading.
+
+And keep an AI bill of materials: a model's base model, datasets, libraries and licences. When a weakness is published, it lets you answer one question. Which systems use that model?
+
+If you self-host, model integrity is yours. Through a provider's API, it's the provider's responsibility, and the model can change behind the API.
+
+Neither option is inherently safer. Self-hosting removes a third party, and adds a large set of controls you must now run.
+
+
+Recap
+
+Three things to take with you.
+
+Assume steering, and enforce outside the model. Prompts guide. They do not enforce.
+
+Keep one path to a model: one gateway, with guardrails you own and test.
+
+And treat a model file as an executable dependency. Registry, safe formats, scanning, signing, and a bill of materials.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below. It adds logging and telemetry, and a full comparison of API and self-hosted models.
+
+Then run an architecture review. Find every path to a model, trace the user's identity, list the guardrails, check one model's origin, and read one interaction's logs.
+
+Then take the knowledge check. The next lesson is Testing AI systems. I'll see you there.

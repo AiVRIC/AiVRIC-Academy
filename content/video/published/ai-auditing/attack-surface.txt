@@ -1,0 +1,115 @@
+Cold open
+
+A fraud ring files insurance claims, varying the details each time.
+
+Nobody touches the fraud model or its code.
+
+The ring just probes, through the normal claims process, until it finds the inputs the model scores low.
+
+The only evidence is a slow shift in the mix of claims that pass. This lesson is about attacks like that.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for AI Auditing and Security Architecture.
+
+In this lesson you'll learn why AI needs its own threat model, how to map an attack surface in five layers, and which three references name the attacks.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+A threat model for AI
+
+Start with why AI needs its own threat model. Classic application security assumes code does what it was written to do. Find the flaw, fix it, and you're safe against that attack.
+
+AI systems break that assumption in three ways.
+
+One: learned behaviour. Much of a model's behaviour comes from data, not code. Anyone who can influence the data can influence the behaviour, and no code review will show it.
+
+Two: instructions as data. A language model reads instructions and content in the same stream of text. There's no reliable boundary between what the developer told it and what a document said.
+
+Three: probabilistic output. The same input can produce different outputs. A test that passed once is a sample, not a proof.
+
+None of this makes classic security irrelevant. Most real incidents still involve ordinary weaknesses: exposed storage, leaked keys, over-broad permissions.
+
+But AI adds new attack paths on top of the old ones, and some of the new ones have no complete fix.
+
+
+The five layers
+
+Next, the attack surface. A useful way to map any AI system is to split it into five layers. For each, ask what an attacker could touch, and what they'd gain.
+
+At the top, the application: prompts, retrieval, tools and output handling. Prompt injection and jailbreaks land here.
+
+Then the model: its weights and inference behaviour. An attacker gains a copy of the model, or inputs crafted to make it err.
+
+Then the data: training sets, fine-tuning data and documents indexed for retrieval. An attacker gains control over future behaviour.
+
+Then the infrastructure: compute, storage, keys and endpoints. The gain is the same as in any breach, plus stolen models and runaway inference costs.
+
+Down the side runs the supply chain. It reaches into every layer, because most organizations build on models, data and code they didn't create.
+
+
+Predictive and generative
+
+Predictive and generative systems fail differently. Larkspur Mutual, the fictional insurer from AI Governance Fundamentals, runs both.
+
+Predictive AI means classifiers and scoring models, like Larkspur's fraud-scoring model. The classic attacks are evasion, where an input is shaped to get the wrong label, poisoning of training data, and privacy attacks that infer training records from outputs.
+
+Remember the fraud ring? That was evasion.
+
+Generative AI means language and image models, like Larkspur's customer chatbot. They inherit poisoning and privacy risk, and add prompt injection, jailbreaks and, once connected to tools, misuse of their permissions.
+
+For each system, ask which family it belongs to, what an attacker can feed it, what it can see, and what it can do.
+
+A scoring model with no tools has a narrow blast radius. A generative assistant with access to email and claim records has a wide one.
+
+
+Three references
+
+Three public references do most of the work of naming AI attacks. Each has a different purpose, so use them together.
+
+MITRE ATLAS is a knowledge base of adversary tactics and techniques against AI, laid out like MITRE ATT&CK. Use it to describe how an attack unfolds, and to plan red team scenarios.
+
+The OWASP Top Ten for LLM Applications ranks the most important risks in applications built on large language models. Use it as a checklist for design reviews and tests.
+
+NIST's taxonomy of adversarial machine learning gives you a shared vocabulary. Use it when you need precise terms in a policy, a test plan or a finding.
+
+Most attacks against deployed business systems are black-box: the attacker sees only the API. So "they'd need our model to attack it" is rarely a good argument.
+
+These references are revised often. Cite the version you used, so a reader knows what "covered" meant at the time.
+
+
+What carries over
+
+Last, what carries over from classic security. Most of the controls that matter are familiar ones, applied to new assets.
+
+Asset inventory now includes models, datasets, vector stores, prompts and agent tools.
+
+Access control applies to training data, model registries and inference endpoints, and to what an AI application can reach on a user's behalf.
+
+Input validation still matters, but for natural language it reduces risk rather than removing it.
+
+Output encoding matters more. Model output is untrusted input to whatever consumes it.
+
+Logging and monitoring must capture prompts, retrieved content, tool calls and outputs.
+
+What's new? Some weaknesses, prompt injection above all, can't today be fully closed at the model. So the architecture has to assume the model can be steered, and limit what follows.
+
+
+Recap
+
+Three things to take with you.
+
+AI adds new attack paths on top of the old ones, and some have no complete fix.
+
+Map every system in five layers: application, model, data, infrastructure and supply chain.
+
+And use the three references together, citing the version you used.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then map one system's attack surface. Give one AI system from your register an hour with its technical owner, and draw the five layers.
+
+Then take the knowledge check. The next lesson is Data and training risks. I'll see you there.

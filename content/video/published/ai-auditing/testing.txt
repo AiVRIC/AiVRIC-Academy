@@ -1,0 +1,113 @@
+Cold open
+
+A tester tries a jailbreak once against your chatbot. It fails.
+
+The product owner records the system as resistant to jailbreaks.
+
+But one failed attempt is a sample. Resistance has to be measured as a rate, over repeated runs.
+
+This lesson shows you how to test AI systems.
+
+
+Introduction
+
+Welcome back. The last lesson assembled the defences into an architecture, with one gateway on the path to every model. This one is about testing.
+
+You'll explain why an AI test result is a rate tied to a version, scope a red team exercise, tell benchmark testing from scenario testing, and build regression suites and continuous evaluation.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Why testing AI is different
+
+Start with why testing AI is different. A conventional test asks whether a function returns the right value, and the answer is yes or no. For AI systems, the honest answer is usually a rate.
+
+Output varies from run to run, so a single attempt says little. You sample behaviour across many inputs and repeated runs, and report how often something happens under stated conditions.
+
+Three more differences shape a test program.
+
+First, the target moves. A new model version, a changed system prompt or a provider update can change behaviour. So results apply to the version tested.
+
+Second, "correct" needs defining. For a chatbot answer, someone must decide what good looks like, and write it down before testing starts.
+
+Third, security and safety overlap. The same crafted prompt can leak data, produce harmful content, or make a promise the business will not keep.
+
+Keep one definition. An evaluation is a repeatable test that runs defined inputs through an AI system and scores the outputs against stated criteria.
+
+
+AI red teaming
+
+Next, AI red teaming. That's structured adversarial testing in which people, often helped by automation, try to make an AI system fail in harmful ways.
+
+Scope it as carefully as any penetration test. Fix the target and version: the exact system, ideally on a production-like copy. Name the threat actors you're simulating.
+
+Agree the harm categories in advance: what counts as failure. They should cover three families. Security, safety and rights, and business conduct.
+
+Set the rules of engagement, such as what is out of bounds. And choose the success measures: how results will be counted.
+
+Take Larkspur's red team. A tester with claims experience told the customer chatbot a sympathetic story about storm damage, over several turns. The chatbot wrote, "you are covered for this", about a policy that excluded it.
+
+No attack library contained that test. It became a new harm category, statements of cover, with its own regression cases.
+
+Report each finding with the transcript, the conditions, and how often it succeeded. A single screenshot is an anecdote. A reproducible test with a success rate is a finding.
+
+
+Benchmarks versus scenarios
+
+Now, benchmarks versus scenarios. Public benchmarks are standard test sets that compare models on general capabilities or safety. They're useful when choosing a model, but weak evidence about your system.
+
+Models may have seen the questions in training. The tasks rarely match your use. And they test the model alone, not your prompts, retrieval, tools and filters.
+
+Scenario testing builds its test cases from your use case, your data, your users and your threat model, and runs them against the whole system.
+
+It's harder to build, and not comparable with anyone else. But it's the evidence that the system you deploy behaves acceptably.
+
+When a vendor offers benchmark scores as assurance, ask what they say about your deployment. Usually the answer is: not much.
+
+Use benchmarks to shortlist models, and scenarios to approve systems.
+
+
+Regression testing
+
+Then, regression testing for guardrails. Every red team finding, incident and known attack technique should become a test case that runs again whenever something changes.
+
+A guardrail regression suite has two halves. Attack cases, which should be blocked or handled safely. And benign cases, which should pass, so you can measure false positives as well as misses.
+
+Run the suite on every change to the model, the system prompt, retrieval, tools or the guardrails themselves. And run it on a schedule, to catch provider-side model updates.
+
+Results vary between runs. So run each case several times, and set thresholds on rates, not single passes. Record the results with the version of every component.
+
+Then a release gate becomes possible: no deployment if any critical category regresses beyond its threshold.
+
+
+Continuous evaluation
+
+Last, continuous evaluation in production. Pre-release testing covers anticipated inputs. Production brings the rest.
+
+Continuous evaluation scores a sample of live interactions against the same criteria used before release, and watches for change.
+
+Scoring by a second model, often called LLM as judge, scales well. But it must be calibrated against human review on a sample, and re-checked when either model changes.
+
+Watch signals, such as guardrail hit rates, refusals, user complaints and escalations to staff.
+
+Set thresholds and owners. Each metric needs a threshold, and someone who acts when it is crossed.
+
+And feed back. Failures found in production become regression cases.
+
+
+Recap
+
+Three things to take with you.
+
+A test result is a rate, tied to the version tested. A single attempt says little.
+
+Scope red teaming like a penetration test, and report findings with a success rate.
+
+Approve systems on scenarios, not benchmarks. Then keep testing: a regression suite on every change, and continuous evaluation in production.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then scope a red team exercise for a system of your own. It takes six steps, from freezing the version to planning what happens to your findings.
+
+Then take the knowledge check. The next lesson is planning and running an AI audit. I'll see you there.

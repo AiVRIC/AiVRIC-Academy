@@ -1,0 +1,336 @@
+{
+  "_note": "What is on screen for each numbered section of 02-data-and-models.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Non-breaking spaces (\\u00a0) keep the last two words of a line together where a wrap would leave one word alone: two cards in segment 5.",
+  "lessonLabel": "Lesson 2 of 8",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 2",
+      "title": "Data and training risks",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Retrain the fraud model every month",
+          "sub": "On claims that adjusters marked “not fraud”",
+          "at": 0
+        },
+        {
+          "text": "A fraud ring gets a handful of claims through",
+          "sub": "And teaches the model its pattern is legitimate",
+          "at": 1
+        },
+        {
+          "text": "Anyone who can use it can shape it",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 8",
+      "title": "Data and training risks",
+      "items": [
+        {
+          "text": "Poisoning: its forms and its routes",
+          "at": "1:tell apart"
+        },
+        {
+          "text": "Provenance for training and retrieval data",
+          "at": "1:apply"
+        },
+        {
+          "text": "Privacy and extraction attacks",
+          "at": "1:explain"
+        },
+        {
+          "text": "Everyday data leakage",
+          "at": "1:recognize"
+        }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "Data is part of the program",
+      "title": "Data is <span class=\"grad\">part of the program</span>",
+      "rows": [
+        {
+          "k": "Training data",
+          "tag": "Writes the program",
+          "tone": "cyan",
+          "p": "Examples become weights, and the weights decide the behaviour",
+          "at": 1
+        },
+        {
+          "k": "Integrity",
+          "tag": "Poisoning and backdoors",
+          "tone": "red",
+          "p": "Can they change what it learns?",
+          "at": 3
+        },
+        {
+          "k": "Confidentiality",
+          "tag": "Privacy and extraction",
+          "tone": "violet",
+          "p": "Can they learn what it learned?",
+          "at": 4
+        },
+        {
+          "k": "Exposure",
+          "tag": "Ordinary leakage",
+          "tone": "amber",
+          "p": "Did it go somewhere it shouldn't?",
+          "at": 5
+        }
+      ],
+      "asks": [
+        {
+          "text": "Like source code",
+          "at": "6:like source code"
+        },
+        {
+          "text": "Known origin",
+          "at": "6:known origin"
+        },
+        {
+          "text": "Controlled changes",
+          "at": "6:controlled changes"
+        },
+        {
+          "text": "Restricted access",
+          "at": "6:restricted access"
+        },
+        {
+          "text": "A record of each release",
+          "at": "6:a record"
+        }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Poisoning and backdoors",
+      "title": "Poisoning and <span class=\"grad\">backdoors</span>",
+      "left": {
+        "tag": "NIST AI 100-2: by the attacker's goal",
+        "k": "Forms of poisoning",
+        "tone": "red",
+        "at": "0:NIST",
+        "items": [
+          {
+            "text": "Availability: degrades the model across the board",
+            "at": 1
+          },
+          {
+            "text": "Targeted: specific inputs only",
+            "at": 2
+          },
+          {
+            "text": "Backdoor: a hidden trigger",
+            "at": 3
+          },
+          {
+            "text": "Hardest to catch: test data is clean",
+            "at": "3:Backdoors are the hardest"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Routes treated as normal",
+        "k": "Where it comes from",
+        "tone": "amber",
+        "at": 4,
+        "items": [
+          {
+            "text": "Web-scale or open datasets",
+            "at": "4:open datasets"
+          },
+          {
+            "text": "Pre-trained models from public hubs",
+            "at": "4:pre-trained"
+          },
+          {
+            "text": "Feedback loops",
+            "at": "4:feedback loops"
+          },
+          {
+            "text": "Labelling suppliers and insiders",
+            "at": "4:labelling"
+          }
+        ]
+      },
+      "note": {
+        "html": "Larkspur's fix: <b>a hold period</b>, <b>a cap per source</b>, <b>a review of feature shifts</b>.",
+        "at": "5:a hold period"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Provenance",
+      "title": "Provenance as a <span class=\"grad\">security control</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Dataset documentation",
+          "p": "A datasheet or data card for each significant\u00a0dataset",
+          "at": "2:Dataset documentation"
+        },
+        {
+          "k": "Lineage",
+          "p": "Each model version linked to its exact data, code and parameters",
+          "at": "2:Lineage"
+        },
+        {
+          "k": "Integrity",
+          "p": "Immutable, versioned snapshots with cryptographic hashes",
+          "at": 3
+        },
+        {
+          "k": "Access control",
+          "p": "Write access limited and logged like production\u00a0code",
+          "at": "3:Access control"
+        },
+        {
+          "k": "Source vetting",
+          "p": "A rule, and a review, for external datasets and base models",
+          "at": 4
+        },
+        {
+          "k": "Data checks",
+          "p": "Outliers, duplicates, label anomalies and sudden shifts",
+          "at": "4:data checks"
+        }
+      ],
+      "note": {
+        "html": "Retrieval content: <b>the same provenance and change control</b>.",
+        "at": "6:Give it"
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Privacy and extraction",
+      "title": "Privacy and <span class=\"grad\">extraction attacks</span>",
+      "head": [
+        "Attack",
+        "What the attacker learns"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Membership inference",
+            "Whether a specific person's record was in the training set"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Model inversion",
+            "Sensitive features of people in the training data"
+          ],
+          "at": "1:Model inversion"
+        },
+        {
+          "cells": [
+            "Training data extraction",
+            "Verbatim text or records the model memorized"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Model extraction",
+            "A working copy of the model's behaviour, built from many queries"
+          ],
+          "at": "2:model extraction"
+        }
+      ],
+      "note": {
+        "html": "<b>Controls:</b> minimize what goes in · train for privacy · return less · watch the queries · test for memorization",
+        "at": 4
+      }
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Everyday leakage",
+      "title": "Everyday <span class=\"grad\">data leakage</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Training extracts",
+          "p": "Copied to notebooks, laptops or shared storage with weaker controls",
+          "tone": "amber",
+          "at": 1
+        },
+        {
+          "k": "Prompts and responses",
+          "p": "Kept in application logs readable by a wide group of engineers",
+          "tone": "amber",
+          "at": "1:Prompts and responses"
+        },
+        {
+          "k": "Data sent to a model provider",
+          "p": "Retention or training terms not reviewed",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Fine-tuned models",
+          "p": "They embed their training data, but are shared like harmless code",
+          "tone": "amber",
+          "at": "2:fine-tuned models"
+        }
+      ],
+      "note": {
+        "html": "Every copy, and every model, carries <b>the classification of its most sensitive input</b>.",
+        "at": "3:as carrying"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Protect training data like source code",
+          "sub": "Clean tests won't catch a backdoor",
+          "at": 1
+        },
+        {
+          "text": "Know your provenance",
+          "sub": "What trained it, where from, who could change it, was it approved",
+          "at": 2
+        },
+        {
+          "text": "A model can leak what it learned",
+          "sub": "Minimize what goes in; treat every copy like its most sensitive input",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Trace one model's data",
+          "sub": "Six steps, for a model you train or fine-tune",
+          "at": "0:then trace"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "LLM application threats",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
