@@ -69,6 +69,7 @@ for (const slug of slugs) {
   if (new Set(bestAt).size < 3) issues.push('the strongest option is nearly always in the same position');
   if (variants < 3) issues.push(`only ${variants} stages react to earlier choices`);
   for (const m of lab.meters || []) { if (worst[m.id] > m.max) issues.push(`meter ${m.id}: the weakest run reaches ${worst[m.id]}, past its max of ${m.max}`); if (best[m.id] < 0) issues.push(`meter ${m.id}: the strongest run goes below zero`); }
+  (lab.terms || []).forEach((t, i) => { if (!t.term || !t.text) issues.push(`terms: entry ${i + 1} needs a term and a text`); });
   const bands = (lab.bands || []).map((b) => b.min);
   if (!bands.includes(0)) issues.push('bands: nothing covers a score of 0');
   const text = JSON.stringify(lab);
