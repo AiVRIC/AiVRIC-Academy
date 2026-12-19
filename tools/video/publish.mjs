@@ -4,9 +4,9 @@
 //   node tools/video/publish.mjs <render-output-dir> --course <course-slug>            prepare (free, local)
 //   node tools/video/publish.mjs <render-output-dir> --course <course-slug> --upload   also upload the .mp4 files
 //
-// For every <nn>-<lesson>.mp4 in the folder (with the .chapters.json, .txt and .poster.jpg that render.mjs wrote
-// beside it) this:
-//   - copies the poster to assets/learn/video/<course>/<lesson>.jpg, scaled to 1280 x 720
+// For every <nn>-<lesson>.mp4 in the folder (with the .chapters.json and .txt that render.mjs wrote beside it) this:
+//   - draws the cover the player shows before it starts, assets/learn/video/<course>/<lesson>.jpg, and the course's
+//     own cover, assets/learn/video/<course>/cover.jpg (tools/video/covers.mjs)
 //   - copies the transcript to content/video/published/<course>/<lesson>.txt
 //   - records the video in content/video/published.json: its file name in storage, length, size and chapters
 // The lesson page shows a player for a lesson once it is in published.json and "base" there is set (the public
@@ -41,14 +41,10 @@ const todo = [];
 for (const f of files) {
   const name = basename(f, '.mp4'), lesson = name.replace(/^\d\d-/, ''), key = `${course}/${lesson}`, src = join(dir, f);
   const side = (ext) => join(dir, `${name}.${ext}`);
-  for (const ext of ['chapters.json', 'txt', 'poster.jpg']) if (!existsSync(side(ext))) { console.error(`${name}: missing ${name}.${ext} (render it again)`); process.exit(1); }
+  for (const ext of ['chapters.json', 'txt']) if (!existsSync(side(ext))) { console.error(`${name}: missing ${name}.${ext} (render it again)`); process.exit(1); }
   const hash = createHash('sha1').update(readFileSync(src)).digest('hex').slice(0, 8);
   const ch = JSON.parse(readFileSync(side('chapters.json'), 'utf8'));
   const object = `${course}/${name}.${hash}.mp4`;
-  const poster = join(repo, `assets/learn/video/${course}/${lesson}.jpg`);
-  mkdirSync(dirname(poster), { recursive: true });
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', side('poster.jpg'), '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '4', poster]);
-  if (r.status !== 0) copyFileSync(side('poster.jpg'), poster);     // no ffmpeg: keep the full-size frame
   const txt = join(repo, `content/video/published/${course}/${lesson}.txt`);
   mkdirSync(dirname(txt), { recursive: true });
   copyFileSync(side('txt'), txt);
@@ -64,6 +60,9 @@ for (const f of files) {
 const ordered = Object.fromEntries(Object.entries(manifest.videos).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(manifestPath, JSON.stringify({ ...manifest, videos: ordered }, null, 2) + '\n');
 console.log(`${files.length} videos recorded in content/video/published.json` + (manifest.base ? '' : '  (no "base" yet: lesson pages show no player until it is set)'));
+// the covers the players show before they start: one per lesson, one for the course
+const covers = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'covers.mjs'), '--course', course], { stdio: 'inherit' });
+if (covers.status !== 0) console.error('The covers were not drawn. Run node tools/video/covers.mjs once Playwright is available; until then the players have no cover picture.');
 
 if (flag('upload')) {
   if (!manifest.account || !manifest.bucket) { console.error('Set "account" and "bucket" in content/video/published.json before uploading.'); process.exit(1); }
