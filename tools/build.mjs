@@ -18,6 +18,22 @@ const json = (p) => JSON.parse(read(p));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FOOTER = read('partials/footer.html');   // the header is the academy's own: see academyHeader()
 const catalog = json('content/catalog.json');
+/* Lesson videos (tools/video/publish.mjs writes this). A lesson shows its player once it has an entry and "base", the
+   public address of the video files, is set. Until then the pages are built without one. */
+const VIDEOS = existsSync(join(repo, 'content/video/published.json')) ? json('content/video/published.json') : { base: '', videos: {} };
+const videoFor = (course, lesson) => { const v = VIDEOS.base && (VIDEOS.videos || {})[`${course}/${lesson}`]; return v ? { ...v, url: `${VIDEOS.base.replace(/\/$/, '')}/${v.file}` } : null; };
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+// the player itself: the video, and over it the designed cover with a labelled play control (tools/video/covers.mjs draws the cover)
+const videoFrame = (vid, cover, label) => `<div class="lx-video-frame">
+              <video controls playsinline preload="none" poster="${cover}" width="1920" height="1080">
+                <source src="${vid.url}" type="video/mp4" />
+                <p>Your browser cannot play this video. <a href="${vid.url}">Download it</a>, or read the transcript.</p>
+              </video>
+              <button type="button" class="lx-video-play" data-video-play aria-label="${esc(label)}">
+                <img src="${cover}" alt="" width="1600" height="900" decoding="async" />
+                <span class="lx-video-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><b>Play video</b><small>${clock(vid.duration)}</small></span>
+              </button>
+            </div>`;
 const BADGES = createRequire(import.meta.url)('../assets/learn/badges.js');
 let written = 0;
 // the light/dark switch (assets/learn/theme.js wires it; the moon shows in dark mode, the sun in light)
@@ -564,29 +580,41 @@ for (const c of COURSES) {
   const order = c.lessons.filter((l) => l.ready).map((l) => l.slug);
   const first = order[0];
   const syllabus = (c.lessons || []).map((l, i) => {
-    const inner = `<span class="lx-mod-n"><span>${String(i + 1).padStart(2, '0')}</span></span><span><h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p></span><span class="lx-mod-t">${l.ready ? `${l.minutes} min` : 'In writing'}</span>`;
+    const inner = `<span class="lx-mod-n"><span>${String(i + 1).padStart(2, '0')}</span></span><span><h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p></span><span class="lx-mod-t">${l.ready ? `${l.minutes} min${videoFor(c.slug, l.slug) ? ' · video' : ''}` : 'In writing'}</span>`;
     return l.ready ? `<a class="lx-mod" href="${l.slug}/" data-course="${c.slug}" data-lesson="${l.slug}">${inner}</a>` : `<div class="lx-mod is-locked">${inner}</div>`;
   }).join('\n            ');
   const certifiable = c.status === 'live' && c.lessons.length && c.lessons.every((l) => l.ready);
   const nq = certifiable ? c.lessons.reduce((n, l) => n + (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).length, 0) : 0;
+  // the course's video: the first lesson that has one, featured beside the title
+  const featL = c.lessons.find((l) => l.ready && videoFor(c.slug, l.slug)), feat = featL && videoFor(c.slug, featL.slug);
+  const nVideos = c.lessons.filter((l) => l.ready && videoFor(c.slug, l.slug)).length;
+  const feature = feat ? `
+            <section class="lx-video is-feature" aria-label="Course video" data-lx-video data-key="${c.slug}/${featL.slug}" data-reveal style="--d:.2s">
+            ${videoFrame(feat, `${root}assets/learn/video/${c.slug}/cover.jpg`, `Play the course video: lesson ${c.lessons.indexOf(featL) + 1}, ${featL.title}`)}
+              <div class="lx-feature-cap">
+                <p><b>Lesson ${c.lessons.indexOf(featL) + 1}: ${esc(featL.title)}</b><span>AiVA, AiVRIC's AI guide, opens the course${nVideos > 1 ? `. ${nVideos} of its ${c.lessons.length} lessons have a video` : ''}.</span></p>
+                <a class="sx-btn sx-btn-ghost" href="${featL.slug}/">Open the lesson <span class="sx-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </section>` : '';
   const assess = certifiable ? `\n            <a class="lx-mod is-final" href="${root}account/"><span class="lx-mod-n"><span>✦</span></span><span><h3>Course certificate</h3><p>Complete all ${c.lessons.length} lessons and score ${pass(c)}% across their ${nq} knowledge-check questions, then sign in to claim a certificate with an ID anyone can verify.</p></span><span class="lx-mod-t">Sign in to claim</span></a>` : '';
   page({
     path: `${c.url}index.html`,
     title: `${c.title} — AiVRIC Learning`,
     desc: c.summary, data: catalogData(),
+    css: feat ? ['video'] : [], js: feat ? ['video'] : [],
     crumbs: [['AiVRIC Learning', ''], [sch.name, `${c.school}/`], [c.title, c.url]],
     ld: [{ '@type': 'Course', name: c.title, description: c.summary, url: SITE + c.url, isAccessibleForFree: true, inLanguage: 'en', educationalLevel: c.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
     body: `
       <section class="sx-hero" aria-labelledby="lx-h1">
         <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="${root}">AiVRIC Learning</a></li><li><a href="${root}${c.school}/">${esc(sch.name)}</a></li><li><span aria-current="page">${esc(c.short || c.title)}</span></li></ol></nav>
-        <div class="sx-wrap">
+        <div class="sx-wrap${feat ? ' lx-course-hero' : ''}">
           <div class="sx-hero-inner">
             <p class="sx-eyebrow" data-reveal>${esc(sch.name)} course</p>
             <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">${esc(c.title)}</h1>
             <p class="sx-lede" data-reveal style="--d:.16s">${esc(c.lede || c.summary)}</p>
             <div class="lx-meta" data-reveal style="--d:.2s">${chips(c)}</div>
             ${first ? `<div class="sx-actions" data-reveal style="--d:.24s"><a class="sx-btn sx-btn-primary" href="${first}/" data-start="${c.slug}" data-base="" data-order="${order.join(',')}">Start the course <span class="sx-arrow" aria-hidden="true">→</span></a><span class="lx-chip" data-course-count="${c.slug}" data-total="${order.length}"></span></div>` : ''}
-          </div>
+          </div>${feature}
         </div>
       </section>
       <section class="sx-section" style="padding-top:0">
@@ -605,7 +633,7 @@ for (const c of COURSES) {
             ${c.audience ? `<h3>Who it's for</h3><ul>${c.audience.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
             <button type="button" class="lx-tool" data-tool="notebook" style="justify-content:center">Your notebook <span data-nb-count></span></button>
             <h3>How it works</h3>
-            <ul><li>Free and open: no sign-up to read</li><li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook and flashcards saved in this browser</li><li>Progress saved here, and on every device when you <a href="${root}account/">sign in</a></li>${certifiable ? `<li>A verifiable certificate when you finish</li>` : ''}</ul>
+            <ul><li>Free and open: no sign-up to read</li>${c.lessons.some((l) => videoFor(c.slug, l.slug)) ? '<li>Watch a short video of each lesson, presented by AiVA</li>' : ''}<li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook and flashcards saved in this browser</li><li>Progress saved here, and on every device when you <a href="${root}account/">sign in</a></li>${certifiable ? `<li>A verifiable certificate when you finish</li>` : ''}</ul>
             ${first ? `<a class="sx-btn sx-btn-primary" href="${first}/">Start lesson 1 <span class="sx-arrow" aria-hidden="true">→</span></a>` : ''}
             ${order.length ? `<button type="button" class="sx-btn sx-btn-ghost" data-reset="${c.slug}" style="justify-content:center;cursor:pointer;font:inherit">Clear my progress</button>` : ''}
           </aside>
@@ -645,13 +673,32 @@ for (const c of COURSES) {
       lessonBody = lessonBody.slice(0, pos) + slot + lessonBody.slice(pos);
     });
     const secs = tldr.length ? Math.round(tldr.reduce((n, t) => n + t.text.split(/\s+/).length, 0) / 2.5) : 0;
+    // the lesson video: a player above the lesson, its chapters, and the transcript for anyone who would rather read
+    const vid = videoFor(c.slug, l.slug);
+    const vmin = vid ? Math.max(1, Math.round(vid.duration / 60)) : 0;
+    const vtxt = vid && existsSync(join(repo, `content/video/published/${c.slug}/${l.slug}.txt`)) ? read(`content/video/published/${c.slug}/${l.slug}.txt`) : '';
+    const transcript = vtxt.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
+      .map((b) => (!/[.?!"”:]$/.test(b) && b.length < 60 ? `<h3>${esc(b.replace(/\s*\(.*\)$/, ''))}</h3>` : `<p>${esc(b)}</p>`)).join('');
+    const vchapters = vid ? [{ start: 0, title: 'Introduction' }, ...vid.chapters] : [];
+    const video = vid ? `
+          <section class="lx-video" id="video" aria-labelledby="lx-video-h" data-lx-video data-key="${c.slug}/${l.slug}">
+            <div class="lx-video-head">
+              <p class="sx-eyebrow">Lesson video · ${vmin} min</p>
+              <h2 id="lx-video-h">The ${vmin === 6 ? 'six' : vmin === 7 ? 'seven' : vmin}-minute version</h2>
+              <p>AiVA, AiVRIC's AI guide, walks through this lesson. The video has captions, and the transcript is below it. The full lesson follows.</p>
+            </div>
+            ${videoFrame(vid, `${root}assets/learn/video/${c.slug}/${l.slug}.jpg`, `Play the lesson video (${vmin} minutes)`)}
+            <ol class="lx-video-chapters" aria-label="Chapters">${vchapters.map((ch) => `<li><button type="button" data-t="${ch.start}"><span>${clock(ch.start)}</span>${esc(ch.title)}</button></li>`).join('')}</ol>
+            ${transcript ? `<details class="lx-video-tr"><summary>Read the transcript</summary><div class="lx-video-tr-body">${transcript}</div></details>` : ''}
+          </section>` : '';
     const ICON = {
       listen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
       notebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>',
       flash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>',
     };
     const tools = `<div class="lx-tools" role="toolbar" aria-label="Learning tools">
-              ${tldr.length ? `<button type="button" class="lx-tool is-main" data-tool="listen">${ICON.listen}Listen to the TLDR <small>${Math.max(1, Math.round(secs / 60))} min</small></button>` : ''}
+              ${vid ? `<a class="lx-tool" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Watch the video <small>${vmin} min</small></a>
+              ` : ''}${tldr.length ? `<button type="button" class="lx-tool is-main" data-tool="listen">${ICON.listen}Listen to the TLDR <small>${Math.max(1, Math.round(secs / 60))} min</small></button>` : ''}
               <button type="button" class="lx-tool" data-tool="notebook">${ICON.notebook}Notebook <span data-nb-count></span></button>
               <button type="button" class="lx-tool" data-tool="flash">${ICON.flash}Flashcards</button>
               ${acts.length ? `<a class="lx-tool" href="#activity-1">Practice: ${acts.length} activit${acts.length > 1 ? 'ies' : 'y'}</a>` : ''}
@@ -661,8 +708,10 @@ for (const c of COURSES) {
       title: `${l.title} — ${c.short || c.title} | AiVRIC Learning`,
       desc: l.summary,
       data: { course: c.slug, lesson: l.slug, title: l.title, checks: checks.map((q) => ({ answer: q.answer })), tldr, activities: acts },
+      css: vid ? ['video'] : [], js: vid ? ['video'] : [],
       crumbs: [['AiVRIC Learning', ''], ['Foundations', 'foundations/'], [c.title, c.url], [l.title, `${c.url}${l.slug}/`]],
-      ld: [{ '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
+      ld: [...(vid ? [{ '@type': 'VideoObject', name: `${l.title} (${c.short || c.title})`, description: l.summary, thumbnailUrl: `${SITE}assets/learn/video/${c.slug}/${l.slug}.jpg`, uploadDate: vid.published,
+        duration: `PT${Math.floor(vid.duration / 60)}M${Math.round(vid.duration % 60)}S`, contentUrl: vid.url, embedUrl: `${SITE}${c.url}${l.slug}/#video`, isAccessibleForFree: true, inLanguage: 'en' }] : []), { '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
       body: `
       <div class="lx-progress" aria-hidden="true"><span></span></div>
       <div class="sx-wrap lx-lesson">
@@ -670,7 +719,7 @@ for (const c of COURSES) {
           <a class="lx-rail-course" href="../"><small>${esc(c.level)} · ${esc(c.short || c.title)}</small><b>${esc(c.title)}</b>
             <div class="lx-course-bar lx-rail-bar" data-course-bar="${c.slug}" data-total="${ready.length}"><span></span></div></a>
           <ol>${rail}</ol>
-          ${toc.length ? `<div class="lx-toc"><p>On this page</p>${toc.map(([id, t]) => `<a href="#${id}">${esc(t.trim())}</a>`).join('')}<a href="#check">Knowledge check</a></div>` : ''}
+          ${toc.length ? `<div class="lx-toc"><p>On this page</p>${vid ? '<a href="#video">Lesson video</a>' : ''}${toc.map(([id, t]) => `<a href="#${id}">${esc(t.trim())}</a>`).join('')}<a href="#check">Knowledge check</a></div>` : ''}
         </nav>
         <article class="lx-article">
           <header class="lx-article-head">
@@ -680,7 +729,7 @@ for (const c of COURSES) {
             <p class="sx-lede">${esc(l.summary)}</p>
             ${tools}
             ${meta.objectives ? `<div class="lx-objectives"><p>By the end of this lesson you can</p><ul>${meta.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
-          </header>
+          </header>${video}
 ${lessonBody}
           ${checks.length ? `<section class="lx-check" id="check" aria-labelledby="lx-check-h">
             <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>${checks.length} questions</span></div>

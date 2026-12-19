@@ -67,3 +67,36 @@ The content area is about 1660 by 640 pixels. The limits below are what fits; te
 
 - Look at the `--stills` frames for every segment: nothing clipped, nothing overlapping the captions or the chapter label.
 - After a narrated render, the transcript (`.txt`) should match the script, and the `.vtt` captions should line up with the speech.
+
+## Publishing a video
+
+The `.mp4` files are too large for the repository. They live in a Cloudflare R2 bucket, `aivric-academy-videos`, served at `https://media.aivric.com`; the site keeps only what the lesson page needs.
+
+```
+node tools/video/publish.mjs <render-output-dir> --course <course-slug>            # prepare: free, local
+node tools/video/publish.mjs <render-output-dir> --course <course-slug> --upload   # and upload the .mp4 files
+node tools/build.mjs
+```
+
+`publish.mjs` reads every `<nn>-<lesson>.mp4` in the folder, with the files `render.mjs` wrote beside it, and:
+
+- draws the cover the player shows before it starts, `assets/learn/video/<course>/<lesson>.jpg`, and the course's own cover, `assets/learn/video/<course>/cover.jpg`
+- copies the transcript to `content/video/published/<course>/<lesson>.txt`
+- records the video in `content/video/published.json`: its name in storage, length, size and chapters
+
+A lesson page shows the player once its lesson is in `published.json` and `base` there is set to the public address of the bucket. With `base` empty, pages are built without a player.
+
+The name in storage carries a short hash of the file (`01-what-grc-is.2c879aa6.mp4`), so a re-rendered video gets a new address and nobody is shown a stale copy. Old files can be deleted from the bucket once the site has been rebuilt and deployed.
+
+`--upload` sends the files through the Cloudflare API to the bucket named in `published.json`. It needs an API token with the **Workers R2 Storage: Edit** permission: in the cloud environment it is saved as a network secret for `api.cloudflare.com` and never read by the tool; elsewhere, pass it as `CLOUDFLARE_API_TOKEN`.
+
+The player is `assets/learn/video.js` and `video.css`: the cover with a labelled play control, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. A course page features the course's first video beside its title.
+
+### Covers
+
+`tools/video/covers.mjs` draws the covers from `tools/video/cover.html`: AiVA on the right, the title on the dark left, and the lower left kept clear for the play control. A title of three lines or more drops the line under it so that corner stays clear at every size. AiVA's picture comes from `tools/video/assets/aiva-cover-*.jpg`, and lessons take them in turn. Run it on its own after changing a lesson or course title:
+
+```
+node tools/video/covers.mjs                        # every published video and course
+node tools/video/covers.mjs --course grc-management
+``` The videos carry their own captions, so no caption track is loaded.
