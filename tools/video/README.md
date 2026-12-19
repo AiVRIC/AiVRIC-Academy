@@ -70,7 +70,7 @@ The content area is about 1660 by 640 pixels. The limits below are what fits; te
 
 ## Publishing a video
 
-The `.mp4` files are too large for the repository. They live in a Cloudflare R2 bucket; the site keeps only what the lesson page needs.
+The `.mp4` files are too large for the repository. They live in a Cloudflare R2 bucket, `aivric-academy-videos`, served at `https://media.aivric.com`; the site keeps only what the lesson page needs.
 
 ```
 node tools/video/publish.mjs <render-output-dir> --course <course-slug>            # prepare: free, local
