@@ -186,7 +186,7 @@
               <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
               
             </div>
-            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what the AiVRIC platform is and the four stages that hold it together: Signal, Decide, Act and Show</li><li>Name the apps that ship today, the stage each belongs to and what each one does</li><li>Describe a capability that is rolling out or in build without implying that it is available or giving a date</li><li>Deliver a two-minute description of the platform without slides, and end it by handing the conversation back to the buyer</li></ul></div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain what the AiVRIC platform is and the four stages that hold it together: Signal, Decide, Act and Show</li><li>Name the apps that ship today, the stage each belongs to and what each one does</li><li>Describe a capability that is in build without implying that it is available or giving a date</li><li>Deliver a two-minute description of the platform without slides, and end it by handing the conversation back to the buyer</li></ul></div>
           </header>
 <section class="lx-sec" id="what">
   <h2><span class="lx-n">1</span>What AiVRIC is</h2>
@@ -202,7 +202,7 @@
   <figure class="lx-fig">
     <svg viewBox="0 0 760 232" role="img" aria-labelledby="fig1-t fig1-d">
       <title id="fig1-t">The four stages of the AiVRIC platform and the apps in each</title>
-      <desc id="fig1-d">Four stages left to right, joined by arrows. Signal, sense and publish: CloudSignals and AISignals, with OTSignals shown dashed as in build. Decide, own each decision: RiskOps. Act, fix under control: AIRE Agentic Mesh. Show, report the program: Enterprise Vision and Client Vision. A dashed arrow from AIRE Agentic Mesh back to RiskOps reads validated outcomes return as evidence.</desc>
+      <desc id="fig1-d">Four stages left to right, joined by arrows. Signal, sense and publish: CloudSignals and AISignals, with OTSignals shown dashed as in build. Decide, own each decision: RiskOps, drawn as the hub. Act, fix under control: AIRE Agentic Mesh. Show, report the program: Enterprise Vision and Client Vision, with Client Vision also taking in third-party tools. Arrows run from CloudSignals and AISignals into RiskOps, from RiskOps to AIRE Agentic Mesh and back, and from RiskOps to both Vision apps. A note reads: jobs go out to AIRE, and a re-tested fix reports back to RiskOps.</desc>
       <defs>
         <marker id="fig1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
       </defs>
@@ -224,7 +224,7 @@
           <rect x="10" y="138" width="170" height="34" rx="8"/>
           <rect x="10" y="180" width="170" height="34" rx="8" stroke-dasharray="5 4"/>
         </g>
-        <rect x="200" y="96" width="170" height="34" rx="8" fill="rgba(167,139,250,.05)" stroke="#a78bfa"/>
+        <rect x="200" y="96" width="170" height="76" rx="8" fill="rgba(167,139,250,.05)" stroke="#a78bfa"/>
         <rect x="390" y="96" width="170" height="34" rx="8" fill="rgba(255,196,107,.04)" stroke="#ffc46b"/>
         <g fill="rgba(46,229,157,.05)" stroke="#2ee59d">
           <rect x="580" y="96" width="170" height="34" rx="8"/>
@@ -234,10 +234,12 @@
           <text x="95" y="118">CloudSignals</text>
           <text x="95" y="160">AISignals</text>
           <text x="95" y="202" fill="#b6bfce">OTSignals (in build)</text>
-          <text x="285" y="118">RiskOps</text>
+          <text x="285" y="131">RiskOps</text>
+          <text x="285" y="148" fill="#b6bfce">the hub</text>
           <text x="475" y="118">AIRE Agentic Mesh</text>
           <text x="665" y="118">Enterprise Vision</text>
           <text x="665" y="160">Client Vision</text>
+          <text x="665" y="190" fill="#b6bfce">plus third-party tools</text>
         </g>
         <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
           <path d="M180 47 L198 47" marker-end="url(#fig1-arrow)"/>
@@ -247,18 +249,23 @@
           <path d="M285 74 L285 96"/>
           <path d="M475 74 L475 96"/>
           <path d="M665 74 L665 96"/>
-          <path d="M475 130 L475 196 L285 196 L285 133" stroke-dasharray="4 4" marker-end="url(#fig1-arrow)"/>
+          <path d="M180 113 L198 113" marker-end="url(#fig1-arrow)"/>
+          <path d="M180 155 L198 155" marker-end="url(#fig1-arrow)"/>
+          <path d="M370 106 L388 106" marker-end="url(#fig1-arrow)"/>
+          <path d="M390 122 L372 122" marker-end="url(#fig1-arrow)"/>
+          <path d="M370 155 L578 155" marker-end="url(#fig1-arrow)"/>
+          <path d="M569 155 L569 113 L578 113" marker-end="url(#fig1-arrow)"/>
         </g>
-        <text x="380" y="218" text-anchor="middle" fill="#eef2f8">validated outcomes return as evidence</text>
+        <text x="470" y="216" text-anchor="middle" fill="#eef2f8">Jobs go out to AIRE; a re-tested fix reports back to RiskOps</text>
       </g>
     </svg>
-    <figcaption>Four stages, one job each. Work moves left to right, and the result of a fix comes back to the record of the decision.</figcaption>
+    <figcaption>Four stages, one job each. The Signals apps and the Vision apps connect to RiskOps, and the result of a fix comes back to it.</figcaption>
   </figure>
   <div class="lx-lines">
-    <div class="lx-line-row"><p class="lx-line-k">Signal</p><p>A Signal app watches one domain of risk, puts what it sees into a consistent shape and publishes it. It stops at sensing: it does not decide what a finding means.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">Decide</p><p>RiskOps is the system of record for risk. Findings become risks, treatments, acceptances, exceptions and tracked remediation there, each owned by a named person.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">Act</p><p>AIRE Agentic Mesh carries out remediation on a decision made in RiskOps, inside limits a person set, and keeps a tamper-evident record of what it changed.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">Show</p><p>Enterprise Vision and Client Vision present the program: posture, decisions, and the reports that leadership and customers read.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Signal</p><p>A Signal app watches one domain of risk, puts what it sees into a consistent shape and publishes it to RiskOps. It stops at sensing: it does not decide what a finding means.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decide</p><p>RiskOps is the hub and the system of record for risk. It aggregates and normalizes findings from every Signal app. They become risks, treatments, acceptances, exceptions and tracked remediation there, each owned by a named person.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Act</p><p>RiskOps sends a remediation job to AIRE Agentic Mesh, where it joins a queue and is carried out inside limits a person set, with a tamper-evident record. An independent re-test of the changed environment reports back to RiskOps, which closes the findings and updates risk posture in real time.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Show</p><p>Enterprise Vision and Client Vision connect to RiskOps and present the program: posture, decisions, and the reports that leadership and customers read.</p></div>
   </div>
   <p>The apps do not read each other's databases. They exchange signed events, and a Signal app publishes into RiskOps only with a connection key the RiskOps workspace issues. When a technical evaluator asks how the pieces connect, that is the answer.</p>
 </section>
@@ -283,35 +290,22 @@
       <tbody>
         <tr><td>CloudSignals</td><td>Signal</td><td>Connects to an organization's clouds with read-only access, scans them, and publishes findings, a posture score and framework status mapped to standards such as SOC 2, ISO/IEC 27001 and HIPAA</td></tr>
         <tr><td>AISignals</td><td>Signal</td><td>Watches the AI an organization runs: traces models and agents, manages and evaluates prompts, runs AI security tests, keeps an AI System Register, and publishes AI findings and assets to RiskOps</td></tr>
-        <tr><td>RiskOps</td><td>Decide</td><td>The risk, threat and third-party registers; treatments, acceptances and exceptions; quantification; and remediation tracked as projects and a plan of action and milestones. It runs today as a group of pages inside CloudSignals</td></tr>
-        <tr><td>AIRE Agentic Mesh</td><td>Act</td><td>Its governance model: a trust ladder from observe-only up to autonomy within a set budget, actions automation may never take alone, two-person approval, staged rollout with rollback, independent validation and a hash-chained record. What it can act on is rolling out in stages</td></tr>
+        <tr><td>RiskOps</td><td>Decide</td><td>The risk, threat and third-party registers; treatments, acceptances and exceptions; quantification; and remediation tracked as projects and a plan of action and milestones. It is its own application, at riskops.aivric.com, and the hub the other apps connect to. Its registers of AI use cases and processing activities are what a privacy team needs for records of processing activities (ROPA) and data protection impact assessments (DPIAs)</td></tr>
+        <tr><td>AIRE Agentic Mesh</td><td>Act</td><td>Takes remediation jobs from RiskOps into a queue and carries them out under its governance model: a trust ladder from observe-only up to autonomy within a set budget, actions automation may never take alone, two-person approval, staged rollout with rollback, independent validation and a hash-chained record</td></tr>
         <tr><td>Enterprise Vision</td><td>Show</td><td>The workspace a company runs its own program in: the estate, one control baseline crosswalked to many frameworks, decisions and remediation tracking, incident response, board reports and a trust page for customers</td></tr>
-        <tr><td>Client Vision</td><td>Show</td><td>The white-label edition for service providers: each client sealed in its own workspace, reports under the provider's brand, and the whole book of clients run from a Provider Console</td></tr>
+        <tr><td>Client Vision</td><td>Show</td><td>The white-label edition for service providers: each client sealed in its own workspace, reports under the provider's brand, and the whole book of clients run from a Provider Console. It also brings in third-party security tools such as Black Kite, Microsoft Defender and Wiz</td></tr>
       </tbody>
     </table>
   </div>
-  <p>One detail will save you from a wrong answer: Enterprise Vision gathers nothing itself. It reads the sources a customer connects, with read-only access, and the live source today is CloudSignals. Who each app is for is the subject of the next lesson.</p>
+  <p>One detail will save you from a wrong answer: the Vision apps gather nothing themselves. They connect to RiskOps, which aggregates and normalizes what the Signals apps publish. Client Vision also takes in the third-party security tools named in the table; nothing else feeds it directly. Who each app is for is the subject of the next lesson.</p>
 </section>
 
 <section class="lx-sec" id="status">
   <h2><span class="lx-n">5</span>What is still in build, and how to say so</h2>
-  <p>Not everything in the diagram is finished, and the buyers you sell to check claims for a living. Sort every capability into one of three states before you describe it.</p>
-  <div class="lx-trio">
-    <div class="lx-trio-item">
-      <p class="lx-trio-k">Live today</p>
-      <p class="lx-trio-q">Say what it does</p>
-      <p>CloudSignals, AISignals, Enterprise Vision, Client Vision, and the RiskOps registers and workflow inside CloudSignals. Use the present tense and be ready to show it.</p>
-    </div>
-    <div class="lx-trio-item">
-      <p class="lx-trio-k">Rolling out</p>
-      <p class="lx-trio-q">Say what is stable</p>
-      <p>AIRE Agentic Mesh. Its governance model is the stable part. What it can do on its own is rolling out in stages, so describe the controls and promise no list of fixes.</p>
-    </div>
-    <div class="lx-trio-item">
-      <p class="lx-trio-k">In build</p>
-      <p class="lx-trio-q">Say what it is designed to do</p>
-      <p>OTSignals, the Signal app for operational technology, is not available today. The platform is also building a dedicated RiskOps application; until it ships, sell the RiskOps that runs inside CloudSignals.</p>
-    </div>
+  <p>Not everything in the diagram is finished, and the buyers you sell to check claims for a living. Sort every capability into one of two states before you describe it.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Live today: say what it does</p><p>CloudSignals, AISignals, RiskOps, AIRE Agentic Mesh, Enterprise Vision and Client Vision. Use the present tense and be ready to show it. For AIRE Agentic Mesh, describe the governance that comes with it, and confirm which actions apply to the buyer's environment before you name a fix.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">In build: say what it is designed to do</p><p>OTSignals, the Signal app for operational technology, is not available today. Describe the design, and count nothing in build as coverage.</p></div>
   </div>
   <p>If you are unsure of a status, check the Platform course before the call. Then keep to four habits.</p>
   <ul class="lx-checklist">
@@ -320,7 +314,7 @@
     <li><strong>Give no date,</strong> not even a rough one. A guessed date becomes a commitment the moment a buyer writes it down.</li>
     <li><strong>Help the buyer plan for the gap,</strong> which they manage by other means until the coverage is live. Then return to what ships today.</li>
   </ul>
-  <aside class="lx-note"><p class="lx-note-k">Example</p><p>An engineering lead at Orrin Freight asks which fixes AIRE Agentic Mesh can apply on its own. The seller answers: "I will not list them from memory, because what it can act on is rolling out in stages. What is stable is the governance: the trust ladder, two-person approval, rollback and the record of every change. I will confirm in writing what it can act on today before you plan around it." Orrin Freight notes the open question, and gives more weight to everything else the seller says.</p></aside>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>An engineering lead at Orrin Freight asks which fixes AIRE Agentic Mesh can apply on its own. The seller answers: "It is available today, and I will not list fixes from memory, because the actions that apply depend on your environment and the limits you set. What comes with it is the governance: the trust ladder, two-person approval, rollback, an independent re-test and the record of every change. I will confirm in writing which actions apply to your environment before you plan around them." Orrin Freight notes the open question, and gives more weight to everything else the seller says.</p></aside>
   <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Do not let something in build carry a deal. If the buyer's reason to sign depends on a capability that is not available, say so plainly and qualify the opportunity on what ships today.</p></aside>
 </section>
 
@@ -330,8 +324,8 @@
   <div class="lx-lines">
     <div class="lx-line-row"><p class="lx-line-k">Their problem</p><p>"Most teams find problems in one set of tools, argue about them in email, fix them somewhere else and report from a spreadsheet. Nobody can show how a finding became a decision."</p></div>
     <div class="lx-line-row"><p class="lx-line-k">The idea</p><p>"AiVRIC is a platform for running that program as one chain: sense, decide, act, show. Each app does one of those jobs."</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">What ships</p><p>"CloudSignals watches your clouds and AISignals watches the AI you run. RiskOps is where a finding becomes a decision with an owner. AIRE Agentic Mesh is the stage that carries out fixes inside limits you set; what it can act on is still rolling out. Enterprise Vision reports the program to your leadership."</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">The honest edge</p><p>"It supports the work of an audit with mapped controls and dated evidence; your auditor still judges the result. And parts of it are still being built. I will tell you which."</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">What ships</p><p>"CloudSignals watches your clouds and AISignals watches the AI you run. RiskOps is the hub: it brings their findings together, and a finding becomes a decision with an owner. AIRE Agentic Mesh carries out fixes inside limits you set, and each fix is re-tested independently before RiskOps closes the finding. Enterprise Vision reports the program to your leadership."</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">The honest edge</p><p>"It supports the work of an audit with mapped controls and dated evidence; your auditor still judges the result. And one part, for operational technology, is still being built. I will say so whenever a question touches it."</p></div>
     <div class="lx-line-row"><p class="lx-line-k">Hand it back</p><p>"Which of those four jobs is hardest for you today?"</p></div>
   </div>
   <p>Sellers skip the fourth move, yet it is what makes the first three believable. The fifth turns a description into a conversation: the answer tells you which app to talk about next, and the lesson From discovery to demo builds on it.</p>
@@ -344,7 +338,7 @@
   <p>Pick one real account you are working this week, and the person there you will speak to next.</p>
   <ol class="lx-steps">
     <li><strong>Write the chain from memory.</strong> One sentence for each stage, naming its apps. Then check it against the table in section 4.</li>
-    <li><strong>Mark the status.</strong> Next to each app write live, rolling out or in build, and the Platform lesson that says so.</li>
+    <li><strong>Mark the status.</strong> Next to each app write live or in build, and the Platform lesson that says so.</li>
     <li><strong>Draft the five moves.</strong> Open with the problem this buyer has described, and name only the apps that answer it.</li>
     <li><strong>Strike what you cannot show.</strong> Check every sentence against a Platform lesson or a screen you can open, and remove any wording that suggests the platform makes a customer compliant or certified.</li>
     <li><strong>Say it aloud, timed,</strong> to a colleague outside sales. If it runs long, cut features before you cut the honest edge. Ask them to repeat it, and fix whatever they dropped or got wrong.</li>
@@ -356,7 +350,7 @@
   <dl class="lx-terms">
     <div><dt>Signal, Decide, Act, Show</dt><dd>The four stages of the AiVRIC platform: sense, decide, remediate and report, with one job for each app.</dd></div>
     <div><dt>Signal app</dt><dd>An app that watches one domain of risk, puts what it sees into a consistent shape and publishes it, without deciding.</dd></div>
-    <div><dt>System of record</dt><dd>The authoritative home of an object; for risk decisions on the platform, that is RiskOps.</dd></div>
+    <div><dt>System of record</dt><dd>The authoritative home of an object; for risk decisions on the platform, that is RiskOps, the hub the other apps connect to.</dd></div>
     <div><dt>Finding</dt><dd>A machine observation that a check failed on a resource, which is not yet a decision.</dd></div>
     <div><dt>Governed remediation</dt><dd>Automation that carries out a fix only within limits a person set, with approvals and a record of every change.</dd></div>
     <div><dt>Vision apps</dt><dd>Enterprise Vision, for a company running its own program, and Client Vision, for a service provider running many.</dd></div>
@@ -377,9 +371,9 @@
               <p class="lx-why" data-why="OTSignals is in build. The honest answer names the status, describes only what it is designed to do, gives no date, and helps the buyer plan for the gap. A guessed date becomes a commitment, and dodging the question costs trust." aria-live="polite"></p>
             </div>
             <div class="lx-q">
-              <p class="lx-q-t"><span>Q3</span>During a demo a technical evaluator says: &quot;You keep mentioning RiskOps, but I only see CloudSignals and Enterprise Vision. Where is it?&quot; What should the seller say?</p>
-              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>RiskOps runs today as a group of pages inside CloudSignals; a dedicated application is being built, and the workflow carries forward</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>RiskOps is a separate application today, and the evaluator will get a sign-in for it once the contract is signed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>RiskOps is in build and not available, so risk decisions are kept in a spreadsheet until it ships</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>RiskOps is another name for the reports in Enterprise Vision, so the evaluator has already seen all of it</span></button></div>
-              <p class="lx-why" data-why="The RiskOps capability ships today inside CloudSignals as the RiskOps group of pages. The dedicated RiskOps application is what the platform is building. Saying which is which keeps the description accurate." aria-live="polite"></p>
+              <p class="lx-q-t"><span>Q3</span>During a demo a technical evaluator says: &quot;You keep mentioning RiskOps. Is that a menu inside CloudSignals, or something of its own?&quot; What should the seller say?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>RiskOps is its own application, live at riskops.aivric.com, and the hub that the Signals apps and the Vision apps connect to</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>RiskOps is a group of pages inside CloudSignals, so the evaluator has already seen it on the findings screens</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>RiskOps is in build and not available, so risk decisions are kept in a spreadsheet until it ships</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>RiskOps is another name for the reports in Enterprise Vision, so the evaluator has already seen all of it</span></button></div>
+              <p class="lx-why" data-why="RiskOps is live today as its own application at riskops.aivric.com. It is the hub: the Signals apps publish findings to it, it aggregates and normalizes them, and the Vision apps connect to it. It is not part of CloudSignals, not in build, and not a set of reports." aria-live="polite"></p>
             </div>
             <div class="lx-q">
               <p class="lx-q-t"><span>Q4</span>At an event, a partner at Castell Advisory, which runs programs for about forty clients, asks: &quot;What is AiVRIC?&quot; The seller has two minutes and no slides. What is the best approach?</p>
