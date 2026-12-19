@@ -67,13 +67,12 @@ Each script is one Markdown file, `content/video/<course>/<nn>-<lesson>.md`, wit
 
 **Format: AiVA's voice over animated lesson visuals.** AiVA's portrait sits in a corner of the frame with a ring that moves with the voice. AiVA is never shown speaking words AiVA did not record on camera, so there is no faked lip movement. A course may open with a short on-camera clip of AiVA, rendered separately.
 
-- **Voice.** ElevenLabs. The voice id and model are set in each lesson's scenes file. Speech is generated per paragraph with character timings, so on-screen items appear on the word they belong to and captions are exact.
+- **Voice.** ElevenLabs, the library voice "Ava - Eager, Helpful and Understanding". The voice id and model are set in each lesson's scenes file. It is a shared library voice: its owner can withdraw it, with 730 days' notice on its current listing. Speech is generated per paragraph with character timings, so on-screen items appear on the word they belong to and captions are exact.
 - **Visuals.** `tools/video/stage.html` draws every frame from the scenes file: the lesson's own figures, its definitions and lists, in the site's dark palette.
 - **Render.** `node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md` writes the MP4, captions (`.vtt`), chapters and a transcript to `video-out/`. Add `--stills` to check the layout first, or `--silent` to time a script without spending narration.
 - **Pronunciation.** Each scenes file has a `say` list of spellings sent to the voice (for example "SOC 2" as "sock two").
 
 ## Open decisions
 
-1. **AiVA's voice.** Which ElevenLabs voice is AiVA's. The pilot uses a stand-in.
-2. **How "AiVA" and "AiVRIC" are said.** The pilot says "AY-vuh" and "AY-vrick".
-3. **Where videos are hosted.** The files are too large to keep in this repository. Options: a storage bucket behind the site, or a video host with its own player and analytics.
+1. **How "AiVA" and "AiVRIC" are said.** The pilot says "AY-vuh" and "AY-vrick".
+2. **Where videos are hosted.** The files are too large to keep in this repository. Options: a storage bucket behind the site, or a video host with its own player and analytics.
