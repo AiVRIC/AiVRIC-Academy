@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what the AiVRIC platform is and the four stages that hold it together: Signal, Decide, Act and Show",
+    "Name the apps that ship today, the stage each belongs to and what each one does",
+    "Describe a capability that is rolling out or in build without implying that it is available or giving a date",
+    "Deliver a two-minute description of the platform without slides, and end it by handing the conversation back to the buyer"
+  ],
+  "checks": [
+    {
+      "q": "A cloud security lead at a prospect says: \"So CloudSignals finds a misconfiguration and then fixes it for us?\" What should the seller say?",
+      "options": [
+        "Yes. CloudSignals connects with the access it needs to correct a setting as soon as a scan finds one",
+        "No. CloudSignals only reads and publishes findings; RiskOps holds the decision and AIRE Agentic Mesh carries out a governed fix",
+        "No. CloudSignals decides which findings matter and passes only those to Enterprise Vision, where the fix is applied",
+        "Yes, once Enterprise Vision is connected, because Enterprise Vision owns the risk register and carries out the remediation"
+      ],
+      "answer": 1,
+      "why": "Each app has one job. CloudSignals senses and publishes with read-only access and changes nothing. Deciding belongs to RiskOps, and acting on a decision belongs to AIRE Agentic Mesh under its governance model."
+    },
+    {
+      "q": "The head of security at Orrin Freight asks whether AiVRIC covers the control systems in its warehouses, and when it will if it does not. What is the best answer?",
+      "options": [
+        "Say that CloudSignals already covers operational technology, since it connects to many kinds of cloud and platform today",
+        "Say it is coming next quarter, so that Orrin Freight can include it in the plan for this evaluation",
+        "Avoid the question and move on to the cloud posture demo, which is the strongest part of the story",
+        "Say OTSignals is in build and not available today, give no date, and treat it as a gap to cover another way"
+      ],
+      "answer": 3,
+      "why": "OTSignals is in build. The honest answer names the status, describes only what it is designed to do, gives no date, and helps the buyer plan for the gap. A guessed date becomes a commitment, and dodging the question costs trust."
+    },
+    {
+      "q": "During a demo a technical evaluator says: \"You keep mentioning RiskOps, but I only see CloudSignals and Enterprise Vision. Where is it?\" What should the seller say?",
+      "options": [
+        "RiskOps runs today as a group of pages inside CloudSignals; a dedicated application is being built, and the workflow carries forward",
+        "RiskOps is a separate application today, and the evaluator will get a sign-in for it once the contract is signed",
+        "RiskOps is in build and not available, so risk decisions are kept in a spreadsheet until it ships",
+        "RiskOps is another name for the reports in Enterprise Vision, so the evaluator has already seen all of it"
+      ],
+      "answer": 0,
+      "why": "The RiskOps capability ships today inside CloudSignals as the RiskOps group of pages. The dedicated RiskOps application is what the platform is building. Saying which is which keeps the description accurate."
+    },
+    {
+      "q": "At an event, a partner at Castell Advisory, which runs programs for about forty clients, asks: \"What is AiVRIC?\" The seller has two minutes and no slides. What is the best approach?",
+      "options": [
+        "Walk through all six apps in order with the main features of each, so that nothing is left out",
+        "Lead with autonomous remediation, because it is the most striking part of the platform and will hold attention",
+        "Open with the provider's problem, give the four-stage idea, name Client Vision first, state a limit, and end with a question",
+        "Say the platform makes each client compliant with its frameworks, and offer to send the details later"
+      ],
+      "answer": 2,
+      "why": "The two-minute description starts with the listener's problem, gives the one idea, names only the apps that answer it, says where the platform stops, and hands the conversation back. A feature tour is not remembered, and no product makes a client compliant."
+    },
+    {
+      "q": "A security leader says: \"We already have a scanner. It gives us thousands of findings and nobody acts on them. Why would more tooling help?\" Which reply uses the platform's central idea best?",
+      "options": [
+        "Explain that CloudSignals runs more checks than other scanners, so its findings will be more complete and easier to trust",
+        "Explain that a finding is not a decision and that deciding has its own stage, then ask how decisions are recorded today",
+        "Explain that Enterprise Vision hides the low-severity findings, so the team will only ever see the ones that matter",
+        "Explain that AIRE Agentic Mesh will close the findings on its own, so nobody needs to act on them"
+      ],
+      "answer": 1,
+      "why": "The buyer's problem is not too few findings; it is that none of them becomes an owned decision. Separating sensing from deciding, with RiskOps as the record, speaks to that, and the question hands the conversation back. The other replies either miss the problem or claim things the platform does not do."
+    }
+  ]
+}

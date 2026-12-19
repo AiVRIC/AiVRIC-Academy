@@ -19,15 +19,19 @@ INSERT INTO public.learn_courses (course_slug, title, pass_pct, certifiable, upd
   ('enterprise-vision-admin', 'Enterprise Vision Administration', 80, TRUE, NOW()),
   ('control-panel', 'Platform Administration: Control Panel', 80, TRUE, NOW()),
   ('aire', 'AIRE Agentic Mesh: Governed Remediation', 80, TRUE, NOW()),
-  ('signals-layer', 'The Signals Layer', 80, TRUE, NOW())
+  ('signals-layer', 'The Signals Layer', 80, TRUE, NOW()),
+  ('grc-buyer', 'The GRC, Security and Privacy Buyer', 80, TRUE, NOW()),
+  ('pipeline', 'Building Pipeline: Inbound and Outbound', 80, TRUE, NOW()),
+  ('deal-cycle', 'Running the Deal: Discovery to Renewal', 80, TRUE, NOW()),
+  ('selling-aivric', 'Positioning and Selling the AiVRIC Platform', 80, TRUE, NOW())
 ON CONFLICT (course_slug) DO UPDATE
   SET title = EXCLUDED.title, pass_pct = EXCLUDED.pass_pct, certifiable = TRUE, updated_at = NOW();
 
 UPDATE public.learn_courses SET certifiable = FALSE, updated_at = NOW()
-  WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+  WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer', 'grc-buyer', 'pipeline', 'deal-cycle', 'selling-aivric');
 
-DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
-DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer');
+DELETE FROM public.learn_lessons WHERE course_slug IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer', 'grc-buyer', 'pipeline', 'deal-cycle', 'selling-aivric');
+DELETE FROM public.learn_lessons WHERE course_slug NOT IN ('grc-management', 'ai-governance', 'security-operations', 'devsecops', 'data-privacy', 'information-management', 'ai-auditing', 'enterprise-vision', 'cloudsignals', 'riskops', 'client-vision', 'aisignals', 'enterprise-vision-admin', 'control-panel', 'aire', 'signals-layer', 'grc-buyer', 'pipeline', 'deal-cycle', 'selling-aivric');
 
 INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, answer_key) VALUES
   ('grc-management', 'what-grc-is', 1, 'What GRC is, and why it exists', '{1,2,2,1}'),
@@ -118,6 +122,34 @@ INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, ans
   ('aire', 'the-trust-ladder', 2, 'The trust ladder and the hard floors', '{1,2,3,1}'),
   ('aire', 'approval-and-evidence', 3, 'Approval, rollout and evidence', '{1,2,3,0}'),
   ('signals-layer', 'the-signals-model', 1, 'The Signals model and how it grows', '{1,2,0,3}'),
-  ('signals-layer', 'ot-and-world', 2, 'OTSignals: in build', '{1,0,2,3}');
+  ('signals-layer', 'ot-and-world', 2, 'OTSignals: in build', '{1,0,2,3}'),
+  ('grc-buyer', 'market', 1, 'The market you sell into', '{1,2,0,3,2}'),
+  ('grc-buyer', 'triggers', 2, 'Why they buy, and why now', '{2,1,3,0,2}'),
+  ('grc-buyer', 'committee', 3, 'The buying committee', '{2,0,3,1,0}'),
+  ('grc-buyer', 'segments', 4, 'Segments and the ideal customer profile', '{2,0,3,1,2}'),
+  ('grc-buyer', 'journey', 5, 'The buyer''s journey', '{1,3,0,2,1}'),
+  ('grc-buyer', 'trust', 6, 'Language, claims and trust', '{1,3,0,2,1}'),
+  ('pipeline', 'positioning', 1, 'Positioning and messaging', '{1,3,0,2,1}'),
+  ('pipeline', 'inbound', 2, 'The inbound engine: content, search and education', '{1,2,0,3,2}'),
+  ('pipeline', 'lifecycle', 3, 'Capturing demand: lifecycle stages, scoring and handoff', '{2,1,0,3,1}'),
+  ('pipeline', 'nurture', 4, 'Nurture and lifecycle marketing', '{3,1,0,2,1}'),
+  ('pipeline', 'targeting', 5, 'Outbound: accounts, triggers and research', '{2,0,3,1,2}'),
+  ('pipeline', 'outreach', 6, 'Outbound: sequences, emails and calls', '{1,2,3,0,1}'),
+  ('pipeline', 'permission', 7, 'Consent, privacy and deliverability', '{1,3,2,0,1}'),
+  ('pipeline', 'measurement', 8, 'Measuring the funnel', '{2,1,3,0,1}'),
+  ('deal-cycle', 'qualification', 1, 'Qualifying: is there a deal?', '{2,0,3,1,2}'),
+  ('deal-cycle', 'discovery', 2, 'Discovery', '{1,3,0,2,1}'),
+  ('deal-cycle', 'demo', 3, 'The demo and the proof of value', '{1,3,0,2,1}'),
+  ('deal-cycle', 'business-case', 4, 'Building the business case', '{2,0,3,1,0}'),
+  ('deal-cycle', 'buying-process', 5, 'Security review, legal and procurement', '{2,0,3,1,0}'),
+  ('deal-cycle', 'closing', 6, 'Negotiating, closing and forecasting', '{1,3,2,0,2}'),
+  ('deal-cycle', 'onboarding', 7, 'Handoff, onboarding and first value', '{2,0,3,1,2}'),
+  ('deal-cycle', 'renewal', 8, 'Renewal, expansion and advocacy', '{2,0,3,1,2}'),
+  ('selling-aivric', 'platform', 1, 'The platform in one conversation', '{1,3,0,2,1}'),
+  ('selling-aivric', 'fit', 2, 'Who AiVRIC is for', '{1,0,2,3,1}'),
+  ('selling-aivric', 'messaging', 3, 'Messaging by persona, and what not to claim', '{1,3,0,2,1}'),
+  ('selling-aivric', 'discovery-demo', 4, 'From discovery to demo', '{2,0,3,1,2}'),
+  ('selling-aivric', 'objections', 5, 'Objections and alternatives', '{1,3,0,2,1}'),
+  ('selling-aivric', 'partners-growth', 6, 'Providers, partners and growing an account', '{2,0,3,1,2}');
 
 COMMIT;
