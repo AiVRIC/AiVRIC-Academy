@@ -349,7 +349,7 @@ for (const lab of LABS) {
   const sch = catalog.schools.find((s) => s.key === 'labs') || { name: 'Labs', tone: '#ffc46b' };
   const courses = (lab.draws_on || []).map((k) => bySlug[k]).filter((c) => c && c.status === 'live');
   const KIND = { log: 'Log', email: 'Email', chat: 'Chat', ticket: 'Ticket', note: 'Note' };
-  const { url, nDecisions, ...playable } = lab;
+  const { url, nDecisions, terms, ...playable } = lab;
   // the exercise: the briefing as plain HTML, then assets/learn/labs.js runs it in place
   page({
     path: `${lab.url}index.html`,
@@ -384,7 +384,9 @@ for (const lab of LABS) {
             <p class="lab-role"><b>Your role</b>${esc(lab.role)}</p>
             <h2>The situation</h2>
             ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
-            <h2>Ground rules</h2>
+${(lab.terms || []).length ? `            <h2>Terms you will use</h2>
+            <ul class="lab-rules">${lab.terms.map((t) => `<li><b style="color:var(--sx-ink)">${esc(t.term)}.</b> ${esc(t.text)}</li>`).join('')}</ul>
+` : ''}            <h2>Ground rules</h2>
             <ul class="lab-rules">${lab.ground_rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
             <h2>What the report scores</h2>
             <ul class="lab-rules">${lab.competencies.map((c) => `<li><b style="color:var(--sx-ink)">${esc(c.label)}.</b> ${esc(c.blurb || '')}</li>`).join('')}</ul>
@@ -432,7 +434,9 @@ for (const lab of LABS) {
         <h2>The situation</h2>
         <p><b>The role.</b> ${esc(lab.role)}</p>
         ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
-        <h2>The injects</h2>
+${(lab.terms || []).length ? `        <h2>Terms the group will need</h2>
+        <ul>${lab.terms.map((t) => `<li><b>${esc(t.term)}.</b> ${esc(t.text)}</li>`).join('')}</ul>
+` : ''}        <h2>The injects</h2>
         ${lab.stages.map((st, si) => `<div class="lab-g-stage">
           <p class="lab-clock"><span>${esc(st.clock)}</span>${esc(st.phase)} · Inject ${si + 1} of ${lab.stages.length}</p>
           <h3>${esc(st.title)}</h3>
