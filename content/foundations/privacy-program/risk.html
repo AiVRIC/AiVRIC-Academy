@@ -1,0 +1,229 @@
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why privacy risk is not security risk with a new label</h2>
+  <p>Corvane's ISMS has scored risk for two years, and its impact scale measures consequence to Corvane: lost revenue, downtime, contract penalties. Put a privacy event through that scale and it comes out wrong. One clinic patient's appointment history sent to the wrong person is a single record with no outage, so the security scale rates it minor. For the patient, it may have told a relative or an employer about a health condition, and that cannot be undone.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>privacy risk</strong> is the chance that processing personal data harms the individual it describes, rated by how likely the harm is and how severe it would be for that person, whatever the cost to the organization.</p></aside>
+  <p>ISO/IEC 27701:2025 requires a privacy risk assessment (clause 6.1.2) and risk treatment (6.1.3), with criteria that give consistent, repeatable results. It does not prescribe a scale, so check the wording in a licensed copy and write your own design into the risk methodology. Corvane kept its security method and changed one thing: the impact axis became <strong>severity of harm to the individual</strong>. A condition with both a security and a privacy side is scored once, on the privacy scale, and cross-referenced to the security register. It is never scored twice or averaged, because an average hides the higher number.</p>
+  <p>Everything below is Corvane's design. Treat it as one workable design, not as the standard's requirement.</p>
+</section>
+
+<section class="lx-sec" id="harm">
+  <h2><span class="lx-n">2</span>Name the harm before you score it</h2>
+  <p>"Data could be exposed" is a security event, not a privacy risk. A privacy risk statement says who is harmed and how. Corvane's assessors pick from nine <strong>harm categories</strong>, which stops every entry defaulting to "reputational":</p>
+  <ul class="lx-checklist">
+    <li><strong>Physical safety:</strong> a person can be found or targeted</li>
+    <li><strong>Financial loss</strong> and <strong>identity fraud</strong>, counted as two categories</li>
+    <li><strong>Discrimination or exclusion</strong> from work, services or opportunities</li>
+    <li><strong>Disclosure of sensitive data</strong>, such as health information</li>
+    <li><strong>Reputational or relational harm</strong> among family, colleagues or community</li>
+    <li><strong>Loss of autonomy and control</strong> over how one's data is used</li>
+    <li><strong>Chilling effect:</strong> people change behavior because they are watched</li>
+    <li><strong>Harm to a child</strong></li>
+  </ul>
+  <p>Risks do not arrive only at the annual assessment. Corvane names standing sources that feed the register all year: new and changed entries in the RoPA, impact assessment screening, product and sub-processor changes, transfers, the breach register, rights requests and complaints, regulatory change, audit findings and control monitoring. The AI feature that suggests staff rotas entered the register through a product change, under discrimination and loss of autonomy, long before any incident.</p>
+</section>
+
+<section class="lx-sec" id="severity">
+  <h2><span class="lx-n">3</span>Severity: five levels, floors and modifiers</h2>
+  <p>Each level is defined by what the person experiences, so two assessors reach the same number.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>What the individual experiences</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Negligible</td><td>Unlikely to notice any effect</td></tr>
+        <tr><td>2</td><td>Limited</td><td>Minor inconvenience, easily overcome</td></tr>
+        <tr><td>3</td><td>Significant</td><td>Real consequences, overcome with cost or effort</td></tr>
+        <tr><td>4</td><td>Severe</td><td>Serious consequences that are not easily overcome</td></tr>
+        <tr><td>5</td><td>Critical</td><td>Irreversible or life-affecting harm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A <strong>severity floor</strong> is a minimum that judgment cannot argue below. Floors exist because assessors under delivery pressure talk numbers down, and the people least able to absorb harm are the ones affected.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Children</p><p>Any risk to the data of minors is rated at least 4.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Sensitive data</p><p>Disclosure of special category, health or biometric data is rated at least 4. Clinic appointment data falls here.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Physical safety</p><p>A credible threat to someone's safety is always 5.</p></div>
+  </div>
+  <p>Above the floor, five <strong>modifiers</strong> guide the choice between adjacent levels: volume of people, how identifiable they are, whether the harm can be reversed, how vulnerable the population is, and how easily the data links to other data. They are prompts for judgment, recorded in a sentence, not arithmetic that adds points.</p>
+</section>
+
+<section class="lx-sec" id="likelihood">
+  <h2><span class="lx-n">4</span>Likelihood: anchored on evidence</h2>
+  <p>Likelihood scales fail when they ask how confident the team feels. Corvane's scale asks what evidence exists.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>Evidence that supports it</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Rare</td><td>No realistic pathway to the harm; controls tested this cycle</td></tr>
+        <tr><td>2</td><td>Unlikely</td><td>A pathway exists in principle; the control has been validated</td></tr>
+        <tr><td>3</td><td>Possible</td><td>The control is designed but not evidenced, or is partial or manual</td></tr>
+        <tr><td>4</td><td>Likely</td><td>The control is absent, failing or unvalidated; comparable events have occurred</td></tr>
+        <tr><td>5</td><td>Almost certain</td><td>The harm is already occurring, not just possible</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two rules follow. Processing with no lawful basis, or outside a customer's documented instructions, is a 5: the harm is already happening, not waiting on an attacker. And a control that has not been validated is scored as absent.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>"We have a policy for that" earns a 3 at best. If nobody has tested the control this cycle, the honest rating is 4. Scoring claimed controls as working is how a register ends up reassuring on paper and contradicted at the first audit sample.</p></aside>
+</section>
+
+<section class="lx-sec" id="score">
+  <h2><span class="lx-n">5</span>Score, bands and the residual rule</h2>
+  <p>The score is likelihood multiplied by severity. Four bands turn it into action, each with a deadline to start treatment that Corvane set as policy.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Band</th><th>Score</th><th>Treatment plan due</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>20 to 25</td><td>7 days</td></tr>
+        <tr><td>High</td><td>12 to 19</td><td>30 days</td></tr>
+        <tr><td>Moderate</td><td>6 to 11</td><td>60 days</td></tr>
+        <tr><td>Low</td><td>1 to 5</td><td>90 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In Corvane's design the <strong>inherent</strong> score is taken with validated controls as they stand; the <strong>residual</strong> score is what remains after treatment. The <strong>residual rule</strong> governs how the second may differ from the first. Security controls such as access restriction, encryption and monitoring make an event less likely, so they lower likelihood only. If the event still happens, the person is hurt just as badly. Severity moves only when the data itself is reduced: collect less, delete it, shorten retention, de-identify it or remove a recipient. Every severity reduction needs a written justification naming which of these was done.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The residual rule on a five by five risk matrix</title>
+      <desc id="fig5-d">A grid with likelihood one to five across and severity one to five up, each cell showing the score and shaded by band. A risk starts at likelihood four, severity four, score sixteen. A horizontal arrow moves it left to likelihood two, score eight, labelled security controls lower likelihood only. A vertical arrow then moves it down to severity three, score six, labelled reducing the data lowers severity.</desc>
+      <defs>
+        <marker id="fig5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eef2f8"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="14" y="134">Severity</text>
+        <text x="94" y="56" text-anchor="middle">5</text>
+        <text x="94" y="100" text-anchor="middle">4</text>
+        <text x="94" y="144" text-anchor="middle">3</text>
+        <text x="94" y="188" text-anchor="middle">2</text>
+        <text x="94" y="232" text-anchor="middle">1</text>
+        <g stroke-width="1">
+          <rect x="110" y="30" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="30" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="30" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="302" y="30" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="366" y="30" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="110" y="74" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="74" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="74" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="302" y="74" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="366" y="74" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="110" y="118" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="118" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="118" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="302" y="118" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="366" y="118" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="110" y="162" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="162" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="238" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="302" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="366" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="110" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="238" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="302" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="366" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        </g>
+        <g>
+          <text x="118" y="46">5</text><text x="182" y="46">10</text><text x="246" y="46">15</text><text x="310" y="46">20</text><text x="374" y="46">25</text>
+          <text x="118" y="90">4</text><text x="182" y="90">8</text><text x="246" y="90">12</text><text x="310" y="90">16</text><text x="374" y="90">20</text>
+          <text x="118" y="134">3</text><text x="182" y="134">6</text><text x="246" y="134">9</text><text x="310" y="134">12</text><text x="374" y="134">15</text>
+          <text x="118" y="178">2</text><text x="182" y="178">4</text><text x="246" y="178">6</text><text x="310" y="178">8</text><text x="374" y="178">10</text>
+          <text x="118" y="222">1</text><text x="182" y="222">2</text><text x="246" y="222">3</text><text x="310" y="222">4</text><text x="374" y="222">5</text>
+        </g>
+        <text x="142" y="268" text-anchor="middle">1</text>
+        <text x="206" y="268" text-anchor="middle">2</text>
+        <text x="270" y="268" text-anchor="middle">3</text>
+        <text x="334" y="268" text-anchor="middle">4</text>
+        <text x="398" y="268" text-anchor="middle">5</text>
+        <text x="270" y="288" text-anchor="middle">Likelihood</text>
+        <g fill="none" stroke="#eef2f8" stroke-width="2">
+          <path d="M336 104 L224 104" marker-end="url(#fig5-arrow)"/>
+          <path d="M214 112 L214 140" marker-end="url(#fig5-arrow)"/>
+        </g>
+        <circle cx="344" cy="104" r="6" fill="#ffc46b"/>
+        <circle cx="214" cy="104" r="6" fill="#00d1ff"/>
+        <circle cx="214" cy="150" r="6" fill="#00d1ff"/>
+        <circle cx="468" cy="46" r="6" fill="#ffc46b"/>
+        <text x="484" y="50" fill="#eef2f8" font-weight="600">Inherent: 4 × 4 = 16, High</text>
+        <path d="M494 86 L464 86" fill="none" stroke="#eef2f8" stroke-width="2" marker-end="url(#fig5-arrow)"/>
+        <text x="506" y="82" fill="#eef2f8" font-weight="600">Security controls</text>
+        <text x="506" y="99">lower likelihood only: 2 × 4 = 8</text>
+        <path d="M468 122 L468 148" fill="none" stroke="#eef2f8" stroke-width="2" marker-end="url(#fig5-arrow)"/>
+        <text x="506" y="132" fill="#eef2f8" font-weight="600">Reducing the data</text>
+        <text x="506" y="149">lowers severity: 2 × 3 = 6</text>
+        <rect x="460" y="180" width="16" height="12" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="484" y="191">Critical, 20 to 25</text>
+        <rect x="460" y="202" width="16" height="12" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="484" y="213">High, 12 to 19</text>
+        <rect x="460" y="224" width="16" height="12" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="484" y="235">Moderate, 6 to 11</text>
+        <rect x="460" y="246" width="16" height="12" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="484" y="257">Low, 1 to 5</text>
+      </g>
+    </svg>
+    <figcaption>Security controls move a risk left. Only a change to the data itself moves it down.</figcaption>
+  </figure>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's support engineers copy clinic appointment exports into a shared troubleshooting folder that every employee can open, with no expiry. Harm category: disclosure of sensitive data. Severity is 4 by the floor. Likelihood is 4: no control, and a similar folder was found last year. Inherent score 16, High. Engineering restricts the folder to the support team and adds automatic deletion, and the CISO's team tests both, so likelihood falls to 2. Residual score 8, Moderate. Severity is still 4, because a patient whose export leaks is harmed exactly as before. Later, exports are changed to replace patient names with tokens and drop the appointment type. Now the data is reduced, the justification is recorded, severity moves to 3 and the residual score is 6.</p></aside>
+</section>
+
+<section class="lx-sec" id="treat">
+  <h2><span class="lx-n">6</span>Treatment, and who may accept what</h2>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Mitigate</p><p>Add or strengthen controls, or reduce the data. The usual choice, tracked in the plan of action and milestones.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Avoid</p><p>Stop the processing or do not start it. The only answer when no lawful basis exists.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Transfer or share</p><p>Use contracts or insurance to share the cost. Accountability to the individual never transfers.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Accept</p><p>Decide in writing to carry the residual risk, for a limited time, at the right level of authority.</p></div>
+  </div>
+  <p>Acceptance is where a methodology is most often bypassed, so Corvane ties authority and expiry to the residual band.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Residual band</th><th>Who may accept</th><th>Acceptance expires after</th></tr></thead>
+      <tbody>
+        <tr><td>Low</td><td>The process owner</td><td>12 months</td></tr>
+        <tr><td>Moderate</td><td>The process owner, after the DPO's sign-off</td><td>12 months</td></tr>
+        <tr><td>High</td><td>The executive sponsor, in writing, after the DPO's sign-off</td><td>6 months</td></tr>
+        <tr><td>Critical</td><td>Nobody: it must be treated or the processing stopped</td><td>Not applicable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Three further rules close the gaps. Some conditions can never be accepted whatever the score, such as processing with no lawful basis or processing that breaks a customer's contractual prohibition. An acceptance that passes its expiry date reverts to untreated and re-enters the queue. And if the DPO objects and is overruled, the objection stays on the register, where the auditor and the board can read it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Under the GDPR a DPO must be free of conflicts of interest. A DPO who decides to carry risk for the business can drift into deciding how data is processed. So Corvane's DPO never accepts risk: the process owner or executive sponsor decides and owns it, and the DPO's sign-off records an independent view of the privacy position. Confirm your own arrangement with counsel.</p></aside>
+</section>
+
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">7</span>The fields of a privacy risk register</h2>
+  <p>The register holds the results. Its columns are what make each score traceable to a processing activity, a person's harm and a decision.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Identity and links</p><p>Risk ID, RoPA entry, Corvane's role (controller or processor), platforms, linked security risk, impact assessment reference, class (security, privacy or both).</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Who and what harm</p><p>Risk statement, harm category, categories of people and a volume band, vulnerable population flag.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Inherent rating</p><p>Existing controls with the date each was last validated, likelihood, severity with any floor and modifiers applied, score and band.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Treatment and residual</p><p>Treatment option, residual likelihood, severity and band, justification for any severity movement, plan of action reference, evidence reference.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decision</p><p>Process owner and decision, acceptance authority and expiry date, DPO objection, priority, action owner, due date and status.</p></div>
+  </div>
+  <p>The validation date is the column auditors use most: it shows whether a likelihood of 2 was earned. The register also carries a field for whether the regulator must be consulted first, which is set during the impact assessment; screening for an impact assessment is triggered by the nature of the processing rather than the score, as the lesson Impact assessments: screening, running and approving a DPIA explains. The register must also agree with the Statement of Applicability, covered in Controls and the Statement of Applicability.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: rescore three risks as harm to the individual</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick three entries</strong> from your current risk register that involve personal data, and note the scores they carry today.</li>
+    <li><strong>Rewrite each statement</strong> so it names the people affected and one harm category from section 2.</li>
+    <li><strong>Rate severity</strong> on the five levels, apply any floor, and write one sentence on the modifiers you used.</li>
+    <li><strong>Rate likelihood on evidence.</strong> For each control you rely on, find the date it was last tested. If there is none, score it as absent.</li>
+    <li><strong>Apply the residual rule</strong> to the planned treatment: mark which actions lower likelihood and which, if any, reduce the data.</li>
+    <li><strong>Compare old and new scores</strong> and take the differences, with the name of who would have to accept each residual risk, to your DPO.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Privacy risk</dt><dd>The chance that processing personal data harms the individual, rated by likelihood and by severity for that person.</dd></div>
+    <div><dt>Harm category</dt><dd>A named type of harm to a person, such as discrimination or disclosure of sensitive data, used to make risk statements specific.</dd></div>
+    <div><dt>Severity floor</dt><dd>A minimum severity rating for defined situations, such as children's data, that judgment cannot lower.</dd></div>
+    <div><dt>Modifier</dt><dd>A factor such as volume or reversibility that guides the choice between adjacent severity levels.</dd></div>
+    <div><dt>Inherent risk</dt><dd>The score with validated controls as they stand, before further treatment.</dd></div>
+    <div><dt>Residual risk</dt><dd>The score that remains after treatment, which someone must accept or treat further.</dd></div>
+    <div><dt>Residual rule</dt><dd>Security controls lower likelihood only; severity falls only when the data itself is reduced.</dd></div>
+    <div><dt>Risk acceptance</dt><dd>A written, time-limited decision by the authorized role to carry a residual risk.</dd></div>
+    <div><dt>Privacy risk register</dt><dd>The maintained record of privacy risks with their ratings, treatment, decisions and evidence.</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,191 @@
+<section class="lx-sec" id="procedure">
+  <h2><span class="lx-n">1</span>A procedure, not a mailbox</h2>
+  <p>Data Security and Privacy Fundamentals covered which rights people have and the six basic steps of answering a request. This lesson is about running that work at volume, across several laws, as a controller for some data and a processor for the rest, and showing an auditor each case afterwards.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>rights request</strong> is any communication in which a person asks to exercise a legal right over their personal data, whatever words or channel they use. It is often called a DSAR, although access is only one of the rights.</p></aside>
+  <p>ISO/IEC 27701:2025 has controller controls on obligations to PII principals (data subjects, in the GDPR's terms) and on handling their requests, and a processor control on helping the customer meet those obligations. It does not say how; work from a licensed copy for the wording. A workable design, and the one Corvane uses, borrows its shape from incident management: numbered phases, a case record, a status for every case and a clock that someone is watching.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 275" role="img" aria-labelledby="fig8-t fig8-d">
+      <title id="fig8-t">The six phases of a rights request</title>
+      <desc id="fig8-d">Six phases left to right: intake and logging, triage and classification, identity verification, search, retrieval and review, response and fulfillment, and closure, appeal and records. A dashed branch leaves triage for requests about data the organization holds as a processor: log, stop and refer to the controller. A bar underneath shows the clock running from the day of receipt through every phase, including verification.</desc>
+      <defs>
+        <marker id="fig8-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="30" width="110" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="65" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">1 Intake</text>
+        <text x="65" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">and logging</text>
+        <rect x="136" y="30" width="110" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="191" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">2 Triage</text>
+        <text x="191" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">and classify</text>
+        <rect x="262" y="30" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="317" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">3 Verify</text>
+        <text x="317" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">identity</text>
+        <rect x="388" y="30" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="443" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">4 Search</text>
+        <text x="443" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">and review</text>
+        <rect x="514" y="30" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="569" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">5 Respond</text>
+        <text x="569" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">and fulfill</text>
+        <rect x="640" y="30" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="695" y="54" text-anchor="middle" fill="#eef2f8" font-weight="600">6 Close,</text>
+        <text x="695" y="71" text-anchor="middle" fill="#eef2f8" font-weight="600">appeal, record</text>
+        <text x="65" y="110" text-anchor="middle">any channel,</text>
+        <text x="65" y="126" text-anchor="middle">same day</text>
+        <text x="191" y="110" text-anchor="middle">right, role,</text>
+        <text x="191" y="126" text-anchor="middle">clock, code</text>
+        <text x="317" y="110" text-anchor="middle">tier set by</text>
+        <text x="317" y="126" text-anchor="middle">the disclosure</text>
+        <text x="443" y="110" text-anchor="middle">scope from</text>
+        <text x="443" y="126" text-anchor="middle">the RoPA</text>
+        <text x="569" y="110" text-anchor="middle">answer first,</text>
+        <text x="569" y="126" text-anchor="middle">appeal route</text>
+        <text x="695" y="110" text-anchor="middle">case record</text>
+        <text x="695" y="126" text-anchor="middle">kept</text>
+        <rect x="60" y="164" width="400" height="34" rx="8" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="260" y="186" text-anchor="middle" fill="#eef2f8">Processor data: log, stop, refer to the controller</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M120 58 L134 58" marker-end="url(#fig8-arrow)"/>
+          <path d="M246 58 L260 58" marker-end="url(#fig8-arrow)"/>
+          <path d="M372 58 L386 58" marker-end="url(#fig8-arrow)"/>
+          <path d="M498 58 L512 58" marker-end="url(#fig8-arrow)"/>
+          <path d="M624 58 L638 58" marker-end="url(#fig8-arrow)"/>
+          <path d="M191 136 L191 162" stroke-dasharray="4 4" marker-end="url(#fig8-arrow)"/>
+          <path d="M10 232 L748 232" stroke="#ffc46b" stroke-width="2" marker-end="url(#fig8-arrow)"/>
+        </g>
+        <circle cx="10" cy="232" r="6" fill="#ffc46b"/>
+        <text x="10" y="258">Received</text>
+        <text x="750" y="258" text-anchor="end">The clock runs through every phase, including verification</text>
+      </g>
+    </svg>
+    <figcaption>Six phases, one branch and one clock. Running the clock through verification is Corvane's policy; section 3 explains why.</figcaption>
+  </figure>
+</section>
+
+<section class="lx-sec" id="intake">
+  <h2><span class="lx-n">2</span>Intake and triage</h2>
+  <p>A request is valid however it arrives: the web form, the privacy mailbox, a support ticket, a letter, a phone call, a message forwarded by a customer, or a remark to any employee. So intake is a training problem before it is a tooling problem. Every route leads to one log, and Corvane logs each request the business day it arrives. The receipt date is the day the request reached the organization by any route, not the day it reached the privacy team.</p>
+  <p>The log entry is small: a reference, the receipt date, the channel, the requester and their contact details, the request in their own words, any identifiers given, the population they belong to (patient, employee, website visitor) and a status. The original words matter because triage is a judgment that a reviewer should be able to check.</p>
+  <p>Triage, which Corvane completes within one business day, answers four questions:</p>
+  <ol class="lx-list">
+    <li><strong>Is it a rights request?</strong> Apply a reasonable-reader test: would a fair reader take this as someone trying to use a right? No statute needs to be cited.</li>
+    <li><strong>Which rights?</strong> One message often holds several, such as access and then deletion.</li>
+    <li><strong>Controller or processor?</strong> Decide per dataset, using the role recorded for each activity in the scope statement and the RoPA.</li>
+    <li><strong>Which clock?</strong> The law that applies to this person and this data sets it.</li>
+  </ol>
+  <p>The answers become a classification code. One common design:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Code</th><th>What it covers</th><th>Corvane's internal target</th></tr></thead>
+      <tbody>
+        <tr><td>R0</td><td>Processor referral: the data belongs to a customer</td><td>Controller notified within 2 business days, or sooner if the contract says so</td></tr>
+        <tr><td>R1</td><td>Opt-out, limiting use, withdrawing consent, objection</td><td>Actioned within 10 business days</td></tr>
+        <tr><td>R2</td><td>Access, portability, correction, deletion, restriction</td><td>Against a 45-day limit: decision by day 30, response by day 40; tighter where the limit is shorter</td></tr>
+        <tr><td>R3</td><td>Appeal against an earlier decision</td><td>Decided within 30 days</td></tr>
+        <tr><td>R4</td><td>Not a rights request (a complaint, a billing query)</td><td>Routed to the right team, with the reasoning recorded</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="clock">
+  <h2><span class="lx-n">3</span>The clock that governs</h2>
+  <p>Two kinds of deadline are in play, and a procedure must keep them apart. Legal time limits come from the law. Internal targets, like those in the table above, are the organization's policy, set shorter so that a slow search does not become a missed legal limit.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Law</th><th>Time limit</th><th>Extension</th></tr></thead>
+      <tbody>
+        <tr><td>GDPR</td><td>One month</td><td>Two further months for complex or numerous requests</td></tr>
+        <tr><td>CCPA (know, delete, correct)</td><td>Confirm receipt within 10 business days; respond within 45 calendar days</td><td>Once, by a further 45 days</td></tr>
+        <tr><td>CCPA (opt-out)</td><td>Act within 15 business days</td><td>None stated; confirm against the regulations</td></tr>
+        <tr><td>HIPAA right of access</td><td>30 days</td><td>One further 30 days</td></tr>
+        <tr><td>FERPA access to education records</td><td>Within 45 days</td><td>Check the current rule</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Other US state laws set their own limits and appeal periods, and they vary. A processor's deadline for referral comes from its customer contract. Keep a clock matrix for the jurisdictions in the scope statement, and have counsel confirm it against the current text.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Corvane's procedure says that where more than one regime could apply, the shortest clock governs, and that the clock does not pause while identity is being verified. These are conservative policy choices, not universal legal rules. Some laws and regulator guidance give more room, for example while reasonably requested identity information is outstanding. Write the rules down as policy, and take advice before relying on anything more generous.</p></aside>
+</section>
+
+<section class="lx-sec" id="referral">
+  <h2><span class="lx-n">4</span>The processor's referral path</h2>
+  <p>For most of the personal data it holds, Corvane is a processor. The clinic, fitness chain or council is the controller, and the decision on a request is theirs. A processor that answers directly can disclose what its customer would have withheld, breach its contract, and reveal to a stranger that someone is a patient. So an R0 case follows a short path of its own:</p>
+  <ol class="lx-list">
+    <li><strong>Log and stop.</strong> No identity verification, no search, and no confirming or denying that any data is held.</li>
+    <li><strong>Identify the controller</strong> from what the requester says and from the RoPA, without querying customer data to find out.</li>
+    <li><strong>Notify the controller</strong> through the contact named in the processing agreement, passing on the request as received.</li>
+    <li><strong>Tell the requester</strong> that their provider is the organization that decides, and how to reach it.</li>
+    <li><strong>Assist only on written instruction</strong> from the controller, and record that instruction in the case.</li>
+  </ol>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>A clinic patient emails Corvane's support desk asking for their full appointment history. The agent logs it that day. The privacy analyst codes it R0, tells the patient that the clinic is responsible and how to contact it, and forwards the request to the clinic's privacy contact the next morning. Nobody looks the patient up. Later the clinic instructs Corvane in writing to export the records, and the export goes to the clinic, not to the patient.</p></aside>
+</section>
+
+<section class="lx-sec" id="search">
+  <h2><span class="lx-n">5</span>Search, review and grounds for withholding</h2>
+  <p>For controller cases, the search scope is read from the RoPA, not from memory: the activities that involve this population, the systems behind them and the processors that hold copies. "The record of processing: the hub of the program" covers keeping that record current. From it the analyst issues a <strong>search schedule</strong> naming each system and the data steward who must search it by a set date. Every steward replies, and "nothing found" is a recorded result, called a nil return. Without nil returns, nobody can tell a complete search from an unanswered one.</p>
+  <p>Review comes next, because what is found is not always what is sent. The grounds available depend on the law that applies. A procedure lists them and requires each to be applied item by item, with reasons and legal approval. Typical grounds are:</p>
+  <ul class="lx-checklist">
+    <li>Another person's data that cannot be separated or redacted</li>
+    <li>Legal privilege</li>
+    <li>A legal hold or a statutory retention duty, which in Corvane's procedure blocks deletion but not access</li>
+    <li>A request that is manifestly unfounded or excessive</li>
+    <li>Trade secrets, or detail that would weaken security</li>
+    <li>Data that is no longer held</li>
+  </ul>
+  <p>Withholding one item never justifies withholding the whole response. The requester is told what was held back and why.</p>
+</section>
+
+<section class="lx-sec" id="verify">
+  <h2><span class="lx-n">6</span>Identity verification in proportion</h2>
+  <p>Verification can fail in two directions. It <strong>fails open</strong> when data is released, or an account deleted, for an impostor. It <strong>fails closed</strong> when the checks are so heavy that real people give up, which denies the right as surely as a refusal. An identity verification standard, called by phase 3, keeps both in view. Its principles: aim for sufficiency, not certainty; use what is already held; ask for no more than the response would disclose; and do not keep the evidence afterwards.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Tier</th><th>Used for</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>1 Account-based</td><td>Opt-outs, withdrawal of consent</td><td>A signed-in session, or a reply from the address the choice relates to</td></tr>
+        <tr><td>2 Matched attributes</td><td>Access, portability, correction</td><td>Two or three facts already on record, plus a code sent to a contact on file</td></tr>
+        <tr><td>3 Documentary</td><td>Deletion, restriction, sensitive data</td><td>A redacted identity document with one matched attribute, or a signed declaration</td></tr>
+        <tr><td>4 Heightened</td><td>Agents, guardians, earlier impersonation, a safety concern</td><td>Tier 3, plus proof of authority and direct confirmation with the individual; privacy manager sign-off, DPO consulted</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The standard also lists what must not be demanded: an identity document for a Tier 1 or Tier 2 request, an unredacted document at any tier, creating an account, notarization, attending in person, a fee, or a reason for asking. Each collects more personal data than the request involves or puts a barrier in front of a right.</p>
+  <p>When verification fails, Corvane tells the person specifically what did not match, allows a second attempt, and then refuses in writing with the appeal route. Identity documents are destroyed within 30 days and document numbers are never written into the case.</p>
+</section>
+
+<section class="lx-sec" id="response">
+  <h2><span class="lx-n">7</span>Response, closure, appeal and records</h2>
+  <p>A good response leads with the direct answer to what was asked. Then it says what was done, what was withheld and why, how to appeal, and who to contact. Deletion and correction are not finished until processors and downstream systems have acted. "Consent, withdrawal and objection: assessing what really works" shows how to test that.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Closure</p><p>The working copy of the gathered data is destroyed. The case record stays: log entry, triage reasoning, verification outcome, search returns, withholding decisions and the response. Corvane keeps it seven years.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Appeal</p><p>An appeal is a new R3 case, reviewed by someone who took no part in the original decision.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Records</p><p>Each case carries a status from a fixed list, so overdue cases surface on their own. The indicators built from the log are covered in "Measuring, auditing and certifying the PIMS".</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane reviews verification outcomes each quarter. In one quarter, 9% of requesters failed verification, against the 5% its standard treats as a sign the tiers are too high. The cause was a form that asked everyone for an identity document. Moving opt-outs back to Tier 1 fixed it.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: walk one request through your process</h2>
+  <p>Pick the last five rights requests your organization closed, or five test cases if there are none.</p>
+  <ol class="lx-steps">
+    <li><strong>Check the receipt date.</strong> Compare each logged date with the day the message first reached anyone in the organization.</li>
+    <li><strong>Classify them again.</strong> Answer the four triage questions from the requester's original words and see whether you agree with what was done.</li>
+    <li><strong>Write your clock matrix.</strong> List the laws your scope statement names, the legal limit for each and your internal target. Mark the rows counsel has confirmed.</li>
+    <li><strong>Trace the search.</strong> For one access case, list the systems the RoPA says should have been searched and find the return from each, including nil returns.</li>
+    <li><strong>Audit the evidence asked for.</strong> List what each requester was asked to prove, set it against the four tiers, and flag anything on the must-not-demand list.</li>
+    <li><strong>Test the referral path.</strong> If you are a processor for any data, send a test request to the support desk and see whether it is logged, stopped and referred.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Rights request</dt><dd>Any communication in which a person asks to exercise a legal right over their personal data, often loosely called a DSAR.</dd></div>
+    <div><dt>Receipt date</dt><dd>The day a request first reached the organization by any route, from which the time limit is counted.</dd></div>
+    <div><dt>Clock matrix</dt><dd>A table of the legal time limits and extensions for each law in scope, with the organization's internal targets beside them.</dd></div>
+    <div><dt>Processor referral</dt><dd>The path for a request about data held on a customer's behalf: log it, stop, and pass it to the controller.</dd></div>
+    <div><dt>Search schedule</dt><dd>The list of systems and data stewards that must search for a requester's data, taken from the record of processing.</dd></div>
+    <div><dt>Nil return</dt><dd>A steward's recorded confirmation that a search of their system found nothing.</dd></div>
+    <div><dt>Verification tier</dt><dd>A level of identity evidence matched to the harm a wrong disclosure or action would cause.</dd></div>
+    <div><dt>Failing closed</dt><dd>Verification so demanding that real requesters cannot complete it, which denies the right in practice.</dd></div>
+  </dl>
+</section>

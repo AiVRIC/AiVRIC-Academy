@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why privacy risk is rated as harm to the individual and score a condition once when it has both a security and a privacy side",
+    "Rate severity and likelihood on five-level scales using harm categories, severity floors, modifiers and evidence of control validation",
+    "Apply the residual rule to decide whether a treatment lowers likelihood, severity or both",
+    "Assign risk acceptance to the right authority with an expiry date and record the decision in a privacy risk register"
+  ],
+  "checks": [
+    {
+      "q": "Corvane's security register rates a misdirected email containing one clinic patient's appointment history as minor, because one record was involved and no service was affected. How should the privacy manager score it in the PIMS?",
+      "options": [
+        "Keep the security rating, because scoring the same event twice would produce inconsistent registers",
+        "Average the security rating and a privacy rating, so that both points of view are reflected fairly",
+        "Score it once on severity of harm to the patient, applying the sensitive data floor, and cross-reference it",
+        "Leave it unscored, because Corvane is a processor and the clinic is responsible for patient harm"
+      ],
+      "answer": 2,
+      "why": "Privacy risk is rated by harm to the individual, and health-related data carries a severity floor. A condition with both sides is scored once on the privacy scale and cross-referenced to the security register, never averaged."
+    },
+    {
+      "q": "A process owner asks for a likelihood of 2 on a risk because an access review procedure was approved last year. The assessor finds no record that a review has been carried out this cycle. What rating fits Corvane's scale?",
+      "options": [
+        "4, because a control that has not been validated is scored as if it were absent",
+        "2, because an approved procedure shows that the control has been designed and adopted",
+        "1, because no incident involving this data has been reported since the procedure was approved",
+        "5, because any missing evidence means the harm should be treated as already occurring"
+      ],
+      "answer": 0,
+      "why": "The likelihood scale is anchored on evidence. A control with no validation this cycle is treated as absent, which is level 4. Level 5 is reserved for harm that is already occurring, such as processing with no lawful basis."
+    },
+    {
+      "q": "A risk involving children's data is scored likelihood 4, severity 4. The engineering lead encrypts the database, has the encryption tested, and proposes a residual score of likelihood 2, severity 2. What should the assessor record?",
+      "options": [
+        "Likelihood 2 and severity 2, because tested encryption limits what an attacker could read",
+        "Likelihood 4 and severity 4, because encryption is a security control and has no place in a privacy register",
+        "Likelihood 4 and severity 2, because encryption changes the harm but not the chance of the event",
+        "Likelihood 2 and severity 4, because security controls lower likelihood and the data itself is unchanged"
+      ],
+      "answer": 3,
+      "why": "Under the residual rule, a validated security control lowers likelihood only. Severity moves only when the data is reduced, and the floor for children's data keeps severity at 4 or above while that data is still held."
+    },
+    {
+      "q": "After treatment, a risk in Corvane's marketing analytics has a residual score of 15. The marketing lead signs an acceptance with no end date so the campaign can proceed. What is wrong with this?",
+      "options": [
+        "Nothing, because the process owner owns the risk and may accept any residual score below Critical",
+        "A High residual risk needs written acceptance by the executive sponsor after DPO sign-off, with an expiry",
+        "A score of 15 is in the Critical band, so the risk cannot be accepted by anyone at Corvane",
+        "Only the board may accept residual privacy risk, so the acceptance must wait for its next meeting"
+      ],
+      "answer": 1,
+      "why": "A score of 15 is in the High band. In Corvane's design the process owner may accept only Low risk, and Moderate risk after DPO sign-off; High needs the executive sponsor's written acceptance after the DPO has signed off, and it expires after six months. The DPO never accepts risk."
+    },
+    {
+      "q": "During a register review the privacy manager finds a Moderate risk whose acceptance expired two months ago. The process owner says nothing has changed, so the old decision still stands. What should happen?",
+      "options": [
+        "The risk reverts to untreated and goes back through treatment or a fresh acceptance decision",
+        "The acceptance continues automatically, because the facts of the processing have not changed",
+        "The privacy manager extends the expiry date and notes the process owner's confirmation",
+        "The entry is closed, because a risk that caused no incident during acceptance is no longer live"
+      ],
+      "answer": 0,
+      "why": "Acceptance is time-limited so that someone with authority looks again. An expired acceptance reverts to untreated; it needs treatment or a new decision by the right authority, not a silent extension."
+    }
+  ]
+}

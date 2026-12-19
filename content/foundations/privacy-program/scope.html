@@ -1,0 +1,165 @@
+<section class="lx-sec" id="context">
+  <h2><span class="lx-n">1</span>Context comes before the boundary</h2>
+  <p>The charter gave the program its authority. The next question is what the program covers, and the answer is written down in the <strong>scope statement</strong>, the document a certification body reads first and tests everything else against. ISO/IEC 27701:2025 follows the common management system structure here: understand the organization and its context (clause 4.1), understand interested parties (4.2), then determine the scope (4.3). A boundary drawn before the context is understood tends to follow the organization chart instead of the personal data.</p>
+  <p>Context is recorded as <strong>issues</strong>: facts inside or outside the organization that affect whether the PIMS can do its job. A workable format is a short table with the item, its category and the issue it raises. Keep only issues that change a decision. Part of Corvane's first draft:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Item</th><th>Category</th><th>Issue for the PIMS</th></tr></thead>
+      <tbody>
+        <tr><td>Multi-tenant product on one shared data layer</td><td>Internal, technology</td><td>The boundary that matters most is between customer tenants, so tenant separation must be inside the scope</td></tr>
+        <tr><td>AI feature that suggests staff rotas</td><td>Internal, product</td><td>Uses workforce data held for customers; raises the question of whose purpose the processing serves</td></tr>
+        <tr><td>Customers in health, leisure and local government</td><td>External, market</td><td>Different sector rules and contract terms reach Corvane through each customer</td></tr>
+        <tr><td>Large customers asking for certification</td><td>External, commercial</td><td>The certificate must cover the service those customers buy, or it answers nobody's question</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="parties">
+  <h2><span class="lx-n">2</span>Interested parties, starting with the individuals</h2>
+  <p>In a security program the list usually begins with customers and regulators. In a privacy program it begins with the people the data is about. The standard calls them PII principals; its terms PII, PII principal, PII controller and PII processor correspond to personal data, data subject, controller and processor in the GDPR. List them in their own right, by group, because their requirements differ from those of the customer who pays the invoice.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Party</th><th>Internal or external</th><th>What they require of the PIMS</th></tr></thead>
+      <tbody>
+        <tr><td>Patients, gym members and residents who book appointments</td><td>External</td><td>Their data is used only for the booking, kept no longer than needed, and their requests reach the organization that can answer them</td></tr>
+        <tr><td>Customers' staff whose shifts are scheduled</td><td>External</td><td>Transparency about what is recorded and how rota suggestions are produced</td></tr>
+        <tr><td>Customers, as controllers</td><td>External</td><td>Processing only on instruction, help with rights requests and breaches, notice of sub-processor changes</td></tr>
+        <tr><td>Corvane's employees and job applicants</td><td>Internal and external</td><td>Lawful, limited use of their own data by Corvane as their controller</td></tr>
+        <tr><td>Regulators, sub-processors, the certification body</td><td>External</td><td>Legal obligations met, contract terms flowed down, an auditable system</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each requirement in the last column should trace to something later in the document set: a control in the Statement of Applicability, a procedure, a contract clause. A requirement with nowhere to land is a gap found early.</p>
+</section>
+
+<section class="lx-sec" id="role">
+  <h2><span class="lx-n">3</span>Decide the role for each processing activity</h2>
+  <p>The standard asks the organization to determine whether it acts as a controller, a processor or both, because the role decides which Annex A control table applies. The implementer's point is the unit of decision: a company does not have one role, and neither does a product. The role is decided for each <strong>processing activity</strong>.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Role determination</strong> is the documented decision, for each processing activity, of whether the organization acts as controller, joint controller or processor, with the reasoning and the instrument that evidences it.</p></aside>
+  <p>The test is factual. Whoever decides why the data is processed and the essential elements of how is the controller, whatever the contract says. Three questions settle most cases:</p>
+  <ul class="lx-checklist">
+    <li><strong>Whose purpose is served?</strong> If the processing exists to deliver the service the customer bought, the customer's. If it serves Corvane's own goals, Corvane's.</li>
+    <li><strong>Who decides what is collected and how long it is kept?</strong> A customer configuring appointment types and retention is exercising control.</li>
+    <li><strong>Could the customer tell you to stop?</strong> If the honest answer is no, you are probably not acting on instruction.</li>
+  </ul>
+  <p>Record the result per activity, with the basis for the decision and the instruments the role requires. Each row later becomes one or more entries in the record of processing.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Processing activity</th><th>Role</th><th>Basis for the decision</th><th>Instruments required</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting and processing customers' appointment and shift data</td><td>Processor</td><td>Customer decides purpose, data collected and retention</td><td>Signed data processing agreement; sector addendum where the customer's law needs one</td></tr>
+        <tr><td>AI rota suggestions inside a customer's tenant</td><td>Processor</td><td>Feature runs on the customer's data, for the customer, when the customer enables it</td><td>Agreement covers the feature; documented instruction</td></tr>
+        <tr><td>Newsletter and website analytics</td><td>Controller</td><td>Corvane decides to collect and why</td><td>Privacy notice; consent records</td></tr>
+        <tr><td>Recruiting, employment, billing contacts</td><td>Controller</td><td>Corvane's own business purposes</td><td>Notices; retention schedule</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Two traps. First, a role is only evidenced when the instrument exists. If a customer has no signed processing agreement, the processor role for that customer is asserted, not shown, and an auditor will say so. Second, reuse changes the role. If Corvane took customers' shift data to train a rota model for every tenant, or to build benchmarks to sell, it would be deciding a purpose of its own. Under the GDPR, a processor that determines purposes and means is treated as a controller for that processing. Confirm borderline cases with counsel and write down the reasoning.</p></aside>
+</section>
+
+<section class="lx-sec" id="statement">
+  <h2><span class="lx-n">4</span>The scope statement: boundaries, exclusions and interfaces</h2>
+  <p>The scope statement answers one question for the auditor: what exactly is being submitted for certification? The privacy program document says what the organization requires everywhere. The scope statement says which processing sits inside the audit boundary. A workable design states the boundary three ways.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">By function</p><p>The families of processing covered, taken from the role table: delivering the scheduling service, customer support, marketing, recruiting and employment, billing.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">By technology</p><p>The applications, environments, networks and premises where that processing happens, in two lists: in scope and out of scope.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">By process</p><p>The privacy processes operated inside the boundary, such as rights request handling, impact assessment, sub-processor management and breach response, again with what is out.</p></div>
+  </div>
+  <p>Every <strong>exclusion</strong> carries its own justification, in a column beside it. An exclusion is legitimate when the excluded thing holds no personal data from the scoped processing, or when someone else is accountable for it and that is evidenced. Difficulty is not a justification. Typical exclusions for a software company are the cloud provider's physical facilities (covered by the supplier's own certification, which you check), customer-owned devices, decisions that belong to the customer as controller such as its lawful basis and its notice, and test environments that hold only synthetic data.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 296" role="img" aria-labelledby="fig3-t fig3-d">
+      <title id="fig3-t">Corvane's PIMS boundary and its interfaces</title>
+      <desc id="fig3-d">A dashed box marked PIMS boundary holds two groups of processing: activities where Corvane is a processor, and activities where it is a controller. Customers, who are controllers, sit outside on the left with an arrow into the boundary. Sub-processors sit outside on the right with an arrow out to them. Below, the ISMS supports the boundary from underneath. Two further boxes outside show the excluded items, each with a reason, and the individuals whose data it is.</desc>
+      <defs>
+        <marker id="fig3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="200" y="14" width="370" height="196" rx="12" fill="rgba(0,209,255,.04)" stroke="#00d1ff" stroke-dasharray="6 4"/>
+        <text x="385" y="38" text-anchor="middle" fill="#eef2f8" font-weight="600">PIMS boundary</text>
+        <rect x="214" y="52" width="164" height="144" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="296" y="78" text-anchor="middle" fill="#eef2f8" font-weight="600">As processor</text>
+        <text x="296" y="106" text-anchor="middle">customer scheduling</text>
+        <text x="296" y="124" text-anchor="middle">data, support access,</text>
+        <text x="296" y="142" text-anchor="middle">AI rota suggestions</text>
+        <text x="296" y="174" text-anchor="middle">processor controls</text>
+        <rect x="392" y="52" width="164" height="144" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="474" y="78" text-anchor="middle" fill="#eef2f8" font-weight="600">As controller</text>
+        <text x="474" y="106" text-anchor="middle">marketing, website,</text>
+        <text x="474" y="124" text-anchor="middle">recruiting, employees,</text>
+        <text x="474" y="142" text-anchor="middle">billing contacts</text>
+        <text x="474" y="174" text-anchor="middle">controller controls</text>
+        <rect x="10" y="84" width="140" height="80" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="80" y="108" text-anchor="middle" fill="#eef2f8" font-weight="600">Customers</text>
+        <text x="80" y="128" text-anchor="middle">controllers who</text>
+        <text x="80" y="146" text-anchor="middle">give instructions</text>
+        <rect x="610" y="84" width="140" height="80" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="680" y="108" text-anchor="middle" fill="#eef2f8" font-weight="600">Sub-processors</text>
+        <text x="680" y="128" text-anchor="middle">hosting, email,</text>
+        <text x="680" y="146" text-anchor="middle">support tools</text>
+        <rect x="200" y="238" width="370" height="44" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="385" y="265" text-anchor="middle" fill="#eef2f8" font-weight="600">ISMS: the security controls the PIMS relies on</text>
+        <rect x="10" y="232" width="140" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="80" y="255" text-anchor="middle" fill="#eef2f8" font-weight="600">Excluded</text>
+        <text x="80" y="274" text-anchor="middle">each with a reason</text>
+        <rect x="610" y="232" width="140" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d" stroke-dasharray="5 4"/>
+        <text x="680" y="255" text-anchor="middle" fill="#eef2f8" font-weight="600">Individuals</text>
+        <text x="680" y="274" text-anchor="middle">whose data it is</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M150 124 L198 124" marker-end="url(#fig3-arrow)"/>
+          <path d="M570 124 L608 124" marker-end="url(#fig3-arrow)"/>
+          <path d="M385 238 L385 212" marker-end="url(#fig3-arrow)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>A scope statement describes the edges as carefully as the middle. Each arrow is an interface that needs an owner and an agreement.</figcaption>
+  </figure>
+  <p><strong>Interfaces and dependencies</strong> are the places where personal data or responsibility crosses the boundary. List each one with what crosses, under which agreement, and who owns the relationship: customers as controllers, sub-processors, independent controllers such as a payment provider, shared corporate services, and the ISMS itself. The statement also lists the categories of personal data and individuals in scope and the organizational units involved.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's draft excluded "the AI feature, pending review". The privacy manager removed the exclusion. The feature processes customer workforce data in production, so leaving it out would mean the certificate did not describe the service customers buy. It went in scope as a processor activity, with an open action to complete its impact assessment.</p></aside>
+</section>
+
+<section class="lx-sec" id="hosting">
+  <h2><span class="lx-n">5</span>Hosting and transfers by jurisdiction</h2>
+  <p>Security scopes list data centers and cloud regions. A privacy scope needs a different column, because transfer rules attach to countries, not to region names. Record locations by <strong>jurisdiction</strong>: for each country where in-scope personal data is stored or can be reached, what is done there, by whom, and the legal mechanism that supports any transfer into it. Under the GDPR, the rules on international transfers are in Chapter V; other laws have their own, so confirm the position for each customer base with counsel.</p>
+  <p>Storage is the easy half. The half that gets missed is access. European regulators' guidance treats remote access from another country by a separate entity, such as a sub-processor or an overseas affiliate, as a transfer, even when the data never leaves its hosting location. Access by the organization's own staff while abroad is not a transfer in that sense, but it is still processing in that country and its risks must be assessed. So the table must cover support staff who can open a customer tenant from abroad, sub-processors with administrative access, and engineers on call across time zones, noting for each whether a transfer mechanism is needed. Build the list from access records, not from the architecture diagram.</p>
+  <p>Copying production data into a test environment in another country is a transfer too, and one that scope documents often miss. The lesson on the record of processing shows how the same transfers are recorded per activity.</p>
+</section>
+
+<section class="lx-sec" id="isms">
+  <h2><span class="lx-n">6</span>The PIMS boundary and the ISMS boundary</h2>
+  <p>Corvane already has a certified ISMS with its own scope, and the PIMS relies on it for the security of processing. The two boundaries do not have to match, but the scope statement has to say exactly how they relate, because every security control the PIMS leans on must be operated inside a boundary someone has audited.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Same boundary</p><p>The simplest case to explain and audit, natural when both certificates describe the same product and teams.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">PIMS narrower</p><p>The PIMS covers a subset, for example one product line. Fine, provided the security controls for that subset are all inside the ISMS.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">PIMS wider</p><p>Common, because HR and marketing systems hold personal data but sat outside a product-focused ISMS. The gap must be closed.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Closing a gap</p><p>Either extend the ISMS scope, or document and operate equivalent security controls for the uncovered systems within the PIMS.</p></div>
+  </div>
+  <p>Corvane's ISMS covered the product and its engineering. The PIMS also takes in the recruiting system, the HR system and the marketing platform, so the CISO agreed to extend the ISMS scope at its next surveillance audit and to apply the same access and logging standards in the meantime.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>State the boundary once, in the scope statement, and have every other document point to it. A frequent scope finding is not a wrong boundary but two descriptions of it: a program document that still names last year's product list, or a paragraph that calls the two boundaries identical and a later one that says they differ. Version the scope statement and review it whenever a product, entity, hosting location or sub-processor changes.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: draft the role table and test the boundary</h2>
+  <ol class="lx-steps">
+    <li><strong>List the activities.</strong> Write down every family of processing the organization performs, for customers and for itself. Aim for ten to twenty rows, not every system.</li>
+    <li><strong>Decide each role.</strong> Apply the three questions to each row. Record the role, the reason in one sentence, and the instrument that should evidence it.</li>
+    <li><strong>Check the instruments.</strong> For five processor rows, find the signed agreement. For two controller rows, find the notice. Note every row where the evidence is missing.</li>
+    <li><strong>Write the exclusions.</strong> List what you intend to leave out and write the justification beside each. Delete any exclusion you cannot justify in a sentence.</li>
+    <li><strong>Map access by country.</strong> From access records, list every country from which in-scope data can be reached, by whom, and the mechanism where one is needed.</li>
+    <li><strong>Compare with the ISMS scope.</strong> Mark each in-scope system as inside or outside the security boundary, and raise an action for each one outside.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Scope statement</dt><dd>The document that defines which processing, technology, processes and locations are inside the PIMS and submitted for audit.</dd></div>
+    <div><dt>Internal and external issues</dt><dd>Facts about the organization and its environment that affect whether the PIMS can achieve its intended results.</dd></div>
+    <div><dt>Interested party</dt><dd>A person or organization that can affect, is affected by, or believes it is affected by the PIMS.</dd></div>
+    <div><dt>PII principal</dt><dd>The standard's term for the individual the personal data is about; the data subject in the GDPR.</dd></div>
+    <div><dt>Role determination</dt><dd>The documented decision, per processing activity, of whether the organization is controller, joint controller or processor.</dd></div>
+    <div><dt>Exclusion</dt><dd>Something deliberately left outside the boundary, recorded with the justification for leaving it out.</dd></div>
+    <div><dt>Interface</dt><dd>A point where personal data or responsibility crosses the boundary to another party or system.</dd></div>
+    <div><dt>Sub-processor</dt><dd>A supplier engaged by a processor to carry out part of the processing it does for a controller.</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Record the internal and external issues and the interested parties, including the individuals themselves, that shape a PIMS",
+    "Decide and document the controller or processor role for each processing activity, with the instrument that evidences it",
+    "Write a scope statement that states the boundary by function, technology and process, with justified exclusions and named interfaces",
+    "Describe hosting and access by jurisdiction and explain how the PIMS boundary relates to the ISMS boundary"
+  ],
+  "checks": [
+    {
+      "q": "A sales lead at a scheduling software company proposes combining appointment data from every customer tenant into industry benchmark reports to sell. The role table lists all customer appointment data as a processor activity. What should the privacy manager do first?",
+      "options": [
+        "Leave the role table as it is, because the customer contracts already describe the company as a processor",
+        "Treat it as a new activity and decide its role, because choosing a purpose of its own may make the company a controller",
+        "Exclude the benchmark reports from the PIMS scope until the first report has been sold",
+        "Record it as a security risk in the ISMS, because combining tenant data is an engineering matter"
+      ],
+      "answer": 1,
+      "why": "The role follows the facts, not the contract label. Reusing customer data for a purpose the company decides for itself is no longer processing on instruction, so the role for that activity must be decided and documented, with counsel involved, before the work proceeds."
+    },
+    {
+      "q": "A draft scope statement lists 'Excluded: legacy reporting database' with no further text. The database holds three years of customer appointment records. What is the right response?",
+      "options": [
+        "Accept it, because an organization may exclude whatever it chooses from a certification scope",
+        "Accept it, provided the database is listed as excluded in the Statement of Applicability too",
+        "Move the exclusion to an appendix so the main scope statement reads more cleanly",
+        "Bring it into scope, because it holds personal data from scoped processing and has no justification"
+      ],
+      "answer": 3,
+      "why": "Every exclusion needs a justification, and the usual legitimate ones are that the item holds no personal data from the scoped processing or that someone else is accountable for it. A store of customer appointment records fails both tests, so it belongs inside the boundary."
+    },
+    {
+      "q": "A company's customer data is hosted in one country. Support engineers employed by its affiliate in a second country can open customer tenants to troubleshoot. The scope statement's location table lists only the hosting country. What is missing?",
+      "options": [
+        "The second country, as a place of access, with the transfer mechanism that supports it",
+        "Nothing, because the data never leaves the hosting location and so is not transferred",
+        "The cloud provider's region name, which is what transfer rules attach to",
+        "A statement that the support engineers have signed confidentiality agreements"
+      ],
+      "answer": 0,
+      "why": "Locations are recorded by jurisdiction, and they include every country from which in-scope data can be reached. European regulators' guidance treats remote access from another country by a separate entity, such as an affiliate, as a transfer, so it needs an entry and a mechanism."
+    },
+    {
+      "q": "A company's PIMS scope includes its recruiting system and marketing platform. Its certified ISMS covers only the product and engineering. What should the scope statement do about this?",
+      "options": [
+        "Say nothing, because the two management systems are audited separately and need not agree",
+        "Remove recruiting and marketing from the PIMS so that the two boundaries match exactly",
+        "State the difference and how security for the uncovered systems is assured, with an action to close the gap",
+        "Describe the two boundaries as identical, since the same security team supports every system"
+      ],
+      "answer": 2,
+      "why": "The boundaries may differ, but the PIMS relies on security controls, so the statement must say how they relate and how systems outside the ISMS are secured: by extending the ISMS scope or by operating equivalent controls. Dropping real controller processing to make the diagram tidy would misdescribe the program."
+    },
+    {
+      "q": "During preparation for an audit, the privacy manager finds that 40 of the company's customers have no signed data processing agreement, although the role table lists the company as processor for all customer data. What does this mean for the scope statement?",
+      "options": [
+        "The role table is wrong and the company should be recorded as controller for those customers",
+        "The processor role for those customers is asserted but not evidenced, and the gap needs a tracked action",
+        "Nothing, because the role is determined by the facts and the paperwork is a formality",
+        "Those customers should be listed as an exclusion, with the missing agreement as the justification"
+      ],
+      "answer": 1,
+      "why": "The facts still decide the role, so the company does not become a controller. But the instrument is what evidences the role to an auditor, and a processor is expected to act under a contract. The honest position is a recorded gap with an owner and a date, not an exclusion."
+    }
+  ]
+}

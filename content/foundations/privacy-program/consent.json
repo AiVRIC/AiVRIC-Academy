@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Plan a consent capture assessment and a withdrawal and objection assessment with the service as the unit",
+    "Ask the business, technical and operational questions and collect the evidence that supports each answer",
+    "Test whether a withdrawal or objection takes effect in every downstream system and processor",
+    "Rate each inventory row on a defined scale and turn every gap into a tracked, re-tested action"
+  ],
+  "checks": [
+    {
+      "q": "A privacy manager is planning a consent capture assessment. The marketing lead offers to complete one row covering all of marketing. What should the privacy manager do?",
+      "options": [
+        "Accept one row, because marketing owns every channel and applies a single unsubscribe policy",
+        "Ask for one row per service and entity, because each form, banner and toggle is built differently",
+        "Ask for one row per marketing vendor, because vendors hold the records an auditor will sample",
+        "Accept one row now and split it later only if the internal auditor raises it as a finding"
+      ],
+      "answer": 1,
+      "why": "The unit of assessment is the service. Consent is captured, stored and withdrawn differently in each channel, and a department-level answer hides the one service that does not work."
+    },
+    {
+      "q": "In the session, the product owner says the scheduling app asks users to consent to processing their booking details, which the app needs in order to deliver the service they signed up for. What is the right outcome for this row?",
+      "options": [
+        "Record the basis as not consent, mark the row N/A with the reason, and correct the record of processing",
+        "Rate the row Gap, because there is no stored consent record with a timestamp and notice version",
+        "Rate the row Implemented, because the user ticked a box and the service could not run without it",
+        "Build a consent store for booking details first, then re-assess the row once records exist"
+      ],
+      "answer": 0,
+      "why": "The first business question is whether consent is really the basis. Here it was assumed, so the finding is a mislabeled basis to correct at the hub, not a consent record to build."
+    },
+    {
+      "q": "An engineer states that the newsletter service logs every consent with a timestamp and the notice version. What should the assessor do before marking those fields Yes?",
+      "options": [
+        "Mark them Yes, because the engineer who built the store is the most reliable source available",
+        "Ask the engineer's manager to confirm the statement in writing and file that as the evidence",
+        "Mark them Yes for now and leave verification to the external auditor at the certification audit",
+        "Obtain the store's schema and masked sample records showing the fields are actually populated"
+      ],
+      "answer": 3,
+      "why": "A workshop answer is an assertion. Each Yes needs an artifact behind it, such as the schema and sample records, filed with a reference in the row."
+    },
+    {
+      "q": "A test withdrawal is honored by the email platform within a minute, but the billing system keeps its own marketing flag and later sends a product update to the same address. The unsubscribe link itself works. How should the row be rated?",
+      "options": [
+        "Implemented, because the withdrawal mechanism exists and the main sending platform honored it",
+        "N/A, because the billing system is outside the newsletter service and belongs to finance",
+        "Partial, with the missing billing sync as the gap and an entry in the plan of action",
+        "Improvement Needed, because the mechanism works and only the monitoring is missing"
+      ],
+      "answer": 2,
+      "why": "The assessment tests effect, not existence. A required element fails in a downstream system, which is Partial; Improvement Needed is for a mechanism that works everywhere but has a weakness such as a manual step."
+    },
+    {
+      "q": "A service owner reports that a withdrawal sync gap has been fixed and the ticket is closed, and asks for the row to be shown as audit-ready before next week's internal audit. What should the assessor do?",
+      "options": [
+        "Update the row to Implemented and audit-ready, because the owner is accountable for the fix",
+        "Withdraw again as a test, check every destination, file the trace, and only then change the rating",
+        "Leave the row as Partial until the internal auditor has tested it, to avoid any self-assessment",
+        "Mark the row Implemented now and schedule an end-to-end test for after the internal audit"
+      ],
+      "answer": 1,
+      "why": "A row closes by re-testing, not by ticket status. Audit-ready needs an Implemented rating, a passed effectiveness review and at least one request traced end to end with evidence on file."
+    }
+  ]
+}

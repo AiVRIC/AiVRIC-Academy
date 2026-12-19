@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Select controls from the risk register and obligations, using Annex A as a completeness check",
+    "Lay out a Statement of Applicability with a defined status scale, a justification and structured evidence for each row",
+    "Record additional controls beyond Annex A, including maintained restraints, with an owner, a gate and a detection test",
+    "Test the Statement of Applicability for consistency with validation records, the risk register and the plan of action before an audit"
+  ],
+  "checks": [
+    {
+      "q": "A privacy manager is starting the Statement of Applicability. A colleague suggests going down Annex A row by row and noting what the company has for each. What is the better approach?",
+      "options": [
+        "Follow the colleague's plan, because the annex is the list of controls every organization must implement",
+        "Copy the ISMS statement and add a privacy column, because the security controls already cover personal data",
+        "Determine controls from the risks and obligations first, then compare with Annex A to catch anything missed",
+        "Wait for the certification body to say which controls it expects, then complete only those rows"
+      ],
+      "answer": 2,
+      "why": "Controls are chosen because a risk or an obligation needs them. Annex A is then used to check that nothing necessary was overlooked, which is what lets each row carry a real justification."
+    },
+    {
+      "q": "An owner rates a control on deleting data at the end of processing as Fully implemented. The deletion job exists and is documented, but nobody has tested it this cycle. Under the status scale in this lesson, what should the row say?",
+      "options": [
+        "A rating below Fully, with a plan of action item to validate the job, an owner and a date",
+        "Fully implemented, because the control is designed and documented and the owner vouches for it",
+        "Excluded, because a control that cannot be evidenced should be removed from the statement",
+        "Fully implemented, with a note in the evidence cell that testing is planned for next year"
+      ],
+      "answer": 0,
+      "why": "In this design a control that has not been validated in the current cycle cannot be rated Fully, matching the risk rule that an unvalidated control is scored as absent. The gap is tracked in the plan of action."
+    },
+    {
+      "q": "Corvane records a restraint: no model is trained on one customer's data for the benefit of another. A review finds an engineering experiment that pooled several customers' scheduling data to tune the rota model. What should the privacy manager do first?",
+      "options": [
+        "Leave the status alone, because an experiment is not a production feature and the policy still stands",
+        "Remove the restraint from the statement, because it has been shown that it cannot be kept in practice",
+        "Ask engineering to delete the experiment quietly, so the statement stays accurate for the audit",
+        "Change the status, open a risk, and treat the discovery as a finding about the gate that should have stopped it"
+      ],
+      "answer": 3,
+      "why": "A restraint is only a control if a gate prevents violations and a test detects them. A violation means it was not implemented as stated, so the record is corrected at once and the failed gate is investigated."
+    },
+    {
+      "q": "A customer's questionnaire asks whether Corvane complies with the GDPR. A salesperson wants to send the SoA's mapping column, which links rows to GDPR articles, as the answer. What should the privacy manager say?",
+      "options": [
+        "Send it, because a control mapped to an article demonstrates that the article has been satisfied",
+        "The mapping shows which controls address each topic; it is not a compliance claim, and counsel should confirm it first",
+        "Send the ISO/IEC 27701 certificate instead once issued, because it proves compliance with the law",
+        "Refuse to share any mapping, because mappings are internal working papers with no value to customers"
+      ],
+      "answer": 1,
+      "why": "A mapping claims only that a control addresses a topic. Neither a mapping nor a certificate shows legal compliance, so the answer should describe the controls accurately and have the legal side confirmed."
+    },
+    {
+      "q": "During the pre-audit check, the SoA rates the controller control on retention as Fully implemented, while the risk register holds a High risk that recruiting records are kept indefinitely. What is the right response?",
+      "options": [
+        "Leave both as they are, because the SoA and the risk register are separate documents with separate owners",
+        "Lower the risk score to Low, because the SoA shows the control is already implemented in full",
+        "Work out which record is wrong, correct it, and link the row, the risk and a plan of action item",
+        "Mark the control Excluded until the risk is closed, so the two documents no longer conflict"
+      ],
+      "answer": 2,
+      "why": "The SoA, validation records, risk register and plan of action describe the same controls, so they must agree. A disagreement means one record is wrong; it is corrected on the evidence and the three are linked."
+    }
+  ]
+}

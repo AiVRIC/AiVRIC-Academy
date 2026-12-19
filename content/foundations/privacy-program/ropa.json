@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Draft record of processing entries for controller and processor activities with the fields the law and the program each need",
+    "Build a record by interviewing process owners and reconciling their answers with discovery evidence",
+    "Register AI use cases in or alongside the record, including model source, training use, outputs and human review",
+    "Keep the record current through change triggers and maintain it as a live register with a versioned, citable export"
+  ],
+  "checks": [
+    {
+      "q": "Corvane's privacy manager is drafting the record. Engineering proposes one entry per system, starting with the customer database, which serves product hosting, billing contacts and support. What should the privacy manager do?",
+      "options": [
+        "Accept the proposal, because systems are easier to list and each one has a clear technical owner",
+        "Write one entry per purpose and set of people, and list the database as a system under each entry",
+        "Write a single entry for the whole company, because all of the data sits with one legal entity",
+        "Write one entry per database table, so that each data category has its own retention period"
+      ],
+      "answer": 1,
+      "why": "The unit of the record is the processing activity: one purpose for one set of people. The database serves three activities with different roles, lawful bases and retention, so it appears as a system under each entry instead of being an entry itself."
+    },
+    {
+      "q": "During discovery, the application catalog shows a screen-recording tool used by the support team that no process owner mentioned in interviews. Support says it will be switched off next quarter. What should happen to the record?",
+      "options": [
+        "Leave it out, because the processing is temporary and the record should show the intended state",
+        "Note it in the interview minutes only, and add an entry if the tool is still in use at the next review",
+        "Ask the support lead to delete the recordings now, and then treat the matter as closed",
+        "Add an entry for the activity now, log the gap as a finding with an owner, and mark it closed when it ends"
+      ],
+      "answer": 3,
+      "why": "The record describes what happens now. An unrecorded activity cannot be risk-scored, screened or searched for a rights request. It is entered, the gap is logged as a finding, and the entry is marked closed with a date when the processing stops."
+    },
+    {
+      "q": "Corvane's product team wants to use shift histories from all customers to improve the shared model behind its rota-suggestion feature. The register entry's training field is blank. What should the privacy manager do first?",
+      "options": [
+        "Require the field to name the authority for that use, and send the change to the DPO and to screening before release",
+        "Record the training under the existing processor entry, because it improves the service customers already buy",
+        "Leave the record unchanged, because model training is an engineering matter outside the record of processing",
+        "Approve it on condition that the security team confirms the training environment is encrypted and access-controlled"
+      ],
+      "answer": 0,
+      "why": "Serving suggestions to a customer is processing on that customer's instruction. Training a shared model on every customer's data is a new purpose that Corvane chose, so the entry must state the authority for it, and a blank answer has to reach the DPO and impact assessment screening before the change ships."
+    },
+    {
+      "q": "Before the certification audit, the scope statement cites 'RoPA v2.1'. The privacy manager finds that the approved document and the live register differ on two entries, because both have been edited by hand since approval. What is the right fix?",
+      "options": [
+        "Keep both as they are, and explain the differences to the auditor if a sample happens to reveal them",
+        "Treat the approved document as the source, and overwrite the live register so the two match again",
+        "Make the live register the only edited source, regenerate and approve a new version, and update the citations",
+        "Retire the versioned document, and have every other document refer to the live register without a version"
+      ],
+      "answer": 2,
+      "why": "Only the live register is edited; the versioned document is an approved export of it. Editing both guarantees drift. Regenerating a new version from the register restores one source of truth while keeping something stable for other documents and the auditor to cite."
+    },
+    {
+      "q": "Corvane's record is reviewed once a year. In March, marketing starts using a new analytics vendor through a free trial, and the record does not show it until the review in November. Which change would best prevent this?",
+      "options": [
+        "Move the annual review earlier in the year, so that it falls before the surveillance audit",
+        "Ask the DPO to interview each process owner every month about any changes to their processing",
+        "Add a sentence to the privacy policy stating that the record of processing is kept up to date",
+        "Tie updates to events: no vendor touching personal data is approved or enabled without an entry ID"
+      ],
+      "answer": 3,
+      "why": "Processing changes when work changes, so a calendar review always lags. Hooking the record into procurement, product change and sub-processor change makes the update a condition of the event, and periodic owner attestation then catches what slipped through, such as free trials."
+    }
+  ]
+}

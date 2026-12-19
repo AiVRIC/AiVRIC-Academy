@@ -1,0 +1,172 @@
+<section class="lx-sec" id="unit">
+  <h2><span class="lx-n">1</span>Two assessments, one unit: the service</h2>
+  <p>Data Security and Privacy Fundamentals established the rule: where consent is the lawful basis, the organization must be able to prove it, and withdrawing must be as easy as giving it. This lesson teaches the two assessments that find out whether the rule holds in each product and channel, and how to record the answer so an auditor can rely on it.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Consent capture assessment</p><p>Asks whether a <strong>record exists</strong>. For each place consent is collected, can the organization show who agreed, when, to what wording, under which notice, and how? It supports the ISO/IEC 27701 controller controls on obtaining and recording consent.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Withdrawal and objection assessment</p><p>Asks whether it <strong>works end to end</strong>. When a person withdraws consent or objects to processing, does the processing actually stop, in every system and at every processor, within a set time? It supports the controller controls on withdrawal and on objection.</p></div>
+  </div>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>service</strong>, for these assessments, is one product, site, app or channel through which people's choices are collected or acted on. It is the unit of assessment: one inventory row per service, per legal entity.</p></aside>
+  <p>Assess by service and not by department. Marketing will say, truthfully, that it honors unsubscribes. The question is whether the newsletter form, the webinar sign-up page and the in-app analytics toggle each do, and each is built and owned differently. Take the list from the record of processing: every activity whose lawful basis is consent, and every activity a person can object to, such as direct marketing.</p>
+  <p>Corvane assesses its own website, newsletter and product analytics as a controller. Where a clinic uses Corvane's software to collect its patients' agreement to reminder messages, the clinic is the controller and decides the basis; Corvane's row records what the product must do to support the customer, under the processor controls.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Assessment templates for these controls are often written against the 2019 edition, and control identifiers changed in ISO/IEC 27701:2025. Check every identifier in a reused workbook against a licensed copy of the current edition, or the workbook and the Statement of Applicability will cite different numbers for the same control.</p></aside>
+</section>
+
+<section class="lx-sec" id="questions">
+  <h2><span class="lx-n">2</span>Three sets of questions</h2>
+  <p>No single person can answer for a service. A workable session puts the service owner, an engineer who knows the data store, the lead who runs the channel, counsel, security and the privacy manager in one room, and walks the same three question sets for every service.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Business</p>
+      <p class="lx-trio-q">Is consent really the basis?</p>
+      <p>What is the purpose, and is consent the basis or was it assumed? Which data categories are covered? Can a person decline and still use the service? How would they change their mind?</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Technical</p>
+      <p class="lx-trio-q">What does the record hold?</p>
+      <p>Where is the record stored? Does it carry a timestamp, the notice version, the exact wording shown and the source of the consent? Is history kept when a choice changes? Can it be reported on?</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Operational</p>
+      <p class="lx-trio-q">What happens afterwards?</p>
+      <p>Who updates the record, and how fast does a withdrawal take effect? How are downstream systems and vendors told? Does anyone reconcile the consent store against the systems that act on it?</p>
+    </div>
+  </div>
+  <p>The first business question regularly empties rows. A service that asks for "consent" to processing it needs in order to deliver a contract is not relying on consent. The finding is a mislabeled basis to correct in the record of processing, not a consent record to build.</p>
+</section>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">3</span>Evidence and the inventory row</h2>
+  <p>Answers in a workshop are assertions. Each needs an artifact behind it, filed with a reference in the row. The useful evidence falls into four kinds:</p>
+  <ul class="lx-checklist">
+    <li><strong>What the person saw.</strong> Dated screenshots of the form, banner or dialog in each language, the notice version linked from it, and the banner or preference center configuration export.</li>
+    <li><strong>What was stored.</strong> The schema of the consent store, and a handful of sample records with identifiers masked, showing the fields are really populated.</li>
+    <li><strong>What happened over time.</strong> Logs showing a choice being captured, changed and withdrawn, with the earlier state preserved.</li>
+    <li><strong>What was tested.</strong> The script and result of a test capture and a test withdrawal, with dates and the tester's role.</li>
+  </ul>
+  <p>The results go into a consent inventory with a fixed column dictionary, so that rows can be compared. One common design:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Column group</th><th>What it records</th><th>Why it is there</th></tr></thead>
+      <tbody>
+        <tr><td>Service, entity, owner, role</td><td>The row's identity, with the record of processing reference</td><td>Ties the row to the hub and names who fixes it</td></tr>
+        <tr><td>Purpose and lawful basis</td><td>The purpose, and the basis if it turns out not to be consent</td><td>Catches assumed or mislabeled consent</td></tr>
+        <tr><td>Consent type and capture trigger</td><td>Opt-in or explicit; the form, banner, toggle or event that captures it</td><td>Shows where to look and what to screenshot</td></tr>
+        <tr><td>Record fields</td><td>Yes or No for each: identity, timestamp, notice version, exact wording, source, history</td><td>Turns "we log consent" into testable facts</td></tr>
+        <tr><td>Withdrawal method</td><td>How a person withdraws and where</td><td>The link to the second assessment</td></tr>
+        <tr><td>Vendor and retention</td><td>The processor involved, and how long the record is kept</td><td>Vendors are logged for follow-up; proof must outlive the consent</td></tr>
+        <tr><td>Gap, status, action reference, evidence</td><td>What is missing, the rating, the POA&amp;M entry and the evidence file</td><td>Makes the row auditable and the gap trackable</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="lx-sec" id="effect">
+  <h2><span class="lx-n">4</span>Withdrawal and objection: testing effect</h2>
+  <p>The second assessment tests effectiveness, not existence. Nearly every service has an unsubscribe link. What fails is the part the person never sees: the address copied to a second system, or the audience list already uploaded to a vendor.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig9-t fig9-d">
+      <title id="fig9-t">Tracing one withdrawal through every downstream system</title>
+      <desc id="fig9-d">A person withdraws newsletter consent. The withdrawal updates the consent record, which should then reach four downstream destinations. The email platform, a processor, has stopped. The customer relationship system has been updated. The billing system is still sending product news, and the advertising audience held by a processor was never told. The test is to withdraw once and check every destination.</desc>
+      <defs>
+        <marker id="fig9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="100" width="130" height="64" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="75" y="128" text-anchor="middle" fill="#eef2f8" font-weight="600">Person</text>
+        <text x="75" y="146" text-anchor="middle">withdraws</text>
+        <rect x="190" y="100" width="150" height="64" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="265" y="128" text-anchor="middle" fill="#eef2f8" font-weight="600">Consent record</text>
+        <text x="265" y="146" text-anchor="middle">time, source, history</text>
+        <rect x="410" y="24" width="200" height="44" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="510" y="43" text-anchor="middle" fill="#eef2f8" font-weight="600">Email platform</text>
+        <text x="510" y="59" text-anchor="middle">processor</text>
+        <rect x="410" y="84" width="200" height="44" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="510" y="103" text-anchor="middle" fill="#eef2f8" font-weight="600">Customer records</text>
+        <text x="510" y="119" text-anchor="middle">internal system</text>
+        <rect x="410" y="144" width="200" height="44" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="510" y="163" text-anchor="middle" fill="#eef2f8" font-weight="600">Billing system</text>
+        <text x="510" y="179" text-anchor="middle">internal system</text>
+        <rect x="410" y="204" width="200" height="44" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="510" y="223" text-anchor="middle" fill="#eef2f8" font-weight="600">Ad audience list</text>
+        <text x="510" y="239" text-anchor="middle">processor</text>
+        <text x="630" y="50" fill="#2ee59d">stopped</text>
+        <text x="630" y="110" fill="#2ee59d">flag updated</text>
+        <text x="630" y="170" fill="#ffc46b">still sending</text>
+        <text x="630" y="230" fill="#ffc46b">never told</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M140 132 L188 132" marker-end="url(#fig9-arrow)"/>
+          <path d="M340 120 L375 120 L375 46 L408 46" marker-end="url(#fig9-arrow)"/>
+          <path d="M340 128 L385 128 L385 106 L408 106" marker-end="url(#fig9-arrow)"/>
+          <path d="M340 138 L385 138 L385 166 L408 166" stroke-dasharray="4 4" marker-end="url(#fig9-arrow)"/>
+          <path d="M340 146 L375 146 L375 226 L408 226" stroke-dasharray="4 4" marker-end="url(#fig9-arrow)"/>
+        </g>
+        <text x="380" y="282" text-anchor="middle" fill="#eef2f8">Withdraw once, then check every destination and record what each one did.</text>
+      </g>
+    </svg>
+    <figcaption>The withdrawal control is only as good as its slowest downstream system. The list of destinations comes from the record of processing.</figcaption>
+  </figure>
+  <p>The withdrawal and objection inventory adds columns for each link in that chain:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Ease</p><p>The withdrawal method; whether it is in the same channel as the opt-in and takes no more effort; whether it takes effect immediately or after a stated delay.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Objection</p><p>Whether objection is supported for this service at all; whether it needs manual review, and who approves the outcome.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Identity</p><p>How the requester is verified. Withdrawal sits at the lightest tier in Corvane's design, as the lesson on rights requests explains.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Record</p><p>Timestamp, reason where given, and an audit trail that cannot be edited afterwards.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Propagation</p><p>Each downstream system updated, and whether by automatic sync or by hand; each processor notified, and how.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Completion</p><p>The service level set for the service, and whether completion is verified or merely assumed. Evidence reference.</p></div>
+  </div>
+  <p>An effectiveness review then looks across four areas: the user's experience of withdrawing, how the request flows through the workflow and integrations, governance (an owner, a procedure, a review date) and monitoring. Monitoring means a few numbers per service: withdrawals and objections received, average time to take effect, the share within the service level, and the count that failed. Without them a service can only show that it worked on the day of the test.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's tester withdrew newsletter consent in the preference center. The email platform suppressed the address within a minute. Eleven days later the same address received a product update, sent from the billing system, which kept its own copy of the marketing flag and was never synced. The row was rated Partial, with the billing sync as the gap. Corvane's target is that 99% of withdrawals take effect everywhere within two business days; before the fix, it could not measure that at all.</p></aside>
+</section>
+
+<section class="lx-sec" id="rating">
+  <h2><span class="lx-n">5</span>Rating the result and what "audit-ready" means</h2>
+  <p>Each row gets one status from a short, defined scale. Two assessors must reach the same rating from the same evidence, so define each label. A workable scale:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Implemented</td><td>Every required element is in place and evidence is on file for each</td></tr>
+        <tr><td>Improvement Needed</td><td>The mechanism works, but the effectiveness review found a weakness, such as a manual step or no monitoring (withdrawal and objection only)</td></tr>
+        <tr><td>Partial</td><td>Some elements are in place and at least one required element is missing or fails in a downstream system</td></tr>
+        <tr><td>Gap</td><td>The control is needed for this service and is absent</td></tr>
+        <tr><td>In Progress or Not Started</td><td>The assessment of this row has begun or has not; these describe the work, not the control</td></tr>
+        <tr><td>N/A</td><td>Consent is not the basis, or the right does not apply, with the reason written in the row</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Implemented is not the finish line for withdrawal and objection. A row is <strong>audit-ready</strong> when three things are true: it is rated Implemented, the four-area effectiveness review has passed, and at least one real or test request has been traced end to end with the evidence filed. The third condition follows Corvane's risk rule that a control not validated is scored as absent. An auditor will ask to see the trace.</p>
+</section>
+
+<section class="lx-sec" id="actions">
+  <h2><span class="lx-n">6</span>From gap to tracked action</h2>
+  <p>A gap written only in a workbook is a note. Every Partial, Gap and Improvement Needed row becomes an entry in the plan of action and milestones, with an owner, a due date and the evidence that will close it. Vendor questions raised in the session are logged the same way.</p>
+  <p>Three other documents have to agree with the inventory. The Statement of Applicability cannot show the consent and withdrawal controls as implemented while the inventory shows Partial rows. A withdrawal that does not propagate is a privacy risk, scored in the register. And a corrected lawful basis goes back to the record of processing. The lesson Measuring, auditing and certifying the PIMS covers how the plan is run.</p>
+  <p>Close a row by re-testing, not by a ticket status: the assessor withdraws again, checks every destination, files the trace and only then changes the rating.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: trace one withdrawal</h2>
+  <p>Pick one service where your organization is the controller and relies on consent.</p>
+  <ol class="lx-steps">
+    <li><strong>List the destinations.</strong> From the record of processing and the service owner, write down every system and processor that receives the consent flag or the contact data.</li>
+    <li><strong>Capture as a test user.</strong> Sign up, screenshot what you were shown, then pull the stored record and mark Yes or No for timestamp, notice version, wording, source and history.</li>
+    <li><strong>Withdraw and time it.</strong> Use the route a real person would. Note the channel, the number of steps compared with signing up, and the time.</li>
+    <li><strong>Check every destination.</strong> Confirm in each system and with each processor that processing stopped, and record how the update arrived: automatic sync, manual step or not at all.</li>
+    <li><strong>Rate the row.</strong> Apply the scale, write the gap in one sentence and file the evidence.</li>
+    <li><strong>Open the action.</strong> Add each gap to the plan of action with an owner and date, and schedule the re-test.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Consent capture assessment</dt><dd>A service-by-service review of whether a provable record exists for each consent the organization relies on.</dd></div>
+    <div><dt>Withdrawal and objection assessment</dt><dd>A service-by-service test of whether a withdrawal or objection takes effect in every system and processor.</dd></div>
+    <div><dt>Consent inventory</dt><dd>The workbook with one row per service and entity, a fixed set of columns, a status and an evidence reference.</dd></div>
+    <div><dt>Consent record</dt><dd>The stored proof of a choice: who, when, what wording and notice version, from which source, with its history.</dd></div>
+    <div><dt>Objection</dt><dd>A person's request that the organization stop processing their data for direct marketing, or for a purpose based on legitimate interests or a public task.</dd></div>
+    <div><dt>Downstream propagation</dt><dd>Carrying a changed choice from the consent store to every system and processor that acts on it.</dd></div>
+    <div><dt>Effectiveness review</dt><dd>A check of user experience, workflow integration, governance and monitoring for a withdrawal or objection mechanism.</dd></div>
+    <div><dt>Audit-ready</dt><dd>Rated Implemented, effectiveness review passed, and at least one request traced end to end with evidence on file.</dd></div>
+  </dl>
+</section>

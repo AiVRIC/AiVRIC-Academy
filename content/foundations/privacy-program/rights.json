@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Run a rights request through six phases, from intake by any channel to closure, appeal and records",
+    "Classify a request at triage by right, role and governing clock, and separate legal time limits from internal targets",
+    "Apply the processor referral path and a RoPA-led search with item-by-item withholding decisions",
+    "Set identity verification in proportion to what a response would disclose, and refuse to demand excessive evidence"
+  ],
+  "checks": [
+    {
+      "q": "A clinic patient emails Corvane's support desk asking for a copy of their appointment history. Corvane holds that data as the clinic's processor. What should the privacy analyst do next?",
+      "options": [
+        "Verify the patient's identity at Tier 2, then send the history so the legal time limit is not missed",
+        "Log the request, tell the patient the clinic is responsible, and pass the request to the clinic's contact",
+        "Search the customer database to confirm the person is a patient before deciding who should answer",
+        "Reply that Corvane holds no data about the patient, because it is not the controller of the records"
+      ],
+      "answer": 1,
+      "why": "For data held on a customer's behalf the path is log and stop: no verification, no search, and no confirming or denying. The controller decides, so the request is referred to the clinic and the requester is told who the controller is."
+    },
+    {
+      "q": "A sales representative mentions in a weekly meeting that a prospect said on a call nine days ago, \"take me off everything and delete what you have on me.\" Nothing was logged. How should the case be recorded?",
+      "options": [
+        "As received nine days ago, coded for both objection and deletion, with the delay noted in the case",
+        "As received today, because the clock starts when the privacy team first learns of the request",
+        "As not a rights request, because it was spoken on a call and never submitted through the web form",
+        "As received today, after asking the prospect to confirm the request in writing with a reason"
+      ],
+      "answer": 0,
+      "why": "A verbal request to any employee is valid, and the receipt date is the day it reached the organization by any route. One message can hold several rights, so it is coded for each, and the late logging is recorded, not hidden."
+    },
+    {
+      "q": "A newsletter subscriber replies from the subscribed address asking to stop marketing emails. The web form routes them to a page asking for a photo of a passport. What is wrong with the design?",
+      "options": [
+        "Nothing, because any change to a person's record should be verified with documentary evidence",
+        "The passport should be requested unredacted so that the document number can be kept in the case",
+        "The request should be refused until the subscriber creates an account and signs in to confirm",
+        "It demands far more than the request discloses; a reply from that address is enough at Tier 1"
+      ],
+      "answer": 3,
+      "why": "Verification is proportionate to what a wrong action would cost. An opt-out discloses nothing, so account-based evidence is sufficient. Asking for an identity document at a low tier collects excess data and makes verification fail closed."
+    },
+    {
+      "q": "During an access request from a former employee, the HR system returns records, the payroll steward does not reply, and the recruiting steward reports nothing found. The limit is close. What should the analyst do?",
+      "options": [
+        "Send the HR records now and close the case, since two of the three systems have been accounted for",
+        "Treat the payroll silence as a nil return, because a steward who found data would have replied",
+        "Chase payroll for a recorded return, record the recruiting nil return, and respond within the limit",
+        "Pause the clock until payroll replies, because the search cannot be complete without every system"
+      ],
+      "answer": 2,
+      "why": "The search schedule comes from the RoPA and every system on it needs a recorded result. A nil return is a positive statement; silence is not. The clock does not stop for an internal delay, so the analyst escalates and still meets the limit."
+    },
+    {
+      "q": "Corvane's procedure says the shortest applicable clock governs and that the clock keeps running during identity verification. An engineer asks whether the law requires this everywhere. What is the accurate answer?",
+      "options": [
+        "Yes, every privacy law sets the same rule, which is why the procedure states it without exceptions",
+        "No, these are conservative policy choices; some laws allow more room, and counsel should confirm",
+        "Yes for the GDPR and the CCPA, but no law outside those two contains any time limit for requests",
+        "No, the clock always pauses during verification, so the procedure is stricter than it may lawfully be"
+      ],
+      "answer": 1,
+      "why": "Legal time limits come from each law and differ. Running to the shortest clock without pausing is a policy that keeps the organization safely inside all of them. It should be written down as policy, with counsel confirming anything more generous."
+    }
+  ]
+}
