@@ -1,0 +1,307 @@
+{
+  "_note": "What is on screen for each numbered section of 01-attack-surface.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 uses the lesson's own figure (the first svg in the lesson). Non-breaking spaces (\\u00a0) in segments 3 and 7 keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 8",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 1",
+      "title": "How AI systems fail and get attacked",
+      "title_at": "3:This lesson",
+      "lines": [
+        {
+          "text": "A fraud ring keeps filing claims",
+          "sub": "Varying the details each time",
+          "at": 0
+        },
+        {
+          "text": "Nobody touches the model or its code",
+          "at": 1
+        },
+        {
+          "text": "It finds the inputs the model scores low",
+          "sub": "Through the normal claims process",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "Why AI needs its own threat model",
+          "at": "1:why AI needs"
+        },
+        {
+          "text": "The attack surface, mapped in five layers",
+          "at": "1:how to map"
+        },
+        {
+          "text": "Three references that name the attacks",
+          "at": "1:which three"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "A threat model for AI",
+      "title": "Why AI needs <span class=\"grad\">its own threat model</span>",
+      "cols": [
+        {
+          "k": "Learned behaviour",
+          "tone": "cyan",
+          "q": "Who wrote the logic?",
+          "p": "Behaviour comes from data, not code",
+          "at": 2
+        },
+        {
+          "k": "Instructions as data",
+          "tone": "amber",
+          "q": "Where does the command\u00a0end?",
+          "p": "Instructions and content in the same stream of text",
+          "at": 3
+        },
+        {
+          "k": "Probabilistic output",
+          "tone": "green",
+          "q": "Will it do that again?",
+          "p": "A test that passed once is a sample, not\u00a0a\u00a0proof",
+          "at": 4
+        }
+      ],
+      "def": {
+        "k": "Remember",
+        "at": 6,
+        "html": "<b>New attack paths</b> on top of the old ones. Some have <b>no complete fix</b>."
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The five layers",
+      "title": "The attack surface in <span class=\"grad\">five layers</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:split it"
+      },
+      "notes": [
+        {
+          "text": "What could an attacker touch?",
+          "at": "0:what an attacker"
+        },
+        {
+          "text": "What would they gain?",
+          "at": "0:what they"
+        },
+        {
+          "text": "The supply chain reaches into every layer",
+          "at": "5:It reaches"
+        },
+        {
+          "text": "Models, data and code you did not create",
+          "at": "5:because"
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Predictive and generative",
+      "title": "Predictive and generative systems <span class=\"grad\">fail differently</span>",
+      "left": {
+        "tag": "Classifiers and scoring models",
+        "k": "Predictive AI",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Evasion: an input shaped to get the wrong label",
+            "at": "1:evasion"
+          },
+          {
+            "text": "Poisoning of training data",
+            "at": "1:poisoning"
+          },
+          {
+            "text": "Privacy attacks that infer training records",
+            "at": "1:privacy attacks"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Language and image models",
+        "k": "Generative AI",
+        "tone": "violet",
+        "at": 3,
+        "items": [
+          {
+            "text": "Inherits poisoning and privacy risk",
+            "at": "3:inherit"
+          },
+          {
+            "text": "Prompt injection",
+            "at": "3:prompt injection"
+          },
+          {
+            "text": "Jailbreaks",
+            "at": "3:jailbreaks"
+          },
+          {
+            "text": "Misuse of permissions, once connected to tools",
+            "at": "3:once connected"
+          }
+        ]
+      },
+      "note": {
+        "html": "No tools: a <b>narrow</b> blast radius. Email and claim records: a <b>wide</b> one.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Three references",
+      "title": "Three references that <span class=\"grad\">map the field</span>",
+      "sub": "Each has a different purpose. Use them together.",
+      "rows": [
+        {
+          "k": "MITRE ATLAS",
+          "tag": "Tactics and techniques",
+          "tone": "violet",
+          "p": "How an attack unfolds. Plan red team scenarios.",
+          "at": 1
+        },
+        {
+          "k": "OWASP Top 10",
+          "tag": "for LLM Applications 2025",
+          "tone": "amber",
+          "p": "A ranked list of risks. A checklist for design reviews and tests.",
+          "at": 2
+        },
+        {
+          "k": "NIST AI 100-2",
+          "tag": "Taxonomy and terminology",
+          "tone": "cyan",
+          "p": "A shared vocabulary. Precise terms for a policy, a test plan or a finding.",
+          "at": 3
+        }
+      ],
+      "asks": [
+        {
+          "text": "Most attacks are black-box",
+          "at": 4
+        },
+        {
+          "text": "Revised often",
+          "at": 5
+        },
+        {
+          "text": "Cite the version you used",
+          "at": "5:Cite the version"
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "What carries over",
+      "title": "What carries over from <span class=\"grad\">classic security</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Asset inventory",
+          "p": "Models, datasets, vector stores, prompts and agent tools",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Access control",
+          "p": "Training data, registries, endpoints, and what an application can reach",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Input validation",
+          "p": "Reduces risk rather than removing it",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Output encoding",
+          "p": "Model output is untrusted input",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Logging and monitoring",
+          "p": "Prompts, retrieved content, tool calls and\u00a0outputs",
+          "tone": "cyan",
+          "at": 5
+        },
+        {
+          "k": "What is new",
+          "p": "Prompt injection cannot today be fully closed at the model",
+          "tone": "amber",
+          "at": 6
+        }
+      ],
+      "note": {
+        "html": "Assume the model <b>can be steered</b>, and limit what follows.",
+        "at": "6:assume"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "New attack paths on top of the old",
+          "sub": "And some have no complete fix",
+          "at": 1
+        },
+        {
+          "text": "Map every system in five layers",
+          "sub": "Application, model, data, infrastructure, supply chain",
+          "at": 2
+        },
+        {
+          "text": "Use the three references together",
+          "sub": "And cite the version you used",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Map one system's attack surface",
+          "sub": "About an hour with its technical owner: draw the five layers",
+          "at": "0:then map"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Data and training risks",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

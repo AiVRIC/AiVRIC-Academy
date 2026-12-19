@@ -1,0 +1,321 @@
+{
+  "_note": "What is on screen for each numbered section of 07-audit.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json. This lesson adds two \"say\" entries: ISACA, and \"eperform\" to \"e-perform\" so that reperform and reperformance are read as re-perform and re-performance. Segment 5 shows the lesson's own figure (the first <svg> in audit.html). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 7 of 8",
+  "say": [
+    ["ISACA", "eye-sah-kuh"],
+    ["eperform", "e-perform"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 7",
+      "title": "Planning and running an AI audit",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Eight releases sampled",
+          "sub": "Every one has an evaluation record",
+          "at": "0:You sample"
+        },
+        {
+          "text": "Rerun the evaluation",
+          "sub": "For two releases, the test set overlaps the training data",
+          "at": 1
+        },
+        {
+          "text": "The control existed and ran",
+          "sub": "Its results could not be relied on",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 7 of 8",
+      "title": "Planning and running an AI audit",
+      "items": [
+        {
+          "text": "Scope and criteria",
+          "at": "1:scope an audit"
+        },
+        {
+          "text": "Professional guidance",
+          "at": "1:apply"
+        },
+        {
+          "text": "Walkthroughs and the design of controls",
+          "at": "1:use walkthroughs"
+        },
+        {
+          "text": "Evidence, and testing that controls operate",
+          "at": "1:request"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "Scope and criteria",
+      "title": "An AI audit: evidence against <span class=\"grad\">agreed criteria</span>",
+      "head": [
+        "Source of criteria",
+        "Caution"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "ISO/IEC 42001",
+            "Annex A controls apply only as selected: check the exclusions"
+          ],
+          "at": "1:First"
+        },
+        {
+          "cells": [
+            "NIST AI RMF",
+            "Voluntary and outcome-based: write testable control statements"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Internal policy",
+            "The most directly enforceable; also test the policy itself"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "EU AI Act",
+            "Confirm the consolidated text before relying on a requirement"
+          ],
+          "at": "3:And fourth"
+        }
+      ],
+      "note": {
+        "html": "Third-party models: scope in <b>the organization's controls over the vendor</b>.",
+        "at": "5:scopes out"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Professional guidance",
+      "title": "Professional guidance: <span class=\"grad\">what it shares</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Global Internal Audit Standards",
+          "p": "IIA: issued 2024, effective from January 2025",
+          "tone": "violet",
+          "at": "0:Internal auditors"
+        },
+        {
+          "k": "AI Auditing Framework",
+          "p": "IIA: updated to address generative AI",
+          "tone": "violet",
+          "at": 1
+        },
+        {
+          "k": "ISACA guidance",
+          "p": "AI audit guidance and audit programs",
+          "tone": "violet",
+          "at": "1:and ISACA"
+        },
+        {
+          "k": "Risk-based approach",
+          "p": "Start from the AI register; audit where risk\u00a0is\u00a0highest",
+          "tone": "cyan",
+          "at": "2:risk-based"
+        },
+        {
+          "k": "Competence",
+          "p": "Bring in specialists; plan their involvement from\u00a0the\u00a0start",
+          "tone": "green",
+          "at": "3:competence"
+        },
+        {
+          "k": "Independence",
+          "p": "Advising is permitted, with safeguards",
+          "tone": "amber",
+          "at": "4:independence"
+        }
+      ],
+      "note": {
+        "html": "An auditor who designed a control <b>should not be the one who audits it</b>.",
+        "at": "4:But an auditor"
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The audit, step by step",
+      "title": "The audit, <span class=\"grad\">step by step</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:It follows",
+        "caption": "The flow of an AI system audit"
+      },
+      "notes": [
+        {
+          "text": "Documentation: the intended design, not what was built",
+          "at": "1:documentation"
+        },
+        {
+          "text": "Walkthrough: one real transaction, end\u00a0to\u00a0end",
+          "at": 2
+        },
+        {
+          "text": "Assess design: map each risk to\u00a0its\u00a0controls",
+          "at": 4
+        },
+        {
+          "text": "No point testing a control that could\u00a0not\u00a0work",
+          "at": "5:no point"
+        }
+      ]
+    },
+    "6": {
+      "template": "table",
+      "chapter": "The evidence to ask for",
+      "title": "The evidence <span class=\"grad\">to ask for</span>",
+      "head": [
+        "Evidence",
+        "What to check"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Model card and datasheets",
+            "Matches the deployed version"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Evaluation and red team results",
+            "Criteria set in advance; tied to version identifiers"
+          ],
+          "at": "1:Evaluation and red team"
+        },
+        {
+          "cells": [
+            "Change and release logs",
+            "Model, prompt, retrieval and guardrail changes; provider-side updates"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Monitoring records",
+            "Thresholds breached and what happened next"
+          ],
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "Prefer evidence <b>generated by systems during normal work</b>.",
+        "at": "4:Prefer evidence"
+      }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Testing operating effectiveness",
+      "title": "Would it work? <span class=\"grad\">Did it work?</span>",
+      "left": {
+        "tag": "If it worked as described",
+        "k": "Design effectiveness",
+        "tone": "violet",
+        "at": "0:Design effectiveness",
+        "items": [
+          {
+            "text": "Would the control address the risk?",
+            "at": "0:would address"
+          },
+          {
+            "text": "Larkspur: the control existed and ran",
+            "at": "5:Sampling found"
+          },
+          {
+            "text": "Design flaw: test set independence never checked",
+            "at": "5:the design flaw"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Consistently, over the audit period",
+        "k": "Operating effectiveness",
+        "tone": "green",
+        "at": "0:Operating effectiveness",
+        "items": [
+          {
+            "text": "Sampling: evaluation record, sign-off, deployed version",
+            "at": "1:Sample manual"
+          },
+          {
+            "text": "Reperformance: rerun the team's evaluation",
+            "at": 2
+          },
+          {
+            "text": "Independent testing: a few targeted prompts",
+            "at": 3
+          },
+          {
+            "text": "Analytics on logs: whole populations",
+            "at": "3:And run"
+          }
+        ]
+      },
+      "note": {
+        "html": "A model-based guardrail: <b>test it with a set of cases</b>, and check its version control.",
+        "at": "4:A model-based"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Agree the criteria before fieldwork",
+          "sub": "And do not scope out the vendor's model",
+          "at": 1
+        },
+        {
+          "text": "Understand before you test",
+          "sub": "One real transaction; design before operation",
+          "at": 2
+        },
+        {
+          "text": "Prefer evidence from normal work",
+          "sub": "Then reperform: records can hide a design weakness",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Write an AI audit plan",
+          "sub": "Six steps, from choosing a system to naming specialists",
+          "at": "0:then write"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Reporting findings and continuous\u00a0assurance",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

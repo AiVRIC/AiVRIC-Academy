@@ -1,0 +1,309 @@
+{
+  "_note": "What is on screen for each numbered section of 05-architecture.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one \"say\" entry, so that \"HR\" is read as two letters. Segment 4 uses the lesson's own figure (the first <svg> in architecture.html): the reference architecture for a secured LLM application. A non-breaking space (\\u00a0) in segment 5 keeps the last two words of the last row label together, should the label ever wrap.",
+  "lessonLabel": "Lesson 5 of 8",
+  "say": [
+    [
+      "HR",
+      "H R"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 5",
+      "title": "AI security architecture",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "An assistant that answers from any document",
+          "sub": "Everything on the shared intranet",
+          "at": 0
+        },
+        {
+          "text": "A test: it summarizes an HR investigation file",
+          "sub": "For an employee in another department",
+          "at": 1
+        },
+        {
+          "text": "The folder was shared with everyone",
+          "sub": "By mistake. The assistant made it searchable",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 8",
+      "title": "AI security architecture",
+      "items": [
+        {
+          "text": "Three design principles",
+          "at": "1:apply"
+        },
+        {
+          "text": "A reference architecture, from gateway to telemetry",
+          "at": "1:describe"
+        },
+        {
+          "text": "A trusted model supply chain",
+          "at": "1:secure"
+        },
+        {
+          "text": "API versus self-hosted models",
+          "at": "1:compare"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Design principles",
+      "title": "Three principles shape <span class=\"grad\">every decision</span>",
+      "cols": [
+        {
+          "k": "Principle 1",
+          "q": "Assume steering",
+          "p": "What if the model obeys the attacker?",
+          "tone": "amber",
+          "at": 1
+        },
+        {
+          "k": "Principle 2",
+          "q": "Enforce outside the model",
+          "p": "Where does the rule really live?",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Principle 3",
+          "q": "Layer and observe",
+          "p": "If one layer fails, what catches it?",
+          "tone": "green",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Keep this line",
+        "at": "4:Prompts guide",
+        "html": "Prompts <b>guide</b>; they do not <b>enforce</b>."
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "A reference architecture",
+      "title": "A reference architecture for <span class=\"grad\">an LLM application</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:reference architecture"
+      },
+      "notes": [
+        {
+          "text": "Every model request passes through one gateway",
+          "at": "1:through an AI gateway"
+        },
+        {
+          "text": "Retrieval and tools enforce the user's rights in code",
+          "at": 2
+        },
+        {
+          "text": "Models only from a controlled registry; everything is logged",
+          "at": 3
+        },
+        {
+          "text": "The key property: one path to a model",
+          "at": "4:one path"
+        }
+      ]
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Gateway and guardrails",
+      "title": "The AI gateway and <span class=\"grad\">guardrails</span>",
+      "rows": [
+        {
+          "k": "AI gateway",
+          "tag": "Proxy to approved models",
+          "tone": "violet",
+          "p": "Authentication and quotas, routing, redaction, logging, and the filters called guardrails",
+          "at": "0:It's a proxy"
+        },
+        {
+          "k": "Deterministic checks",
+          "tag": "Predictable and testable",
+          "tone": "green",
+          "p": "A regular expression for account numbers, a schema validation, an allow-list of domains",
+          "at": "2:Deterministic checks"
+        },
+        {
+          "k": "Model-based classifiers",
+          "tag": "Can themselves be fooled",
+          "tone": "amber",
+          "p": "Catch more varied attacks; add latency; produce false positives that frustrate users",
+          "at": 3
+        },
+        {
+          "k": "Prefer deterministic",
+          "tag": "Where a rule can be written",
+          "tone": "cyan",
+          "p": "Classifiers for the rest. Test both against a regression suite",
+          "at": "4:prefer"
+        },
+        {
+          "k": "A guardrail is a\u00a0control",
+          "tag": "Watch out",
+          "tone": "red",
+          "apart": true,
+          "p": "It needs an owner, a defined purpose, thresholds, change control, evidence that it works",
+          "at": "5:A guardrail is a control"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Permissions, secrets and isolation",
+      "title": "Permissions, secrets <span class=\"grad\">and isolation</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Permission-aware retrieval",
+          "p": "Access rights stored with each chunk; filtered at query time",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Scoped tool credentials",
+          "p": "Short-lived, narrowly scoped, issued per task",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Secrets outside the context",
+          "p": "In a secrets service, never in prompts or retrieved text",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Sandboxing",
+          "p": "No standing credentials; egress limited to an allow-list",
+          "tone": "amber",
+          "at": 4
+        },
+        {
+          "k": "Tenant separation",
+          "p": "Separate indexes, memory stores and caches where data must not mix",
+          "tone": "green",
+          "at": 5
+        },
+        {
+          "k": "At Larkspur",
+          "p": "Index rebuilt with document permissions; the shared folder found and fixed",
+          "tone": "red",
+          "at": "6:That test"
+        }
+      ],
+      "note": {
+        "html": "The model should never see a document <b>the user could not open directly</b>.",
+        "at": "7:The model should never"
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "The model supply chain",
+      "title": "A model file is <span class=\"grad\">an executable dependency</span>",
+      "head": [
+        "Control",
+        "In practice"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "A model registry",
+            "The only source for production models; approval before a model enters"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Safe formats and scanning",
+            "Weights only, such as safetensors, not pickle; scan files from outside sources"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Signing and verification",
+            "Sign models when they are produced; verify signatures before loading"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "An AI bill of materials",
+            "Base model, datasets, libraries, licences: which systems use that model?"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Model integrity",
+            "Self-hosted: yours. Through a provider's API: the provider's responsibility"
+          ],
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "API or self-hosted: <b>neither option is inherently safer</b>.",
+        "at": 6
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Enforce outside the model",
+          "sub": "Assume steering. Prompts guide; they do not enforce",
+          "at": 1
+        },
+        {
+          "text": "One path to a model",
+          "sub": "One gateway, with guardrails you own and test",
+          "at": 2
+        },
+        {
+          "text": "A model file is an executable dependency",
+          "sub": "Registry, safe formats, scanning, signing, bill of materials",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "It adds logging and telemetry, and API versus self-hosted",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Run an architecture review",
+          "sub": "Five steps, from every path to a model to the logs",
+          "at": 1
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Testing AI systems",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}

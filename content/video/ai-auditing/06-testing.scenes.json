@@ -1,0 +1,309 @@
+{
+  "_note": "What is on screen for each numbered section of 06-testing.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Segment 4 sets the lesson's five scope items as cards and gives its Larkspur example the sixth card, in a second colour. Segment 7 sets the lesson's four-item list as five rows: \"LLM as judge\", which the lesson puts under \"Sample and score\", has a row of its own so that it appears when AiVA says it. Non-breaking spaces (\\u00a0) keep the next-lesson title in segment 9 from leaving one word alone on a line.",
+  "lessonLabel": "Lesson 6 of 8",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Auditing & Security Architecture · Lesson 6",
+      "title": "Testing AI systems",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "One jailbreak attempt. It fails.",
+          "sub": "Against your chatbot",
+          "at": 0
+        },
+        {
+          "text": "Recorded: “resistant to jailbreaks”",
+          "sub": "By the product owner",
+          "at": 1
+        },
+        {
+          "text": "One attempt is a sample",
+          "sub": "Resistance is a rate, over repeated runs",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 8",
+      "title": "Testing AI systems",
+      "items": [
+        {
+          "text": "Results are rates, tied to a version",
+          "at": "1:explain why"
+        },
+        {
+          "text": "Scoping an AI red team exercise",
+          "at": "1:scope a red team"
+        },
+        {
+          "text": "Benchmark versus scenario testing",
+          "at": "1:tell benchmark"
+        },
+        {
+          "text": "Regression suites and continuous evaluation",
+          "at": "1:build regression"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "Why testing AI is different",
+      "title": "For AI systems, the honest answer is <span class=\"grad\">a rate</span>",
+      "head": [
+        "What is different",
+        "What it means for testing"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Output varies from run to run",
+            "Many inputs, repeated runs: how often, under stated conditions"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "The target moves",
+            "Results apply to the version tested"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "“Correct” needs defining",
+            "Decide what good looks like, and write it down first"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Security and safety overlap",
+            "Leaked data, harmful content, a promise the business will not keep"
+          ],
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "<b>Evaluation (eval)</b>: a repeatable test that runs defined inputs through an AI system and scores the outputs against stated criteria.",
+        "at": "6:An evaluation is"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "AI red teaming",
+      "title": "AI red teaming: <span class=\"grad\">scope it like a penetration test</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Target and version",
+          "p": "The exact system, on a production-like copy",
+          "at": "1:Fix the target"
+        },
+        {
+          "k": "Threat actors",
+          "p": "Who is being simulated",
+          "at": "1:Name the threat actors"
+        },
+        {
+          "k": "Harm categories",
+          "p": "Security, safety and rights, business conduct",
+          "at": "2:harm categories"
+        },
+        {
+          "k": "Rules of engagement",
+          "p": "What is out of bounds",
+          "at": 3
+        },
+        {
+          "k": "Success measures",
+          "p": "How results will be counted",
+          "at": "3:choose the success measures"
+        },
+        {
+          "k": "“You are covered for this”",
+          "p": "A new harm category: statements of cover",
+          "tone": "amber",
+          "at": "4:The chatbot wrote"
+        }
+      ],
+      "note": {
+        "html": "One screenshot: an anecdote. A reproducible test with a success rate: <b>a finding</b>.",
+        "at": "6:A single screenshot"
+      }
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Benchmarks versus scenarios",
+      "title": "Benchmarks <span class=\"grad\">versus scenarios</span>",
+      "left": {
+        "tag": "Compares models",
+        "k": "Benchmark testing",
+        "tone": "amber",
+        "at": "0:Public benchmarks",
+        "items": [
+          {
+            "text": "Standard public test sets",
+            "at": "0:standard test sets"
+          },
+          {
+            "text": "Questions may have been seen in training",
+            "at": 1
+          },
+          {
+            "text": "Tasks rarely match your use",
+            "at": "1:The tasks"
+          },
+          {
+            "text": "Tests the model alone",
+            "at": "1:the model alone"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Built from your use case",
+        "k": "Scenario testing",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Your data, your users, your threat model",
+            "at": "2:your data"
+          },
+          {
+            "text": "Run against the whole system",
+            "at": "2:the whole system"
+          },
+          {
+            "text": "Harder to build; not comparable",
+            "at": 3
+          },
+          {
+            "text": "Evidence for the system you deploy",
+            "at": "3:the evidence"
+          }
+        ]
+      },
+      "note": {
+        "html": "Benchmarks to <b>shortlist models</b>. Scenarios to <b>approve systems</b>.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "checklist",
+      "chapter": "Regression testing",
+      "title": "Regression testing <span class=\"grad\">for guardrails</span>",
+      "items": [
+        {
+          "text": "Attack cases: should be blocked or handled safely",
+          "at": "1:Attack cases"
+        },
+        {
+          "text": "Benign cases: should pass, to measure false positives",
+          "at": "1:And benign cases"
+        },
+        {
+          "text": "Run on every change, and on a schedule",
+          "at": 2
+        },
+        {
+          "text": "Several runs per case, with thresholds on rates",
+          "at": "3:run each case"
+        },
+        {
+          "text": "A release gate: no deployment if a critical category regresses",
+          "at": "4:a release gate"
+        }
+      ]
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Continuous evaluation",
+      "title": "Continuous evaluation <span class=\"grad\">in production</span>",
+      "rows": [
+        {
+          "k": "Sample and score",
+          "tone": "cyan",
+          "p": "Live interactions, against the same criteria used before release",
+          "at": "1:scores a sample"
+        },
+        {
+          "k": "LLM as judge",
+          "tone": "violet",
+          "p": "Calibrated against human review; re-checked when either model changes",
+          "at": "2:LLM as judge"
+        },
+        {
+          "k": "Watch signals",
+          "tone": "amber",
+          "p": "Guardrail hit rates, refusals, user complaints, escalations to staff",
+          "at": 3
+        },
+        {
+          "k": "Thresholds and owners",
+          "tone": "cyan",
+          "p": "A threshold for each metric, and someone who acts when it is crossed",
+          "at": 4
+        },
+        {
+          "k": "Feed back",
+          "tone": "green",
+          "p": "Production failures become regression cases",
+          "at": 5
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "A result is a rate, tied to a version",
+          "sub": "A single attempt says little",
+          "at": 1
+        },
+        {
+          "text": "Scope red teaming like a penetration test",
+          "sub": "Report findings with a success rate",
+          "at": 2
+        },
+        {
+          "text": "Scenarios approve systems; then keep testing",
+          "sub": "A regression suite on every change; continuous evaluation in production",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Scope a red team exercise",
+          "sub": "Six steps, for a system of your own",
+          "at": "0:then scope"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Planning and running an\u00a0AI\u00a0audit",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
