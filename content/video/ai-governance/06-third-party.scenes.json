@@ -1,0 +1,324 @@
+{
+  "_note": "What is on screen for each numbered section of 06-third-party.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds no \"say\" entries: the course file covers ISO/IEC 42001. Non-breaking spaces (\\u00a0) keep two wraps balanced: the first two notes in segment 3, and the next-lesson title in segment 9, which would otherwise leave \"program\" alone.",
+  "lessonLabel": "Lesson 6 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Governance Fundamentals · Lesson 6",
+      "title": "Third-party and vendor AI risk",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "An AI note-taking tool",
+          "sub": "Signed up for with a company card",
+          "at": 0
+        },
+        {
+          "text": "Recording customer calls",
+          "at": "0:and starts"
+        },
+        {
+          "text": "Terms that allow training on the recordings",
+          "sub": "Nobody reviewed them.",
+          "at": 1
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 7",
+      "title": "Third-party and vendor AI risk",
+      "items": [
+        {
+          "text": "What AI adds to vendor risk",
+          "at": "1:what AI adds"
+        },
+        {
+          "text": "Due diligence before you buy",
+          "at": "1:how to run"
+        },
+        {
+          "text": "The contract terms that matter",
+          "at": "1:which contract"
+        },
+        {
+          "text": "Oversight after the contract",
+          "at": "1:how to keep"
+        }
+      ]
+    },
+    "3": {
+      "template": "hub",
+      "chapter": "Why AI vendor risk is different",
+      "title": "Why AI vendor risk <span class=\"grad\">is different</span>",
+      "center": "The AI you buy",
+      "center_sub": "Far more than you build",
+      "spokes": [
+        {
+          "k": "Your data as training material",
+          "p": "Retained, reviewed by people, or\u00a0used\u00a0to\u00a0train?",
+          "at": 1
+        },
+        {
+          "k": "Layered supply chains",
+          "p": "Your contract reaches only the\u00a0first\u00a0link",
+          "at": 2
+        },
+        {
+          "k": "Silent change",
+          "p": "Updated or replaced without notice",
+          "at": 3
+        },
+        {
+          "k": "Opacity",
+          "p": "Limits how far you can assess it",
+          "at": 4
+        }
+      ],
+      "once": {
+        "text": "Accountability does not move with the purchase",
+        "at": "5:accountability"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Due diligence",
+      "title": "Due diligence: <span class=\"grad\">the evidence to request</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Models and supply chain",
+          "p": "Model and sub-processor list, hosting regions",
+          "tone": "violet",
+          "at": "1:the models"
+        },
+        {
+          "k": "Data use",
+          "p": "Data processing terms, retention settings, enterprise data commitments",
+          "tone": "amber",
+          "at": "1:data use"
+        },
+        {
+          "k": "Performance and fairness",
+          "p": "Model cards, evaluation summaries, bias testing results",
+          "tone": "green",
+          "at": "2:performance"
+        },
+        {
+          "k": "Security",
+          "p": "Security reports, results summaries of independent testing",
+          "tone": "cyan",
+          "at": "2:security"
+        },
+        {
+          "k": "Regulatory role",
+          "p": "Instructions for use, technical documentation",
+          "tone": "violet",
+          "at": "2:the vendor's"
+        },
+        {
+          "k": "Governance",
+          "p": "AI policy, ISO/IEC 42001 certificate and scope if held, audit reports",
+          "tone": "cyan",
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "Specify the <b>tier and terms</b>, not just the product name.",
+        "at": "5:So specify"
+      }
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Contract terms",
+      "title": "An AI clause set, <span class=\"grad\">applied by risk tier</span>",
+      "left": {
+        "tag": "The vendor commits to",
+        "k": "Limits and notice",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "No training on your data without opt-in consent",
+            "at": "1:No training"
+          },
+          {
+            "text": "Retention and deletion limits",
+            "at": "1:And retention"
+          },
+          {
+            "text": "Notice of material change",
+            "at": "2:Notice of material"
+          },
+          {
+            "text": "Incident notification, AI incidents included",
+            "at": "2:incident notification"
+          }
+        ]
+      },
+      "right": {
+        "tag": "You keep",
+        "k": "Rights and a way out",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Transparency and documentation",
+            "at": "3:transparency"
+          },
+          {
+            "text": "Audit and assessment rights",
+            "at": "3:audit"
+          },
+          {
+            "text": "Intellectual property terms",
+            "at": "3:intellectual"
+          },
+          {
+            "text": "Exit rights and data return",
+            "at": "3:exit"
+          }
+        ]
+      },
+      "note": {
+        "html": "Can't change the contract? <b>Record the gap as a risk</b>, decide, and compensate.",
+        "at": "4:record the gap"
+      }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Ongoing oversight",
+      "title": "After the contract: <span class=\"grad\">ongoing oversight</span>",
+      "rows": [
+        {
+          "k": "Watch for embedded AI",
+          "tag": "Existing vendors",
+          "tone": "cyan",
+          "p": "New AI features stay off until reviewed, where the product allows it.",
+          "at": 1
+        },
+        {
+          "k": "Reassess on change",
+          "tag": "Triggers",
+          "tone": "amber",
+          "p": "Model changes, new sub-processors or changed data terms. Update the register.",
+          "at": 2
+        },
+        {
+          "k": "Monitor in use",
+          "tag": "Your own monitoring",
+          "tone": "green",
+          "p": "Outputs, overrides and complaints: often the first sign of change.",
+          "at": 3
+        },
+        {
+          "k": "Report concentration",
+          "tag": "To the committee",
+          "tone": "violet",
+          "apart": true,
+          "p": "How many systems depend on each model provider.",
+          "at": 4
+        }
+      ],
+      "asks": [
+        {
+          "text": "Larkspur Mutual",
+          "at": 5
+        },
+        {
+          "text": "More than half of its AI systems",
+          "at": "5:More than half"
+        },
+        {
+          "text": "Six vendors",
+          "at": "5:six different"
+        },
+        {
+          "text": "Two foundation models",
+          "at": "5:the same two"
+        },
+        {
+          "text": "Known within a day",
+          "at": "6:within a day"
+        }
+      ]
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "When you are the supplier",
+      "title": "When you are the supplier: <span class=\"grad\">an AI disclosure pack</span>",
+      "items": [
+        {
+          "text": "Which models you use, and from whom",
+          "at": "1:which models"
+        },
+        {
+          "text": "How customer data is, and is not, used",
+          "at": "1:how customer data"
+        },
+        {
+          "text": "Your evaluation and fairness testing approach",
+          "at": "2:your evaluation"
+        },
+        {
+          "text": "Your incident process",
+          "at": "2:your incident"
+        },
+        {
+          "text": "Your regulatory role",
+          "at": "2:your regulatory"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Accountability does not move",
+          "sub": "Keep your vendor process, and add the questions AI raises",
+          "at": 1
+        },
+        {
+          "text": "Evidence first, then the contract",
+          "sub": "Diligence shows today; the contract holds the vendor there",
+          "at": 2
+        },
+        {
+          "text": "Record the model behind each system",
+          "sub": "See concentration, and act when a provider changes",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Review one AI vendor",
+          "sub": "Five steps, with your actual contract",
+          "at": "0:then review"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Operating and evidencing\u00a0the\u00a0program",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

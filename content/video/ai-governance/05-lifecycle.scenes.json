@@ -1,0 +1,307 @@
+{
+  "_note": "What is on screen for each numbered section of 05-lifecycle.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds no pronunciation entries: the course file's list is enough. A few card and step texts use a non-breaking space (\\u00a0) so that a line does not wrap leaving one word alone.",
+  "lessonLabel": "Lesson 5 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Governance Fundamentals · Lesson 5",
+      "title": "Managing risk across the AI lifecycle",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Approved at launch.",
+          "sub": "Signed off.",
+          "at": 0
+        },
+        {
+          "text": "New data. A new model. New users.",
+          "at": 1
+        },
+        {
+          "text": "The same approval.",
+          "at": "1:The approval"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 7",
+      "title": "Managing risk across the AI lifecycle",
+      "items": [
+        {
+          "text": "A governance checkpoint at each stage",
+          "at": "1:place a checkpoint"
+        },
+        {
+          "text": "Expectations for five core risk areas",
+          "at": "1:set expectations"
+        },
+        {
+          "text": "Generative and agentic AI risks",
+          "at": "1:meet the risks"
+        },
+        {
+          "text": "Documentation, monitoring and change control",
+          "at": "1:see what"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "Governance at every stage",
+      "title": "Governance at <span class=\"grad\">every stage</span>",
+      "figure": {
+        "index": 0,
+        "at": 1,
+        "caption": "Simplified from the lifecycles in ISO/IEC 22989 and the NIST AI RMF"
+      },
+      "notes": [
+        {
+          "text": "Approval at launch: a snapshot",
+          "at": 0
+        },
+        {
+          "text": "Checkpoint: a decision someone owns, and a record",
+          "at": 2
+        },
+        {
+          "text": "Change or drift triggers reassessment",
+          "at": "3:Change or drift"
+        },
+        {
+          "text": "Bought systems: due diligence and contract terms",
+          "at": "4:due diligence"
+        }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "The core risk areas",
+      "title": "Five risk areas, and <span class=\"grad\">what governance asks for</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Data provenance and quality",
+          "p": "Where data came from, and the rights to use it",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Bias and fairness",
+          "p": "Criteria set before testing; results by relevant\u00a0group",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Transparency and explainability",
+          "p": "Notices, and explanations proportionate to\u00a0the\u00a0effect",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Human oversight",
+          "p": "Named reviewers with the time, training and authority to override",
+          "tone": "amber",
+          "at": 4
+        },
+        {
+          "k": "Robustness and security",
+          "p": "Accuracy thresholds and misuse cases, tested before release",
+          "tone": "cyan",
+          "at": 5
+        },
+        {
+          "k": "At Larkspur Mutual",
+          "p": "Handlers confirmed almost every flag within\u00a0seconds",
+          "tone": "amber",
+          "at": 7
+        }
+      ],
+      "note": {
+        "html": "Track <b>override rates</b> as a signal that oversight is real.",
+        "at": "8:Overrides rose"
+      }
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Generative AI risks",
+      "title": "Generative AI adds <span class=\"grad\">risks of its own</span>",
+      "rows": [
+        {
+          "k": "Hallucination",
+          "tag": "Fluent but false",
+          "tone": "amber",
+          "p": "Ground answers in approved sources; human review before output is used",
+          "at": 1
+        },
+        {
+          "k": "Prompt injection",
+          "tag": "Hidden instructions",
+          "tone": "red",
+          "p": "No complete fix today: limit what a system can access and do",
+          "at": 2
+        },
+        {
+          "k": "Data leakage",
+          "tag": "Data in prompts",
+          "tone": "violet",
+          "p": "Retained by a provider, used for training, or exposed to other users",
+          "at": 3
+        },
+        {
+          "k": "Intellectual property",
+          "tag": "Protected material",
+          "tone": "cyan",
+          "p": "Legal sets rules on where generated content may be used",
+          "at": 4
+        }
+      ]
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Agentic AI",
+      "title": "Agentic AI: <span class=\"grad\">permissions and autonomy</span>",
+      "left": {
+        "tag": "Plans and acts",
+        "k": "An AI agent",
+        "tone": "amber",
+        "at": 0,
+        "items": [
+          {
+            "text": "Reads mail",
+            "at": "0:reads mail"
+          },
+          {
+            "text": "Edits records",
+            "at": "0:edits records"
+          },
+          {
+            "text": "Runs code",
+            "at": "0:runs code"
+          },
+          {
+            "text": "Makes purchases",
+            "at": "0:makes purchases"
+          },
+          {
+            "text": "The risk: a wrong action, already taken",
+            "at": "0:a wrong action"
+          }
+        ]
+      },
+      "right": {
+        "tag": "From identity and access management",
+        "k": "Five controls",
+        "tone": "green",
+        "at": 1,
+        "items": [
+          {
+            "text": "Least privilege: its own identity and tools",
+            "at": "1:Least privilege"
+          },
+          {
+            "text": "Autonomy limits: what needs a person's approval",
+            "at": 2
+          },
+          {
+            "text": "Bounds on scale: spend, volume and rate",
+            "at": 3
+          },
+          {
+            "text": "Logging: each action, and who approved it",
+            "at": 4
+          },
+          {
+            "text": "A stop control: tested, with a named owner",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "Untrusted content plus real permissions: <b>high risk</b> in triage.",
+        "at": "6:An agent that reads"
+      }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "Documentation, monitoring and drift",
+      "title": "Documentation, monitoring <span class=\"grad\">and drift</span>",
+      "steps": [
+        {
+          "k": "Document",
+          "p": "A model card for each significant\u00a0system",
+          "at": 0
+        },
+        {
+          "k": "Monitor",
+          "p": "Performance, drift, fairness and use",
+          "at": 2
+        },
+        {
+          "k": "Govern change",
+          "p": "Reassess in proportion to\u00a0the\u00a0change",
+          "at": 4
+        },
+        {
+          "k": "Retire",
+          "p": "Revoke access; update the register",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Each metric needs a <b>threshold</b> and an <b>owner</b> who acts when it is crossed.",
+        "at": 3
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "A checkpoint at every stage",
+          "sub": "A decision someone owns, and a record of it",
+          "at": 1
+        },
+        {
+          "text": "Make the controls real",
+          "sub": "Override rates tracked; access and actions limited",
+          "at": 2
+        },
+        {
+          "text": "Keep watching after launch",
+          "sub": "Thresholds, owners, and reassessment on change",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Walk one system through its lifecycle",
+          "sub": "Find the decision and record at each stage",
+          "at": "0:then walk"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Third-party and vendor AI risk",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "_note": "What is on screen for each numbered section of 04-inventory.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. The last note in segment 6 and the next-lesson title in segment 9 use non-breaking spaces (\\u00a0) so that they wrap as two balanced lines instead of leaving one word alone.",
+  "lessonLabel": "Lesson 4 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Governance Fundamentals · Lesson 4",
+      "title": "AI inventory, intake and risk classification",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "“Show me the list.”",
+          "sub": "The first question in any AI audit",
+          "at": 0
+        },
+        {
+          "text": "Eleven systems",
+          "sub": "What your survey came back with",
+          "at": "1:came back"
+        },
+        {
+          "text": "“How do you know it is complete?”",
+          "sub": "The second question",
+          "at": "2:How do you"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 7",
+      "title": "AI inventory, intake and risk classification",
+      "items": [
+        {
+          "text": "Build an AI system register",
+          "at": "1:build"
+        },
+        {
+          "text": "Find shadow, embedded and third-party AI",
+          "at": "1:find"
+        },
+        {
+          "text": "Triage each new AI use by risk",
+          "at": "1:triage"
+        },
+        {
+          "text": "Tell risk assessments from impact assessments",
+          "at": "1:tell"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "The AI system register",
+      "title": "The register: <span class=\"grad\">the authoritative, maintained list</span>",
+      "head": [
+        "Field",
+        "Why it is needed"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Intended purpose",
+            "Risk follows purpose"
+          ],
+          "at": "2:the intended purpose"
+        },
+        {
+          "cells": [
+            "System owner and technical lead",
+            "Someone to answer for it and someone who knows how it works"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Data used",
+            "Its classification, and whether it includes personal data"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Affected people and decisions",
+            "Who the outputs concern; whether they feed decisions about individuals"
+          ],
+          "at": 5
+        },
+        {
+          "cells": [
+            "Risk tier and regulatory classification",
+            "Drives which controls, assessments and approvals apply"
+          ],
+          "at": 6
+        }
+      ],
+      "note": {
+        "html": "Never drop: <b>purpose, owner, data, affected people</b>.",
+        "at": "7:Drop nothing"
+      }
+    },
+    "4": {
+      "template": "hub",
+      "chapter": "What gets missed",
+      "title": "The AI that is <span class=\"grad\">routinely missed</span>",
+      "center": "Your register",
+      "center_sub": "Built only from what teams volunteer",
+      "spokes": [
+        {
+          "k": "Shadow AI",
+          "p": "Tools staff adopt without approval",
+          "at": 1
+        },
+        {
+          "k": "Embedded AI",
+          "p": "In software you already license",
+          "at": 2
+        },
+        {
+          "k": "Third-party AI in services",
+          "p": "It affects your customers or staff",
+          "at": 3
+        },
+        {
+          "k": "Legacy models",
+          "p": "They predate the AI program",
+          "at": 4
+        }
+      ],
+      "once": {
+        "text": "Misses most of the picture",
+        "at": "5:It will miss"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Discovery sources",
+      "title": "Each source sees <span class=\"grad\">only part of the picture</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Network and identity data",
+          "p": "Proxy, DNS and single sign-on logs: traffic to known AI services",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Procurement and expenses",
+          "p": "Purchase orders, card spend and vendor lists",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Vendor questionnaires",
+          "p": "Do your products use AI? Which models? Can it be switched off?",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Surveys and interviews",
+          "p": "Easy to declare existing use, without penalty",
+          "tone": "green",
+          "at": 4
+        },
+        {
+          "k": "Code and data platforms",
+          "p": "Repositories, notebooks and machine learning platforms",
+          "tone": "cyan",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Larkspur Mutual: <b>eleven</b> systems by survey. Logs, spend and vendors added <b>more than forty</b>.",
+        "at": "6:added"
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Intake and triage",
+      "title": "Intake: a route <span class=\"grad\">sized to the risk</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:Intake keeps"
+      },
+      "notes": [
+        {
+          "text": "Screening questions: yes or no, and anyone can answer",
+          "at": "1:Then triage"
+        },
+        {
+          "text": "Decisions, safety or actions: usually the high-risk path",
+          "at": "3:A yes"
+        },
+        {
+          "text": "Data or public interaction: at least a standard review",
+          "at": "4:A yes"
+        },
+        {
+          "text": "Proportion: a low-risk use clears intake\u00a0in\u00a0days",
+          "at": "5:proportion"
+        }
+      ]
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Risk and impact assessments",
+      "title": "Two assessments, <span class=\"grad\">two directions</span>",
+      "left": {
+        "tag": "Risks to the organization",
+        "k": "AI risk assessment",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "Legal, financial, operational, reputational, security",
+            "at": "1:legal"
+          },
+          {
+            "text": "Uses your normal risk scales",
+            "at": "1:It uses"
+          },
+          {
+            "text": "Ends in treatment decisions",
+            "at": "1:ends in"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Looks outward",
+        "k": "AI impact assessment",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Consequences for individuals, groups and society",
+            "at": "2:potential consequences"
+          },
+          {
+            "text": "Discrimination, access, privacy, safety, rights",
+            "at": "2:discrimination"
+          },
+          {
+            "text": "ISO/IEC 42001 requires one",
+            "at": "2:requires one"
+          },
+          {
+            "text": "EU AI Act: fundamental rights impact assessment",
+            "at": "3:a fundamental rights"
+          }
+        ]
+      },
+      "note": {
+        "html": "Every assessment: a <b>review date</b>, tied to the register.",
+        "at": "5:a review date"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Keep an AI system register",
+          "sub": "Owner, purpose, risk classification and status for each system",
+          "at": 1
+        },
+        {
+          "text": "Combine discovery sources",
+          "sub": "A survey alone sees only part of the picture",
+          "at": 2
+        },
+        {
+          "text": "Size the review to the risk",
+          "sub": "Triage each new use; a risk and an impact assessment for higher-risk ones",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build a first register",
+          "sub": "Three discovery sources, five vendors, six screening questions",
+          "at": "0:then build"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Managing risk across the\u00a0AI\u00a0lifecycle",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
