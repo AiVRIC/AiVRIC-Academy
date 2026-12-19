@@ -7,6 +7,8 @@
 // For every <nn>-<lesson>.mp4 in the folder (with the .chapters.json and .txt that render.mjs wrote beside it) this:
 //   - draws the cover the player shows before it starts, assets/learn/video/<course>/<lesson>.jpg, and the course's
 //     own cover, assets/learn/video/<course>/cover.jpg (tools/video/covers.mjs)
+//   - cuts the course's teaser, assets/learn/video/<course>/teaser.mp4, the short silent clip its card plays, when the
+//     course's first lesson with a video is in the folder (tools/video/teaser.mjs)
 //   - copies the transcript to content/video/published/<course>/<lesson>.txt
 //   - records the video in content/video/published.json: its file name in storage, length, size and chapters
 // The lesson page shows a player for a lesson once it is in published.json and "base" there is set (the public
@@ -63,6 +65,19 @@ console.log(`${files.length} videos recorded in content/video/published.json` + 
 // the covers the players show before they start: one per lesson, one for the course
 const covers = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'covers.mjs'), '--course', course], { stdio: 'inherit' });
 if (covers.status !== 0) console.error('The covers were not drawn. Run node tools/video/covers.mjs once Playwright is available; until then the players have no cover picture.');
+// the course's teaser, the short silent clip its card plays: cut from the course's first lesson with a video, when that
+// lesson is in this folder (tools/video/teaser.mjs)
+{
+  const here = dirname(fileURLToPath(import.meta.url));
+  const school = (JSON.parse(readFileSync(join(repo, 'content/catalog.json'), 'utf8')).courses[course] || {}).school;
+  const lessons = school ? (JSON.parse(readFileSync(join(repo, `content/${school}/${course}/course.json`), 'utf8')).lessons || []) : [];
+  const first = lessons.find((l) => manifest.videos[`${course}/${l.slug}`]);
+  const file = first && files.find((f) => basename(f, '.mp4').replace(/^\d\d-/, '') === first.slug);
+  if (file) {
+    const teaser = spawnSync(process.execPath, [join(here, 'teaser.mjs'), join(dir, file), '--course', course], { stdio: 'inherit' });
+    if (teaser.status !== 0) console.error('The teaser was not cut. Run node tools/video/teaser.mjs once ffmpeg is available; until then the course card shows its picture without a preview.');
+  }
+}
 
 if (flag('upload')) {
   if (!manifest.account || !manifest.bucket) { console.error('Set "account" and "bucket" in content/video/published.json before uploading.'); process.exit(1); }

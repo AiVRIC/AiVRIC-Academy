@@ -42,6 +42,17 @@
   .who span { font: 500 19px/1 Inter; color: #b6bfce; }
   .num { position: absolute; right: 84px; top: 66px; font: 600 17px/1 Inter; letter-spacing: .24em; text-transform: uppercase; color: #fff; padding: 13px 18px; border-radius: 999px; background: rgba(5, 12, 24, .55); box-shadow: inset 0 0 0 1px rgba(175, 178, 206, .3); backdrop-filter: blur(10px); }
   .num:empty { display: none; }
+
+  /* the card picture (DATA.variant "card"): what a course card shows, a quarter of this size on screen. Only the name,
+     large; the card draws its own label in the top left and its play control in the lower left, so both stay clear. */
+  .is-card .brand, .is-card .num, .is-card .who, .is-card .sub, .is-card .eyebrow, .is-card .grid { display: none; }
+  .is-card .copy { left: 56px; top: 0; height: 900px; width: 760px; display: flex; flex-direction: column; justify-content: center; padding: 150px 0 210px; }
+  .is-card h1 { margin-top: 0; font-weight: 600; line-height: 1.02; }
+  .is-card h1::before { content: ""; display: block; width: 84px; height: 6px; margin-bottom: 30px; border-radius: 3px; background: linear-gradient(90deg, #00d1ff, #2ee59d); }
+  .is-card .shade { background:
+    linear-gradient(90deg, #050c18 0%, #050c18 30%, rgba(5, 12, 24, .94) 42%, rgba(5, 12, 24, .6) 55%, rgba(5, 12, 24, .16) 70%, rgba(5, 12, 24, .04) 84%, rgba(5, 12, 24, .28) 100%),
+    linear-gradient(0deg, rgba(5, 12, 24, .7) 0%, rgba(5, 12, 24, .2) 26%, rgba(5, 12, 24, 0) 46%),
+    linear-gradient(180deg, rgba(5, 12, 24, .5) 0%, rgba(5, 12, 24, 0) 22%); }
 </style>
 </head>
 <body>
@@ -77,7 +88,11 @@
   // shrink a long title until it fits, and give a title of three lines or more the space the line under it would take:
   // the lower third stays clear at every size, because the player draws its play control there
   const sub = document.getElementById('sub');
-  const fit = () => { let s = 86; t.style.fontSize = s + 'px'; while (t.offsetHeight > 300 && s > 46) { s -= 2; t.style.fontSize = s + 'px'; } sub.style.display = t.offsetHeight > 200 ? 'none' : ''; };
+  const card = D.variant === 'card';
+  if (card) document.body.classList.add('is-card');
+  const fit = card
+    ? () => { let s = 124; t.style.fontSize = s + 'px'; while ((t.offsetHeight > 430 || t.scrollWidth > t.parentNode.clientWidth) && s > 70) { s -= 2; t.style.fontSize = s + 'px'; } }
+    : () => { let s = 86; t.style.fontSize = s + 'px'; while (t.offsetHeight > 300 && s > 46) { s -= 2; t.style.fontSize = s + 'px'; } sub.style.display = t.offsetHeight > 200 ? 'none' : ''; };
   fit();
   window.ready = (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   })();

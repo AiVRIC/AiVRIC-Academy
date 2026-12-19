@@ -90,7 +90,7 @@ The name in storage carries a short hash of the file (`01-what-grc-is.2c879aa6.m
 
 `--upload` sends the files through the Cloudflare API to the bucket named in `published.json`. It needs an API token with the **Workers R2 Storage: Edit** permission: in the cloud environment it is saved as a network secret for `api.cloudflare.com` and never read by the tool; elsewhere, pass it as `CLOUDFLARE_API_TOKEN`.
 
-The player is `assets/learn/video.js` and `video.css`: the cover with a labelled play control, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. A course page features the course's first video beside its title.
+The player is `assets/learn/video.js` and `video.css`: the cover with a labelled play control, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. On a lesson page the player is the first thing on the page, in place of the printed title. A course page features the course's first video beside its title. The videos carry their own captions, so no caption track is loaded.
 
 ### Covers
 
@@ -99,4 +99,16 @@ The player is `assets/learn/video.js` and `video.css`: the cover with a labelled
 ```
 node tools/video/covers.mjs                        # every published video and course
 node tools/video/covers.mjs --course grc-management
-``` The videos carry their own captions, so no caption track is loaded.
+```
+
+### Course cards and teasers
+
+On the Foundations page each course card shows the course's video. The picture is `assets/learn/video/<course>/card.jpg`, which `covers.mjs` draws for every live Foundations course from the same template (only the course's short name, large, because a card shows it at a quarter of the size). For a course with a video, the card plays a teaser over the picture while the pointer or the keyboard is on it (`assets/learn/teaser.js`); the picture opens the lesson the video belongs to, and the words under it open the course. A course with no video yet shows the picture and "Video coming soon".
+
+The teaser is `assets/learn/video/<course>/teaser.mp4`: about 14 seconds, silent, 768 x 432, a few hundred KB, kept in the repo beside the covers so it starts at once. `tools/video/teaser.mjs` cuts it from the course's first lesson video: AiVA's introduction, then the last seconds of the first four chapters, joined with quick fades. `publish.mjs` runs it when that lesson is in the folder it publishes; to cut one by hand:
+
+```
+node tools/video/teaser.mjs out/01-what-grc-is.mp4 --course grc-management
+```
+
+It needs ffmpeg. The teaser is not fetched until a card is first pointed at, and it does not play on touch screens, for anyone who asked for less motion, or with data saving on.

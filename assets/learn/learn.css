@@ -45,6 +45,38 @@ body { margin: 0; background: var(--sx-bg); }
 .lx-course .lx-meta { margin-top: auto; }
 .lx-course-bar { height: 3px; border-radius: 3px; background: rgba(var(--lx-mute), .14); overflow: hidden; }
 .lx-course-bar span { display: block; height: 100%; width: var(--done, 0%); background: linear-gradient(90deg, #00d1ff, #2ee59d); }
+/* a course card with its video: the cover on top, the words below. While the pointer or the keyboard is on the card a short
+   silent teaser plays over the cover (assets/learn/teaser.js); the picture opens the lesson, the words open the course. */
+.lx-course.has-media { padding: 0; gap: 0; overflow: hidden; }
+.lx-course-media { position: relative; display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #050c18; text-decoration: none; color: #fff; box-shadow: 0 1px 0 var(--sx-line); }
+.lx-course-media img, .lx-course-media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.lx-course-media img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.lx-course.has-media:hover .lx-course-media img, .lx-course.has-media:focus-within .lx-course-media img { transform: scale(1.035); }
+.lx-course-media video { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.lx-course.is-previewing .lx-course-media video { opacity: 1; }
+.lx-course-media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(3, 9, 20, .72)); }
+.lx-course-body { position: relative; display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 20px 24px 24px; text-decoration: none; color: inherit; }
+.lx-course-body:focus-visible, .lx-course-media:focus-visible { outline: 2px solid #00d1ff; outline-offset: -2px; }
+.lx-course-tag { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 6px 10px; border-radius: 999px; font: 600 11px/1 var(--sx-ui); letter-spacing: .14em; text-transform: uppercase;
+  color: #dff7ff; background: rgba(4, 12, 26, .72); box-shadow: inset 0 0 0 1px rgba(124, 232, 255, .32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lx-course-tag.is-soon { color: #ffe2b0; box-shadow: inset 0 0 0 1px rgba(255, 196, 107, .45); }
+.lx-course-tag.is-live { display: inline-flex; align-items: center; gap: 7px; opacity: 0; color: #fff; transition: opacity .3s ease; }
+.lx-course-tag.is-live i { width: 7px; height: 7px; border-radius: 50%; background: #2ee59d; box-shadow: 0 0 0 3px rgba(46, 229, 157, .25); }
+.lx-course-tag { transition: opacity .3s ease; }
+.lx-course.is-previewing .lx-course-tag { opacity: 0; }
+.lx-course.is-previewing .lx-course-tag.is-live { opacity: 1; }
+.lx-course-play { position: absolute; z-index: 1; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  font: 600 13.5px/1 var(--sx-ui); color: #04101f; background: #00d1ff; box-shadow: 0 0 0 5px rgba(0, 209, 255, .16), 0 14px 30px -12px rgba(0, 209, 255, .8); transition: transform .2s ease, box-shadow .2s ease; }
+.lx-course-play svg { width: 26px; height: 26px; padding: 6px 5px 6px 8px; border-radius: 50%; color: #00d1ff; background: #04101f; }
+.lx-course-play b { font-weight: 600; }
+.lx-course-play small { padding-left: 9px; border-left: 1px solid rgba(4, 16, 31, .28); font: 600 12px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; opacity: .78; }
+.lx-course-media:hover .lx-course-play, .lx-course-media:focus-visible .lx-course-play { transform: translateY(-2px); box-shadow: 0 0 0 7px rgba(0, 209, 255, .22), 0 18px 34px -12px rgba(0, 209, 255, .9); }
+.lx-course-scrub { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; opacity: 0; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; background: linear-gradient(90deg, #00d1ff, #2ee59d); transition: opacity .3s ease; }
+.lx-course.is-previewing .lx-course-scrub { opacity: 1; }
+.lx-course.is-previewing .lx-course-play { padding: 6px; }
+.lx-course.is-previewing .lx-course-play b, .lx-course.is-previewing .lx-course-play small { display: none; }
+.lx-course-media::after { transition: opacity .35s ease; }
+.lx-course.is-previewing .lx-course-media::after { opacity: 0; }
 
 /* ---- featured course (home) ---------------------------------------------------------------------- */
 .lx-feature { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 34px; padding: clamp(24px, 3.4vw, 44px);
@@ -283,6 +315,8 @@ a.lx-mod:hover { box-shadow: inset 0 0 0 1px rgba(0,209,255,.45); background: rg
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lx-school, .lx-course, .lx-mod { transition: none; }
+  .lx-course-media img, .lx-course-media video, .lx-course-play, .lx-course-scrub { transition: none; }
+  .lx-course.has-media:hover .lx-course-media img, .lx-course.has-media:focus-within .lx-course-media img { transform: none; }
 }
 
 /* ---- fixes: hidden wins over display; the rail's course link is a block, not a lesson row -------------- */
