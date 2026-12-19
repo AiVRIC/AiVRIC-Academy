@@ -1,7 +1,7 @@
 <section class="lx-sec" id="connect">
   <h2><span class="lx-n">1</span>Connecting a signal source</h2>
-  <p>Enterprise Vision shows posture, but it does not gather it. Before the estate means anything, you connect a <strong>signal source</strong>. The live source today is CloudSignals, which Enterprise Vision reads over its MCP server on a schedule you set, pulling in findings, resources and compliance results. Other sources, such as Microsoft Security for device and vulnerability data, connect the same way; AISignals and the other Signals apps arrive as the platform data layer extends.</p>
-  <p>You connect a source on the Connectors page. Each connector has a level that tells you how much it brings: a posture source like CloudSignals pulls the full estate, while a narrower feed adds one domain. Until a source is connected, the workspace runs on a <strong>sample estate</strong>, fictional devices stood up so the screens are not empty, clearly chipped so no one mistakes them for real posture. This lesson follows Harbor Group just after it connects its first CloudSignals account.</p>
+  <p>Enterprise Vision shows posture, but it does not gather it. Before the estate means anything, you connect a <strong>signal source</strong>. The main source is RiskOps. The Signals apps, CloudSignals and AISignals today, publish their findings to RiskOps, which aggregates and normalizes them, so when Enterprise Vision connects to RiskOps, that one connection brings in findings from every Signals app. Other sources, such as Microsoft Security for device and vulnerability data, connect on the same page.</p>
+  <p>You connect a source on the Connectors page. Each connector has a level that tells you how much it brings: a posture source like RiskOps brings in the full estate, while a narrower feed adds one domain. Until a source is connected, the workspace runs on a <strong>sample estate</strong>, fictional devices stood up so the screens are not empty, clearly chipped so no one mistakes them for real posture. This lesson follows Harbor Group just after it connects Enterprise Vision to RiskOps.</p>
   <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A connected source that has never synced shows a No scan yet state, not a zero. An empty posture score after connecting usually means the first sync has not run, not that posture is perfect.</p></aside>
 </section>
 
@@ -26,12 +26,12 @@
   <figure class="lx-fig">
     <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig2-t fig2-d">
       <title id="fig2-t">From signal source to the estate views</title>
-      <desc id="fig2-d">CloudSignals on the left feeds a sync into Enterprise Vision. From the synced store, four estate views branch out: Posture score, Assets inventory, Landscape map, and Threats, each labelled with what it answers.</desc>
+      <desc id="fig2-d">RiskOps on the left, which brings in findings from every Signals app, feeds a sync into Enterprise Vision. From the synced store, four estate views branch out: Posture score, Assets inventory, Landscape map, and Threats, each labelled with what it answers.</desc>
       <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
         <text x="12" y="24" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE SYNC, FOUR WAYS TO READ IT</text>
         <rect x="12" y="92" width="130" height="50" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
-        <text x="77" y="114" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">CloudSignals</text>
-        <text x="77" y="131" text-anchor="middle">signal source</text>
+        <text x="77" y="114" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">RiskOps</text>
+        <text x="77" y="131" text-anchor="middle">all Signals apps</text>
         <rect x="196" y="92" width="120" height="50" rx="10" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/>
         <text x="256" y="114" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Synced store</text>
         <text x="256" y="131" text-anchor="middle">with as-of time</text>
@@ -87,8 +87,8 @@
 <section class="lx-sec" id="terms">
   <h2><span class="lx-n">7</span>Key terms</h2>
   <dl class="lx-terms">
-    <div><dt>Signal source</dt><dd>A connected app, such as CloudSignals, that Enterprise Vision reads posture and findings from.</dd></div>
-    <div><dt>Sync</dt><dd>A scheduled pull from a source into the workspace's store, each one stamped with an as-of time.</dd></div>
+    <div><dt>Signal source</dt><dd>A connection Enterprise Vision brings posture and findings in from, chiefly RiskOps, which carries every Signals app's findings.</dd></div>
+    <div><dt>Sync</dt><dd>A pull from a source into the workspace's store, each one stamped with an as-of time.</dd></div>
     <div><dt>Posture score</dt><dd>The severity-weighted pass ratio for a scope, computed by one formula everywhere.</dd></div>
     <div><dt>What moved the score</dt><dd>The findings, resolutions and new accounts that explain a change in posture since the last read.</dd></div>
     <div><dt>Assets</dt><dd>The resource-level inventory of everything a source scanned.</dd></div>

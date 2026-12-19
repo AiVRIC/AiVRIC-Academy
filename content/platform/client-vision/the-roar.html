@@ -12,9 +12,9 @@
   <figure class="lx-fig">
     <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
       <title id="fig1-t">Two sources at one seam</title>
-      <desc id="fig1-d">A live CloudSignals source and a simulated feed both plug into the same sync seam, which fetches, normalizes and persists into the store; the ROAR is served from the store. A note says failures are shown, never silently replaced with simulated data.</desc>
+      <desc id="fig1-d">A live RiskOps connection, which brings in findings from every Signals app, and a simulated feed both plug into the same sync seam, which fetches, normalizes and persists into the store; the ROAR is served from the store. A note says failures are shown, never silently replaced with simulated data.</desc>
       <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
-        <rect x="10" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="85" y="62">Live CloudSignals</text>
+        <rect x="10" y="40" width="150" height="34" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/><text x="85" y="62">Live RiskOps</text>
         <rect x="10" y="100" width="150" height="34" rx="8" fill="rgba(127,138,157,.1)" stroke="#7f8a9d"/><text x="85" y="122">Simulated feed</text>
         <rect x="210" y="68" width="150" height="40" rx="9" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="285" y="86">One sync seam</text><text x="285" y="101" font-size="10" fill="#b6bfce">fetch, normalize</text>
         <rect x="410" y="68" width="130" height="40" rx="9" fill="rgba(167,139,250,.1)" stroke="#a78bfa"/><text x="475" y="92">Persisted store</text>
@@ -35,7 +35,7 @@
 
 <section class="lx-sec" id="two-sources">
   <h2><span class="lx-n">3</span>Two sources, one seam, no silent fallback</h2>
-  <p>Here is the design choice that defines the product's honesty. The same sync seam accepts two kinds of source: the <strong>live CloudSignals</strong> connection, which pulls the client's real posture over an authenticated connection, and a <strong>simulated feed</strong>, a deterministic demo dataset for showing the product before a client is connected. Both produce a ROAR that looks the same, which is exactly why the next rule matters so much.</p>
+  <p>Here is the design choice that defines the product's honesty. The same sync seam accepts two kinds of source: the <strong>live RiskOps</strong> connection, which brings in the client's real posture from every Signals app that publishes to RiskOps, and a <strong>simulated feed</strong>, a deterministic demo dataset for showing the product before a client is connected. Both produce a ROAR that looks the same, which is exactly why the next rule matters so much.</p>
   <p>A live workspace <strong>never silently falls back</strong> to simulated numbers. If a live sync fails, the failure is recorded in the sync history and shown on screen; the report does not quietly substitute fake data so the dashboard looks healthy. This is the difference between a tool you can put in front of a client's board and one you cannot. A provider's entire credibility rests on the client being able to trust that the numbers in their report are their numbers, and the no-silent-fallback rule is what protects that trust even when something upstream breaks.</p>
   <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>If a client's figures ever look suspiciously perfect, check the sync history before you present them. A healthy-looking report on a failed sync should be impossible here by design, but confirming the last successful live sync is a habit worth keeping before any board meeting.</p></aside>
 </section>
@@ -71,7 +71,7 @@
     <div><dt>ROAR</dt><dd>The branded, client-facing Risk and Opportunities Assessment Report.</dd></div>
     <div><dt>Fetch, normalize, persist, serve</dt><dd>The pipeline that turns source data into a report.</dd></div>
     <div><dt>Sync seam</dt><dd>The one point where a live or simulated source plugs in.</dd></div>
-    <div><dt>Live CloudSignals source</dt><dd>The authenticated connection that pulls a client's real posture.</dd></div>
+    <div><dt>Live RiskOps connection</dt><dd>The connection that brings in a client's real posture from every Signals app.</dd></div>
     <div><dt>Simulated feed</dt><dd>A deterministic demo dataset for showing the product.</dd></div>
     <div><dt>No silent fallback</dt><dd>The rule that a failed live sync is shown, never replaced with simulated data.</dd></div>
     <div><dt>Connect &amp; sync</dt><dd>The Settings action that connects a source and pulls the first snapshot.</dd></div>

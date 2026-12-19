@@ -1,7 +1,7 @@
 {
   "tldr": [
     { "section": "from-decision", "text": "A decision to mitigate is a promise, and a promise with no tracking is a wish. Risk Operations is where decisions become owned, scheduled work. A mitigate decision turns into a project or a POA&M item with an owner, a due date and a readable state. Risk Governance answers what we have decided; Risk Operations answers what we are actually doing about it.", "say": "A mitigate decision turns into a project or a poe-am item with an owner, a due date and a readable state." },
-    { "section": "projects", "text": "Remediation is organized as projects and the items within them: a larger rollout is a project with milestones, a single fix is a POA&M item. Each moves through a lifecycle from raised to validated and closed. The closed states are specific, remediated, descoped, in error or information for audit, so closed actually means something and a reader knows why." },
+    { "section": "projects", "text": "Remediation is organized as projects and the items within them: a larger rollout is a project with milestones, a single fix is a POA&M item. Each moves through a lifecycle from raised to validated and closed. The closed states are specific, remediated, descoped, in error or information for audit, so closed actually means something and a reader knows why. In the remediation loop, RiskOps sends a job to AIRE Agentic Mesh, an independent validation re-tests the change and reports back, and RiskOps closes the findings and updates posture in real time." },
     { "section": "sla", "text": "A due date that nothing enforces is a suggestion. SLA policies set how long work of a given severity may stay open before it is overdue, and the system tracks every item against its policy. That is what stops a critical finding sitting for ninety days: the clock runs and an overdue critical item surfaces for everyone to see." },
     { "section": "request-hub", "text": "Not all work starts from a finding. The Request Hub is the structured front door for intake, and it reaches beyond platform users with an external portal, so a colleague without an account can raise and track a request. Routing intake through one hub means nothing is lost, and a hub full of the same ask is a signal to build a standing answer." },
     { "section": "recurring", "text": "Much of a program is the same work on a cadence: the quarterly access review, the monthly patch cycle. Recurring projects and task templates define that work once and generate it on schedule, so it never depends on someone remembering, and it runs the same way every time, which is reliable and easy to evidence. But a template generates the task; a person still closes it." },
@@ -18,10 +18,10 @@
         "A POA&M item is raised with an owner and a due date",
         "An SLA policy sets the clock for its severity",
         "The owner works it from assigned to in progress",
-        "The fix is validated by someone other than the owner",
+        "An independent validation re-tests the change and reports back to RiskOps",
         "The item closes as remediated"
       ],
-      "why": "Each step depends on the last: the decision raises the item, the SLA sets the clock, and only an independent validation lets it close, which is what makes a closed item trustworthy."
+      "why": "Each step depends on the last: the decision raises the item, the SLA sets the clock, and only an independent validation reported back to RiskOps lets it close, which is what makes a closed item trustworthy."
     },
     {
       "type": "choose",
