@@ -1,10 +1,8 @@
-/* AiVRIC Learning: the lesson video. A player above the lesson, the chapters as buttons that jump to their moment, and
-   the transcript for anyone who would rather read (assets/learn/video.js). The video itself carries its captions. */
+/* AiVRIC Learning: the lesson video. On a lesson page the player is the first thing on the page, in place of the printed
+   title (its cover carries the title), with the chapters as buttons that jump to their moment and the transcript for
+   anyone who would rather read (assets/learn/video.js). The video itself carries its captions. */
 
 .lx-video { margin-top: 34px; padding: 22px; border-radius: 20px; background: var(--sx-panel); box-shadow: inset 0 0 0 1px var(--sx-line); scroll-margin-top: 96px; }
-.lx-article .lx-video-head h2 { margin: 8px 0 0; font: 600 24px/1.2 var(--sx-display); color: var(--sx-ink); }
-.lx-article .lx-video-head p:not(.sx-eyebrow) { margin: 8px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.55; color: var(--sx-ink-2); }
-
 .lx-video-frame { position: relative; margin-top: 18px; border-radius: 14px; overflow: hidden; background: #050c18; aspect-ratio: 16 / 9;
   box-shadow: 0 0 0 1px var(--sx-line), 0 30px 60px -34px rgba(0, 0, 0, .7); }
 .lx-video-frame video { display: block; width: 100%; height: 100%; background: #050c18; }
@@ -22,9 +20,9 @@
 .lx-video-play:focus-visible { outline: 3px solid #00d1ff; outline-offset: -3px; }
 .lx-video.is-started .lx-video-play { display: none; }
 
-.lx-article .lx-video-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }   /* two classes: the article's own list rules are one deep */
-.lx-article .lx-video-chapters li { margin: 0; padding: 0; }
-.lx-article .lx-video-chapters li::before { content: none; }
+.lx-video .lx-video-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.lx-video .lx-video-chapters li { margin: 0; padding: 0; }
+.lx-video .lx-video-chapters li::before { content: none; }
 .lx-video-chapters button { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 9px; border: 0; border-radius: 999px; cursor: pointer;
   font: 500 13.5px/1.2 var(--sx-ui); color: var(--sx-ink-2); background: transparent; box-shadow: inset 0 0 0 1px var(--sx-line); transition: color .15s ease, box-shadow .15s ease, background .15s ease; }
 .lx-video-chapters button span { padding: 3px 7px; border-radius: 999px; font: 600 11.5px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--lx-cyan-ink); background: rgba(0, 209, 255, .1); }
@@ -36,9 +34,47 @@
 .lx-video-tr summary { padding: 14px 0 2px; cursor: pointer; font: 600 14px/1.2 var(--sx-ui); color: var(--sx-ink); list-style-position: inside; }
 .lx-video-tr summary:focus-visible { outline: 2px solid #00d1ff; outline-offset: 4px; border-radius: 6px; }
 .lx-video-tr-body { max-height: 420px; margin-top: 12px; padding-right: 10px; overflow-y: auto; }
-.lx-article .lx-video-tr-body h3 { margin: 18px 0 0; font: 600 12px/1 var(--sx-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--lx-cyan-ink); }
-.lx-article .lx-video-tr-body h3:first-child { margin-top: 0; }
-.lx-article .lx-video-tr-body p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--sx-ink-2); }
+.lx-video .lx-video-tr-body h3 { margin: 18px 0 0; font: 600 12px/1 var(--sx-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--lx-cyan-ink); }
+.lx-video .lx-video-tr-body h3:first-child { margin-top: 0; }
+.lx-video .lx-video-tr-body p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--sx-ink-2); }
+
+/* ---- on a lesson page: the video leads the lesson. It sits in the reading column's first row, as wide as the column and
+   never taller than the first screen allows, so the whole frame shows without scrolling. The printed title steps aside
+   for the cover (it stays for screen readers, search engines and print); the lesson's summary and tools follow below. ---- */
+.lx-lesson.has-video { row-gap: 0; }
+@media (min-width: 1061px) { .lx-lesson.has-video > .lx-rail { grid-row: 1 / span 2; } }
+.lx-lesson-top { --lx-top-clear: 236px; min-width: 0; padding-bottom: 30px; }
+.lx-lesson-top .sx-crumbs li[aria-current] { color: var(--sx-ink); }
+@media screen {
+  .lx-title-covered { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+}
+.lx-video.is-top { width: min(100%, max(460px, calc((100vh - var(--lx-top-clear)) * 16 / 9))); margin: 16px 0 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+@supports (height: 100svh) { .lx-video.is-top { width: min(100%, max(460px, calc((100svh - var(--lx-top-clear)) * 16 / 9))); } }
+.lx-video.is-top .lx-video-frame { margin-top: 0; border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--sx-line), 0 36px 70px -38px rgba(0, 0, 0, .75), 0 0 110px -54px rgba(0, 209, 255, .55); }
+.lx-video.is-top .lx-video-chapters { margin-top: 14px; }
+.lx-video.is-top .lx-video-tr { margin-top: 12px; border-top: 0; }
+.lx-video.is-top .lx-video-tr summary { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13.5px; font-weight: 500; color: var(--sx-ink-2); list-style: none; }
+.lx-video.is-top .lx-video-tr summary::-webkit-details-marker { display: none; }
+.lx-video.is-top .lx-video-tr summary::before { content: ""; width: 7px; height: 7px; margin: 0 3px 2px 2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform .18s ease; }
+.lx-video.is-top .lx-video-tr[open] summary::before { transform: rotate(45deg); }
+.lx-video.is-top .lx-video-tr summary:hover { color: var(--sx-ink); }
+.lx-video.is-top .lx-video-tr-body { margin-top: 10px; padding: 18px 20px; border-radius: 14px; background: var(--sx-panel); box-shadow: inset 0 0 0 1px var(--sx-line); }
+.lx-lesson.has-video .lx-article-head .sx-lede { margin-top: 14px; }
+@media (max-width: 1060px) {
+  .lx-lesson-top { --lx-top-clear: 330px; padding-top: 14px; }
+}
+@media (max-width: 640px) {   /* a phone: the crumbs keep to one line, and the chapters are one row that scrolls sideways */
+  .lx-lesson-top { padding-top: 6px; padding-bottom: 24px; }
+  .lx-lesson-top .sx-crumbs li[aria-current] { display: none; }
+  .lx-video.is-top { margin-top: 12px; }
+  .lx-video.is-top .lx-video-frame { border-radius: 12px; }
+  .lx-video.is-top .lx-video-chapters { flex-wrap: nowrap; margin-right: -16px; padding: 2px 16px 4px 1px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+  .lx-video.is-top .lx-video-chapters::-webkit-scrollbar { display: none; }
+  .lx-video.is-top .lx-video-chapters li { flex: none; scroll-snap-align: start; }
+  .lx-video.is-top .lx-video-chapters button { white-space: nowrap; }
+}
 
 /* ---- on a course page: the course's video, featured beside the title ---- */
 .lx-course-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(28px, 4vw, 68px); align-items: center; }
@@ -62,9 +98,8 @@
   .lx-video-pill svg { width: 26px; height: 26px; padding: 7px 6px 7px 8px; }
   .lx-video-pill small { padding-left: 9px; font-size: 12px; }
   .lx-feature-cap { flex-direction: column; align-items: flex-start; }
-  .lx-video { margin-left: -6px; margin-right: -6px; padding: 16px 14px; border-radius: 16px; }
-  .lx-article .lx-video-head h2 { font-size: 21px; }
   .lx-video-chapters button { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .lx-video-play img, .lx-video-pill, .lx-video-chapters button { transition: none; } }
-@media print { .lx-video-frame, .lx-video-chapters { display: none; } .lx-video-tr-body { max-height: none; overflow: visible; } }
+@media print { .lx-video-frame, .lx-video-chapters { display: none; } .lx-video-tr-body { max-height: none; overflow: visible; }
+  .lx-title-covered { margin: 14px 0 0; font: 600 34px/1.1 var(--sx-display); letter-spacing: -.02em; color: var(--sx-ink); } }
