@@ -1,0 +1,352 @@
+{
+  "_note": "What is on screen for each numbered section of 07-operating.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds no pronunciations to the course's. It is the last lesson of the course: there is no bridge, and the handoff ends on the certificate. One card in segment 4 uses a non-breaking space (\\u00a0) so that \"quarter\" is not left alone on a line.",
+  "lessonLabel": "Lesson 7 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Governance Fundamentals · Lesson 7",
+      "title": "Operating and evidencing the program",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Policy. Register. Committee.",
+          "sub": "Approved, built and meeting",
+          "at": 0
+        },
+        {
+          "text": "“What did the board know, and when?”",
+          "sub": "A regulator asks",
+          "at": 1
+        },
+        {
+          "text": "The dashboard only shows today",
+          "at": "1:Your dashboard"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 7 of 7",
+      "title": "Operating and evidencing the program",
+      "items": [
+        {
+          "text": "Run the program on a cadence",
+          "at": "1:run the program"
+        },
+        {
+          "text": "Choose metrics that drive decisions",
+          "at": "1:choose metrics"
+        },
+        {
+          "text": "Handle an AI incident",
+          "at": "1:handle an"
+        },
+        {
+          "text": "Report to the board, and keep the evidence",
+          "at": "1:report to the board"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "Running on a cadence",
+      "title": "Most programs settle into <span class=\"grad\">four rhythms</span>",
+      "head": [
+        "Rhythm",
+        "What happens",
+        "Who"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Continuous",
+            "Intake triaged; systems monitored against thresholds; discovery signals",
+            "Program lead, system owners, technical leads"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Monthly",
+            "Decisions on high-risk uses and exceptions; alerts, incidents, overdue actions",
+            "AI governance committee"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Quarterly",
+            "Register reconciliation; regulatory watch; report to executives and the board",
+            "Program lead, legal, executive sponsor"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Yearly",
+            "Policy review; high-risk reassessment; internal audit; management review",
+            "Executives, internal audit, committee"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "ISO/IEC 42001 requires <b>internal audits</b> and a <b>management review</b>.",
+        "at": "5:It requires"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Metrics",
+      "title": "Metrics that <span class=\"grad\">drive decisions</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Coverage",
+          "p": "Systems found by discovery that were not in the register",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Process",
+          "p": "Time from intake to decision, by risk tier",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Behaviour",
+          "p": "Systems breaching a monitoring threshold",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Outcomes",
+          "p": "AI incidents by severity; exceptions open past their expiry date",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Three questions",
+          "p": "Do we know what AI we have? Are we governing it as we said we would? Are the systems behaving as approved?",
+          "tone": "amber",
+          "at": 5
+        },
+        {
+          "k": "Owner, target, source",
+          "p": "So the number means the same thing every\u00a0quarter",
+          "tone": "green",
+          "at": 6
+        }
+      ],
+      "note": {
+        "html": "The count of systems in the register is <b>not a measure of success</b>.",
+        "at": "7:The count of"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "AI incidents",
+      "title": "Notice, contain, <span class=\"grad\">decide and learn</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Define what counts",
+          "p": "Harmful outputs, significant errors, unsafe actions by an agent, misuse",
+          "tone": "amber",
+          "at": "1:Define what counts"
+        },
+        {
+          "k": "Make reporting easy",
+          "p": "A clear route for staff, customers and vendors",
+          "tone": "amber",
+          "at": "1:make reporting easy"
+        },
+        {
+          "k": "Contain first",
+          "p": "Restrict, roll back or suspend the system",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Assess people as well as systems",
+          "p": "Who was affected, and what must be revisited",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Meet reporting duties",
+          "p": "Legal owns the decision on notification",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Feed back",
+          "p": "Change the assessment, controls, thresholds or training",
+          "tone": "green",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Close an incident only when <b>something has changed</b> as a result.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Reporting to the board",
+      "title": "What the board <span class=\"grad\">needs to know</span>",
+      "head": [
+        "Heading",
+        "What it covers"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Exposure",
+            "AI systems in use by risk tier, and what has changed"
+          ],
+          "at": "1:Exposure"
+        },
+        {
+          "cells": [
+            "Position against appetite",
+            "Anything outside appetite, and what is being done about it"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Incidents and issues",
+            "Incidents, complaints, regulatory contact and audit findings, with status"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Regulatory horizon",
+            "Obligations coming into force or changing, and readiness for each"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Decisions needed",
+            "What the board must approve or accept, with a recommendation"
+          ],
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Keep a <b>dated snapshot</b> of each report and the data behind it.",
+        "at": 6
+      }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Evidence and audit",
+      "title": "Show what you said, <span class=\"grad\">and that you did it</span>",
+      "left": {
+        "tag": "Produced as the work happens",
+        "k": "The evidence",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Policies, with version history and approval records",
+            "at": "1:policy approvals"
+          },
+          {
+            "text": "Committee minutes and a log of decisions",
+            "at": "1:committee decisions"
+          },
+          {
+            "text": "Incident records and the changes that followed",
+            "at": "1:incident and"
+          },
+          {
+            "text": "Training completion records by role",
+            "at": "1:training"
+          }
+        ]
+      },
+      "right": {
+        "tag": "ISO/IEC 42001",
+        "k": "The certification audit",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Stage 1: documentation and readiness",
+            "at": "2:Stage one"
+          },
+          {
+            "text": "Stage 2: implemented and operating",
+            "at": "2:Stage two"
+          },
+          {
+            "text": "Before stage 1: internal audit and management review",
+            "at": 3
+          },
+          {
+            "text": "Certificate usually valid for three years",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "A certificate is <b>not a statement that any law has been met</b>.",
+        "at": "5:It is not"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Run the program on a rhythm",
+          "sub": "Continuous, monthly, quarterly and yearly",
+          "at": 1
+        },
+        {
+          "text": "Act on what it tells you",
+          "sub": "A register that never grows; an incident that changes nothing",
+          "at": 2
+        },
+        {
+          "text": "Evidence as the work happens",
+          "sub": "Dated snapshots, and plain words about a certificate",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Run a readiness check",
+          "sub": "Calendar, metrics, incident route, board page, evidence",
+          "at": "0:then run"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Claim your certificate",
+        "at": "1:When you've"
+      }
+    }
+  }
+}

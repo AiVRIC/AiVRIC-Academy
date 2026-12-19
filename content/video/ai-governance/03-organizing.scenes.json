@@ -1,0 +1,340 @@
+{
+  "_note": "What is on screen for each numbered section of 03-organizing.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone: the lesson title in segments 1 and 2, one card in segment 3, one row label in segment 7 and the next-lesson title in segment 9.",
+  "lessonLabel": "Lesson 3 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AI Governance Fundamentals · Lesson 3",
+      "title": "Organizing for AI: policy, committee\u00a0and\u00a0literacy",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "All public chatbots: banned",
+          "sub": "After a worry about a data leak",
+          "at": 0
+        },
+        {
+          "text": "Three months later",
+          "sub": "Staff still reach them, mostly from phones",
+          "at": 1
+        },
+        {
+          "text": "The use didn't stop",
+          "sub": "It moved out of sight",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 7",
+      "title": "Organizing for AI: policy, committee\u00a0and\u00a0literacy",
+      "items": [
+        {
+          "text": "An AI policy and an acceptable use policy",
+          "at": "1:outline"
+        },
+        {
+          "text": "A committee with clear decision rights",
+          "at": "1:set up a committee"
+        },
+        {
+          "text": "The roles a program needs",
+          "at": "1:assign"
+        },
+        {
+          "text": "AI literacy, by role",
+          "at": "1:plan"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "The AI policy",
+      "title": "A workable AI policy covers <span class=\"grad\">six things</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Purpose and scope",
+          "p": "Built, bought, embedded in vendor products, used by staff",
+          "at": "1:purpose and scope"
+        },
+        {
+          "k": "Principles",
+          "p": "A few commitments in plain language",
+          "at": 2
+        },
+        {
+          "k": "Prohibited and restricted uses",
+          "p": "What you will not do; what needs special\u00a0approval",
+          "at": "2:prohibited"
+        },
+        {
+          "k": "Accountability",
+          "p": "Who owns the program and each system",
+          "at": 3
+        },
+        {
+          "k": "Required processes",
+          "p": "Registration, intake, assessment, approval, monitoring, incident reporting",
+          "at": 4
+        },
+        {
+          "k": "Exceptions and review",
+          "p": "How exceptions are granted and recorded",
+          "at": "4:exceptions"
+        }
+      ],
+      "note": {
+        "html": "Principles with no processes: <b>a values statement</b>.",
+        "at": "5:no processes"
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Acceptable use",
+      "title": "Acceptable use of <span class=\"grad\">generative AI</span>",
+      "left": {
+        "tag": "What Larkspur tried first",
+        "k": "A ban",
+        "tone": "red",
+        "at": "0:Larkspur",
+        "items": [
+          {
+            "text": "All public chatbots banned",
+            "at": "0:tried"
+          },
+          {
+            "text": "Personal accounts, personal devices",
+            "at": "1:personal accounts"
+          },
+          {
+            "text": "Visibility lost",
+            "at": "1:you lose"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Paired with approved tools",
+        "k": "An acceptable use policy",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Approved tools, under enterprise terms",
+            "at": 3
+          },
+          {
+            "text": "Data rules, tied to data classification",
+            "at": 4
+          },
+          {
+            "text": "Responsibility for output",
+            "at": 5
+          },
+          {
+            "text": "Disclosure and prohibited uses",
+            "at": "5:disclosure"
+          }
+        ]
+      },
+      "note": {
+        "html": "Within a quarter, most use was in <b>the approved tool</b>.",
+        "at": "6:Within a quarter"
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "The AI governance committee",
+      "title": "The AI governance committee: <span class=\"grad\">who decides what</span>",
+      "head": [
+        "Decision",
+        "Accountable"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Approve AI principles and risk appetite",
+            "Board"
+          ],
+          "at": "1:The board"
+        },
+        {
+          "cells": [
+            "Approve the AI policy",
+            "Executives"
+          ],
+          "at": "1:Executives"
+        },
+        {
+          "cells": [
+            "Approve a high-risk use case",
+            "AI committee"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Approve a low-risk use case",
+            "AI program lead"
+          ],
+          "at": "2:The AI program lead"
+        },
+        {
+          "cells": [
+            "Suspend a system that is causing harm",
+            "System owner"
+          ],
+          "at": "3:The system owner"
+        }
+      ],
+      "note": {
+        "html": "The most common failure: everyone reviewed it, <b>nobody approved it</b>.",
+        "at": "5:the most common failure"
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Roles",
+      "title": "Roles the <span class=\"grad\">program needs</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Executive sponsor",
+          "p": "Accountable to the board; funds the program",
+          "tone": "violet",
+          "at": 1
+        },
+        {
+          "k": "AI program lead",
+          "p": "Runs the program day to day",
+          "tone": "cyan",
+          "at": "1:An AI program lead"
+        },
+        {
+          "k": "System owner",
+          "p": "A named business owner for each AI system",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Technical lead",
+          "p": "How a system is built, tested and monitored",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Specialist reviewers",
+          "p": "Security, privacy, legal and model risk",
+          "tone": "cyan",
+          "at": "3:Specialist reviewers"
+        },
+        {
+          "k": "Internal audit",
+          "p": "Independent assurance",
+          "tone": "amber",
+          "at": "3:internal audit"
+        }
+      ],
+      "note": {
+        "html": "<b>System owner</b>: accountable for an AI system's use and outcomes, with the authority to change, restrict or stop it.",
+        "at": "4:A system owner is"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "AI literacy",
+      "title": "AI literacy: <span class=\"grad\">tailor it by role</span>",
+      "rows": [
+        {
+          "k": "All staff",
+          "tone": "cyan",
+          "p": "Acceptable use policy, approved tools, data rules, why outputs need checking",
+          "at": 2
+        },
+        {
+          "k": "Users of specific\u00a0systems",
+          "tone": "green",
+          "p": "The system's purpose, its known limits, when to override it",
+          "at": 3
+        },
+        {
+          "k": "Builders and buyers",
+          "tone": "amber",
+          "p": "Intake and assessment requirements, testing, vendor due diligence",
+          "at": 4
+        },
+        {
+          "k": "Leaders and the board",
+          "tone": "violet",
+          "p": "AI exposure, appetite, key obligations, the questions to ask of management",
+          "at": "4:Leaders and the board"
+        }
+      ],
+      "asks": [
+        {
+          "text": "EU AI Act, Article 4",
+          "at": 5
+        },
+        {
+          "text": "Since February 2025, softened in 2026",
+          "at": "5:It has applied"
+        },
+        {
+          "text": "Keep records: who, which training, when",
+          "at": "6:Keep records"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Every principle needs a process",
+          "sub": "A short AI policy; acceptable use paired with approved tools",
+          "at": 1
+        },
+        {
+          "text": "One accountable party per decision",
+          "sub": "And a system owner who can pause the system",
+          "at": 2
+        },
+        {
+          "text": "Literacy, tailored by role",
+          "sub": "With records of who completed which training",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Set up the structure",
+          "sub": "Five steps, for your own organization",
+          "at": "0:then set up"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "AI inventory, intake and risk\u00a0classification",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
