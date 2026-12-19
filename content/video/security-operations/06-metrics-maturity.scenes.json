@@ -1,0 +1,324 @@
+{
+  "_note": "What is on screen for each numbered section of 06-metrics-maturity.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds two pronunciations to the course's: MTTR and KRI, read as letters. It is the last lesson of the course: there is no bridge, and the handoff ends on the certificate. Some cards in segments 3 and 5 use a non-breaking space (\\u00a0) so that a last word is not left alone on a line.",
+  "lessonLabel": "Lesson 6 of 6",
+  "say": [
+    ["MTTR", "M T T R"],
+    ["KRI", "K R I"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Security Operations Fundamentals · Lesson 6",
+      "title": "SecOps metrics and maturity",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "2.3 million events. 18,000 alerts.",
+          "sub": "The quarterly board pack",
+          "at": 0
+        },
+        {
+          "text": "Are you any safer?",
+          "sub": "What should the board decide?",
+          "at": "1:Are you any safer"
+        },
+        {
+          "text": "The pack can't say",
+          "at": "1:The pack can't say"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 6",
+      "title": "SecOps metrics and maturity",
+      "items": [
+        {
+          "text": "Choose metrics that inform a decision",
+          "at": "1:choose metrics"
+        },
+        {
+          "text": "Define clear clocks for time metrics",
+          "at": "1:define clear clocks"
+        },
+        {
+          "text": "Pair speed with quality",
+          "at": "1:pair speed"
+        },
+        {
+          "text": "Assess maturity, and report to each audience",
+          "at": "1:assess maturity"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Measuring to decide",
+      "title": "Measuring to <span class=\"grad\">decide</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Activity",
+          "p": "Alerts closed, scans run, tickets raised: easy to\u00a0count",
+          "tone": "violet",
+          "at": "0:a lot of activity"
+        },
+        {
+          "k": "A decision",
+          "p": "Where to invest, which process is failing, is risk inside tolerance",
+          "tone": "green",
+          "at": "1:to make a decision"
+        },
+        {
+          "k": "KPI",
+          "p": "Key performance indicator: a metric tied to a\u00a0target",
+          "tone": "cyan",
+          "at": "2:key performance"
+        },
+        {
+          "k": "KRI",
+          "p": "Key risk indicator: signals rising risk against a\u00a0tolerance",
+          "tone": "cyan",
+          "at": "2:key risk"
+        },
+        {
+          "k": "Before adding a metric",
+          "p": "The decision, who makes it, and what value would make them act",
+          "tone": "amber",
+          "at": "3:write down three"
+        },
+        {
+          "k": "Vanity metric",
+          "p": "Easy to report, informs no decision: “threats blocked this month”",
+          "tone": "red",
+          "at": "4:vanity metric"
+        }
+      ],
+      "note": {
+        "html": "No decision depends on it? <b>Drop it.</b>",
+        "at": 5
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Time-based metrics",
+      "title": "The incident <span class=\"grad\">timeline</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:the gaps"
+      },
+      "notes": [
+        {
+          "text": "Measure each interval separately",
+          "at": "3:measure them separately"
+        },
+        {
+          "text": "Start and stop events, in writing",
+          "at": 4
+        },
+        {
+          "text": "Median and 90th percentile, not the mean",
+          "at": "5:prefer the median"
+        },
+        {
+          "text": "The long tail is what leadership needs",
+          "at": 6
+        }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Coverage and quality",
+      "title": "How much can the SOC <span class=\"grad\">actually see?</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Visibility coverage",
+          "p": "Share of assets sending required telemetry",
+          "tone": "cyan",
+          "at": "1:Visibility coverage"
+        },
+        {
+          "k": "Detection coverage",
+          "p": "Priority ATT&CK techniques with a detection tested in the last quarter",
+          "tone": "cyan",
+          "at": "1:Detection coverage"
+        },
+        {
+          "k": "Alert quality",
+          "p": "For each rule, the share of alerts that were true\u00a0positives",
+          "tone": "cyan",
+          "at": "2:Alert quality"
+        },
+        {
+          "k": "Exposure",
+          "p": "Known exploited vulnerabilities open on internet-facing assets",
+          "tone": "cyan",
+          "at": "2:Exposure tracks"
+        },
+        {
+          "k": "Automation rate",
+          "p": "Triage and enrichment that runs without a\u00a0person",
+          "tone": "green",
+          "at": "3:automation rate"
+        },
+        {
+          "k": "Source of detection",
+          "p": "Own detections, hunting, a third party, or the\u00a0attacker",
+          "tone": "amber",
+          "at": "3:Source of detection"
+        }
+      ],
+      "note": {
+        "html": "Pair each <b>speed metric</b> with a <b>quality metric</b>.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Maturity models",
+      "title": "Maturity, <span class=\"grad\">level by level</span>",
+      "head": [
+        "Level",
+        "What it looks like in a SOC"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Initial",
+            "Response depends on individuals"
+          ],
+          "at": "1:initial level"
+        },
+        {
+          "cells": [
+            "Managed",
+            "Core processes vary between people and shifts"
+          ],
+          "at": "1:At managed"
+        },
+        {
+          "cells": [
+            "Defined",
+            "Documented, consistent processes and playbooks"
+          ],
+          "at": "2:At defined"
+        },
+        {
+          "cells": [
+            "Quantitatively managed",
+            "Metrics with targets drive decisions"
+          ],
+          "at": "2:Quantitatively"
+        },
+        {
+          "cells": [
+            "Optimizing",
+            "Continuous improvement"
+          ],
+          "at": "2:optimizing"
+        }
+      ],
+      "note": {
+        "html": "Higher is not always better: <b>set a target for each area</b>, based on risk.",
+        "at": "5:Set a target"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Reporting to audiences",
+      "title": "Three audiences, <span class=\"grad\">three cadences</span>",
+      "rows": [
+        {
+          "k": "SOC team",
+          "tag": "Daily and weekly",
+          "tone": "cyan",
+          "p": "Queue health, alert volumes by rule, open incidents, overdue tasks",
+          "at": 1
+        },
+        {
+          "k": "Security leadership",
+          "tag": "Monthly",
+          "tone": "green",
+          "p": "Time and coverage trends, rules tuned or retired, expiring exceptions",
+          "at": 2
+        },
+        {
+          "k": "Executives and board",
+          "tag": "Quarterly",
+          "tone": "violet",
+          "p": "Key risk indicators against tolerance, incidents, maturity, decisions",
+          "at": 3
+        }
+      ],
+      "asks": [
+        {
+          "text": "Contain: median 6 h, 90th 31 h",
+          "at": "5:time to contain"
+        },
+        {
+          "text": "Tested detections: 41 of 55",
+          "at": "5:Priority techniques"
+        },
+        {
+          "text": "KEV past deadline: 2",
+          "at": "6:past deadline"
+        },
+        {
+          "text": "Found externally: 1 of 14",
+          "at": "6:found externally"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Measure to decide",
+          "sub": "No decision, no metric",
+          "at": 1
+        },
+        {
+          "text": "Pair speed with quality",
+          "sub": "Clear clocks, the median and the tail",
+          "at": 2
+        },
+        {
+          "text": "Set maturity targets by risk",
+          "sub": "And report to each audience at its cadence",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build a metric set",
+          "sub": "Metrics, clocks, pairs, maturity, board page",
+          "at": "0:build a metric set"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Claim your certificate",
+        "at": "1:Complete all"
+      }
+    }
+  }
+}

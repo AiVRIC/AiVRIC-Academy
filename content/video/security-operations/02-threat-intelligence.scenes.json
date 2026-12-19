@@ -1,0 +1,300 @@
+{
+  "_note": "What is on screen for each numbered section of 02-threat-intelligence.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 6 shows the lesson's own figure, the Pyramid of Pain (index 0, the only <svg> in the lesson). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Security Operations Fundamentals · Lesson 2",
+      "title": "Threat intelligence and threat\u00a0modeling",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "6 indicator feeds",
+          "sub": "All loaded into the SIEM",
+          "at": 0
+        },
+        {
+          "text": "Alerts rise sharply",
+          "sub": "No real incidents found",
+          "at": 1
+        },
+        {
+          "text": "Noise, not intelligence",
+          "sub": "And a false sense of coverage",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "Threat intelligence and threat\u00a0modeling",
+      "items": [
+        {
+          "text": "Three levels of intelligence, and the lifecycle",
+          "at": "1:three levels"
+        },
+        {
+          "text": "MITRE ATT&CK, to set priorities",
+          "at": "1:You'll use"
+        },
+        {
+          "text": "Why behavior outlasts indicators",
+          "at": "1:see why"
+        },
+        {
+          "text": "A basic threat model with STRIDE",
+          "at": "1:run a basic"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Intelligence, not information",
+      "title": "Intelligence, <span class=\"grad\">not information</span>",
+      "cols": [
+        {
+          "k": "Strategic",
+          "tone": "violet",
+          "q": "Executives and the board",
+          "p": "Months to years: investment and risk\u00a0appetite",
+          "at": 3
+        },
+        {
+          "k": "Operational",
+          "tone": "cyan",
+          "q": "Responders, hunters, detection engineers",
+          "p": "Weeks to months: hunts and detections",
+          "at": 4
+        },
+        {
+          "k": "Tactical",
+          "tone": "amber",
+          "q": "SOC analysts and security\u00a0tools",
+          "p": "Hours to days: blocks and alert\u00a0enrichment",
+          "at": 5
+        }
+      ],
+      "def": {
+        "k": "The test",
+        "at": "7:If it can't",
+        "html": "If it cannot change <b>a decision or an action</b>, it is information, however interesting."
+      }
+    },
+    "4": {
+      "template": "steps",
+      "chapter": "The intelligence lifecycle",
+      "title": "Good intelligence starts with <span class=\"grad\">a question</span>",
+      "steps": [
+        {
+          "k": "Direction",
+          "p": "Priority intelligence requirements",
+          "at": 1
+        },
+        {
+          "k": "Collection",
+          "p": "Data that could answer them",
+          "at": 3
+        },
+        {
+          "k": "Processing",
+          "p": "Normalize and deduplicate",
+          "at": "3:Processing"
+        },
+        {
+          "k": "Analysis",
+          "p": "Judgments, with stated confidence",
+          "at": 4
+        },
+        {
+          "k": "Dissemination",
+          "p": "In a form the user can act on",
+          "at": "4:Dissemination"
+        },
+        {
+          "k": "Feedback",
+          "p": "Drop old requirements, add new\u00a0ones",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Many feeds, no requirements: <b>not an intelligence program</b>.",
+        "at": "6:Subscribing"
+      }
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "MITRE ATT&CK",
+      "title": "MITRE ATT&CK: <span class=\"grad\">a shared vocabulary</span>",
+      "left": {
+        "tag": "A free, public knowledge base",
+        "k": "Adversary behavior",
+        "tone": "violet",
+        "at": "0:knowledge base",
+        "items": [
+          {
+            "text": "Tactics: the why",
+            "at": 1
+          },
+          {
+            "text": "Techniques: the how",
+            "at": "1:Techniques are"
+          },
+          {
+            "text": "Procedures: one group's specific way",
+            "at": 2
+          }
+        ]
+      },
+      "right": {
+        "tag": "How security operations uses it",
+        "k": "Three main ways",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Coverage mapping",
+            "at": "3:Coverage mapping"
+          },
+          {
+            "text": "Threat-informed prioritization",
+            "at": 4
+          },
+          {
+            "text": "Adversary emulation, often purple-team",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "Count coverage of the techniques that matter, <b>verified by test</b>.",
+        "at": "6:Measure coverage"
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Indicators and behaviors",
+      "title": "Not all intelligence is <span class=\"grad\">equally durable</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:Pyramid of Pain"
+      },
+      "notes": [
+        {
+          "text": "Block a hash: recompiled in seconds",
+          "at": 2
+        },
+        {
+          "text": "Detect a behavior: slow and costly to\u00a0change",
+          "at": 3
+        },
+        {
+          "text": "Indicators: cheap, quick scoping, with an expiry\u00a0date",
+          "at": 4
+        },
+        {
+          "text": "Most effort goes into behavior",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Threat modeling",
+      "title": "Threat modeling: <span class=\"grad\">what can go wrong?</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Spoofing",
+          "p": "Authentication: a stolen session token",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Tampering",
+          "p": "Integrity: a record altered in transit",
+          "tone": "cyan",
+          "at": "3:Tampering"
+        },
+        {
+          "k": "Repudiation",
+          "p": "Non-repudiation: no log shows who did it",
+          "tone": "cyan",
+          "at": "3:Repudiation"
+        },
+        {
+          "k": "Information disclosure",
+          "p": "Confidentiality: a bucket readable by anyone",
+          "tone": "violet",
+          "at": 4
+        },
+        {
+          "k": "Denial of service",
+          "p": "Availability: an API flooded until tracking stops",
+          "tone": "violet",
+          "at": "4:Denial of service"
+        },
+        {
+          "k": "Elevation of privilege",
+          "p": "Authorization: a user changes their own role",
+          "tone": "violet",
+          "at": "4:elevation"
+        }
+      ],
+      "note": {
+        "html": "Every “what can go wrong” is <b>a candidate detection</b>.",
+        "at": 7
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Requirements, not feeds",
+          "sub": "If it can't change a decision, it isn't intelligence",
+          "at": 1
+        },
+        {
+          "text": "Behavior, verified by test",
+          "sub": "Count coverage only when a test proves it",
+          "at": 2
+        },
+        {
+          "text": "Model your systems",
+          "sub": "Every “what can go wrong” is a candidate detection",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build a threat profile",
+          "sub": "Five steps, for your own organization",
+          "at": "0:build a threat profile"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Vulnerability management",
+        "at": "1:Next up"
+      }
+    }
+  }
+}
