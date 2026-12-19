@@ -80,7 +80,7 @@ node tools/build.mjs
 
 `publish.mjs` reads every `<nn>-<lesson>.mp4` in the folder, with the files `render.mjs` wrote beside it, and:
 
-- copies the poster to `assets/learn/video/<course>/<lesson>.jpg`
+- draws the cover the player shows before it starts, `assets/learn/video/<course>/<lesson>.jpg`, and the course's own cover, `assets/learn/video/<course>/cover.jpg`
 - copies the transcript to `content/video/published/<course>/<lesson>.txt`
 - records the video in `content/video/published.json`: its name in storage, length, size and chapters
 
@@ -90,4 +90,13 @@ The name in storage carries a short hash of the file (`01-what-grc-is.2c879aa6.m
 
 `--upload` sends the files through the Cloudflare API to the bucket named in `published.json`. It needs an API token with the **Workers R2 Storage: Edit** permission: in the cloud environment it is saved as a network secret for `api.cloudflare.com` and never read by the tool; elsewhere, pass it as `CLOUDFLARE_API_TOKEN`.
 
-The player is `assets/learn/video.js` and `video.css`: a play button over the poster, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. The videos carry their own captions, so no caption track is loaded.
+The player is `assets/learn/video.js` and `video.css`: the cover with a labelled play control, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. A course page features the course's first video beside its title.
+
+### Covers
+
+`tools/video/covers.mjs` draws the covers from `tools/video/cover.html`: AiVA on the right, the title on the dark left, and the lower left kept clear for the play control. A title of three lines or more drops the line under it so that corner stays clear at every size. AiVA's picture comes from `tools/video/assets/aiva-cover-*.jpg`, and lessons take them in turn. Run it on its own after changing a lesson or course title:
+
+```
+node tools/video/covers.mjs                        # every published video and course
+node tools/video/covers.mjs --course grc-management
+``` The videos carry their own captions, so no caption track is loaded.

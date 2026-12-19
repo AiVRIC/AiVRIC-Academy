@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Covers for the video players: the picture shown before a video plays.
+//
+//   node tools/video/covers.mjs                       every published video, and every course that has one
+//   node tools/video/covers.mjs --course grc-management
+//
+// For each video in content/video/published.json this draws tools/video/cover.html with the lesson's own words
+// and saves assets/learn/video/<course>/<lesson>.jpg. For each course with at least one video it also draws the
+// course's cover, assets/learn/video/<course>/cover.jpg, which the course page shows in its featured player.
+// AiVA's picture comes from tools/video/assets/aiva-cover-*.jpg; lessons take them in turn so neighbours differ.
+// Free and local: it needs Playwright, nothing else. tools/video/publish.mjs runs it for you.
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, '..', '..');
+const args = process.argv.slice(2), opt = (k) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : null; };
+const only = opt('course');
+const json = (p) => JSON.parse(readFileSync(join(repo, p), 'utf8'));
+const manifest = json('content/video/published.json');
+const catalog = json('content/catalog.json');
+const dataUrl = (file, type) => `data:${type};base64,${readFileSync(file).toString('base64')}`;
+const photos = readdirSync(join(here, 'assets')).filter((f) => /^aiva-cover-\d+\.jpg$/.test(f)).sort().map((f) => dataUrl(join(here, 'assets', f), 'image/jpeg'));
+if (!photos.length) { console.error('No tools/video/assets/aiva-cover-*.jpg to draw from.'); process.exit(1); }
+const logo = dataUrl(join(repo, 'assets/brand/aivric-horizontal-reversed.svg'), 'image/svg+xml');
+const template = readFileSync(join(here, 'cover.html'), 'utf8');
+
+// what to draw: one cover per published lesson, one per course
+const jobs = [];
+const courses = [...new Set(Object.keys(manifest.videos || {}).map((k) => k.split('/')[0]))].filter((c) => !only || c === only);
+for (const slug of courses) {
+  const school = (catalog.courses[slug] || {}).school; if (!school) { console.error(`${slug}: not in content/catalog.json`); process.exit(1); }
+  const course = json(`content/${school}/${slug}/course.json`), lessons = course.lessons || [];
+  const withVideo = lessons.filter((l) => manifest.videos[`${slug}/${l.slug}`]);
+  lessons.forEach((l, i) => {
+    const v = manifest.videos[`${slug}/${l.slug}`]; if (!v) return;
+    jobs.push({ out: `assets/learn/video/${slug}/${l.slug}.jpg`, photo: photos[i % photos.length],
+      eyebrow: course.short || course.title, badge: `Lesson ${i + 1} of ${lessons.length}`, title: l.title,
+      sub: 'A short video of this lesson, with captions and a transcript.' });
+  });
+  if (withVideo.length) {
+    const first = withVideo[0], n = lessons.indexOf(first) + 1;
+    jobs.push({ out: `assets/learn/video/${slug}/cover.jpg`, photo: photos[0],
+      eyebrow: `${school === 'foundations' ? 'Foundations' : 'AiVRIC Platform'} course`, badge: `${withVideo.length} video${withVideo.length > 1 ? 's' : ''}`, title: course.title,
+      sub: `<b>Start with lesson ${n}.</b> ${first.title.replace(/[.?!]$/, '')}.` });
+  }
+}
+if (!jobs.length) { console.log('No published videos to draw covers for.'); process.exit(0); }
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playwright is not installed: npm i -D playwright && npx playwright install chromium'); process.exit(1); }
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+page.on('pageerror', (e) => console.error('cover error:', e.message));
+for (const j of jobs) {
+  const data = { photo: j.photo, logo, eyebrow: j.eyebrow, badge: j.badge, title: j.title, sub: j.sub };
+  await page.setContent(template.replace('/*DATA*/', `window.DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};`), { waitUntil: 'load' });
+  await page.evaluate(() => window.ready);
+  await page.waitForTimeout(150);
+  const file = join(repo, j.out);
+  mkdirSync(dirname(file), { recursive: true });
+  await page.screenshot({ path: file, type: 'jpeg', quality: 86 });
+  console.log(`  ${j.out}  ${(statSync(file).size / 1024).toFixed(0)} KB`);
+}
+await browser.close();
+console.log(`${jobs.length} covers drawn.`);
