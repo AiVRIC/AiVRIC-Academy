@@ -2,7 +2,7 @@
   "objectives": [
     "Explain why the platform separates deciding from sensing and reporting",
     "Tell a Finding from an Issue and describe the journey between them",
-    "Describe where the RiskOps capability runs today and what gates it",
+    "Describe RiskOps as its own application and the platform's hub, and what gates access to it",
     "Name the risk roles and who may accept risk"
   ],
   "checks": [
@@ -29,15 +29,15 @@
       "why": "Separating deciding from sensing keeps either from corrupting the other and makes the judgement visible: who decided, what, and why, in an owned record."
     },
     {
-      "q": "A workspace on a provider deployment shows no RiskOps pages. What is the most likely reason?",
+      "q": "On a white-label provider deployment, one client can reach risk operations and another cannot. What is the most likely reason?",
       "options": [
-        "RiskOps has been removed from the product",
-        "The RiskOps capability is an entitlement, often off by default and switched on per client",
+        "Risk operations has been removed from the product",
+        "Risk operations is an entitlement, often off by default and switched on per client",
         "The scans have not run yet",
-        "The user is an auditor and auditors never see RiskOps"
+        "The user is an auditor and auditors never see risk work"
       ],
       "answer": 1,
-      "why": "On white-label provider deployments the RiskOps capability is commonly off by default and enabled per client. Missing pages are usually an entitlement, not a bug."
+      "why": "On white-label provider deployments a capability such as risk operations is commonly off by default and switched on per client. Missing access is usually an entitlement, not a bug."
     },
     {
       "q": "An analyst has assessed a risk that exceeds appetite and wants to accept it. What does the role model require?",

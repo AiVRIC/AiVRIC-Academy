@@ -9,6 +9,7 @@
   <h2><span class="lx-n">2</span>Projects and the POA&amp;M</h2>
   <p>Remediation is organized as projects and the items within them. A larger piece of work, hardening an account, rolling out a control across the estate, is a <strong>project</strong> with milestones; a single fix is a POA&amp;M item. Each item moves through a lifecycle from first raised, through assigned and in progress, to validated and closed, so its state is never a guess. Items carry their class and their inherent risk, and many detections of the same underlying problem roll up under one item, so the work list reflects real problems rather than duplicate noise.</p>
   <p>The value of the lifecycle is that it makes "done" mean something. An item is not closed because someone believes it is fixed; it is closed because the fix was made and, where it matters, checked. The closed states are specific, remediated, descoped, found to be in error, or kept for audit information, so a later reader can tell why something is no longer open rather than assuming it was fixed.</p>
+  <p>The <strong>remediation loop</strong> is what puts that proof on the record. When a decision in RiskOps calls for a fix, RiskOps sends a job to AIRE Agentic Mesh, where it enters a remediation queue. When the fix is complete, an independent validation step re-tests the environment that was just changed and reports the result back to RiskOps. RiskOps then closes the findings and updates risk posture in real time, so closed rests on a re-test, not on someone's word.</p>
 </section>
 
 <section class="lx-sec" id="sla">
@@ -51,7 +52,7 @@
 
 <section class="lx-sec lx-practice" id="practice">
   <h2><span class="lx-n">6</span>In practice: run the work</h2>
-  <p>Spend about forty-five minutes in a workspace with the RiskOps pages.</p>
+  <p>Spend about forty-five minutes in a RiskOps workspace.</p>
   <ol class="lx-steps">
     <li><strong>Turn a decision into work.</strong> Take one mitigate decision and raise a POA&amp;M item with an owner and a due date.</li>
     <li><strong>Read an SLA.</strong> Find the SLA policy for a critical item and note when it would show as overdue.</li>
@@ -72,5 +73,6 @@
     <div><dt>Recurring project</dt><dd>Work defined once and generated on a schedule.</dd></div>
     <div><dt>Task template</dt><dd>A reusable definition that makes repeated work consistent and evidenceable.</dd></div>
     <div><dt>Overdue</dt><dd>An item that has aged past its SLA policy and surfaces for attention.</dd></div>
+    <div><dt>Remediation loop</dt><dd>A fix sent from RiskOps to AIRE Agentic Mesh, re-tested by independent validation, with the result reported back so RiskOps can close the findings.</dd></div>
   </dl>
 </section>

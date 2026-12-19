@@ -1,7 +1,7 @@
 <section class="lx-sec" id="decide">
   <h2><span class="lx-n">1</span>The stage where the platform decides</h2>
   <p>The platform is built so that each stage does one job. The Signals apps sense and publish; the Vision apps report; and in between sits <strong>RiskOps</strong>, the stage where decisions are made and kept. When CloudSignals finds a misconfiguration, that is an observation, not yet a decision. RiskOps is where someone decides what the organization is going to do about it, records that decision with an owner, and tracks it to a close. It is, in the platform's words, the system of record for risk: the authoritative home of risks, treatments, exceptions, acceptances and the remediation that follows.</p>
-  <p>Separating deciding from sensing is not bureaucracy; it is what keeps either from corrupting the other. A scanner that also decided which findings mattered would quietly bury the inconvenient ones. A decision log fed straight from raw findings, with no one owning the call, would drown in noise. By giving deciding its own stage, with its own record, the platform makes the judgement visible: you can always see what was decided, by whom, and why. This course follows that operation as it runs today inside CloudSignals, where RiskOps lives as a group of pages, and where a finding becomes an owned, evidenced decision.</p>
+  <p>Separating deciding from sensing is not bureaucracy; it is what keeps either from corrupting the other. A scanner that also decided which findings mattered would quietly bury the inconvenient ones. A decision log fed straight from raw findings, with no one owning the call, would drown in noise. By giving deciding its own stage, with its own record, the platform makes the judgement visible: you can always see what was decided, by whom, and why. This course follows that operation in RiskOps, where a finding becomes an owned, evidenced decision.</p>
   <p>There is a second reason the separation matters, and it becomes obvious the first time an auditor or a board asks a hard question. The question is rarely "how many findings do you have"; it is "how did you decide to live with this one", or "who signed off on carrying that risk, and when". A pile of findings cannot answer that. A decision record can. By making RiskOps the one place decisions live, the platform means the answer to those questions is always in a single, consistent store, rather than scattered across email threads, spreadsheets and the memory of whoever happened to make the call. That is the difference between a program that can prove it is governed and one that merely hopes it is.</p>
   <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>RiskOps</strong> is the platform's decision system of record: where findings become owned risks, treatments, exceptions and tracked remediation.</p></aside>
 </section>
@@ -17,7 +17,7 @@
   <figure class="lx-fig">
     <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
       <title id="fig1-t">From finding to closed issue</title>
-      <desc id="fig1-d">Left to right: many findings from CloudSignals funnel into a judgement, becoming a smaller number of owned issues, which get a treatment and are tracked to closed.</desc>
+      <desc id="fig1-d">Left to right: many findings from the Signals apps funnel into a judgement, becoming a smaller number of owned issues, which get a treatment and are tracked to closed.</desc>
       <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#eef2f8" text-anchor="middle">
         <rect x="10" y="60" width="150" height="54" rx="10" fill="rgba(0,209,255,.06)" stroke="#36506e"/><text x="85" y="82">Many findings</text><text x="85" y="100" font-size="11" fill="#b6bfce">observations</text>
         <rect x="200" y="60" width="140" height="54" rx="10" fill="rgba(255,196,107,.08)" stroke="#ffc46b"/><text x="270" y="82">A person judges</text><text x="270" y="100" font-size="11" fill="#b6bfce">worth tracking?</text>
@@ -36,10 +36,15 @@
 </section>
 
 <section class="lx-sec" id="where">
-  <h2><span class="lx-n">3</span>Where RiskOps runs</h2>
-  <p>It helps to be clear about the product picture, because the naming can confuse. RiskOps is both a capability that runs today inside CloudSignals, as the RiskOps group of pages, and the name of a dedicated application the platform is building to be the one decision engine every app feeds. This course teaches the capability as it ships now: the registers, treatments, projects and third-party risk you reach from inside CloudSignals. The workflow you learn here is the workflow that carries forward, whichever surface it is presented on.</p>
-  <p>On a white-label provider deployment, the RiskOps capability is often off by default and switched on per client, so if you do not see the RiskOps pages, that is an entitlement, not a missing feature. The permissions also matter: the risk work is gated, so seeing the registers and making decisions in them depends on the access your role carries.</p>
-  <p>It is worth holding both pictures in mind at once. Today, the operation you are learning is reached from inside CloudSignals, and for most learners that is simply where RiskOps is. As the platform matures toward a dedicated decision engine that every app feeds, the surface may move, but the objects and the workflow, the registers, the treatments, the acceptances, the projects and the POA&amp;M, are the stable part. Learn the operation, not the pixels, and the knowledge carries across whichever door you walk in through. Everything that follows in this course is about that operation: what the registers hold, how a risk is assessed and treated, and how the work is tracked to a defensible close.</p>
+  <h2><span class="lx-n">3</span>Where RiskOps lives</h2>
+  <p>RiskOps is its own application, at riskops.aivric.com, and it is the hub the rest of the platform connects to. The registers, treatments, projects and third-party risk this course teaches all live there. RiskOps scans nothing itself. The Signals apps publish into it, and RiskOps aggregates and normalizes their findings, so a decision is made once, against the whole picture, rather than separately in each tool that happened to notice the problem.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Signals apps</p><p>CloudSignals and AISignals publish their findings into RiskOps today; OTSignals is still in build.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">RiskOps</p><p>Aggregates and normalizes findings across all signals, and holds the decisions made about them.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Vision apps</p><p>Enterprise Vision and Client Vision connect to RiskOps for risk posture, so their reports rest on the same record.</p></div>
+  </div>
+  <p>The hub also shapes how a fix flows. When a decision in RiskOps calls for a fix, RiskOps sends a job to AIRE Agentic Mesh, where it enters a remediation queue. When the fix is complete, an independent validation step re-tests the environment that was just changed and reports the result back to RiskOps. RiskOps then closes the findings and updates risk posture in real time, so the decision, the fix and the proof meet in one record. The Vision apps see that result because they connect to RiskOps rather than to each Signals app; nothing feeds Client Vision directly except third-party security tools, such as Black Kite, Microsoft Defender and Wiz.</p>
+  <p>Access is still governed. On a white-label provider deployment, risk operations is a capability that is often off by default and switched on per client, so if a client cannot reach it, that is an entitlement, not a missing feature. The risk work is also gated by permissions: seeing the registers and making decisions in them depends on the access your role carries. The rest of this course is about the operation itself, from the registers to a defensible close.</p>
 </section>
 
 <section class="lx-sec" id="roles">
@@ -56,13 +61,13 @@
 
 <section class="lx-sec lx-practice" id="practice">
   <h2><span class="lx-n">5</span>In practice: trace a decision</h2>
-  <p>Spend about thirty minutes in a workspace where the RiskOps pages are available.</p>
+  <p>Spend about thirty minutes in a RiskOps workspace.</p>
   <ol class="lx-steps">
     <li><strong>Find the boundary.</strong> Pick one finding and say what would have to be true for it to become an issue worth tracking.</li>
     <li><strong>Name the record.</strong> Open the risk register and confirm it, not the findings list, is where decisions live.</li>
     <li><strong>Read your authority.</strong> Check your own role and say whether you could accept a risk, or only propose one.</li>
     <li><strong>Spot the collapse.</strong> Find a case where many findings would become one issue, and say why.</li>
-    <li><strong>Place it in the platform.</strong> Say which stage produced the finding and which stage will report the decision.</li>
+    <li><strong>Place it in the platform.</strong> Say which Signals app produced the finding, which Vision app will report the decision, and where a job goes if it calls for a fix.</li>
   </ol>
 </section>
 
@@ -75,7 +80,9 @@
     <div><dt>System of record</dt><dd>The authoritative home of an object; for risk, that is RiskOps.</dd></div>
     <div><dt>Risk owner</dt><dd>The named person accountable for a specific risk and its treatment.</dd></div>
     <div><dt>Approver</dt><dd>The role with authority to approve an acceptance or an exception.</dd></div>
-    <div><dt>Entitlement</dt><dd>Whether the RiskOps capability is switched on for a workspace or client.</dd></div>
+    <div><dt>Hub</dt><dd>RiskOps' place in the platform: the Signals apps publish into it and the Vision apps connect to it.</dd></div>
+    <div><dt>Remediation loop</dt><dd>A job sent from RiskOps to AIRE Agentic Mesh, independently validated, with the result reported back so RiskOps closes the findings.</dd></div>
+    <div><dt>Entitlement</dt><dd>Whether a capability such as risk operations is switched on for a client.</dd></div>
     <div><dt>Analyst</dt><dd>The role that identifies, assesses and proposes, but does not accept risk alone.</dd></div>
   </dl>
 </section>
