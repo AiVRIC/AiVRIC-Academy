@@ -1,0 +1,127 @@
+Cold open
+
+A draft finding lands on your desk. The output filter missed several encoded prompts. Recommendation: update the filter rules.
+
+Updating the rules closes one symptom. Nothing in the finding says why the gap went unnoticed.
+
+This lesson is about findings that change something.
+
+
+Introduction
+
+Welcome back. Last time, you planned and ran an AI audit. This final lesson reports what it found.
+
+You'll write an AI finding, rate it and validate the fix, judge what third-party evidence proves, and design continuous control monitoring, with strong evidence.
+
+The full lesson is on this page. This video is the map.
+
+
+Writing an AI finding
+
+Start with the finding. AI findings can drift into technical detail, or into vague concern. The standard structure every internal auditor learns fixes both, in five parts.
+
+Condition: what you found, stated as fact, with the evidence and its extent.
+
+Criteria: what should be, citing the agreed source.
+
+Cause: why the gap exists, and why nobody noticed or prevented it.
+
+Effect: the risk in business terms.
+
+And the recommendation: what would fix the cause, not only the symptom, with an owner and a date.
+
+Root cause is where AI findings most often fall short. At Larkspur, this course's fictional insurer, a low-privilege test account retrieved content from internal underwriting guidelines through the customer chatbot. The cause: its index was populated from a shared folder with no owner and no approval step.
+
+Ask "why" until you reach a process, ownership or design decision someone can change. Fixing the symptom closes one finding. Fixing the cause prevents the next five.
+
+
+Rating and remediation
+
+Next, rating. Use your organization's existing scale, so AI findings compete on the same terms as any other. Within it, five factors weigh more heavily for AI.
+
+Scale. One case in a thousand is still many people at volume.
+
+Who bears the harm. Customers, applicants or the public, who cannot see or contest the system, raise severity.
+
+Reversibility. A wrong chatbot answer can be corrected. A declined claim may not.
+
+Detectability. A failure that would surface in monitoring is less severe than one that would stay silent.
+
+And regulatory exposure, such as a high-risk category under the EU AI Act.
+
+Resist rating by novelty. A clever jailbreak against an internal summarizer, with no tools and no sensitive data, is usually low. A missing owner for a customer-facing index may be high.
+
+Then remediation. Validate the fix: close a finding only after retesting the condition, with the same number of attempts used to find the issue. Not a single try.
+
+
+Third-party models
+
+Now the models you didn't build. Providers rarely allow customer audits, so you rely on what they publish or share. Ask what each piece proves.
+
+A SOC 2 Type II report covers whether controls were designed and operated over a period. It doesn't usually cover model accuracy, bias, robustness or behaviour.
+
+An ISO/IEC 42001 certificate covers the provider's AI management system, within the certificate's scope. Not the performance or safety of a particular model, nor any legal requirement.
+
+Model cards and red team summaries are the provider's own account, not independent verification.
+
+In a SOC 2 report, check four things. The system description: does it include the model service you use? Carve-outs: subservice organizations that may be excluded.
+
+Complementary user entity controls: the controls the provider assumes you run. And the period: if it ended months ago, ask for a bridge letter.
+
+Assurance about model behaviour in your own context comes from your own testing, monitoring and controls over the vendor.
+
+
+Continuous monitoring
+
+Now, monitoring. An annual audit samples a year of activity once. AI systems change weekly.
+
+Continuous control monitoring uses automated tests that run on a schedule, or on every change, and report control failures as they occur. The lesson lists seven candidates. Here are three.
+
+Gateway coverage: model API calls or keys found outside the approved gateway.
+
+Retrieval permission tests: scheduled queries from low-privilege test accounts that should return nothing sensitive.
+
+And oversight signals: override rates and review times that suggest rubber-stamping.
+
+These monitors belong to the first and second lines. Internal audit assesses whether the monitoring itself is reliable.
+
+Are the tests complete and accurate? Are alerts acted on? Could anyone switch a test off without notice?
+
+Once that's established, audit can rely on the monitoring.
+
+
+Evidence over time
+
+Last, evidence. The test of an assurance program is not whether it passes one audit. It's whether each year's evidence is easier to produce, and more convincing, than the last.
+
+The lesson compares weak and strong evidence on six qualities. Take three.
+
+Origin. Weak: documents written for the audit. Strong: records generated during normal work.
+
+Traceability. Weak: "the model was tested". Strong: test results linked to the versions that were deployed.
+
+And outcome, which matters most. Weak evidence shows a control exists. Strong evidence shows the control caught something, and what happened next.
+
+A guardrail log that shows blocked attacks. An override record that shows a reviewer disagreeing. These show a control doing its job, not just existing.
+
+
+Recap
+
+Three things to take with you.
+
+Write every finding down to its root cause. Fixing the cause prevents the next five.
+
+Know what third-party evidence proves. Assurance about model behaviour comes from your own testing.
+
+And make assurance continuous, with evidence that shows a control doing its job.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then rewrite one past finding and plan its monitor.
+
+Then take the knowledge check. Complete all eight lessons, score eighty percent across the knowledge checks, and sign in to claim your certificate.
+
+This course began with a hard question. How can an AI system be made to misbehave, what stops that, and how would an auditor know the stopping works? Keep asking it.
+
+Thank you for learning with me.

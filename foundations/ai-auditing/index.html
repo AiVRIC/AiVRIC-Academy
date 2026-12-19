@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="../../assets/learn/tools.css" />
     <link rel="stylesheet" href="../../assets/learn/theme.css" />
     <link rel="stylesheet" href="../../assets/learn/nav.css" />
+    <link rel="stylesheet" href="../../assets/learn/video.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
   </head>
@@ -168,7 +169,7 @@
 
       <section class="sx-hero" aria-labelledby="lx-h1">
         <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="../../">AiVRIC Learning</a></li><li><a href="../../foundations/">Foundations</a></li><li><span aria-current="page">AI Auditing &amp; Security</span></li></ol></nav>
-        <div class="sx-wrap">
+        <div class="sx-wrap lx-course-hero">
           <div class="sx-hero-inner">
             <p class="sx-eyebrow" data-reveal>Foundations course</p>
             <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">AI Auditing &amp; Security Architecture</h1>
@@ -176,6 +177,22 @@
             <div class="lx-meta" data-reveal style="--d:.2s"><span class="lx-chip"><b>Foundations to Practitioner</b></span><span class="lx-chip">About 7 hours</span><span class="lx-chip">8 lessons</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span></div>
             <div class="sx-actions" data-reveal style="--d:.24s"><a class="sx-btn sx-btn-primary" href="attack-surface/" data-start="ai-auditing" data-base="" data-order="attack-surface,data-and-models,llm-threats,agentic,architecture,testing,audit,reporting">Start the course <span class="sx-arrow" aria-hidden="true">→</span></a><span class="lx-chip" data-course-count="ai-auditing" data-total="8"></span></div>
           </div>
+            <section class="lx-video is-feature" aria-label="Course video" data-lx-video data-key="ai-auditing/attack-surface" data-reveal style="--d:.2s">
+            <div class="lx-video-frame">
+              <video controls controlslist="nodownload" playsinline preload="none" poster="../../assets/learn/video/ai-auditing/cover.jpg" width="1920" height="1080">
+                <source src="https://media.aivric.com/ai-auditing/01-attack-surface.7362d714.mp4" type="video/mp4" />
+                <p>Your browser cannot play this video. The lesson page has its transcript.</p>
+              </video>
+              <button type="button" class="lx-video-play" data-video-play aria-label="Play the course video: lesson 1, How AI systems fail and get attacked">
+                <img src="../../assets/learn/video/ai-auditing/cover.jpg" alt="" width="1600" height="900" decoding="async" />
+                <span class="lx-video-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><b>Play video</b><small>6:33</small></span>
+              </button>
+            </div>
+              <div class="lx-feature-cap">
+                <p><b>Lesson 1: How AI systems fail and get attacked</b><span>AiVA, AiVRIC's AI guide, opens the course. 8 of its 8 lessons have a video.</span></p>
+                <a class="sx-btn sx-btn-ghost" href="attack-surface/">Open the lesson <span class="sx-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </section>
         </div>
       </section>
       <section class="sx-section" style="padding-top:0">
@@ -185,14 +202,14 @@
             <div style="margin-top:48px" data-reveal>
               <p class="sx-eyebrow">The course</p>
               <div class="lx-syllabus">
-            <a class="lx-mod" href="attack-surface/" data-course="ai-auditing" data-lesson="attack-surface"><span class="lx-mod-n"><span>01</span></span><span><h3>How AI systems fail and get attacked</h3><p>The AI attack surface across data, model, application, infrastructure and supply chain; how it differs from classic application security; and the three references that map it: MITRE ATLAS, the OWASP Top 10 for LLM Applications and NIST AI 100-2.</p></span><span class="lx-mod-t">50 min</span></a>
-            <a class="lx-mod" href="data-and-models/" data-course="ai-auditing" data-lesson="data-and-models"><span class="lx-mod-n"><span>02</span></span><span><h3>Data and training risks</h3><p>Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models.</p></span><span class="lx-mod-t">50 min</span></a>
-            <a class="lx-mod" href="llm-threats/" data-course="ai-auditing" data-lesson="llm-threats"><span class="lx-mod-n"><span>03</span></span><span><h3>LLM application threats</h3><p>Direct and indirect prompt injection, jailbreaks, improper output handling, sensitive information disclosure, system prompt leakage, weaknesses in retrieval and embeddings, and unbounded consumption.</p></span><span class="lx-mod-t">55 min</span></a>
-            <a class="lx-mod" href="agentic/" data-course="ai-auditing" data-lesson="agentic"><span class="lx-mod-n"><span>04</span></span><span><h3>Agentic AI security</h3><p>Tool and function calling, excessive agency, the tool and MCP supply chain, identity and least privilege for agents, human approval checkpoints and memory poisoning.</p></span><span class="lx-mod-t">55 min</span></a>
-            <a class="lx-mod" href="architecture/" data-course="ai-auditing" data-lesson="architecture"><span class="lx-mod-n"><span>05</span></span><span><h3>AI security architecture</h3><p>A reference architecture with an AI gateway and guardrails, permission-aware retrieval, isolation, secrets and telemetry, a trusted model supply chain, and self-hosted versus API deployment.</p></span><span class="lx-mod-t">60 min</span></a>
-            <a class="lx-mod" href="testing/" data-course="ai-auditing" data-lesson="testing"><span class="lx-mod-n"><span>06</span></span><span><h3>Testing AI systems</h3><p>AI red teaming from scope to report, adversarial and evaluation testing, benchmarks versus scenarios, regression suites for guardrails and continuous evaluation in production.</p></span><span class="lx-mod-t">55 min</span></a>
-            <a class="lx-mod" href="audit/" data-course="ai-auditing" data-lesson="audit"><span class="lx-mod-n"><span>07</span></span><span><h3>Planning and running an AI audit</h3><p>Scope and criteria from ISO/IEC 42001, the NIST AI RMF, policy and the EU AI Act; IIA and ISACA approaches; walkthroughs, the evidence to request, sampling, and design versus operating effectiveness.</p></span><span class="lx-mod-t">55 min</span></a>
-            <a class="lx-mod" href="reporting/" data-course="ai-auditing" data-lesson="reporting"><span class="lx-mod-n"><span>08</span></span><span><h3>Reporting findings and continuous assurance</h3><p>Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring.</p></span><span class="lx-mod-t">50 min</span></a>
+            <a class="lx-mod" href="attack-surface/" data-course="ai-auditing" data-lesson="attack-surface"><span class="lx-mod-n"><span>01</span></span><span><h3>How AI systems fail and get attacked</h3><p>The AI attack surface across data, model, application, infrastructure and supply chain; how it differs from classic application security; and the three references that map it: MITRE ATLAS, the OWASP Top 10 for LLM Applications and NIST AI 100-2.</p></span><span class="lx-mod-t">50 min · video</span></a>
+            <a class="lx-mod" href="data-and-models/" data-course="ai-auditing" data-lesson="data-and-models"><span class="lx-mod-n"><span>02</span></span><span><h3>Data and training risks</h3><p>Data poisoning and backdoors, training-data provenance, privacy attacks such as membership inference, model inversion and extraction, and how data leaks through models.</p></span><span class="lx-mod-t">50 min · video</span></a>
+            <a class="lx-mod" href="llm-threats/" data-course="ai-auditing" data-lesson="llm-threats"><span class="lx-mod-n"><span>03</span></span><span><h3>LLM application threats</h3><p>Direct and indirect prompt injection, jailbreaks, improper output handling, sensitive information disclosure, system prompt leakage, weaknesses in retrieval and embeddings, and unbounded consumption.</p></span><span class="lx-mod-t">55 min · video</span></a>
+            <a class="lx-mod" href="agentic/" data-course="ai-auditing" data-lesson="agentic"><span class="lx-mod-n"><span>04</span></span><span><h3>Agentic AI security</h3><p>Tool and function calling, excessive agency, the tool and MCP supply chain, identity and least privilege for agents, human approval checkpoints and memory poisoning.</p></span><span class="lx-mod-t">55 min · video</span></a>
+            <a class="lx-mod" href="architecture/" data-course="ai-auditing" data-lesson="architecture"><span class="lx-mod-n"><span>05</span></span><span><h3>AI security architecture</h3><p>A reference architecture with an AI gateway and guardrails, permission-aware retrieval, isolation, secrets and telemetry, a trusted model supply chain, and self-hosted versus API deployment.</p></span><span class="lx-mod-t">60 min · video</span></a>
+            <a class="lx-mod" href="testing/" data-course="ai-auditing" data-lesson="testing"><span class="lx-mod-n"><span>06</span></span><span><h3>Testing AI systems</h3><p>AI red teaming from scope to report, adversarial and evaluation testing, benchmarks versus scenarios, regression suites for guardrails and continuous evaluation in production.</p></span><span class="lx-mod-t">55 min · video</span></a>
+            <a class="lx-mod" href="audit/" data-course="ai-auditing" data-lesson="audit"><span class="lx-mod-n"><span>07</span></span><span><h3>Planning and running an AI audit</h3><p>Scope and criteria from ISO/IEC 42001, the NIST AI RMF, policy and the EU AI Act; IIA and ISACA approaches; walkthroughs, the evidence to request, sampling, and design versus operating effectiveness.</p></span><span class="lx-mod-t">55 min · video</span></a>
+            <a class="lx-mod" href="reporting/" data-course="ai-auditing" data-lesson="reporting"><span class="lx-mod-n"><span>08</span></span><span><h3>Reporting findings and continuous assurance</h3><p>Writing AI findings with condition, criteria, root cause and risk; rating and remediation; the limits of SOC 2 and provider attestations for AI; and continuous control monitoring.</p></span><span class="lx-mod-t">50 min · video</span></a>
             <a class="lx-mod is-final" href="../../account/"><span class="lx-mod-n"><span>✦</span></span><span><h3>Course certificate</h3><p>Complete all 8 lessons and score 80% across their 40 knowledge-check questions, then sign in to claim a certificate with an ID anyone can verify.</p></span><span class="lx-mod-t">Sign in to claim</span></a>
               </div>
             </div>
@@ -202,7 +219,7 @@
             <h3>Who it's for</h3><ul><li>Internal and external auditors asked to give assurance over AI systems</li><li>Security architects and engineers reviewing or building AI applications and agents</li><li>GRC and risk professionals who have finished AI Governance Fundamentals and need the technical depth</li><li>Red teamers and application security testers adding AI systems to their scope</li></ul>
             <button type="button" class="lx-tool" data-tool="notebook" style="justify-content:center">Your notebook <span data-nb-count></span></button>
             <h3>How it works</h3>
-            <ul><li>Free and open: no sign-up to read</li><li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook and flashcards saved in this browser</li><li>Progress saved here, and on every device when you <a href="../../account/">sign in</a></li><li>A verifiable certificate when you finish</li></ul>
+            <ul><li>Free and open: no sign-up to read</li><li>Watch a short video of each lesson, presented by AiVA</li><li>Listen to a two-minute TLDR of every lesson</li><li>Practice activities and a knowledge check in each lesson</li><li>Notebook and flashcards saved in this browser</li><li>Progress saved here, and on every device when you <a href="../../account/">sign in</a></li><li>A verifiable certificate when you finish</li></ul>
             <a class="sx-btn sx-btn-primary" href="attack-surface/">Start lesson 1 <span class="sx-arrow" aria-hidden="true">→</span></a>
             <button type="button" class="sx-btn sx-btn-ghost" data-reset="ai-auditing" style="justify-content:center;cursor:pointer;font:inherit">Clear my progress</button>
           </aside>
@@ -264,5 +281,6 @@
     <script defer src="../../assets/learn/learn.js"></script>
     <script defer src="../../assets/learn/account.js"></script>
     <script defer src="../../assets/learn/tools.js"></script>
+    <script defer src="../../assets/learn/video.js"></script>
   </body>
 </html>
