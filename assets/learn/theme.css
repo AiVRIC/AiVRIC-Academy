@@ -54,6 +54,12 @@ html[data-theme="light"], html[data-theme="light"] .sx-page {
   --sx-violet: #6a4bd6;
 }
 html[data-theme="light"] body { background: #f6f8fb; }
+/* the hero's backdrop started at near-black, which left the top of the heading dark on dark */
+html[data-theme="light"] .sx-page .sx-hero::before {
+  background: radial-gradient(900px 560px at 72% 38%, rgba(0, 194, 236, 0.12), transparent 62%),
+              radial-gradient(700px 520px at 12% 82%, rgba(14, 159, 110, 0.07), transparent 64%),
+              linear-gradient(180deg, #e7eef7 0%, var(--sx-bg) 60%, var(--sx-bg) 100%);
+}
 /* gradient headline text started at white */
 html[data-theme="light"] .sx-page .sx-grad { background-image: linear-gradient(100deg, #0b1426 0%, #0071a8 45%, #0a8f62 100%); }
 /* soft shadows instead of glows on light */
