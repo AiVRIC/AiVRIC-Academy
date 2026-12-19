@@ -1,0 +1,113 @@
+Cold open
+
+It's three in the morning, and an attacker has just got past your defenses.
+
+Would you see it? Would anyone notice? And is the person on call allowed to act?
+
+If you're not sure of all three, this lesson is for you.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for Security Operations Fundamentals.
+
+In this lesson you'll learn how visibility, detection and response depend on each other, how to choose a SOC model, and what data and tools you need.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+What security operations is for
+
+Start with what security operations is for. Every organization will be attacked, and some attacks will get past its preventive controls.
+
+It rests on three questions. Visibility: can we see it? The logs and telemetry that record what users, systems and attackers do.
+
+Detection: would we notice it? The rules, analytics and people that turn that record into alerts worth a human's time.
+
+Response: can we act on it? The authority, playbooks and tools to contain a threat.
+
+Each depends on the one before. A detection rule is worthless if its log is never collected. A perfect alert is worthless if nobody's allowed to isolate the machine.
+
+Put together, security operations is the people, process and technology that continuously monitor your environment, detect threats and vulnerabilities, respond to incidents and feed what they learn back into your defenses. The team is usually called the security operations center, or SOC.
+
+So remember: most failures are gaps between these three, not weaknesses within one.
+
+
+SOC operating models
+
+Next, operating models. A SOC is a capability, not a room. Attackers don't keep office hours, so round-the-clock coverage is usually the deciding question.
+
+In-house, you staff, tool and run your own SOC. Watch the cost, the hiring, and burnout on night shifts.
+
+A managed security service, or MSSP, monitors your logs and forwards alerts for you to act on. Watch for alerts passed on with little investigation.
+
+Managed detection and response, or MDR, detects, investigates and takes agreed first response actions, like isolating a host. Watch for unclear limits on what it may do without asking.
+
+Co-managed, or hybrid: your team owns detection content and major incidents, and a provider covers nights, weekends or overflow. Watch the handovers.
+
+Whatever the model, outsourcing the work doesn't outsource accountability. Write down who may isolate a host, disable an account or take a service offline at three in the morning.
+
+
+Telemetry
+
+Now telemetry: what you can see. Detection starts with data, and an attack usually crosses several sources.
+
+Identity is usually the highest-value source: sign-ins, multi-factor prompts, token grants and privilege changes. Most intrusions use valid accounts at some point.
+
+Take Big Venture Incorporated, the fictional freight-software company this course follows. Its staff sign in to dozens of SaaS applications through one identity provider. For them, identity is the perimeter.
+
+Endpoint data comes from an agent on laptops and servers. Cloud logs record every API call that creates, changes or deletes a resource. Network and email logs cover devices that can't run an agent.
+
+Three properties make logs usable. Coverage: every system, not just most. Time: synchronized clocks, so events line up. And retention: long enough to investigate an intrusion that started months before you found it.
+
+Remember: a rule is only as good as the data it reads.
+
+
+The tooling stack
+
+Next, the tooling stack. Tools are sold under overlapping labels, but the functions underneath are stable. Learn the functions.
+
+Here's the detection pipeline. Telemetry comes in from identity, endpoints, cloud, network and applications.
+
+A SIEM collects, normalizes and stores it, runs correlation rules and searches, and raises alerts.
+
+Detection and response tools watch one signal each: EDR on hosts, NDR on the network, ITDR on identity. XDR correlates them into one incident view.
+
+Then analysts triage and act. SOAR runs playbooks that enrich alerts, open cases and take response actions across other tools.
+
+Look at the dashed line: detection is a loop. What triage learns goes back into the rules, or alert quality decays.
+
+
+Detection basics
+
+Last, detection basics. Every alert ends in one of four outcomes, and recording which shows where your detections are weak.
+
+A true positive fired on malicious activity. A false positive fired on harmless activity. A false negative: malicious activity, and nothing fired. A true negative: nothing malicious, and nothing fired.
+
+When false positives dominate, analysts start skimming and closing alerts on instinct. That's alert fatigue, the most common way a well-funded SOC still misses an intrusion.
+
+Detection-as-code treats detections like software. Each rule has an owner, the behavior it looks for, the data it needs, a test that proves it fires, and a version history.
+
+At Big Venture, one rule flagged every sign-in from a new country. The sales team travels, so it fired constantly.
+
+The team rewrote it to alert only when that sign-in was followed by a mailbox rule change or a multi-factor reset. Its daily alerts fell from a hundred and twenty to about three. In its first week, it caught a real account takeover.
+
+So remember: the fix for alert fatigue is engineering, not more analysts.
+
+
+Recap
+
+Three things to take with you.
+
+Visibility, detection and response depend on each other. Most failures are gaps between them.
+
+Outsourcing the work doesn't outsource accountability. Write down who may act at three in the morning.
+
+And fix alert fatigue with engineering. Tune the noise, and test your rules like software.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then map your coverage. Set aside an hour, and work from what you can see today.
+
+Then take the knowledge check. The next lesson is Threat intelligence and threat modeling. I'll see you there.

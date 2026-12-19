@@ -1,0 +1,115 @@
+Cold open
+
+An engineer at Big Venture approves a fake multi-factor prompt. Within forty minutes, the SOC revokes the engineer's sessions.
+
+Contained? Not quite. The attacker had already created a personal access token for the source code platform. Revoking sessions didn't touch it.
+
+This lesson is about responding well, and learning from what you miss.
+
+
+Introduction
+
+Welcome back. The last lesson covered vulnerability management. This one covers what to do when an incident happens.
+
+You'll tell events from incidents and set a severity scale, see where NIST now places response, preserve evidence and contain an identity-based intrusion, then recover, report and improve.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Events, incidents and severity
+
+Your SOC sees millions of events and thousands of alerts. Only a few become incidents.
+
+An event is any observable occurrence in a system. An incident is an occurrence that actually or imminently jeopardizes the confidentiality, integrity or availability of information or systems, or violates security policy.
+
+Once it's an incident, the work changes. More people are involved, decisions carry business consequences, and legal clocks may start.
+
+A severity scale tells everyone how hard to respond. Define each level by business impact, and say who must be told.
+
+At severity one, critical, sensitive data or critical systems are compromised. An incident commander is named at once, and executives and legal are engaged.
+
+Severity two is a confirmed compromise, contained to a limited set of systems or accounts. Three is attempted or minor. Four is a routine ticket.
+
+Being clear about when an event becomes an incident is the first job of a response program.
+
+
+NIST Rev. 3 and the CSF
+
+Next, where response sits. For two decades, the reference was a NIST guide whose second revision, from twenty twelve, described a four-phase lifecycle.
+
+In April twenty twenty-five, NIST replaced it with Revision three. It's written as a community profile of the Cybersecurity Framework two point oh, the CSF.
+
+Instead of a separate lifecycle, it places incident response inside the six CSF functions. Govern spans all the work. Identify and Protect are preparation. Detect, Respond and Recover are the response. Lessons learned feed improvement.
+
+Response is part of managing cyber risk as a whole, not a standalone activity that starts when an alarm rings.
+
+That makes preparation part of the job. Most of the outcome of a serious incident is decided before it starts.
+
+The work you do in an incident hasn't changed much. Revision three changes where it sits, and who shares responsibility for it.
+
+
+Detect and analyze
+
+Now, detect and analyze. Analysis answers four questions, and keeps answering them as new evidence arrives.
+
+What happened? How did they get in? How far did they get? And are they still here?
+
+The output is a timeline and a scope: the accounts, hosts, cloud resources and data involved.
+
+Collect evidence so it can be trusted later, by your own team, insurers, regulators or a court.
+
+Follow the order of volatility. Capture memory and live network connections before disk images, and disk images before archived logs.
+
+Keep a chain of custody: who collected each item, when and how, with hashes to show it hasn't changed.
+
+In the cloud, snapshot disks and preserve audit logs before automated cleanup deletes short-lived resources.
+
+And preserve before you fix. Rebuilding a host first destroys the evidence that shows how the attacker got in.
+
+
+Contain and eradicate
+
+Next, contain and eradicate. Containment stops the damage spreading while the investigation continues. Short-term actions are fast and reversible: isolate a host, block an address, disable an account.
+
+It always costs something, from a user locked out to a service offline. The incident commander weighs that cost against the risk of waiting, and records the decision.
+
+Most intrusions now run on stolen identities, so containment is increasingly an identity task. Resetting a password does little if the attacker holds a valid session or token.
+
+Revoke active sessions and refresh tokens. Remove multi-factor devices the attacker registered, and rotate exposed keys. Review new accounts, mailbox rules and application consents.
+
+Eradication removes the attacker's foothold: malware, persistence, backdoor accounts and the original weakness. Remove one backdoor while others remain, and the attacker knows they've been found.
+
+So act on the full scope at once.
+
+
+Recover, report and improve
+
+Last, recover, report and improve. Recovery returns systems to normal operation in a known-good state.
+
+Restore from backups taken before the compromise and checked to be clean. Rebuild rather than repair where trust is in doubt. Immutable or offline backups make recovery from ransomware possible without paying.
+
+Reporting runs alongside recovery, and its clocks often start at discovery, not at the end. Under the GDPR, that's seventy-two hours for a personal data breach. US public companies disclose a material incident within four business days of determining materiality.
+
+List the obligations in your plan, so nobody discovers them late.
+
+Then the post-incident review closes the loop. Hold it within two weeks, keep it blameless, and turn each finding into an owned action.
+
+Remember the engineer? The review found that token. The fix was a playbook step to list and revoke all tokens, and a detection for token creation from unfamiliar locations.
+
+
+Recap
+
+Three things to take with you.
+
+Be clear about the moment an event becomes an incident, and tie severity to business impact.
+
+Preserve evidence before you fix, and contain the identity: a new password doesn't end a session.
+
+And recover from clean backups, know your reporting clocks, and turn every finding into an owned action.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then run a tabletop exercise. Pick a scenario, release it in stages, test the hard calls, check the plan against reality, and assign the fixes.
+
+Then take the knowledge check. The next lesson is Cloud security operations. I'll see you there.

@@ -1,0 +1,317 @@
+{
+  "_note": "What is on screen for each numbered section of 04-incident-response.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 shows the lesson's own figure (index 0, incident response across the CSF 2.0 functions).",
+  "lessonLabel": "Lesson 4 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Security Operations Fundamentals · Lesson 4",
+      "title": "Incident response and recovery",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Fake multi-factor prompt: approved",
+          "sub": "Sessions revoked within 40 minutes",
+          "at": 0
+        },
+        {
+          "text": "The access token survived",
+          "sub": "Revoking sessions didn't touch it",
+          "at": "1:The attacker had"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "Incident response and recovery",
+      "items": [
+        {
+          "text": "Events, incidents and a severity scale",
+          "at": "1:tell events"
+        },
+        {
+          "text": "Response inside the CSF 2.0 functions",
+          "at": "1:see where"
+        },
+        {
+          "text": "Evidence, and identity-aware containment",
+          "at": "1:preserve evidence"
+        },
+        {
+          "text": "Recover, report and improve",
+          "at": "1:then recover"
+        }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "Events, incidents and severity",
+      "title": "When an event becomes <span class=\"grad\">an incident</span>",
+      "rows": [
+        {
+          "k": "Incident",
+          "tag": "Not just an event",
+          "tone": "violet",
+          "p": "Actually or imminently jeopardizes information or systems, or violates policy",
+          "at": "1:An incident is"
+        },
+        {
+          "k": "SEV 1",
+          "tag": "Critical",
+          "tone": "red",
+          "p": "Sensitive data or critical systems compromised: incident commander at once",
+          "at": 4
+        },
+        {
+          "k": "SEV 2",
+          "tag": "High",
+          "tone": "amber",
+          "p": "Contained to a limited set of systems or accounts: management told same day",
+          "at": 5
+        },
+        {
+          "k": "SEV 3",
+          "tag": "Moderate",
+          "tone": "cyan",
+          "p": "Attempted or minor, no evidence of data access: the SOC, in working hours",
+          "at": "5:Three is"
+        },
+        {
+          "k": "SEV 4",
+          "tag": "Low",
+          "tone": "green",
+          "p": "Policy violation or suspicious activity needing follow-up: a routine ticket",
+          "at": "5:Four is"
+        }
+      ]
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "NIST Rev. 3 and the CSF",
+      "title": "Incident response across <span class=\"grad\">the CSF 2.0 functions</span>",
+      "figure": {
+        "index": 0,
+        "at": "2:Instead of",
+        "caption": "Rev. 3 treats preparation and improvement as part of incident response."
+      },
+      "notes": [
+        {
+          "text": "Rev. 2 (2012): a four-phase lifecycle",
+          "at": "0:second revision"
+        },
+        {
+          "text": "Rev. 3 (April 2025): a\u00a0CSF\u00a02.0 community\u00a0profile",
+          "at": "1:replaced it"
+        },
+        {
+          "text": "Preparation is part of the job",
+          "at": 4
+        },
+        {
+          "text": "Same work: a new place, shared\u00a0responsibility",
+          "at": 5
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Detect and analyze",
+      "title": "Analysis, and <span class=\"grad\">evidence you can trust</span>",
+      "left": {
+        "tag": "Analysis",
+        "k": "Four questions",
+        "tone": "cyan",
+        "at": "0:four questions",
+        "items": [
+          {
+            "text": "What happened?",
+            "at": "1:What happened"
+          },
+          {
+            "text": "How did they get in?",
+            "at": "1:How did they"
+          },
+          {
+            "text": "How far did they get?",
+            "at": "1:How far"
+          },
+          {
+            "text": "Are they still here?",
+            "at": "1:still here"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Evidence",
+        "k": "Trusted later",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Order of volatility: memory first",
+            "at": 4
+          },
+          {
+            "text": "Chain of custody, with hashes",
+            "at": 5
+          },
+          {
+            "text": "Cloud: snapshot before cleanup",
+            "at": 6
+          },
+          {
+            "text": "Preserve before you fix",
+            "at": 7
+          }
+        ]
+      },
+      "note": {
+        "html": "The output: <b>a timeline and a scope</b>.",
+        "at": "2:The output"
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Contain and eradicate",
+      "title": "Containment is now <span class=\"grad\">an identity task</span>",
+      "left": {
+        "tag": "Stop the spread",
+        "k": "Containment",
+        "tone": "amber",
+        "at": "0:Containment stops",
+        "items": [
+          {
+            "text": "Isolate, block, disable: fast, reversible",
+            "at": "0:Short-term"
+          },
+          {
+            "text": "Revoke sessions and refresh tokens",
+            "at": 3
+          },
+          {
+            "text": "Remove attacker MFA devices; rotate keys",
+            "at": "3:Remove multi-factor"
+          },
+          {
+            "text": "Review accounts, mailbox rules, consents",
+            "at": "3:Review new"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Remove the foothold",
+        "k": "Eradication",
+        "tone": "green",
+        "at": 4,
+        "items": [
+          {
+            "text": "Malware and persistence",
+            "at": "4:malware"
+          },
+          {
+            "text": "Backdoor accounts",
+            "at": "4:backdoor accounts"
+          },
+          {
+            "text": "The original weakness",
+            "at": "4:original weakness"
+          },
+          {
+            "text": "The full scope, at once",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "A password reset does little against <b>a valid session or token</b>.",
+        "at": "2:Resetting a password"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Recover, report and improve",
+      "title": "Recover, report and <span class=\"grad\">improve</span>",
+      "rows": [
+        {
+          "k": "Recover",
+          "tag": "Known-good state",
+          "tone": "green",
+          "p": "Clean backups from before the compromise; rebuild where trust is in doubt",
+          "at": "0:Recovery returns"
+        },
+        {
+          "k": "Report",
+          "tag": "Clocks start early",
+          "tone": "amber",
+          "p": "GDPR: 72 hours. SEC: 4 business days. List them in your plan",
+          "at": 2
+        },
+        {
+          "k": "Improve",
+          "tag": "Within 2 weeks",
+          "tone": "cyan",
+          "p": "A blameless review; each finding becomes an owned action",
+          "at": 4
+        },
+        {
+          "k": "Big Venture",
+          "tag": "The review's fix",
+          "tone": "violet",
+          "apart": true,
+          "p": "List and revoke all tokens; detect token creation from unfamiliar places",
+          "at": "5:The fix"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Know when it's an incident",
+          "sub": "And tie severity to business impact",
+          "at": 1
+        },
+        {
+          "text": "Preserve first, contain the identity",
+          "sub": "A new password doesn't end a session",
+          "at": 2
+        },
+        {
+          "text": "Recover clean, report on time, improve",
+          "sub": "Every finding becomes an owned action",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Run a tabletop exercise",
+          "sub": "Two hours, in five steps",
+          "at": "0:then run"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Cloud security operations",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

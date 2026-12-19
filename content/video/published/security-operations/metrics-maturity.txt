@@ -1,0 +1,121 @@
+Cold open
+
+Your quarterly board pack shows two point three million events and eighteen thousand alerts.
+
+Are you any safer? What should the board decide? The pack can't say.
+
+This lesson is about measuring what helps someone decide.
+
+
+Introduction
+
+Welcome back to the last lesson of Security Operations Fundamentals. This one is about measuring detection and response.
+
+You'll choose metrics that inform a decision, define clear clocks for time metrics, and pair speed with quality. Then you'll assess maturity, and report to each audience.
+
+The full lesson is on this page. This video is the map.
+
+
+Measuring to decide
+
+Start with why you measure. Your team produces a lot of activity: alerts closed, scans run, tickets raised. It's easy to count, and says little about whether you're safer.
+
+Good metrics answer a question someone needs answered to make a decision: where to invest, which process is failing, or whether risk is inside the tolerance leadership approved.
+
+A key performance indicator, or KPI, is a metric tied to a target. A key risk indicator, or KRI, signals rising risk, often against a tolerance threshold.
+
+Before you add a metric, write down three things: the decision it informs, who makes that decision, and what value would make them act.
+
+A metric that fails this test is a vanity metric. Threats blocked this month usually is. Nobody changes anything because of it.
+
+If a metric informs no decision, drop it.
+
+
+Time-based metrics
+
+Next, time. The longer an attacker goes unnoticed and unchecked, the more damage they do. Time metrics measure the gaps between the moments of an incident.
+
+Time to detect, or dwell time, runs from the first malicious activity to the first alert. Time to acknowledge, from the alert to an analyst starting work.
+
+Time to contain runs from detection until the attacker can no longer act. And time to recover, until the service is restored to normal.
+
+Each interval is owned by a different part of the program, so measure them separately.
+
+Define each metric's start and stop events in writing. MTTR is used for mean time to respond, to recover and to remediate, often in the same organization.
+
+And prefer the median and a high percentile, such as the ninetieth, over the mean. One long incident can drag an average far from what usually happens.
+
+The long tail is often what leadership most needs to see.
+
+
+Coverage and quality
+
+Fast response means little if your alerts miss most attacks. Coverage and quality metrics show how much the SOC can actually see.
+
+Visibility coverage is the share of assets sending required telemetry. Detection coverage counts priority ATT&CK techniques with a detection that has passed a test in the last quarter.
+
+Alert quality is the fraction of each rule's alerts that were true positives. Exposure tracks known exploited vulnerabilities open on internet-facing assets.
+
+The automation rate shows how much triage and enrichment runs without a person. Source of detection records who found each incident: your detections, hunting, a third party, or the attacker announcing it.
+
+A rising share found by outsiders is a warning sign, however fast the response.
+
+And watch out. When a metric becomes a target, people optimize the number rather than the outcome. Reward fast acknowledgement alone, and analysts close alerts hastily.
+
+So pair each speed metric with a quality metric.
+
+
+Maturity models
+
+Now maturity. Metrics show how a process is performing. Maturity models show how well established and repeatable the capability behind it is.
+
+Most use five or six levels. At the initial level, response depends on individuals. At managed, core processes exist, but vary between people and shifts.
+
+At defined, processes and playbooks are documented and consistent. Quantitatively managed means metrics with targets drive decisions. And optimizing means continuous improvement.
+
+Two public references are widely used: the SOC-CMM, a free self-assessment, and the NIST CSF two point oh, with four Implementation Tiers from Partial to Adaptive.
+
+Record the evidence behind each score, so next year's reassessment can be compared fairly.
+
+But higher is not always better. Set a target level for each area, based on risk.
+
+
+Reporting to audiences
+
+Last, reporting. The same data serves three audiences, at three cadences, in three forms.
+
+Your SOC team needs it daily and weekly: queue health, alert volumes by rule, open incidents.
+
+Security leadership needs it monthly: trends in time and coverage metrics, rules tuned or retired, and exceptions approaching expiry.
+
+Executives and the board need it quarterly: a few key risk indicators against tolerance, significant incidents, maturity against target, and decisions needed.
+
+Remember the board pack from the start? That was Big Venture's, the fictional company in this course. Now it shows four measures.
+
+Median and ninetieth-percentile time to contain: six and thirty-one hours. Priority techniques with tested detections: forty-one of fifty-five.
+
+Internet-facing KEV findings past deadline: two. Incidents found externally: one of fourteen.
+
+Each comes with a trend, and one sentence on what is being done.
+
+
+Recap
+
+Three things to take with you.
+
+Measure to decide. If a metric informs no decision, it's a vanity metric. Drop it.
+
+Pair speed with quality. Define your clocks, report the median and the tail, and put a quality metric beside every time metric.
+
+And set maturity targets by risk. Then report to each audience at its own cadence.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then build a metric set. Audit your metrics, define the clocks, pair speed with quality, score maturity, and draft one board page.
+
+Then take the knowledge check. Complete all six lessons, score eighty percent across the knowledge checks, and sign in to claim your certificate.
+
+This course began with three questions: can we see it, would we notice it, and can we act on it? Keep asking them.
+
+Thank you for learning with me.

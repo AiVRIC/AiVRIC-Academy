@@ -1,0 +1,306 @@
+{
+  "_note": "What is on screen for each numbered section of 05-cloud-operations.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds two: CIEM, read as letters, and SecOps (the next lesson's title). Segment 6 shows the lesson's own figure, the five stages of a typical cloud intrusion. Non-breaking spaces (\u00a0) keep the last words of a line together where a wrap would leave one word alone: one column in segment 3, one note in segment 6 and two cards in segment 7, where a non-breaking hyphen (\u2011) keeps \"short-lived\" whole.",
+  "lessonLabel": "Lesson 5 of 6",
+  "say": [
+    [
+      "CIEM",
+      "C I E M"
+    ],
+    [
+      "SecOps",
+      "sec-ops"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Security Operations Fundamentals \u00b7 Lesson 5",
+      "title": "Cloud security operations",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A cloud access key in a public repository",
+          "sub": "Pushed there by a developer",
+          "at": 0
+        },
+        {
+          "text": "Found and used within minutes",
+          "sub": "No foothold needed: the key calls the APIs",
+          "at": 1
+        },
+        {
+          "text": "What can your SOC see?",
+          "sub": "And how fast does it act?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 6",
+      "title": "Cloud security operations",
+      "items": [
+        {
+          "text": "Shared responsibility in the cloud",
+          "at": "1:shared responsibility"
+        },
+        {
+          "text": "The cloud logs a SOC needs",
+          "at": "1:identify"
+        },
+        {
+          "text": "Posture tools and attack paths",
+          "at": "1:attack paths"
+        },
+        {
+          "text": "Detecting and responding to cloud intrusions",
+          "at": "1:detect and respond"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What changes in the cloud",
+      "title": "What changes <span class=\"grad\">in the cloud</span>",
+      "cols": [
+        {
+          "k": "API-driven",
+          "q": "Everything is a call",
+          "p": "The control-plane audit log matters most",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Ephemeral",
+          "q": "Nothing stays put",
+          "p": "Collection must be central and automatic",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Identity-centric",
+          "q": "Credentials are the perimeter",
+          "p": "Misused identity: the most common\u00a0route\u00a0in",
+          "tone": "violet",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Shared responsibility",
+        "html": "The provider secures facilities, hardware and virtualization.<br><b>You always own your identities, data and configuration.</b>",
+        "at": 4
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Cloud telemetry",
+      "title": "Cloud logs <span class=\"grad\">come in layers</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Control plane",
+          "p": "Management API calls, in every account and region",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Data plane",
+          "p": "Who read which object; sensitive data first",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Network",
+          "p": "Flow, DNS query and load balancer logs",
+          "tone": "amber",
+          "at": 3
+        },
+        {
+          "k": "Workload and cluster",
+          "p": "Host and container runtime events; Kubernetes audit logs",
+          "tone": "violet",
+          "at": "3:workload and cluster"
+        }
+      ],
+      "note": {
+        "html": "Send it all to <b>a dedicated logging account</b>, with retention locks.",
+        "at": 4
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "Posture management",
+      "title": "Posture management: <span class=\"grad\">find the attack path</span>",
+      "head": [
+        "Capability",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "CSPM",
+            "Checks configuration against policy"
+          ],
+          "at": "1:CSPM"
+        },
+        {
+          "cells": [
+            "CIEM",
+            "Finds excessive, unused or risky access"
+          ],
+          "at": "1:finds excessive"
+        },
+        {
+          "cells": [
+            "CWPP",
+            "Protects hosts, containers and functions"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "DSPM",
+            "Finds sensitive data and who can reach it"
+          ],
+          "at": "2:DSPM"
+        },
+        {
+          "cells": [
+            "CNAPP",
+            "Combines them; links findings into attack paths"
+          ],
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "One attack path matters more than <b>a thousand isolated findings</b>.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "How cloud attacks unfold",
+      "title": "How cloud attacks <span class=\"grad\">unfold</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:recognizable pattern"
+      },
+      "notes": [
+        {
+          "text": "Getting in: leaked keys, phished accounts",
+          "at": 1
+        },
+        {
+          "text": "Moving up: over-broad permissions",
+          "at": "2:moving up"
+        },
+        {
+          "text": "Staying and hiding: new keys, logs\u00a0disabled",
+          "at": 3
+        },
+        {
+          "text": "Each stage is a chance to detect",
+          "at": "5:Each stage"
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Detect and respond",
+      "title": "Detect and respond <span class=\"grad\">in the cloud</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Watch the unavoidable",
+          "p": "Logging changed, new keys, wider permissions, unused regions",
+          "tone": "amber",
+          "at": 1
+        },
+        {
+          "k": "Disable the credential",
+          "p": "Disable or rotate it, and revoke its active\u00a0sessions",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Preserve evidence",
+          "p": "Snapshot disks, export logs, tag resources",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Isolate, don't terminate",
+          "p": "Move workloads to a deny-all network rule",
+          "tone": "cyan",
+          "at": "3:Isolate"
+        },
+        {
+          "k": "Review the identity",
+          "p": "Everything it did, in the audit log",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Non-human identities",
+          "p": "An owner, least privilege, short\u2011lived\u00a0credentials",
+          "tone": "violet",
+          "at": "7:non-human identity"
+        }
+      ],
+      "note": {
+        "html": "Big Venture: leaked key <b>disabled within 4 minutes</b>.",
+        "at": "5:within four minutes"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Credentials are the perimeter",
+          "sub": "Most cloud breaches start on your side; disable a leaked key first",
+          "at": 1
+        },
+        {
+          "text": "Protect the audit log",
+          "sub": "On everywhere, out of production administrators' reach",
+          "at": 2
+        },
+        {
+          "text": "Paths, not lists",
+          "sub": "One attack path outweighs a thousand findings",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Check your cloud basics",
+          "sub": "Five checks; allow an hour",
+          "at": "0:then check"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "SecOps metrics and maturity",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
