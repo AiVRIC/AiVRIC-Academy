@@ -67,3 +67,27 @@ The content area is about 1660 by 640 pixels. The limits below are what fits; te
 
 - Look at the `--stills` frames for every segment: nothing clipped, nothing overlapping the captions or the chapter label.
 - After a narrated render, the transcript (`.txt`) should match the script, and the `.vtt` captions should line up with the speech.
+
+## Publishing a video
+
+The `.mp4` files are too large for the repository. They live in a Cloudflare R2 bucket; the site keeps only what the lesson page needs.
+
+```
+node tools/video/publish.mjs <render-output-dir> --course <course-slug>            # prepare: free, local
+node tools/video/publish.mjs <render-output-dir> --course <course-slug> --upload   # and upload the .mp4 files
+node tools/build.mjs
+```
+
+`publish.mjs` reads every `<nn>-<lesson>.mp4` in the folder, with the files `render.mjs` wrote beside it, and:
+
+- copies the poster to `assets/learn/video/<course>/<lesson>.jpg`
+- copies the transcript to `content/video/published/<course>/<lesson>.txt`
+- records the video in `content/video/published.json`: its name in storage, length, size and chapters
+
+A lesson page shows the player once its lesson is in `published.json` and `base` there is set to the public address of the bucket. With `base` empty, pages are built without a player.
+
+The name in storage carries a short hash of the file (`01-what-grc-is.2c879aa6.mp4`), so a re-rendered video gets a new address and nobody is shown a stale copy. Old files can be deleted from the bucket once the site has been rebuilt and deployed.
+
+`--upload` sends the files through the Cloudflare API to the bucket named in `published.json`. It needs an API token with the **Workers R2 Storage: Edit** permission: in the cloud environment it is saved as a network secret for `api.cloudflare.com` and never read by the tool; elsewhere, pass it as `CLOUDFLARE_API_TOKEN`.
+
+The player is `assets/learn/video.js` and `video.css`: a play button over the poster, chapter buttons that jump to their moment, the learner's place remembered in the browser, and the transcript under the video. The videos carry their own captions, so no caption track is loaded.
