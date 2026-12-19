@@ -1,0 +1,323 @@
+{
+  "_note": "What is on screen for each numbered section of 06-assurance.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice and model come from _course.json; \"say\" adds this lesson's pronunciations to the course's.",
+  "lessonLabel": "Lesson 6 of 8",
+  "say": [
+    [
+      "CPA",
+      "C P A"
+    ],
+    [
+      "IT forgot",
+      "I T forgot"
+    ],
+    [
+      "HR",
+      "H R"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "GRC Management Fundamentals · Lesson 6",
+      "title": "Assurance: testing, evidence and audits",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Accounts disabled within one business day",
+          "sub": "What the policy says",
+          "at": 0
+        },
+        {
+          "text": "Three accounts active for a week",
+          "sub": "What the test found",
+          "at": "1:three accounts"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 8",
+      "title": "Assurance: testing, evidence and audits",
+      "items": [
+        {
+          "text": "Test of design or test of operating effectiveness",
+          "at": "1:how to tell"
+        },
+        {
+          "text": "Evidence that is audit-ready",
+          "at": "1:what makes evidence"
+        },
+        {
+          "text": "How SOC 2 and ISO 27001 audits work",
+          "at": "1:how SOC"
+        },
+        {
+          "text": "From a finding to a validated fix",
+          "at": "1:how to turn"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "What assurance is",
+      "title": "What assurance is, and <span class=\"grad\">who gives it</span>",
+      "figure": {
+        "index": 0,
+        "at": 1
+      },
+      "notes": [
+        {
+          "text": "Management self-assessment",
+          "at": 3
+        },
+        {
+          "text": "Second-line monitoring",
+          "at": 4
+        },
+        {
+          "text": "Internal audit",
+          "at": 5
+        },
+        {
+          "text": "External audit or assessment",
+          "at": 6
+        }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Design versus operating",
+      "title": "Two questions: <span class=\"grad\">design, then operation</span>",
+      "left": {
+        "tag": "Test of design",
+        "k": "Would it meet its objective?",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Walk one instance through, start to finish",
+            "at": "1:The tester walks"
+          },
+          {
+            "text": "Design comes first",
+            "at": 3
+          },
+          {
+            "text": "Big Venture's offboarding control: passes",
+            "at": "4:Its offboarding"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Test of operating effectiveness",
+        "k": "Did it actually operate?",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Consistently and as designed, across a defined period",
+            "at": "2:consistently"
+          },
+          {
+            "text": "Instances checked from across the period",
+            "at": "2:The tester checks"
+          },
+          {
+            "text": "Big Venture: three accounts active for a week",
+            "at": "4:On operation"
+          },
+          {
+            "text": "The tester, not the owner, picks the sample",
+            "at": "5:So the tester"
+          }
+        ]
+      },
+      "note": {
+        "html": "Inquiry alone is <b>not evidence</b>.",
+        "at": "6:inquiry alone"
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "Evidence that stands up",
+      "title": "Evidence that <span class=\"grad\">stands up</span>",
+      "head": [
+        "Control",
+        "Weak evidence",
+        "Strong evidence"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Quarterly access review",
+            "An email saying the reviews are done",
+            "Identity-system export: every account, each decision"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Offboarding",
+            "A hand-edited spreadsheet marked \"done\"",
+            "HR termination report matched to deactivation logs"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Backups",
+            "A policy stating backups run nightly",
+            "Job logs and a dated restore test"
+          ],
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "<b>Continuous collection</b> beats the scramble.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "How audits work",
+      "title": "How <span class=\"grad\">SOC 2 and ISO 27001</span> audits work",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "SOC 2 Type I",
+          "p": "Design at a point in time",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "SOC 2 Type II",
+          "p": "Design and operation over a period",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Bridge letter",
+          "p": "From management, not the auditor",
+          "tone": "amber",
+          "at": "3:A bridge letter"
+        },
+        {
+          "k": "ISO 27001 Stage 1",
+          "p": "Design and documentation; judges readiness",
+          "tone": "green",
+          "at": "4:Stage 1"
+        },
+        {
+          "k": "ISO 27001 Stage 2",
+          "p": "Is the system implemented and working?",
+          "tone": "green",
+          "at": "4:Stage 2"
+        },
+        {
+          "k": "Surveillance audits",
+          "p": "At least annually, in a three-year cycle",
+          "tone": "violet",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "A report or a certificate: neither says an organization is <b>secure</b>.",
+        "at": "6:Neither"
+      }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "Findings and corrective action",
+      "title": "From a finding to a <span class=\"grad\">validated fix</span>",
+      "steps": [
+        {
+          "k": "Severity",
+          "p": "The risk it leaves open",
+          "at": 1
+        },
+        {
+          "k": "Root cause",
+          "p": "Something you can change",
+          "at": 2
+        },
+        {
+          "k": "Correction",
+          "p": "Fixes the instance",
+          "at": 3
+        },
+        {
+          "k": "Corrective action",
+          "p": "Removes the cause",
+          "at": "3:A corrective action"
+        },
+        {
+          "k": "Retest",
+          "p": "Someone other than the owner validates the fix",
+          "at": "4:It closes"
+        }
+      ],
+      "note": {
+        "html": "Loosening the control is a risk decision, <b>not a fix</b>.",
+        "at": 6
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Design first, then operation",
+          "sub": "Two tests, and what separates Type I from Type II",
+          "at": 1
+        },
+        {
+          "text": "Evidence, collected as the control runs",
+          "sub": "From the system of record, covering the whole period",
+          "at": 2
+        },
+        {
+          "text": "A finding closes when the retest passes",
+          "sub": "Not when the owner says it is fixed",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Test one control yourself",
+          "sub": "One that runs often, such as change approval or offboarding",
+          "at": "0:then try"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Running the program: cadence, metrics and reporting",
+        "at": "1:The next lesson"
+      }
+    },
+    "10": {
+      "template": "still",
+      "kicker": "See it in AiVRIC Enterprise Vision",
+      "title": "From finding to fix to proof",
+      "text": "A short look is at the end of this page.",
+      "image": "poam",
+      "caption": "Demo workspace · sample data"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "_note": "What is on screen for each numbered section of 03-frameworks.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. \"say\" is this lesson's pronunciation, applied before the course's own list in _course.json.",
+  "lessonLabel": "Lesson 3 of 8",
+  "say": [
+    [
+      "NIST SP 800-53",
+      "Nist special publication eight hundred fifty-three"
+    ],
+    [
+      "800-53",
+      "eight hundred fifty-three"
+    ],
+    [
+      "NIST",
+      "Nist"
+    ],
+    [
+      "CSF",
+      "C S F"
+    ],
+    [
+      "CIS",
+      "C I S"
+    ],
+    [
+      "PCI DSS",
+      "P C I D S S"
+    ],
+    [
+      "GDPR",
+      "G D P R"
+    ],
+    [
+      "CPA",
+      "C P A"
+    ],
+    [
+      "US",
+      "U S"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "GRC Management Fundamentals · Lesson 3",
+      "title": "Frameworks, standards and regulations",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "A SOC 2 report",
+          "sub": "A US customer asks for it",
+          "at": 0
+        },
+        {
+          "text": "An ISO/IEC 27001 certificate",
+          "sub": "A European hospital group wants one",
+          "at": "0:A European"
+        },
+        {
+          "text": "HIPAA",
+          "sub": "Applies, whatever you prefer",
+          "at": "0:And HIPAA"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 8",
+      "title": "Frameworks, standards and regulations",
+      "items": [
+        {
+          "text": "Tell laws, contracts and frameworks apart",
+          "at": "1:tell laws"
+        },
+        {
+          "text": "What the main frameworks each are",
+          "at": "1:what the main"
+        },
+        {
+          "text": "Choose and sequence them",
+          "at": "1:how to choose"
+        },
+        {
+          "text": "Map one control to many requirements",
+          "at": "1:how to map"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Must, agreed, chosen",
+      "title": "Where does its <span class=\"grad\">authority</span> come from?",
+      "cols": [
+        {
+          "k": "Must",
+          "tone": "amber",
+          "q": "What must we do, whatever we prefer?",
+          "p": "Laws and regulations",
+          "at": 1
+        },
+        {
+          "k": "Agreed",
+          "tone": "violet",
+          "q": "What did we sign up to?",
+          "p": "Contractual obligations",
+          "at": 2
+        },
+        {
+          "k": "Chosen",
+          "tone": "cyan",
+          "q": "What do we use to organize and prove our work?",
+          "p": "Standards and frameworks",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Definition",
+        "at": "4:A framework is",
+        "html": "A <b>framework</b> is a published, structured set of requirements, outcomes or controls that an organization uses to <b>build, measure or demonstrate</b> its security program. A framework only becomes mandatory when a <b>law, regulation or contract</b> makes it so."
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Certificate or report",
+      "title": "A certificate, or <span class=\"grad\">a report</span>",
+      "left": {
+        "tag": "Certifiable standard",
+        "k": "ISO/IEC 27001",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "An information security management system",
+            "at": "1:information security"
+          },
+          {
+            "text": "Clauses 4 to 10: all apply",
+            "at": 2
+          },
+          {
+            "text": "Annex A: 93 controls · Statement of Applicability",
+            "at": "2:Annex A"
+          },
+          {
+            "text": "A certificate for a defined scope",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "tag": "Attestation framework",
+        "k": "SOC 2",
+        "tone": "green",
+        "at": 4,
+        "items": [
+          {
+            "text": "Examined by a licensed CPA firm",
+            "at": "4:A licensed"
+          },
+          {
+            "text": "Against the Trust Services Criteria",
+            "at": "4:Trust Services"
+          },
+          {
+            "text": "A report with an opinion · no pass mark",
+            "at": "4:issues a report"
+          },
+          {
+            "text": "Security always · four categories optional",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "Neither shows that you meet <b>HIPAA, the GDPR or PCI DSS</b>.",
+        "at": "6:Neither"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The voluntary frameworks",
+      "title": "Voluntary frameworks: <span class=\"grad\">nothing is issued</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "NIST CSF 2.0",
+          "p": "Outcomes, not controls, in six functions",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "NIST SP 800-53 Rev. 5",
+          "p": "A detailed catalog of security and privacy controls",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "CIS Controls v8",
+          "p": "A prioritized set of 18 controls",
+          "tone": "green",
+          "at": 3
+        },
+        {
+          "k": "Report to the board",
+          "p": "In the six CSF functions",
+          "tone": "cyan",
+          "at": "4:It reports"
+        },
+        {
+          "k": "Write controls",
+          "p": "Borrowing 800-53 wording",
+          "tone": "violet",
+          "at": "4:It borrows"
+        },
+        {
+          "k": "Decide what to fix first",
+          "p": "CIS IG1, the essential baseline",
+          "tone": "green",
+          "at": "4:And it uses"
+        }
+      ],
+      "note": {
+        "html": "The scheduling company uses all three. <b>None is audited.</b>",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "Choosing and sequencing",
+      "title": "Choose by <span class=\"grad\">who is asking</span>",
+      "steps": [
+        {
+          "k": "The law",
+          "p": "What does the law require?",
+          "at": 1
+        },
+        {
+          "k": "Customers",
+          "p": "What do customers require?",
+          "at": 2
+        },
+        {
+          "k": "The business",
+          "p": "What does the business need?",
+          "at": 3
+        },
+        {
+          "k": "One control set",
+          "p": "Against both frameworks and legal obligations",
+          "at": "4:builds one control set"
+        },
+        {
+          "k": "SOC 2 first",
+          "p": "It unblocks the most revenue",
+          "at": "4:It takes"
+        }
+      ],
+      "note": {
+        "html": "Then ISO/IEC 27001, on <b>the same controls and evidence</b>.",
+        "at": "4:Then it pursues"
+      }
+    },
+    "7": {
+      "template": "figure",
+      "chapter": "Crosswalks",
+      "title": "Crosswalks: <span class=\"grad\">one control, many requirements</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:Take one control",
+        "caption": "One control answers six requirements. Most mappings are partial."
+      },
+      "notes": [
+        {
+          "text": "Common control set: written, owned and tested once",
+          "at": "1:it becomes"
+        },
+        {
+          "text": "SOC 2 CC6.1: MFA is a partial match",
+          "at": "2:only partly"
+        },
+        {
+          "text": "Equivalent · Partial · Broader · Related",
+          "at": "3:equivalent"
+        },
+        {
+          "text": "Record the edition, owner and last review",
+          "at": "4:Record"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Must, agreed or chosen",
+          "sub": "Sort every name by where its authority comes from",
+          "at": 1
+        },
+        {
+          "text": "Certificate, report or structure",
+          "sub": "ISO/IEC 27001, SOC 2, the voluntary frameworks",
+          "at": 2
+        },
+        {
+          "text": "One common control set",
+          "sub": "Every mapping marked: equivalent, partial, broader or related",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build a one-page crosswalk",
+          "sub": "Forty-five minutes and a spreadsheet",
+          "at": "0:then build"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Risk management: from register to decision",
+        "at": "1:The next lesson"
+      }
+    },
+    "10": {
+      "template": "still",
+      "kicker": "See it in AiVRIC Enterprise Vision",
+      "title": "One baseline, crosswalked",
+      "text": "A short look is at the end of this page.",
+      "image": "crosswalk",
+      "caption": "Demo workspace · sample data"
+    }
+  }
+}
