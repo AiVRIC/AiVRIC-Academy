@@ -13,7 +13,12 @@ const RETIRED = /CloudSignals\+|Vision AI|Vision Enterprise|AiVRIC Eval|AIRE Sec
 const PRODUCT = /AiVRIC|CloudSignals|AISignals|RiskOps|Enterprise Vision|Client Vision|Black Kite/;
 // Platform-school courses are ABOUT the products, so product names are expected there;
 // Foundations courses stay vendor-neutral. Retired names are forbidden everywhere.
+// A course can loosen a rule for itself in course.json: "review": { "products": true } lets it name AiVRIC products (a course
+// on selling the platform), and "review": { "claimWords": true } lets it use "compliant" and "certified" (a course that teaches
+// what may and may not be claimed has to say the words). Percentages stay inside marked examples unless the school is Platform.
 const PLATFORM = course.school === 'platform';
+const RV = course.review || {};
+const NAMES_OK = PLATFORM || RV.products === true, CLAIMS_OK = PLATFORM || RV.claimWords === true;
 let fail = 0;
 for (const l of course.lessons) {
   const h = join(dir, `${l.slug}.html`), j = join(dir, `${l.slug}.json`);
@@ -25,8 +30,8 @@ for (const l of course.lessons) {
   for (const m of html.matchAll(/class="([^"]+)"/g)) for (const k of m[1].split(/\s+/)) if (!ALLOWED.has(k)) issues.push(`class ${k}`);
   if (/<script|style="|<img|<a\s/i.test(html)) issues.push('script, inline style, image or link');
   if (RETIRED.test(html)) issues.push('retired name: ' + html.match(RETIRED)[0]);
-  if (!PLATFORM && PRODUCT.test(text)) issues.push('product name: ' + text.match(PRODUCT)[0]);
-  if (!PLATFORM) for (const m of text.matchAll(/[^.]*\b(compliant|certified)\b[^.]*\./gi)) issues.push('claim word: "' + m[0].trim().slice(0, 110) + '"');
+  if (!NAMES_OK && PRODUCT.test(text)) issues.push('product name: ' + text.match(PRODUCT)[0]);
+  if (!CLAIMS_OK) for (const m of text.matchAll(/[^.]*\b(compliant|certified)\b[^.]*\./gi)) issues.push('claim word: "' + m[0].trim().slice(0, 110) + '"');
   // figures are allowed only inside a marked example (an lx-note headed "Example"), where they are a fictional company's
   const plain = html.replace(/<aside class="lx-note"><p class="lx-note-k">Example<\/p>[\s\S]*?<\/aside>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
   if (!PLATFORM) for (const m of plain.matchAll(/[^.]*\d+(\.\d+)?\s?%[^.]*\./g)) issues.push('percentage: "' + m[0].trim().slice(0, 110) + '"');
@@ -43,7 +48,7 @@ for (const l of course.lessons) {
   checks.forEach((q, i) => { if (q.options?.length !== 4 || !(q.answer >= 0 && q.answer < 4) || !q.why) issues.push(`check ${i + 1} malformed`); });
   if (checks.length < 4) issues.push(`${checks.length} checks`);
   if (new Set(pos).size < 2) issues.push('every answer in the same position');
-  if (RETIRED.test(JSON.stringify(checks)) || (!PLATFORM && PRODUCT.test(JSON.stringify(checks)))) issues.push('name in checks');
+  if (RETIRED.test(JSON.stringify(checks)) || (!NAMES_OK && PRODUCT.test(JSON.stringify(checks)))) issues.push('name in checks');
   console.log(`${issues.length ? 'FIX ' : 'OK  '} ${l.slug.padEnd(12)} ${String(words).padStart(5)} words, ${checks.length} checks, answers at ${pos.join('')}` + (issues.length ? '\n       - ' + issues.join('\n       - ') : ''));
   if (issues.length) fail++;
 }

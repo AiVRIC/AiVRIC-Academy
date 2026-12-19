@@ -90,6 +90,10 @@
 .lxn-sheet-continue small { display: block; margin-bottom: 6px; font: 600 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #2ee59d; }
 .lxn-sheet-continue b { display: block; font: 500 17px/1.35 Inter, system-ui, sans-serif; color: var(--mnav-ink); }
 
-@media (max-width: 1180px) { .lxn-grid { grid-template-columns: minmax(0, 1fr) 360px; } .lxn-preview { height: 436px; } .lxn .mnav-login.lxn-out { display: none; } }
-@media (max-width: 1100px) { .lxn .mnav-bar { gap: 18px; } .lxn-wide { display: none; } .lxn-tight { display: inline; } }
+/* five menus: as the bar narrows, the link to aivric.com goes first, then the long school names take their short form
+   ("Platform", "Sales"), then the gaps close up. Below 1024px the kit's phone menu takes over. */
+@media (max-width: 1340px) { .lxn .mnav-login.lxn-out { display: none; } }
+@media (max-width: 1240px) { .lxn-wide { display: none; } .lxn-tight { display: inline; } }
+@media (max-width: 1180px) { .lxn-grid { grid-template-columns: minmax(0, 1fr) 360px; } .lxn-preview { height: 436px; } }
+@media (max-width: 1100px) { .lxn .mnav-bar { gap: 16px; } .lxn .mnav-trigger { padding-left: 9px; padding-right: 9px; } }
 @media (prefers-reduced-motion: reduce) { .lxn-shot img, .lxn-item, .lxn-n, .lxn-continue span { transition: none; } }
