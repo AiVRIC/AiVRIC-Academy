@@ -1,0 +1,153 @@
+<section class="lx-sec" id="select">
+  <h2><span class="lx-n">1</span>Where controls come from</h2>
+  <p>A control earns its place in a PIMS for one of two reasons: a risk in the register needs it, or an obligation demands it. Obligations come from law, customer contracts and the organization's own notices. Clause 6.1.3 of ISO/IEC 27701:2025 turns that into a sequence: choose how each risk will be treated, determine the controls needed, compare them with Annex A so that nothing necessary has been overlooked, and record the result.</p>
+  <p>Annex A is a completeness check, not a shopping list. A team that starts from the annex produces a statement that looks full and explains nothing. A team that starts from the risk register and the obligations can say why each control is there.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>Statement of Applicability</strong> (SoA) is the record of the organization's position on every control: whether it applies, why, whether it is implemented, and where the evidence is. A certification auditor uses it to plan what to test.</p></aside>
+  <p>Work from a licensed copy of the standard. Control identifiers changed between the 2019 and 2025 editions, so a template built on the older edition needs a crosswalk before any row can be trusted.</p>
+</section>
+
+<section class="lx-sec" id="tables">
+  <h2><span class="lx-n">2</span>Three tables, decided by role</h2>
+  <p>Annex A holds its controls in three tables, and the scope statement decides which ones the organization must answer. Annex B gives implementation guidance for them.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Controls for PII controllers</p><p>Topics such as purposes and lawful basis, consent, impact assessment, processor contracts, obligations to individuals, minimization, retention and transfers. Corvane answers these for its marketing, recruiting, employee and billing data.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Controls for PII processors</p><p>Topics such as the customer agreement, acting only on documented instructions, helping the customer answer rights requests, return or disposal of data, and subcontractors. Corvane answers these for clinics', fitness chains' and councils' data.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Security controls for both roles</p><p>Topics such as access, logging, cryptography, supplier agreements, incident response and secure development, applied to PII. Most are already run by the ISMS.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">What the split means</p><p>An organization that holds both roles, as Corvane does, completes all three tables. A pure processor can exclude the controller table only if the record of processing shows no controller activity in scope.</p></div>
+  </div>
+  <p>For the shared security table, do not copy the ISMS statement. Point each row to the ISMS control that satisfies it, then say what differs for PII: which systems, which data, which extra evidence. A row that says only "see ISMS" suggests nobody checked whether the security control covers the personal data in scope.</p>
+</section>
+
+<section class="lx-sec" id="layout">
+  <h2><span class="lx-n">3</span>Laying out the statement</h2>
+  <p>One row per control, grouped into a section for each table so the role is carried by the section and not repeated in a column. A workable design uses these columns:</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Column</th><th>What goes in it</th><th>Common fault</th></tr></thead>
+      <tbody>
+        <tr><td>Control identifier and descriptor</td><td>The identifier from the current edition and a short descriptor in your own words</td><td>Identifiers from the older edition; titles copied from the standard</td></tr>
+        <tr><td>Program domain</td><td>The internal domain the control belongs to, such as rights requests or vendor management</td><td>Left blank, so nobody can find the owner</td></tr>
+        <tr><td>Applicability</td><td>Applicable or Excluded</td><td>"Excluded" used to mean "not done yet"</td></tr>
+        <tr><td>Status</td><td>One value from a defined scale</td><td>A scale with no test behind each value</td></tr>
+        <tr><td>Justification</td><td>Why the control is needed, and where it falls short</td><td>"Required by the standard"</td></tr>
+        <tr><td>Notes and evidence</td><td>Governance reference, evidence list and mapped internal controls</td><td>"Policy exists"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The status scale needs a definition for each value, or every owner will rate their own control generously. One common design has four values:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Fully implemented</p><p>Designed, operating everywhere in scope, and validated in the current cycle. The row carries a validation date.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Largely implemented</p><p>Operating across scope, with a named minor gap in coverage or evidence.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Partially implemented</p><p>Working in some services or documented but not yet operating consistently.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Not implemented</p><p>Applicable, and absent. It still belongs in the statement.</p></div>
+  </div>
+  <p>Two rules keep the scale honest. A control not validated this cycle cannot be rated Fully, mirroring the risk methodology's rule that an unvalidated control is scored as absent. And every row rated below Fully carries a reference to an item in the plan of action and milestones (POA&amp;M) with an owner and a date.</p>
+  <p>Around the tables sit short sections: column definitions, a summary of positions, the exclusions, and a table showing where each of clauses 4 to 10 is evidenced.</p>
+</section>
+
+<section class="lx-sec" id="evidence">
+  <h2><span class="lx-n">4</span>Justification and evidence</h2>
+  <p>The justification answers three things in two or three sentences: why this control is necessary here, which risk or obligation it traces to, and where the current implementation falls short. Teams leave out the last part, and it is the part that earns an auditor's trust. Excluded rows need one too: the activity does not exist, and the record of processing confirms it.</p>
+  <p>The evidence cell works best as three blocks, always in the same order:</p>
+  <ul class="lx-checklist">
+    <li><strong>Governance reference.</strong> The section of the privacy program document, standard or procedure that requires the control, with its version.</li>
+    <li><strong>Evidence list.</strong> The specific records that show it operating: a register, a ticket queue, a signed agreement set, a test result, each with its location.</li>
+    <li><strong>Mapped controls.</strong> The identifiers of the internal catalog controls, including ISMS controls, that deliver it.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's row for the processor control on helping customers meet their obligations to individuals reads: Applicable; Largely implemented. Justification: customers are controllers and rely on Corvane to route and support rights requests, as the processing agreement requires; the referral path works for requests arriving at support, but requests sent to sales contacts are not yet logged. Governance reference: rights request procedure, referral path. Evidence: referral log for two quarters, the standard processing agreement, one referral traced end to end. Mapped controls: two catalog entries. POA&amp;M: one item, owned by the support lead.</p></aside>
+</section>
+
+<section class="lx-sec" id="beyond">
+  <h2><span class="lx-n">5</span>Controls beyond Annex A</h2>
+  <p>Annex A is general. Clause 6.1.3 expects the organization to add whatever else its risks require, and the statement should list these in their own section with the same columns. They usually come from sector obligations, such as rules for health records; from architecture, such as keeping one customer's data separate from another's; and from promises about what the organization will not do.</p>
+  <p>A <strong>maintained restraint</strong> is a decision not to carry out a kind of processing, recorded as a control because other risk scores depend on it. Corvane holds three: no biometric identification of staff or attendees, no decision with a significant effect on a person made solely by the rota feature without a manager confirming it, and no training of models on one customer's data for the benefit of another.</p>
+  <p>A restraint written as a sentence in a policy is a hope. To count as a control it needs an owner, a gate that would stop a violation (the change process asks the question for every new feature and vendor), a detection test that would find one (a periodic search of the record of processing, the AI use case register and the codebase), and a validation date.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Restraints fail quietly. If discovery finds an experiment that pooled several customers' scheduling data to tune the rota model, the restraint was never implemented, whatever the statement says. Change the status that day, open a risk, and treat it as a finding about the gate.</p></aside>
+</section>
+
+<section class="lx-sec" id="mapping">
+  <h2><span class="lx-n">6</span>Mapping to laws and other frameworks</h2>
+  <p>Customers and regulators ask the same question in different vocabularies, so the control set is mapped to the laws and frameworks that matter. A mature program uses more than one method:</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Domain mapping</p><p>Each program domain names its primary legal provision and framework function. Coarse, but enough for a customer questionnaire.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Row to catalog</p><p>Each SoA row lists the internal catalog controls that deliver it. This is the mapping auditors test.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Procedure annex</p><p>Each procedure ends with a small table: the privacy standard, the security standard and the internal catalog.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Regime table</p><p>The scope statement lists each law, whether it applies and which obligations it engages. The SoA cites it and does not repeat it.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Most protective baseline</p><p>Where laws differ, the control is built to the strictest applicable requirement, as a policy choice, so one control serves all of them.</p></div>
+  </div>
+  <p>A mapping claims that a control addresses a topic, and nothing more. A row mapped to a GDPR article does not show that the article is satisfied, just as a certificate shows that the management system meets the standard, not that the organization complies with any law. Have counsel confirm the legal side of a mapping before a customer sees it.</p>
+</section>
+
+<section class="lx-sec" id="consistent">
+  <h2><span class="lx-n">7</span>The consistency test and the pre-audit check</h2>
+  <p>The SoA is one of four records that describe the same controls. An auditor reads them side by side, and disagreement is an easy finding to write.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 270" role="img" aria-labelledby="fig7-t fig7-d">
+      <title id="fig7-t">The consistency test for one Statement of Applicability row</title>
+      <desc id="fig7-d">A box on the left shows one SoA row with a status of Fully implemented. Three arrows lead to three boxes on the right, each a question. Validation record: was the control tested this cycle? Risk register: does the residual band agree with the status? Plan of action: is there no open item against this control? A line beneath reads: any answer of no means one of the records is wrong.</desc>
+      <defs>
+        <marker id="fig7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="84" width="220" height="76" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="130" y="114" text-anchor="middle" fill="#eef2f8" font-weight="600">One SoA row</text>
+        <text x="130" y="134" text-anchor="middle">status: Fully implemented</text>
+        <rect x="440" y="20" width="300" height="60" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="590" y="45" text-anchor="middle" fill="#eef2f8" font-weight="600">Validation record</text>
+        <text x="590" y="64" text-anchor="middle">Was the control tested this cycle?</text>
+        <rect x="440" y="92" width="300" height="60" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="590" y="117" text-anchor="middle" fill="#eef2f8" font-weight="600">Risk register</text>
+        <text x="590" y="136" text-anchor="middle">Does the residual band agree?</text>
+        <rect x="440" y="164" width="300" height="60" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="590" y="189" text-anchor="middle" fill="#eef2f8" font-weight="600">Plan of action and milestones</text>
+        <text x="590" y="208" text-anchor="middle">Is there no open item against it?</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M240 108 L436 52" marker-end="url(#fig7-arrow)"/>
+          <path d="M240 122 L436 122" marker-end="url(#fig7-arrow)"/>
+          <path d="M240 136 L436 192" marker-end="url(#fig7-arrow)"/>
+        </g>
+        <text x="380" y="254" text-anchor="middle" fill="#eef2f8">Any answer of "no" means one of the records is wrong.</text>
+      </g>
+    </svg>
+    <figcaption>Run the three questions for every row rated Fully implemented. For any lower rating, reverse the last one: an open item must exist.</figcaption>
+  </figure>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's draft rates the controller control on retention as Fully implemented. The risk register holds a High risk, likelihood 4 by severity 3, that recruiting records are kept indefinitely because the deletion job was never validated. Both cannot be true. The privacy manager lowers the status to Partially, links the row to the risk and opens a POA&amp;M item.</p></aside>
+  <p>Before the statement goes to the certification body, run a completion check:</p>
+  <ul class="lx-checklist">
+    <li>Every control in the licensed copy has a row, under its current identifier.</li>
+    <li>Every exclusion has a justification tied to the record of processing, and an approval.</li>
+    <li>Every Fully rating has a validation date inside the cycle.</li>
+    <li>Every lower rating has a POA&amp;M reference, an owner and a date.</li>
+    <li>Evidence cells name a document, version and location that a stranger could find.</li>
+    <li>The summary counts equal the rows, and equal the counts quoted in the risk summary.</li>
+    <li>Roles match the scope statement, and the approvals are signed and dated.</li>
+  </ul>
+  <p>Who approves the statement is covered in "Governance: the charter, the DPO and who decides"; how the auditor uses it, in "Measuring, auditing and certifying the PIMS".</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: reconcile ten rows</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick ten rows</strong> from your SoA rated at the top of your scale, spread across the controller, processor and shared sections.</li>
+    <li><strong>Find the validation.</strong> For each row, locate the record of the last test: what was tested, by whom and when.</li>
+    <li><strong>Search the risk register</strong> for each control's topic. List every risk rated High or Critical that depends on a control you have rated as implemented.</li>
+    <li><strong>Check the plan of action</strong> for open items against the ten controls.</li>
+    <li><strong>Correct the record that is wrong.</strong> Lower the status, rescore the risk or close the stale item, and note why.</li>
+    <li><strong>Rewrite one justification</strong> so that it states the need, the obligation or risk, and the shortfall.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Statement of Applicability (SoA)</dt><dd>The control-by-control record of what applies, why, its implementation status and where the evidence is.</dd></div>
+    <div><dt>Applicability</dt><dd>Whether a control is needed given the organization's roles, risks and obligations, as distinct from whether it is implemented.</dd></div>
+    <div><dt>Exclusion</dt><dd>A recorded and justified decision that a control does not apply because the activity it governs does not exist in scope.</dd></div>
+    <div><dt>Status scale</dt><dd>A defined set of implementation ratings, each with a test that an owner and an auditor would apply the same way.</dd></div>
+    <div><dt>Additional control</dt><dd>A control the organization adds beyond Annex A because its own risks or obligations require it.</dd></div>
+    <div><dt>Maintained restraint</dt><dd>A decision not to carry out a kind of processing, recorded as a control with an owner, a gate and a detection test.</dd></div>
+    <div><dt>Crosswalk</dt><dd>A table matching identifiers in one edition or framework to those in another.</dd></div>
+    <div><dt>Control catalog</dt><dd>The organization's own numbered list of controls, to which SoA rows, procedures and frameworks are mapped.</dd></div>
+    <div><dt>Plan of action and milestones (POA&amp;M)</dt><dd>The tracked list of gaps, each with an owner, a due date and a link to the control and risk it closes.</dd></div>
+  </dl>
+</section>

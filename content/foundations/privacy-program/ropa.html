@@ -1,0 +1,160 @@
+<section class="lx-sec" id="hub">
+  <h2><span class="lx-n">1</span>Why the record is the hub</h2>
+  <p>Data Security and Privacy Fundamentals introduced the record of processing as a legal duty under Article 30 of the GDPR. In a PIMS it does a second job: it is the one place that says what the organization actually does with personal data, and every other document in the set either reads from it or is checked against it.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>record of processing</strong> (RoPA) is a structured list of the organization's processing activities. Each entry states one purpose, the role the organization plays, the people and data involved, where the data goes, how long it is kept and how it is protected, with a named owner.</p></aside>
+  <p>ISO/IEC 27701:2025 addresses this record twice in Annex A: once among the controller controls and once among the processor controls, each on keeping records of the processing. (Its terms PII, PII principal, PII controller and PII processor correspond to the GDPR's personal data, data subject, controller and processor.) Work from a licensed copy for the exact wording.</p>
+  <p>Build it early, because nothing downstream can be finished without it. The scope statement lists activities and roles; the risk register scores risks per activity; rights searches need to know which systems to look in. If each keeps its own list, the lists soon disagree, and an auditor who finds an activity in one and not another will sample harder.</p>
+</section>
+
+<section class="lx-sec" id="fields">
+  <h2><span class="lx-n">2</span>What an entry holds</h2>
+  <p>The unit is the <strong>processing activity</strong>: one purpose pursued for one set of people, such as "newsletter marketing" or "hosting customer appointment data". It is not a system: one system can serve several activities. A useful test: if the purpose, the people or the lawful basis differs, it is a separate entry.</p>
+  <p>Article 30 sets a different minimum for each role, 30(1) for controllers and 30(2) for processors. A workable design uses one register with a role field, and adds columns the law does not ask for but the program needs.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Field</th><th>Controller entry</th><th>Processor entry</th></tr></thead>
+      <tbody>
+        <tr><td>Who</td><td>The organization's own name and contact details, any joint controller, and the DPO</td><td>The processor's details and each controller it acts for; in practice a customer class with a link to the customer list</td></tr>
+        <tr><td>Why</td><td>The purpose and, by good practice, the lawful basis</td><td>The category of processing carried out for the controller, and the contract or instruction that authorizes it</td></tr>
+        <tr><td>Whose data and what</td><td>Categories of people and of data, with flags for sensitive data and children</td><td>Not required by the law for processors, but record it anyway: risk scoring and rights referrals need it</td></tr>
+        <tr><td>Where it goes</td><td>Categories of recipients, including processors</td><td>Sub-processors engaged for the service</td></tr>
+        <tr><td>Transfers</td><td>Countries outside the home jurisdiction and the transfer mechanism</td><td>The same, including remote access from another country by sub-processors or affiliates</td></tr>
+        <tr><td>How long</td><td>Retention period and the disposal method</td><td>What the contract says happens at the end of the service: return or deletion</td></tr>
+        <tr><td>Protection</td><td>A general description of security measures, usually a pointer to the ISMS</td><td>The same</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The program columns are what turn a legal record into a hub: an entry ID that other documents cite, the owner, the systems and whether each is inside the certification boundary, AI involvement, and links to the risk register and any impact assessment. Confirm the legal minimum against the current text of Article 30 with counsel.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's entry PA-03 is "hosting and processing customer appointment and staff scheduling data". Role: processor. Customers: clinics, fitness chains and local councils, each a controller. Authority: the data processing agreement. For clinics the appointment type can reveal health information, so the sensitive flag is set. Entry PA-11 is "newsletter marketing". Role: controller. Lawful basis: consent. Both use the same email delivery vendor, a sub-processor in one entry and a processor in the other.</p></aside>
+</section>
+
+<section class="lx-sec" id="build">
+  <h2><span class="lx-n">3</span>Building it: interviews, then discovery</h2>
+  <p>Interviews alone describe what people believe happens. Scans alone list systems with no purpose attached. Use both, in that order.</p>
+  <ol class="lx-list">
+    <li><strong>Seed the list.</strong> Start from what exists: the activities and role decisions in the scope statement, the ISMS asset inventory, the vendor list from finance, and product architecture diagrams.</li>
+    <li><strong>Interview each process owner</strong> with the same script: what the activity is for, whose data it uses, where the data comes from, which systems and vendors touch it, who else receives it, how long it is kept and who decides.</li>
+    <li><strong>Corroborate with discovery.</strong> Compare the answers with evidence that does not depend on memory: the single sign-on application catalog, payments to software vendors, database schemas, the trackers that load on the website, and the sub-processor list published to customers.</li>
+    <li><strong>Reconcile.</strong> Every difference is either a missing entry, a wrong entry or processing that should stop. Log it as a finding with an owner.</li>
+    <li><strong>Get the owner to attest</strong> to the finished entry, and the DPO to approve the record as a whole.</li>
+  </ol>
+  <p>Granularity is the judgment call. Too coarse ("HR data") and the entry cannot answer a rights search. Too fine (one entry per report) and nobody maintains it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Discovery often finds processing nobody mentioned: a support tool that records customer screens, a recruiting spreadsheet, production data copied into a test environment. Do not leave these out because they are embarrassing or due for cleanup. An unrecorded activity cannot be risk-scored, searched for a rights request or defended.</p></aside>
+</section>
+
+<section class="lx-sec" id="ai">
+  <h2><span class="lx-n">4</span>Registering AI use cases</h2>
+  <p>AI features and internal AI tools are processing activities, and they belong in the same record. A separate AI inventory kept by engineering, with no link to the record, is a common gap. Either hold AI use cases in the register itself or keep an AI register that carries the record's entry ID, and reconcile the two on a schedule.</p>
+  <p>A workable design adds these fields to the entry:</p>
+  <ul class="lx-checklist">
+    <li><strong>What it does</strong> and for whom, in one sentence</li>
+    <li><strong>Model source:</strong> built in-house, or supplied by a vendor, who then becomes a recipient or sub-processor</li>
+    <li><strong>Personal data in the inputs,</strong> including anything users may type into free-text fields</li>
+    <li><strong>Training and improvement:</strong> whether personal data is used to train or tune a model, whose data, and on what authority</li>
+    <li><strong>Outputs:</strong> whether they describe, rank or affect individuals</li>
+    <li><strong>Human involvement:</strong> who reviews an output before it takes effect</li>
+  </ul>
+  <p>Corvane's rota-suggestion feature shows why these matter. It reads staff availability, skills and past shifts, and proposes a rota that a manager at the customer accepts or edits. Serving the suggestion to that customer is processing on the customer's instruction, so it sits under the processor role. If Corvane also used every customer's shift history to improve one shared model, that would be a new purpose that Corvane chose for itself. The training field must name the authority, and "none" is an answer the DPO needs to see before release, not after.</p>
+  <p>An entry that involves AI and decisions about workers will almost always go to impact assessment screening, which the lesson Impact assessments: screening, running and approving a DPIA covers. For the laws that apply specifically to AI, see the AI Governance Fundamentals course.</p>
+</section>
+
+<section class="lx-sec" id="current">
+  <h2><span class="lx-n">5</span>Two forms, and keeping it current</h2>
+  <p>The record has to do two things that pull against each other. It must be current, because rights searches and screening use it daily, and citable, because the scope statement, the risk assessment and the auditor need to point at something that does not move.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Live register</p><p>The working source: a controlled spreadsheet or a register in a governance tool, edited when processing changes, with a change log showing who changed what and when.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Versioned document</p><p>A dated export of the register with a version number, a version history and the DPO's approval. Other documents cite it by version and entry ID, for example "RoPA v2.1, PA-03".</p></div>
+  </div>
+  <p>Only the live register is edited. The document is generated from it on a set cycle and after any major change.</p>
+  <p>An annual review alone will not keep it current, because processing changes when work changes. Tie updates to events the organization already controls:</p>
+  <ul class="lx-list">
+    <li><strong>Product change:</strong> a question in the design review or release checklist asks whether the change adds a purpose, a data category, a recipient or an AI component.</li>
+    <li><strong>Procurement:</strong> no new vendor that touches personal data is approved without an entry ID.</li>
+    <li><strong>Sub-processor change:</strong> the entry is updated before customers are notified.</li>
+    <li><strong>Retirement:</strong> closed activities are marked closed with a date, not deleted, so past decisions can still be explained.</li>
+    <li><strong>Owner attestation:</strong> each owner confirms their entries on a cycle; Corvane chose every six months.</li>
+  </ul>
+  <p>Each entry carries a "last confirmed" date. That date is what makes record currency measurable, an indicator taught in Measuring, auditing and certifying the PIMS.</p>
+</section>
+
+<section class="lx-sec" id="reads">
+  <h2><span class="lx-n">6</span>What reads from the record</h2>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig4-t fig4-d">
+      <title id="fig4-t">The record of processing as the hub</title>
+      <desc id="fig4-d">Three inputs on the left feed the record of processing in the center: owner interviews, discovery evidence and change events. Five uses on the right read from it: scope and roles, rights searches, impact assessment screening, the risk register, and transfers and retention.</desc>
+      <defs>
+        <marker id="fig4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="95" y="20" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7f8a9d">FEEDS IT</text>
+        <text x="660" y="20" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7f8a9d">READS FROM IT</text>
+        <rect x="10" y="56" width="170" height="48" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="95" y="85" text-anchor="middle" fill="#eef2f8" font-weight="600">Owner interviews</text>
+        <rect x="10" y="134" width="170" height="48" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="95" y="163" text-anchor="middle" fill="#eef2f8" font-weight="600">Discovery evidence</text>
+        <rect x="10" y="212" width="170" height="48" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="95" y="241" text-anchor="middle" fill="#eef2f8" font-weight="600">Change events</text>
+        <rect x="270" y="98" width="220" height="120" rx="12" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="140" text-anchor="middle" fill="#eef2f8" font-weight="600" font-size="14">Record of processing</text>
+        <text x="380" y="166" text-anchor="middle">one entry per activity,</text>
+        <text x="380" y="184" text-anchor="middle">each with an ID and owner</text>
+        <rect x="570" y="34" width="180" height="40" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="660" y="59" text-anchor="middle" fill="#eef2f8" font-weight="600">Scope and roles</text>
+        <rect x="570" y="86" width="180" height="40" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="660" y="111" text-anchor="middle" fill="#eef2f8" font-weight="600">Rights searches</text>
+        <rect x="570" y="138" width="180" height="40" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="660" y="163" text-anchor="middle" fill="#eef2f8" font-weight="600">DPIA screening</text>
+        <rect x="570" y="190" width="180" height="40" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="660" y="215" text-anchor="middle" fill="#eef2f8" font-weight="600">Risk register</text>
+        <rect x="570" y="242" width="180" height="40" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="660" y="267" text-anchor="middle" fill="#eef2f8" font-weight="600">Transfers and retention</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M180 80 L268 128" marker-end="url(#fig4-arrow)"/>
+          <path d="M180 158 L268 158" marker-end="url(#fig4-arrow)"/>
+          <path d="M180 236 L268 188" marker-end="url(#fig4-arrow)"/>
+          <path d="M490 122 L568 56" marker-end="url(#fig4-arrow)"/>
+          <path d="M490 140 L568 108" marker-end="url(#fig4-arrow)"/>
+          <path d="M490 158 L568 158" marker-end="url(#fig4-arrow)"/>
+          <path d="M490 176 L568 208" marker-end="url(#fig4-arrow)"/>
+          <path d="M490 194 L568 260" marker-end="url(#fig4-arrow)"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Three things keep the record true; five parts of the program depend on it.</figcaption>
+  </figure>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Scope and roles</p><p>The scope statement's table of activities and controller or processor decisions should be the record's entries, summarized. The previous lesson teaches how to decide the role.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Rights searches</p><p>When a rights request arrives, the role field says whether to answer or refer, and the systems field becomes the search schedule. A system missing from the record is a system nobody searches.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">DPIA screening</p><p>Every new or changed entry is screened. The sensitive data, children and AI flags are the inputs to the screening questions.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Risk register</p><p>Each privacy risk names the entry ID it belongs to, so a risk can be traced to real processing and an entry with no assessed risk stands out.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Transfers and retention</p><p>The transfer list and the retention schedule are views of the record's fields, not separate documents to keep in step.</p></div>
+  </div>
+  <p>The test of a hub is a trace. Follow one entry's ID outward: it should appear in the scope statement, at least one risk, a screening record and the search schedule. Where the trail breaks, the documents have drifted.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: build and trace one entry</h2>
+  <p>Choose one processing activity you know, ideally one with an AI component or a vendor.</p>
+  <ol class="lx-steps">
+    <li><strong>Interview the owner</strong> for thirty minutes using the script in section 3, and write the entry with every field in the table, including the role and an entry ID.</li>
+    <li><strong>Check it against evidence.</strong> Pull the vendor list, the application catalog and one architecture diagram, and mark each field as confirmed, corrected or unverified.</li>
+    <li><strong>Add the AI fields</strong> if any model touches the data. Write down the authority for any training use, or record that there is none.</li>
+    <li><strong>Trace the ID.</strong> Look for the activity in your scope statement, risk register, impact assessment records and rights search list, and note where it is missing or described differently.</li>
+    <li><strong>Find the trigger.</strong> Identify the change or procurement step that would have told you if this activity changed last month. If none exists, propose one question to add to that step.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Record of processing (RoPA)</dt><dd>The structured list of an organization's processing activities, with purpose, role, data, recipients, transfers, retention and security for each.</dd></div>
+    <div><dt>Processing activity</dt><dd>One purpose pursued for one set of people, which is the unit of the record and may span several systems.</dd></div>
+    <div><dt>Entry ID</dt><dd>A stable identifier for a processing activity that other program documents cite instead of describing the activity again.</dd></div>
+    <div><dt>Discovery</dt><dd>Checking what interviews say against independent evidence such as application catalogs, vendor payments and database schemas.</dd></div>
+    <div><dt>AI use case register</dt><dd>The list of AI features and tools, held in or linked to the record, with model source, input data, training use, outputs and human review.</dd></div>
+    <div><dt>Live register</dt><dd>The working form of the record, edited as processing changes and carrying a change log.</dd></div>
+    <div><dt>Versioned record</dt><dd>A dated, approved export of the live register that other documents and auditors can cite.</dd></div>
+    <div><dt>Owner attestation</dt><dd>A process owner's periodic confirmation that their entries still describe what happens.</dd></div>
+  </dl>
+</section>

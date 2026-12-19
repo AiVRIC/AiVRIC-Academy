@@ -38,7 +38,7 @@ for (const l of course.lessons) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) issues.push('duplicate ids ' + dup.join(','));
   const svgIds = [...html.matchAll(/<svg[\s\S]*?<\/svg>/g)].flatMap((m) => [...m[0].matchAll(/id="([^"]+)"/g)].map((x) => x[1]));
-  if (svgIds.some((x) => !/^fig\d-/.test(x))) issues.push('svg ids without a figN- prefix');
+  if (svgIds.some((x) => !/^fig\d+-/.test(x))) issues.push('svg ids without a figN- prefix');
   if (!/class="lx-sec lx-practice"/.test(html)) issues.push('no In practice section');
   if (!/class="lx-terms"/.test(html)) issues.push('no key terms');
   let checks = [];

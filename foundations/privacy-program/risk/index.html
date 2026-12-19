@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){var t;try{t=localStorage.getItem('lx-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <title>Privacy risk: scoring harm to the individual — Privacy Program (PIMS) | AiVRIC Learning</title>
+    <meta name="description" content="Why privacy risk is not security risk with a new label; harm categories; severity and likelihood scales anchored on evidence; severity floors for children and sensitive data; the residual rule; treatment options; who may accept which level of risk; and the fields of a privacy risk register." />
+    <link rel="canonical" href="https://academy.aivric.com/foundations/privacy-program/risk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy risk: scoring harm to the individual — Privacy Program (PIMS) | AiVRIC Learning" />
+    <meta property="og:description" content="Why privacy risk is not security risk with a new label; harm categories; severity and likelihood scales anchored on evidence; severity floors for children and sensitive data; the residual rule; treatment options; who may accept which level of risk; and the fields of a privacy risk register." />
+    <meta property="og:url" content="https://academy.aivric.com/foundations/privacy-program/risk/" />
+    <meta property="og:site_name" content="AiVRIC Learning" />
+    <meta property="og:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy risk: scoring harm to the individual — Privacy Program (PIMS) | AiVRIC Learning" />
+    <meta name="twitter:description" content="Why privacy risk is not security risk with a new label; harm categories; severity and likelihood scales anchored on evidence; severity floors for children and sensitive data; the residual rule; treatment options; who may accept which level of risk; and the fields of a privacy risk register." />
+    <meta name="twitter:image" content="https://academy.aivric.com/assets/og/default.jpg" />
+    <meta name="theme-color" content="#050c18" />
+    <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../../../assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../assets/kit/shell.css" />
+    <link rel="stylesheet" href="../../../assets/kit/mnav.css" />
+    <link rel="stylesheet" href="../../../assets/kit/site.css" />
+    <link rel="stylesheet" href="../../../assets/learn/learn.css" />
+    <link rel="stylesheet" href="../../../assets/learn/tools.css" />
+    <link rel="stylesheet" href="../../../assets/learn/theme.css" />
+    <link rel="stylesheet" href="../../../assets/learn/nav.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EG2Q8GD30V"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EG2Q8GD30V');</script>
+  </head>
+  <body class="is-nav-solid">
+    <script src="../../../assets/kit/preloader.js" data-aivric-preloader></script>
+    <header class="site-header mnav lxn" data-mnav data-lxn data-root="../../../">
+      <div class="mnav-bar">
+        <a class="mnav-brand lxn-brand" href="../../../" aria-label="AiVRIC Learning home"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /><span>Learning</span></a>
+        <nav class="mnav-menus" aria-label="Academy"><ul><li><button class="mnav-trigger is-current" type="button" data-mnav-trigger="foundations" aria-expanded="false" aria-controls="mnav-panel">Foundations<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="platform" aria-expanded="false" aria-controls="mnav-panel"><span class="lxn-wide">AiVRIC Platform</span><span class="lxn-tight">Platform</span><svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="sales-marketing" aria-expanded="false" aria-controls="mnav-panel"><span class="lxn-wide">Sales &amp; Marketing</span><span class="lxn-tight">Sales</span><svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="labs" aria-expanded="false" aria-controls="mnav-panel">Labs<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button class="mnav-trigger" type="button" data-mnav-trigger="paths" aria-expanded="false" aria-controls="mnav-panel">Paths<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></nav>
+        <div class="mnav-actions">
+          <button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+          <a class="mnav-login lx-acct-link" href="../../../account/" data-acct>Sign in</a>
+          <a class="mnav-login lxn-out" href="https://aivric.com/">aivric.com <span aria-hidden="true">↗</span></a>
+          <a class="mnav-cta" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a>
+        </div>
+        <button class="mnav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-sheet"><span></span><span></span></button>
+      </div>
+      <div class="mnav-panel" id="mnav-panel" aria-hidden="true">
+      <div class="mnav-view lxn-view" data-mnav-view="foundations" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">Foundations</p><p class="mnav-col-desc">Vendor-neutral courses in the disciplines behind security, risk and compliance.</p>
+            <ul class="lxn-items lxn-cols-2"><li><a class="lxn-item" href="../../../foundations/grc-management/" data-lxn-item data-shot="../../../assets/learn/previews/grc-management.jpg" data-k="Foundations" data-title="GRC Management Fundamentals" data-summary="How organizations govern security, decide on risk and prove what they do: the working model behind every framework, audit and board report, taught without a product in the way." data-chips="[&quot;Foundations&quot;,&quot;About 6 hours&quot;,&quot;8 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/grc-management/" data-course="grc-management" data-order="what-grc-is,governance,frameworks,risk,controls,assurance,operating,beyond"><span class="lxn-n">01</span><span class="lxn-t"><b>GRC Management</b><small>8 lessons · About 6 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/ai-governance/" data-lxn-item data-shot="../../../assets/learn/previews/ai-governance.jpg" data-k="Foundations" data-title="AI Governance Fundamentals" data-summary="How organizations govern the AI they build, buy and use: accountability, policy, inventory, risk and lifecycle oversight, mapped to NIST AI RMF, ISO/IEC 42001 and the EU AI Act, taught without a product in the way." data-chips="[&quot;Foundations&quot;,&quot;About 5 hours&quot;,&quot;7 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/ai-governance/" data-course="ai-governance" data-order="what-ai-governance-is,frameworks,organizing,inventory,lifecycle,third-party,operating"><span class="lxn-n">02</span><span class="lxn-t"><b>AI Governance</b><small>7 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/ai-auditing/" data-lxn-item data-shot="../../../assets/learn/previews/ai-auditing.jpg" data-k="Foundations" data-title="AI Auditing &amp; Security Architecture" data-summary="How AI systems are governed, attacked, defended and audited: model and data risk, AI security architecture, and the evidence an AI audit looks for." data-chips="[&quot;Foundations to Practitioner&quot;,&quot;About 7 hours&quot;,&quot;8 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/ai-auditing/" data-course="ai-auditing" data-order="attack-surface,data-and-models,llm-threats,agentic,architecture,testing,audit,reporting"><span class="lxn-n">03</span><span class="lxn-t"><b>AI Auditing &amp; Security</b><small>8 lessons · About 7 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/security-operations/" data-lxn-item data-shot="../../../assets/learn/previews/security-operations.jpg" data-k="Foundations" data-title="Security Operations Fundamentals" data-summary="How organizations see attacks, decide what matters and respond: the working model behind every SOC, vulnerability program and incident plan, taught without a product in the way." data-chips="[&quot;Foundations&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/security-operations/" data-course="security-operations" data-order="soc-foundations,threat-intelligence,vulnerability-management,incident-response,cloud-operations,metrics-maturity"><span class="lxn-n">04</span><span class="lxn-t"><b>Security Operations</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/devsecops/" data-lxn-item data-shot="../../../assets/learn/previews/devsecops.jpg" data-k="Foundations" data-title="DevSecOps Fundamentals" data-summary="How teams build security into the way software is designed, written, built, shipped and run: threat modeling, testing, pipeline and container security, and the program that holds it together, taught without a product in the way." data-chips="[&quot;Foundations&quot;,&quot;About 4 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/devsecops/" data-course="devsecops" data-order="fundamentals,secure-sdlc,testing,pipeline,containers,maturity"><span class="lxn-n">05</span><span class="lxn-t"><b>DevSecOps</b><small>6 lessons · About 4 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/data-privacy/" data-lxn-item data-shot="../../../assets/learn/previews/data-privacy.jpg" data-k="Foundations" data-title="Data Security and Privacy Fundamentals" data-summary="How organizations protect data and respect the people it describes: the lifecycle, the laws, classification, technical controls and the privacy program that ties them together, taught without a product in the way." data-chips="[&quot;Foundations&quot;,&quot;About 4 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/data-privacy/" data-course="data-privacy" data-order="foundations,regulations,classification,controls,operations,by-design"><span class="lxn-n">06</span><span class="lxn-t"><b>Data Security &amp; Privacy</b><small>6 lessons · About 4 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/privacy-program/" data-lxn-item data-shot="" data-k="Foundations" data-title="Building a Privacy Program: ISO/IEC 27701 and the PIMS" data-summary="How to build, run and audit a privacy information management system: governance, scope and roles, the record of processing, privacy risk, impact assessments, the Statement of Applicability, rights requests, consent, and the road to ISO/IEC 27701 certification." data-chips="[&quot;Intermediate&quot;,&quot;About 7 hours&quot;,&quot;10 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/privacy-program/" data-course="privacy-program" data-order="pims,governance,scope,ropa,risk,dpia,soa,rights,consent,assurance"><span class="lxn-n">07</span><span class="lxn-t"><b>Privacy Program (PIMS)</b><small>10 lessons · About 7 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../foundations/information-management/" data-lxn-item data-shot="../../../assets/learn/previews/information-management.jpg" data-k="Foundations" data-title="Information Management Fundamentals" data-summary="Knowing what information you hold, where it lives, who may use it and when it should go: governance, classification, handling, records, retention and quality as one discipline." data-chips="[&quot;Foundations&quot;,&quot;About 5 hours&quot;,&quot;7 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/foundations/information-management/" data-course="information-management" data-order="what-im-is,governance,knowing,classification,records,quality,program"><span class="lxn-n">08</span><span class="lxn-t"><b>Information Management</b><small>7 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li></ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>academy.aivric.com/foundations/grc-management/</span></div>
+              <div class="lxn-shot"><img alt="" data-lxn-img data-src="../../../assets/learn/previews/grc-management.jpg" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>Foundations</p><h3 data-lxn-title>GRC Management Fundamentals</h3><p class="lxn-sum" data-lxn-summary>How organizations govern security, decide on risk and prove what they do: the working model behind every framework, audit and board report, taught without a product in the way.</p>
+              <ol class="lxn-steps" data-lxn-steps hidden></ol>
+              <div class="lxn-chips" data-lxn-chips><span>Foundations</span><span>About 6 hours</span><span>8 lessons</span><span>Certificate</span></div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="../../../foundations/">All Foundations courses <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="mnav-view lxn-view" data-mnav-view="platform" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">AiVRIC Platform</p><p class="mnav-col-desc">Operator training for the AiVRIC platform: Enterprise Vision, Client Vision, CloudSignals, RiskOps, AISignals and the capabilities around them.</p>
+            <ul class="lxn-items lxn-cols-2"><li><a class="lxn-item" href="../../../platform/enterprise-vision/" data-lxn-item data-shot="../../../assets/learn/previews/enterprise-vision.jpg" data-k="AiVRIC Platform" data-title="AiVRIC Enterprise Vision" data-summary="Run your own security, risk and compliance program in Enterprise Vision: read the estate, work the control baseline, record decisions against your risk appetite, respond to incidents, and report to the board with ROAR and GROC." data-chips="[&quot;Practitioner&quot;,&quot;About 6 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/enterprise-vision/" data-course="enterprise-vision" data-order="what-enterprise-vision-is,the-estate,control-baseline,decisions-and-poam,respond-and-govern,reporting"><span class="lxn-n">01</span><span class="lxn-t"><b>Enterprise Vision</b><small>6 lessons · About 6 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/cloudsignals/" data-lxn-item data-shot="../../../assets/learn/previews/cloudsignals.jpg" data-k="AiVRIC Platform" data-title="CloudSignals: Cloud Posture &amp; Compliance" data-summary="Connect clouds, run scans, and turn findings into continuous compliance: the assets and attack surface, ThreatScore, frameworks and TrustSignals, the Vision assistant, and the API and MCP server." data-chips="[&quot;Practitioner&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/cloudsignals/" data-course="cloudsignals" data-order="what-cloudsignals-is,connect-and-scan,findings,compliance,vision-assistant,integrations-api-mcp"><span class="lxn-n">02</span><span class="lxn-t"><b>CloudSignals</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/riskops/" data-lxn-item data-shot="../../../assets/learn/previews/riskops.jpg" data-k="AiVRIC Platform" data-title="RiskOps: Risk Operations" data-summary="Turn findings into owned decisions: the risk and threat registers, treatments and acceptances, quantification, projects and POA&amp;M on an SLA, third-party risk, and how the Signals apps feed RiskOps as the platform's decision system of record." data-chips="[&quot;Practitioner&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/riskops/" data-course="riskops" data-order="what-riskops-is,registers,treatments,quantification,projects-poam,third-party-and-signals"><span class="lxn-n">03</span><span class="lxn-t"><b>RiskOps</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/client-vision/" data-lxn-item data-shot="../../../assets/learn/previews/client-vision.jpg" data-k="AiVRIC Platform" data-title="Client Vision for Providers" data-summary="For MSPs, MSSPs and vCISOs: run many clients from one console. Onboard a client workspace born live, sync from CloudSignals, deliver the ROAR under your own brand, and run the book from the Provider Console with real tenant isolation." data-chips="[&quot;Practitioner&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/client-vision/" data-course="client-vision" data-order="what-client-vision-is,onboarding-clients,the-roar,delivery-and-trust,branding-and-isolation,running-the-book"><span class="lxn-n">04</span><span class="lxn-t"><b>Client Vision</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/aisignals/" data-lxn-item data-shot="../../../assets/learn/previews/aisignals.jpg" data-k="AiVRIC Platform" data-title="AISignals: AI Security &amp; Observability" data-summary="See and test the AI you run in production: trace models and agents, manage and evaluate prompts, run AI security checks against the OWASP LLM Top 10, keep an AI System Register, and produce AI governance evidence that feeds RiskOps." data-chips="[&quot;Practitioner&quot;,&quot;About 5 hours&quot;,&quot;5 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/aisignals/" data-course="aisignals" data-order="what-aisignals-is,observability,prompts-and-evaluation,ai-security,ai-governance"><span class="lxn-n">05</span><span class="lxn-t"><b>AISignals</b><small>5 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/enterprise-vision-admin/" data-lxn-item data-shot="../../../assets/learn/previews/enterprise-vision-admin.jpg" data-k="AiVRIC Platform" data-title="Enterprise Vision Administration" data-summary="Stand up and run an Enterprise Vision workspace: the scope tree and plans, people, roles and identity, connectors and signal sources, the launch guide, and the audit trail." data-chips="[&quot;Administrator&quot;,&quot;About 4 hours&quot;,&quot;4 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/enterprise-vision-admin/" data-course="enterprise-vision-admin" data-order="setup-and-scopes,people-and-identity,sources-and-connectors,launch-plans-audit"><span class="lxn-n">06</span><span class="lxn-t"><b>Enterprise Vision Admin</b><small>4 lessons · About 4 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/control-panel/" data-lxn-item data-shot="../../../assets/learn/previews/control-panel.jpg" data-k="AiVRIC Platform" data-title="Platform Administration: Control Panel" data-summary="The operator surfaces behind the apps: the control plane and central console, provisioning and environments, and the Provider Console client lifecycle, entitlements and branding." data-chips="[&quot;Administrator&quot;,&quot;About 3 hours&quot;,&quot;3 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/control-panel/" data-course="control-panel" data-order="what-control-panel-is,provisioning-and-environments,provider-operations"><span class="lxn-n">07</span><span class="lxn-t"><b>Control Panel</b><small>3 lessons · About 3 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/aire/" data-lxn-item data-shot="../../../assets/learn/previews/aire.jpg" data-k="AiVRIC Platform" data-title="AIRE Agentic Mesh: Governed Remediation" data-summary="How AiVRIC turns a fix into something you can defend: the L0–L4 trust ladder, the actions automation may never take, two-person approval, canary rollout with rollback, and hash-chained evidence." data-chips="[&quot;Foundations to Practitioner&quot;,&quot;About 2 hours&quot;,&quot;3 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/aire/" data-course="aire" data-order="what-aire-is,the-trust-ladder,approval-and-evidence"><span class="lxn-n">08</span><span class="lxn-t"><b>AIRE Agentic Mesh</b><small>3 lessons · About 2 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../platform/signals-layer/" data-lxn-item data-shot="../../../assets/learn/previews/signals-layer.jpg" data-k="AiVRIC Platform" data-title="The Signals Layer" data-summary="A short look at how the Signals layer grows: what makes an app a Signal app, the two live today, how a new signal plugs into the same contract, and OTSignals for operational technology, which is in build." data-chips="[&quot;Foundations&quot;,&quot;About 1 hour&quot;,&quot;2 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/platform/signals-layer/" data-course="signals-layer" data-order="the-signals-model,ot-and-world"><span class="lxn-n">09</span><span class="lxn-t"><b>Signals Layer</b><small>2 lessons · About 1 hour</small></span><span class="lxn-state" data-lxn-state></span></a></li></ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>academy.aivric.com/platform/enterprise-vision/</span></div>
+              <div class="lxn-shot"><img alt="" data-lxn-img data-src="../../../assets/learn/previews/enterprise-vision.jpg" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>AiVRIC Platform</p><h3 data-lxn-title>AiVRIC Enterprise Vision</h3><p class="lxn-sum" data-lxn-summary>Run your own security, risk and compliance program in Enterprise Vision: read the estate, work the control baseline, record decisions against your risk appetite, respond to incidents, and report to the board with ROAR and GROC.</p>
+              <ol class="lxn-steps" data-lxn-steps hidden></ol>
+              <div class="lxn-chips" data-lxn-chips><span>Practitioner</span><span>About 6 hours</span><span>6 lessons</span><span>Certificate</span></div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="../../../platform/">All AiVRIC Platform courses <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="mnav-view lxn-view" data-mnav-view="sales-marketing" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">Sales &amp; Marketing</p><p class="mnav-col-desc">How to market and sell GRC, security and privacy technology, from the first touch to the renewal.</p>
+            <ul class="lxn-items lxn-cols-2"><li><a class="lxn-item" href="../../../sales-marketing/grc-buyer/" data-lxn-item data-shot="../../../assets/learn/previews/grc-buyer.jpg" data-k="Sales &amp; Marketing" data-title="The GRC, Security and Privacy Buyer" data-summary="Who buys governance, risk, compliance, security and privacy management, why they buy and how they decide: the market, the triggers, the buying committee, segments and ideal customer profiles, the buyer's journey, and the language and claims discipline that earn their trust." data-chips="[&quot;Foundations&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/sales-marketing/grc-buyer/" data-course="grc-buyer" data-order="market,triggers,committee,segments,journey,trust"><span class="lxn-n">01</span><span class="lxn-t"><b>The GRC Buyer</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../sales-marketing/pipeline/" data-lxn-item data-shot="../../../assets/learn/previews/pipeline.jpg" data-k="Sales &amp; Marketing" data-title="Building Pipeline: Inbound and Outbound" data-summary="How marketing and sales development create qualified pipeline for GRC, security and privacy technology: positioning and messaging, the inbound engine, lifecycle stages and lead handoff, nurture, outbound targeting and outreach, consent and deliverability, and measuring the funnel." data-chips="[&quot;Foundations to Practitioner&quot;,&quot;About 7 hours&quot;,&quot;8 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/sales-marketing/pipeline/" data-course="pipeline" data-order="positioning,inbound,lifecycle,nurture,targeting,outreach,permission,measurement"><span class="lxn-n">02</span><span class="lxn-t"><b>Building Pipeline</b><small>8 lessons · About 7 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../sales-marketing/deal-cycle/" data-lxn-item data-shot="../../../assets/learn/previews/deal-cycle.jpg" data-k="Sales &amp; Marketing" data-title="Running the Deal: Discovery to Renewal" data-summary="How to run a GRC, security or privacy technology sale from the first qualified conversation to renewal: qualification, discovery, the demo and proof of value, the business case, security review and procurement, negotiation and forecasting, onboarding, and renewal, expansion and advocacy." data-chips="[&quot;Foundations to Practitioner&quot;,&quot;About 7 hours&quot;,&quot;8 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/sales-marketing/deal-cycle/" data-course="deal-cycle" data-order="qualification,discovery,demo,business-case,buying-process,closing,onboarding,renewal"><span class="lxn-n">03</span><span class="lxn-t"><b>Running the Deal</b><small>8 lessons · About 7 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../sales-marketing/selling-aivric/" data-lxn-item data-shot="../../../assets/learn/previews/selling-aivric.jpg" data-k="Sales &amp; Marketing" data-title="Positioning and Selling the AiVRIC Platform" data-summary="The other three courses applied to AiVRIC: the platform in one conversation, who each app is for, messaging by persona and what not to claim, discovery questions that lead to the right demo, honest answers to objections and alternatives, and selling with service providers and growing an account." data-chips="[&quot;Practitioner&quot;,&quot;About 5 hours&quot;,&quot;6 lessons&quot;,&quot;Certificate&quot;]" data-url="academy.aivric.com/sales-marketing/selling-aivric/" data-course="selling-aivric" data-order="platform,fit,messaging,discovery-demo,objections,partners-growth"><span class="lxn-n">04</span><span class="lxn-t"><b>Selling AiVRIC</b><small>6 lessons · About 5 hours</small></span><span class="lxn-state" data-lxn-state></span></a></li></ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>academy.aivric.com/sales-marketing/grc-buyer/</span></div>
+              <div class="lxn-shot"><img alt="" data-lxn-img data-src="../../../assets/learn/previews/grc-buyer.jpg" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>Sales &amp; Marketing</p><h3 data-lxn-title>The GRC, Security and Privacy Buyer</h3><p class="lxn-sum" data-lxn-summary>Who buys governance, risk, compliance, security and privacy management, why they buy and how they decide: the market, the triggers, the buying committee, segments and ideal customer profiles, the buyer's journey, and the language and claims discipline that earn their trust.</p>
+              <ol class="lxn-steps" data-lxn-steps hidden></ol>
+              <div class="lxn-chips" data-lxn-chips><span>Foundations</span><span>About 5 hours</span><span>6 lessons</span><span>Certificate</span></div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="../../../sales-marketing/">All Sales &amp; Marketing courses <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="mnav-view lxn-view" data-mnav-view="labs" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">Labs</p><p class="mnav-col-desc">Exercises and simulations that put several courses to work at once.</p>
+            <ul class="lxn-items lxn-cols-1"><li><a class="lxn-item" href="../../../labs/ir-ransomware/" data-lxn-item data-shot="../../../assets/learn/previews/lab-ir-ransomware.jpg" data-k="Incident response tabletop" data-title="Ransomware at 02:14" data-summary="A single endpoint alert on a jump host becomes a ransomware and data-theft incident at Big Venture. Run the response as incident commander, from the first phone call to the post-incident review." data-chips="[&quot;Practitioner&quot;,&quot;About 45 min&quot;,&quot;13 decisions&quot;,&quot;After-action report&quot;]" data-url="academy.aivric.com/labs/ir-ransomware/" data-lab="ir-ransomware"><span class="lxn-n">01</span><span class="lxn-t"><b>Ransomware at 02:14</b><small>Incident response tabletop · about 45 min</small><em>A single endpoint alert on a jump host becomes a ransomware and data-theft incident at Big Venture. Run the response as incident commander, from the first phone call to the post-incident review.</em></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../labs/bcdr-region-outage/" data-lxn-item data-shot="../../../assets/learn/previews/lab-bcdr-region-outage.jpg" data-k="Business continuity tabletop" data-title="The region goes dark" data-summary="A cloud region fails on the busiest shipping day of the year at Big Venture. As crisis lead, decide what to recover first, what to run by hand, what to tell customers, and when it is safe to go back." data-chips="[&quot;Practitioner&quot;,&quot;About 50 min&quot;,&quot;13 decisions&quot;,&quot;After-action report&quot;]" data-url="academy.aivric.com/labs/bcdr-region-outage/" data-lab="bcdr-region-outage"><span class="lxn-n">02</span><span class="lxn-t"><b>The region goes dark</b><small>Business continuity tabletop · about 50 min</small><em>A cloud region fails on the busiest shipping day of the year at Big Venture. As crisis lead, decide what to recover first, what to run by hand, what to tell customers, and when it is safe to go back.</em></span><span class="lxn-state" data-lxn-state></span></a></li><li><span class="lxn-item is-soon" data-lxn-item data-shot="" data-k="Capture the flag" data-title="Capture the flag" data-summary="Hands-on challenges in your browser: read the logs, find the misconfiguration, spot the leaked secret, break the assistant's guardrail, and trace the evidence an auditor would ask for." data-chips="[&quot;In development&quot;]" tabindex="0"><span class="lxn-n">03</span><span class="lxn-t"><b>Capture the flag</b><small>In development</small><em>Hands-on challenges in your browser: read the logs, find the misconfiguration, spot the leaked secret, break the assistant's guardrail, and trace the evidence an auditor would ask for.</em></span><span class="lxn-state" data-lxn-state></span></span></li></ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>academy.aivric.com/labs/ir-ransomware/</span></div>
+              <div class="lxn-shot"><img alt="" data-lxn-img data-src="../../../assets/learn/previews/lab-ir-ransomware.jpg" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>Incident response tabletop</p><h3 data-lxn-title>Ransomware at 02:14</h3><p class="lxn-sum" data-lxn-summary>A single endpoint alert on a jump host becomes a ransomware and data-theft incident at Big Venture. Run the response as incident commander, from the first phone call to the post-incident review.</p>
+              <ol class="lxn-steps" data-lxn-steps hidden></ol>
+              <div class="lxn-chips" data-lxn-chips><span>Practitioner</span><span>About 45 min</span><span>13 decisions</span><span>After-action report</span></div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="../../../labs/">All labs <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="mnav-view lxn-view" data-mnav-view="paths" hidden>
+        <div class="lxn-grid">
+          <div class="lxn-list">
+            <p class="mnav-col-title">Paths by role</p><p class="mnav-col-desc">The order to take courses in for the job you do, or the one you're moving into.</p>
+            <ul class="lxn-items lxn-cols-2"><li><a class="lxn-item" href="../../../paths/#grc-analyst" data-lxn-item data-shot="../../../assets/learn/previews/path-grc-analyst.jpg" data-k="Path" data-title="GRC analyst" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;GRC Management&quot;,&quot;Data Security &amp; Privacy&quot;,&quot;Information Management&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#grc-analyst"><span class="lxn-n">01</span><span class="lxn-t"><b>GRC analyst</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#security-leader-ciso" data-lxn-item data-shot="../../../assets/learn/previews/path-security-leader-ciso.jpg" data-k="Path" data-title="Security leader / CISO" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;GRC Management&quot;,&quot;AI Governance&quot;,&quot;Security Operations&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#security-leader-ciso"><span class="lxn-n">02</span><span class="lxn-t"><b>Security leader / CISO</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#cloud-security-operator" data-lxn-item data-shot="../../../assets/learn/previews/path-cloud-security-operator.jpg" data-k="Path" data-title="Cloud security operator" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;Security Operations&quot;,&quot;CloudSignals&quot;,&quot;RiskOps&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#cloud-security-operator"><span class="lxn-n">03</span><span class="lxn-t"><b>Cloud security operator</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#msp-or-vciso" data-lxn-item data-shot="../../../assets/learn/previews/path-msp-or-vciso.jpg" data-k="Path" data-title="MSP or vCISO" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;GRC Management&quot;,&quot;Client Vision&quot;,&quot;Control Panel&quot;]" data-url="academy.aivric.com/paths/#msp-or-vciso"><span class="lxn-n">04</span><span class="lxn-t"><b>MSP or vCISO</b><small>3 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#ai-governance-ml-engineer" data-lxn-item data-shot="../../../assets/learn/previews/path-ai-governance-ml-engineer.jpg" data-k="Path" data-title="AI governance / ML engineer" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;AI Governance&quot;,&quot;AI Auditing &amp; Security&quot;,&quot;AISignals&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#ai-governance-ml-engineer"><span class="lxn-n">05</span><span class="lxn-t"><b>AI governance / ML engineer</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#auditor" data-lxn-item data-shot="../../../assets/learn/previews/path-auditor.jpg" data-k="Path" data-title="Auditor" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;GRC Management&quot;,&quot;AI Governance&quot;,&quot;AI Auditing &amp; Security&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#auditor"><span class="lxn-n">06</span><span class="lxn-t"><b>Auditor</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#application-security-devsecops-engineer" data-lxn-item data-shot="../../../assets/learn/previews/path-application-security-devsecops-engineer.jpg" data-k="Path" data-title="Application security / DevSecOps engineer" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;DevSecOps&quot;,&quot;Security Operations&quot;,&quot;CloudSignals&quot;]" data-url="academy.aivric.com/paths/#application-security-devsecops-engineer"><span class="lxn-n">07</span><span class="lxn-t"><b>Application security / DevSecOps engineer</b><small>3 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#sales-development-representative" data-lxn-item data-shot="../../../assets/learn/previews/path-sales-development-representative.jpg" data-k="Path" data-title="Sales development representative" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;The GRC Buyer&quot;,&quot;Building Pipeline&quot;,&quot;GRC Management&quot;,&quot;Selling AiVRIC&quot;]" data-url="academy.aivric.com/paths/#sales-development-representative"><span class="lxn-n">08</span><span class="lxn-t"><b>Sales development representative</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#account-executive" data-lxn-item data-shot="../../../assets/learn/previews/path-account-executive.jpg" data-k="Path" data-title="Account executive" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;The GRC Buyer&quot;,&quot;Running the Deal&quot;,&quot;GRC Management&quot;,&quot;Selling AiVRIC&quot;]" data-url="academy.aivric.com/paths/#account-executive"><span class="lxn-n">09</span><span class="lxn-t"><b>Account executive</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#marketer" data-lxn-item data-shot="../../../assets/learn/previews/path-marketer.jpg" data-k="Path" data-title="Marketer" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;The GRC Buyer&quot;,&quot;Building Pipeline&quot;,&quot;Data Security &amp; Privacy&quot;,&quot;Selling AiVRIC&quot;]" data-url="academy.aivric.com/paths/#marketer"><span class="lxn-n">10</span><span class="lxn-t"><b>Marketer</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li><li><a class="lxn-item" href="../../../paths/#customer-success-manager" data-lxn-item data-shot="../../../assets/learn/previews/path-customer-success-manager.jpg" data-k="Path" data-title="Customer success manager" data-summary="The order to take them in:" data-chips="[]" data-steps="[&quot;The GRC Buyer&quot;,&quot;Running the Deal&quot;,&quot;GRC Management&quot;,&quot;Enterprise Vision&quot;]" data-url="academy.aivric.com/paths/#customer-success-manager"><span class="lxn-n">11</span><span class="lxn-t"><b>Customer success manager</b><small>4 steps</small></span><span class="lxn-state" data-lxn-state></span></a></li></ul>
+          </div>
+          <aside class="lxn-preview" data-lxn-preview aria-hidden="true">
+            <div class="lxn-frame"><div class="lxn-chrome"><i></i><i></i><i></i><span data-lxn-url>academy.aivric.com/paths/#grc-analyst</span></div>
+              <div class="lxn-shot"><img alt="" data-lxn-img data-src="../../../assets/learn/previews/path-grc-analyst.jpg" width="768" height="480" /><img alt="" data-lxn-img width="768" height="480" /><span>Preview coming soon</span></div></div>
+            <div class="lxn-info"><p class="lxn-k" data-lxn-k>Path</p><h3 data-lxn-title>GRC analyst</h3><p class="lxn-sum" data-lxn-summary>The order to take them in:</p>
+              <ol class="lxn-steps" data-lxn-steps><li>GRC Management</li><li>Data Security &amp; Privacy</li><li>Information Management</li><li>Enterprise Vision</li></ol>
+              <div class="lxn-chips" data-lxn-chips></div>
+              <p class="lxn-prog" data-lxn-prog hidden><i></i><span></span></p></div>
+          </aside>
+        </div>
+        <div class="lxn-foot"><a class="mnav-foot" href="../../../paths/">All paths <span aria-hidden="true">→</span></a><a class="lxn-continue" data-lxn-continue hidden href="#"><small>Continue learning</small><b></b><span aria-hidden="true">→</span></a></div>
+      </div>
+      </div>
+      <div class="mnav-sheet" id="mnav-sheet" aria-hidden="true" aria-label="Menu" role="dialog">
+        <div class="mnav-sheet-head">
+          <button type="button" class="mnav-back" hidden><span aria-hidden="true">‹</span> Menu</button>
+          <a class="mnav-brand mnav-sheet-brand lxn-brand" href="../../../" aria-label="AiVRIC Learning home"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /><span>Learning</span></a>
+          <button type="button" class="mnav-close" aria-label="Close menu">×</button>
+        </div>
+        <div class="mnav-sheet-body">
+          <ul class="mnav-sheet-list"><li data-lxn-continue-li><a class="mnav-sheet-item lxn-sheet-continue" data-lxn-continue hidden href="#"><div><small>Continue learning</small><b></b></div><span aria-hidden="true">→</span></a></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="foundations">Foundations<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="platform">AiVRIC Platform<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="sales-marketing">Sales &amp; Marketing<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="labs">Labs<span aria-hidden="true">›</span></button></li><li><button type="button" class="mnav-sheet-item" data-mnav-sub="paths">Paths<span aria-hidden="true">›</span></button></li><li><a class="mnav-sheet-item" href="../../../account/">My profile</a></li><li><a class="mnav-sheet-item" href="https://aivric.com/">aivric.com</a></li></ul>
+          <div class="mnav-sub" data-mnav-subview="foundations" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Foundations</p><p class="mnav-col-desc">Vendor-neutral courses in the disciplines behind security, risk and compliance.</p>
+            <ul class="mnav-links lxn-sheet-links"><li><a href="../../../foundations/grc-management/"><img class="lxn-thumb" src="../../../assets/learn/previews/grc-management.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">GRC Management<small>8 lessons · About 6 hours</small></span></a></li><li><a href="../../../foundations/ai-governance/"><img class="lxn-thumb" src="../../../assets/learn/previews/ai-governance.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">AI Governance<small>7 lessons · About 5 hours</small></span></a></li><li><a href="../../../foundations/ai-auditing/"><img class="lxn-thumb" src="../../../assets/learn/previews/ai-auditing.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">AI Auditing &amp; Security<small>8 lessons · About 7 hours</small></span></a></li><li><a href="../../../foundations/security-operations/"><img class="lxn-thumb" src="../../../assets/learn/previews/security-operations.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Security Operations<small>6 lessons · About 5 hours</small></span></a></li><li><a href="../../../foundations/devsecops/"><img class="lxn-thumb" src="../../../assets/learn/previews/devsecops.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">DevSecOps<small>6 lessons · About 4 hours</small></span></a></li><li><a href="../../../foundations/data-privacy/"><img class="lxn-thumb" src="../../../assets/learn/previews/data-privacy.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Data Security &amp; Privacy<small>6 lessons · About 4 hours</small></span></a></li><li><a href="../../../foundations/privacy-program/"><span class="lxn-sl">Privacy Program (PIMS)<small>10 lessons · About 7 hours</small></span></a></li><li><a href="../../../foundations/information-management/"><img class="lxn-thumb" src="../../../assets/learn/previews/information-management.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Information Management<small>7 lessons · About 5 hours</small></span></a></li></ul></div></div>
+          <a class="mnav-foot" href="../../../foundations/">All Foundations courses <span aria-hidden="true">→</span></a></div>
+          <div class="mnav-sub" data-mnav-subview="platform" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">AiVRIC Platform</p><p class="mnav-col-desc">Operator training for the AiVRIC platform: Enterprise Vision, Client Vision, CloudSignals, RiskOps, AISignals and the capabilities around them.</p>
+            <ul class="mnav-links lxn-sheet-links"><li><a href="../../../platform/enterprise-vision/"><img class="lxn-thumb" src="../../../assets/learn/previews/enterprise-vision.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Enterprise Vision<small>6 lessons · About 6 hours</small></span></a></li><li><a href="../../../platform/cloudsignals/"><img class="lxn-thumb" src="../../../assets/learn/previews/cloudsignals.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">CloudSignals<small>6 lessons · About 5 hours</small></span></a></li><li><a href="../../../platform/riskops/"><img class="lxn-thumb" src="../../../assets/learn/previews/riskops.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">RiskOps<small>6 lessons · About 5 hours</small></span></a></li><li><a href="../../../platform/client-vision/"><img class="lxn-thumb" src="../../../assets/learn/previews/client-vision.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Client Vision<small>6 lessons · About 5 hours</small></span></a></li><li><a href="../../../platform/aisignals/"><img class="lxn-thumb" src="../../../assets/learn/previews/aisignals.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">AISignals<small>5 lessons · About 5 hours</small></span></a></li><li><a href="../../../platform/enterprise-vision-admin/"><img class="lxn-thumb" src="../../../assets/learn/previews/enterprise-vision-admin.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Enterprise Vision Admin<small>4 lessons · About 4 hours</small></span></a></li><li><a href="../../../platform/control-panel/"><img class="lxn-thumb" src="../../../assets/learn/previews/control-panel.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Control Panel<small>3 lessons · About 3 hours</small></span></a></li><li><a href="../../../platform/aire/"><img class="lxn-thumb" src="../../../assets/learn/previews/aire.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">AIRE Agentic Mesh<small>3 lessons · About 2 hours</small></span></a></li><li><a href="../../../platform/signals-layer/"><img class="lxn-thumb" src="../../../assets/learn/previews/signals-layer.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Signals Layer<small>2 lessons · About 1 hour</small></span></a></li></ul></div></div>
+          <a class="mnav-foot" href="../../../platform/">All AiVRIC Platform courses <span aria-hidden="true">→</span></a></div>
+          <div class="mnav-sub" data-mnav-subview="sales-marketing" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Sales &amp; Marketing</p><p class="mnav-col-desc">How to market and sell GRC, security and privacy technology, from the first touch to the renewal.</p>
+            <ul class="mnav-links lxn-sheet-links"><li><a href="../../../sales-marketing/grc-buyer/"><img class="lxn-thumb" src="../../../assets/learn/previews/grc-buyer.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">The GRC Buyer<small>6 lessons · About 5 hours</small></span></a></li><li><a href="../../../sales-marketing/pipeline/"><img class="lxn-thumb" src="../../../assets/learn/previews/pipeline.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Building Pipeline<small>8 lessons · About 7 hours</small></span></a></li><li><a href="../../../sales-marketing/deal-cycle/"><img class="lxn-thumb" src="../../../assets/learn/previews/deal-cycle.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Running the Deal<small>8 lessons · About 7 hours</small></span></a></li><li><a href="../../../sales-marketing/selling-aivric/"><img class="lxn-thumb" src="../../../assets/learn/previews/selling-aivric.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Selling AiVRIC<small>6 lessons · About 5 hours</small></span></a></li></ul></div></div>
+          <a class="mnav-foot" href="../../../sales-marketing/">All Sales &amp; Marketing courses <span aria-hidden="true">→</span></a></div>
+          <div class="mnav-sub" data-mnav-subview="labs" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Labs</p><p class="mnav-col-desc">Exercises and simulations that put several courses to work at once.</p>
+            <ul class="mnav-links lxn-sheet-links"><li><a href="../../../labs/ir-ransomware/"><img class="lxn-thumb" src="../../../assets/learn/previews/lab-ir-ransomware.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">Ransomware at 02:14<small>Incident response tabletop · about 45 min</small></span></a></li><li><a href="../../../labs/bcdr-region-outage/"><img class="lxn-thumb" src="../../../assets/learn/previews/lab-bcdr-region-outage.thumb.jpg" alt="" width="104" height="65" loading="lazy" decoding="async" /><span class="lxn-sl">The region goes dark<small>Business continuity tabletop · about 50 min</small></span></a></li><li><span class="lxn-soon"><span class="lxn-sl">Capture the flag<small>In development</small></span></span></li></ul></div></div>
+          <a class="mnav-foot" href="../../../labs/">All labs <span aria-hidden="true">→</span></a></div>
+          <div class="mnav-sub" data-mnav-subview="paths" hidden><div class="mnav-sub-cols"><div class="mnav-col"><p class="mnav-col-title">Paths by role</p><p class="mnav-col-desc">The order to take courses in for the job you do, or the one you're moving into.</p>
+            <ul class="mnav-links lxn-sheet-links"><li><a href="../../../paths/#grc-analyst"><span class="lxn-sl">GRC analyst<small>4 steps</small></span></a></li><li><a href="../../../paths/#security-leader-ciso"><span class="lxn-sl">Security leader / CISO<small>4 steps</small></span></a></li><li><a href="../../../paths/#cloud-security-operator"><span class="lxn-sl">Cloud security operator<small>4 steps</small></span></a></li><li><a href="../../../paths/#msp-or-vciso"><span class="lxn-sl">MSP or vCISO<small>3 steps</small></span></a></li><li><a href="../../../paths/#ai-governance-ml-engineer"><span class="lxn-sl">AI governance / ML engineer<small>4 steps</small></span></a></li><li><a href="../../../paths/#auditor"><span class="lxn-sl">Auditor<small>4 steps</small></span></a></li><li><a href="../../../paths/#application-security-devsecops-engineer"><span class="lxn-sl">Application security / DevSecOps engineer<small>3 steps</small></span></a></li><li><a href="../../../paths/#sales-development-representative"><span class="lxn-sl">Sales development representative<small>4 steps</small></span></a></li><li><a href="../../../paths/#account-executive"><span class="lxn-sl">Account executive<small>4 steps</small></span></a></li><li><a href="../../../paths/#marketer"><span class="lxn-sl">Marketer<small>4 steps</small></span></a></li><li><a href="../../../paths/#customer-success-manager"><span class="lxn-sl">Customer success manager<small>4 steps</small></span></a></li></ul></div></div>
+          <a class="mnav-foot" href="../../../paths/">All paths <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="mnav-sheet-cta"><button type="button" class="lx-theme-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="lx-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="lx-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span></span></button><a class="mnav-login-btn lx-acct-link" href="../../../account/" data-acct>Sign in</a><a class="mnav-cta" href="https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header">Launch for Free</a></div>
+      </div>
+    </header>
+    <main id="main" class="sx-page lx-page">
+
+      <div class="lx-progress" aria-hidden="true"><span></span></div>
+      <div class="sx-wrap lx-lesson">
+        <nav class="lx-rail" aria-label="Course outline">
+          <a class="lx-rail-course" href="../"><small>Intermediate · Privacy Program (PIMS)</small><b>Building a Privacy Program: ISO/IEC 27701 and the PIMS</b>
+            <div class="lx-course-bar lx-rail-bar" data-course-bar="privacy-program" data-total="10"><span></span></div></a>
+          <ol><li><a href="../pims/" data-course="privacy-program" data-lesson="pims"><span class="lx-rail-n"><span>1</span></span><span>What a PIMS is and what ISO/IEC 27701 asks for</span></a></li><li><a href="../governance/" data-course="privacy-program" data-lesson="governance"><span class="lx-rail-n"><span>2</span></span><span>Governance: the charter, the DPO and who decides</span></a></li><li><a href="../scope/" data-course="privacy-program" data-lesson="scope"><span class="lx-rail-n"><span>3</span></span><span>Context, scope and the controller or processor question</span></a></li><li><a href="../ropa/" data-course="privacy-program" data-lesson="ropa"><span class="lx-rail-n"><span>4</span></span><span>The record of processing: the hub of the program</span></a></li><li><a href="../risk/" data-course="privacy-program" data-lesson="risk" aria-current="page"><span class="lx-rail-n"><span>5</span></span><span>Privacy risk: scoring harm to the individual</span></a></li><li><a href="../dpia/" data-course="privacy-program" data-lesson="dpia"><span class="lx-rail-n"><span>6</span></span><span>Impact assessments: screening, running and approving a DPIA</span></a></li><li><a href="../soa/" data-course="privacy-program" data-lesson="soa"><span class="lx-rail-n"><span>7</span></span><span>Controls and the Statement of Applicability</span></a></li><li><a href="../rights/" data-course="privacy-program" data-lesson="rights"><span class="lx-rail-n"><span>8</span></span><span>Rights requests: the process, the clocks and identity verification</span></a></li><li><a href="../consent/" data-course="privacy-program" data-lesson="consent"><span class="lx-rail-n"><span>9</span></span><span>Consent, withdrawal and objection: assessing what really works</span></a></li><li><a href="../assurance/" data-course="privacy-program" data-lesson="assurance"><span class="lx-rail-n"><span>10</span></span><span>Measuring, auditing and certifying the PIMS</span></a></li></ol>
+          <div class="lx-toc"><p>On this page</p><a href="#why">Why privacy risk is not security risk with a new label</a><a href="#harm">Name the harm before you score it</a><a href="#severity">Severity: five levels, floors and modifiers</a><a href="#likelihood">Likelihood: anchored on evidence</a><a href="#score">Score, bands and the residual rule</a><a href="#treat">Treatment, and who may accept what</a><a href="#register">The fields of a privacy risk register</a><a href="#practice">In practice: rescore three risks as harm to the individual</a><a href="#terms">Key terms</a><a href="#check">Knowledge check</a></div>
+        </nav>
+        <article class="lx-article">
+          <header class="lx-article-head">
+            <nav class="sx-crumbs" aria-label="Breadcrumb" style="padding:0"><ol><li><a href="../../../">Learning</a></li><li><a href="../../../foundations/">Foundations</a></li><li><a href="../">Privacy Program (PIMS)</a></li></ol></nav>
+            <p class="sx-eyebrow" style="margin-top:22px">Lesson 5 of 10 · 45 min</p>
+            <h1>Privacy risk: scoring harm to the individual</h1>
+            <p class="sx-lede">Why privacy risk is not security risk with a new label; harm categories; severity and likelihood scales anchored on evidence; severity floors for children and sensitive data; the residual rule; treatment options; who may accept which level of risk; and the fields of a privacy risk register.</p>
+            <div class="lx-tools" role="toolbar" aria-label="Learning tools">
+              
+              <button type="button" class="lx-tool" data-tool="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg>Notebook <span data-nb-count></span></button>
+              <button type="button" class="lx-tool" data-tool="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Flashcards</button>
+              
+            </div>
+            <div class="lx-objectives"><p>By the end of this lesson you can</p><ul><li>Explain why privacy risk is rated as harm to the individual and score a condition once when it has both a security and a privacy side</li><li>Rate severity and likelihood on five-level scales using harm categories, severity floors, modifiers and evidence of control validation</li><li>Apply the residual rule to decide whether a treatment lowers likelihood, severity or both</li><li>Assign risk acceptance to the right authority with an expiry date and record the decision in a privacy risk register</li></ul></div>
+          </header>
+<section class="lx-sec" id="why">
+  <h2><span class="lx-n">1</span>Why privacy risk is not security risk with a new label</h2>
+  <p>Corvane's ISMS has scored risk for two years, and its impact scale measures consequence to Corvane: lost revenue, downtime, contract penalties. Put a privacy event through that scale and it comes out wrong. One clinic patient's appointment history sent to the wrong person is a single record with no outage, so the security scale rates it minor. For the patient, it may have told a relative or an employer about a health condition, and that cannot be undone.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>privacy risk</strong> is the chance that processing personal data harms the individual it describes, rated by how likely the harm is and how severe it would be for that person, whatever the cost to the organization.</p></aside>
+  <p>ISO/IEC 27701:2025 requires a privacy risk assessment (clause 6.1.2) and risk treatment (6.1.3), with criteria that give consistent, repeatable results. It does not prescribe a scale, so check the wording in a licensed copy and write your own design into the risk methodology. Corvane kept its security method and changed one thing: the impact axis became <strong>severity of harm to the individual</strong>. A condition with both a security and a privacy side is scored once, on the privacy scale, and cross-referenced to the security register. It is never scored twice or averaged, because an average hides the higher number.</p>
+  <p>Everything below is Corvane's design. Treat it as one workable design, not as the standard's requirement.</p>
+</section>
+
+<section class="lx-sec" id="harm">
+  <h2><span class="lx-n">2</span>Name the harm before you score it</h2>
+  <p>"Data could be exposed" is a security event, not a privacy risk. A privacy risk statement says who is harmed and how. Corvane's assessors pick from nine <strong>harm categories</strong>, which stops every entry defaulting to "reputational":</p>
+  <ul class="lx-checklist">
+    <li><strong>Physical safety:</strong> a person can be found or targeted</li>
+    <li><strong>Financial loss</strong> and <strong>identity fraud</strong>, counted as two categories</li>
+    <li><strong>Discrimination or exclusion</strong> from work, services or opportunities</li>
+    <li><strong>Disclosure of sensitive data</strong>, such as health information</li>
+    <li><strong>Reputational or relational harm</strong> among family, colleagues or community</li>
+    <li><strong>Loss of autonomy and control</strong> over how one's data is used</li>
+    <li><strong>Chilling effect:</strong> people change behavior because they are watched</li>
+    <li><strong>Harm to a child</strong></li>
+  </ul>
+  <p>Risks do not arrive only at the annual assessment. Corvane names standing sources that feed the register all year: new and changed entries in the RoPA, impact assessment screening, product and sub-processor changes, transfers, the breach register, rights requests and complaints, regulatory change, audit findings and control monitoring. The AI feature that suggests staff rotas entered the register through a product change, under discrimination and loss of autonomy, long before any incident.</p>
+</section>
+
+<section class="lx-sec" id="severity">
+  <h2><span class="lx-n">3</span>Severity: five levels, floors and modifiers</h2>
+  <p>Each level is defined by what the person experiences, so two assessors reach the same number.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>What the individual experiences</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Negligible</td><td>Unlikely to notice any effect</td></tr>
+        <tr><td>2</td><td>Limited</td><td>Minor inconvenience, easily overcome</td></tr>
+        <tr><td>3</td><td>Significant</td><td>Real consequences, overcome with cost or effort</td></tr>
+        <tr><td>4</td><td>Severe</td><td>Serious consequences that are not easily overcome</td></tr>
+        <tr><td>5</td><td>Critical</td><td>Irreversible or life-affecting harm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A <strong>severity floor</strong> is a minimum that judgement cannot argue below. Floors exist because assessors under delivery pressure talk numbers down, and the people least able to absorb harm are the ones affected.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Children</p><p>Any risk to the data of minors is rated at least 4.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Sensitive data</p><p>Disclosure of special category, health or biometric data is rated at least 4. Clinic appointment data falls here.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Physical safety</p><p>A credible threat to someone's safety is always 5.</p></div>
+  </div>
+  <p>Above the floor, five <strong>modifiers</strong> guide the choice between adjacent levels: volume of people, how identifiable they are, whether the harm can be reversed, how vulnerable the population is, and how easily the data links to other data. They are prompts for judgement, recorded in a sentence, not arithmetic that adds points.</p>
+</section>
+
+<section class="lx-sec" id="likelihood">
+  <h2><span class="lx-n">4</span>Likelihood: anchored on evidence</h2>
+  <p>Likelihood scales fail when they ask how confident the team feels. Corvane's scale asks what evidence exists.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Level</th><th>Name</th><th>Evidence that supports it</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Rare</td><td>No realistic pathway to the harm; controls tested this cycle</td></tr>
+        <tr><td>2</td><td>Unlikely</td><td>A pathway exists in principle; the control has been validated</td></tr>
+        <tr><td>3</td><td>Possible</td><td>The control is designed but not evidenced, or is partial or manual</td></tr>
+        <tr><td>4</td><td>Likely</td><td>The control is absent, failing or unvalidated; comparable events have occurred</td></tr>
+        <tr><td>5</td><td>Almost certain</td><td>The condition is present now</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two rules follow. Processing with no lawful basis, or outside a customer's documented instructions, is a 5: the harm is already happening, not waiting on an attacker. And a control that has not been validated is scored as absent.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>"We have a policy for that" earns a 3 at best. If nobody has tested the control this cycle, the honest rating is 4. Scoring claimed controls as working is how a register ends up reassuring on paper and contradicted at the first audit sample.</p></aside>
+</section>
+
+<section class="lx-sec" id="score">
+  <h2><span class="lx-n">5</span>Score, bands and the residual rule</h2>
+  <p>The score is likelihood multiplied by severity. Four bands turn it into action, each with a deadline to start treatment that Corvane set as policy.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Band</th><th>Score</th><th>Treatment plan due</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>20 to 25</td><td>7 days</td></tr>
+        <tr><td>High</td><td>12 to 19</td><td>30 days</td></tr>
+        <tr><td>Moderate</td><td>6 to 11</td><td>60 days</td></tr>
+        <tr><td>Low</td><td>1 to 5</td><td>90 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The <strong>inherent</strong> score is taken with validated controls as they stand; the <strong>residual</strong> score is what remains after treatment. The <strong>residual rule</strong> governs how the second may differ from the first. Security controls such as access restriction, encryption and monitoring make an event less likely, so they lower likelihood only. If the event still happens, the person is hurt just as badly. Severity moves only when the data itself is reduced: collect less, delete it, shorten retention, de-identify it or remove a recipient. Every severity reduction needs a written justification naming which of these was done.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The residual rule on a five by five risk matrix</title>
+      <desc id="fig5-d">A grid with likelihood one to five across and severity one to five up, each cell showing the score and shaded by band. A risk starts at likelihood four, severity four, score sixteen. A horizontal arrow moves it left to likelihood two, score eight, labelled security controls lower likelihood only. A vertical arrow then moves it down to severity three, score six, labelled reducing the data lowers severity.</desc>
+      <defs>
+        <marker id="fig5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eef2f8"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="14" y="134">Severity</text>
+        <text x="94" y="56" text-anchor="middle">5</text>
+        <text x="94" y="100" text-anchor="middle">4</text>
+        <text x="94" y="144" text-anchor="middle">3</text>
+        <text x="94" y="188" text-anchor="middle">2</text>
+        <text x="94" y="232" text-anchor="middle">1</text>
+        <g stroke-width="1">
+          <rect x="110" y="30" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="30" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="30" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="302" y="30" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="366" y="30" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="110" y="74" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="74" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="74" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="302" y="74" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="366" y="74" width="64" height="44" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+          <rect x="110" y="118" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="118" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="238" y="118" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="302" y="118" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="366" y="118" width="64" height="44" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+          <rect x="110" y="162" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="162" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="238" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="302" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="366" y="162" width="64" height="44" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+          <rect x="110" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="174" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="238" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="302" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+          <rect x="366" y="206" width="64" height="44" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        </g>
+        <g>
+          <text x="118" y="46">5</text><text x="182" y="46">10</text><text x="246" y="46">15</text><text x="310" y="46">20</text><text x="374" y="46">25</text>
+          <text x="118" y="90">4</text><text x="182" y="90">8</text><text x="246" y="90">12</text><text x="310" y="90">16</text><text x="374" y="90">20</text>
+          <text x="118" y="134">3</text><text x="182" y="134">6</text><text x="246" y="134">9</text><text x="310" y="134">12</text><text x="374" y="134">15</text>
+          <text x="118" y="178">2</text><text x="182" y="178">4</text><text x="246" y="178">6</text><text x="310" y="178">8</text><text x="374" y="178">10</text>
+          <text x="118" y="222">1</text><text x="182" y="222">2</text><text x="246" y="222">3</text><text x="310" y="222">4</text><text x="374" y="222">5</text>
+        </g>
+        <text x="142" y="268" text-anchor="middle">1</text>
+        <text x="206" y="268" text-anchor="middle">2</text>
+        <text x="270" y="268" text-anchor="middle">3</text>
+        <text x="334" y="268" text-anchor="middle">4</text>
+        <text x="398" y="268" text-anchor="middle">5</text>
+        <text x="270" y="288" text-anchor="middle">Likelihood</text>
+        <g fill="none" stroke="#eef2f8" stroke-width="2">
+          <path d="M336 104 L224 104" marker-end="url(#fig5-arrow)"/>
+          <path d="M214 112 L214 140" marker-end="url(#fig5-arrow)"/>
+        </g>
+        <circle cx="344" cy="104" r="6" fill="#ffc46b"/>
+        <circle cx="214" cy="104" r="6" fill="#00d1ff"/>
+        <circle cx="214" cy="150" r="6" fill="#00d1ff"/>
+        <circle cx="468" cy="46" r="6" fill="#ffc46b"/>
+        <text x="484" y="50" fill="#eef2f8" font-weight="600">Inherent: 4 × 4 = 16, High</text>
+        <path d="M494 86 L464 86" fill="none" stroke="#eef2f8" stroke-width="2" marker-end="url(#fig5-arrow)"/>
+        <text x="506" y="82" fill="#eef2f8" font-weight="600">Security controls</text>
+        <text x="506" y="99">lower likelihood only: 2 × 4 = 8</text>
+        <path d="M468 122 L468 148" fill="none" stroke="#eef2f8" stroke-width="2" marker-end="url(#fig5-arrow)"/>
+        <text x="506" y="132" fill="#eef2f8" font-weight="600">Reducing the data</text>
+        <text x="506" y="149">lowers severity: 2 × 3 = 6</text>
+        <rect x="460" y="180" width="16" height="12" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="484" y="191">Critical, 20 to 25</text>
+        <rect x="460" y="202" width="16" height="12" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="484" y="213">High, 12 to 19</text>
+        <rect x="460" y="224" width="16" height="12" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="484" y="235">Moderate, 6 to 11</text>
+        <rect x="460" y="246" width="16" height="12" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="484" y="257">Low, 1 to 5</text>
+      </g>
+    </svg>
+    <figcaption>Security controls move a risk left. Only a change to the data itself moves it down.</figcaption>
+  </figure>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's support engineers copy clinic appointment exports into a shared troubleshooting folder that every employee can open, with no expiry. Harm category: disclosure of sensitive data. Severity is 4 by the floor. Likelihood is 4: no control, and a similar folder was found last year. Inherent score 16, High. Engineering restricts the folder to the support team and adds automatic deletion, and the CISO's team tests both, so likelihood falls to 2. Residual score 8, Moderate. Severity is still 4, because a patient whose export leaks is harmed exactly as before. Later, exports are changed to replace patient names with tokens and drop the appointment type. Now the data is reduced, the justification is recorded, severity moves to 3 and the residual score is 6.</p></aside>
+</section>
+
+<section class="lx-sec" id="treat">
+  <h2><span class="lx-n">6</span>Treatment, and who may accept what</h2>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Mitigate</p><p>Add or strengthen controls, or reduce the data. The usual choice, tracked in the plan of action and milestones.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Avoid</p><p>Stop the processing or do not start it. The only answer when no lawful basis exists.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Transfer or share</p><p>Use contracts or insurance to share the cost. Accountability to the individual never transfers.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Accept</p><p>Decide in writing to carry the residual risk, for a limited time, at the right level of authority.</p></div>
+  </div>
+  <p>Acceptance is where a methodology is most often bypassed, so Corvane ties authority and expiry to the residual band.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Residual band</th><th>Who may accept</th><th>Acceptance expires after</th></tr></thead>
+      <tbody>
+        <tr><td>Low</td><td>The process owner</td><td>12 months</td></tr>
+        <tr><td>Moderate</td><td>The DPO</td><td>12 months</td></tr>
+        <tr><td>High</td><td>The DPO and the executive sponsor, jointly and in writing</td><td>6 months</td></tr>
+        <tr><td>Critical</td><td>Nobody: it must be treated or the processing stopped</td><td>Not applicable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Three further rules close the gaps. Some conditions can never be accepted whatever the score, such as processing with no lawful basis or processing that breaks a customer's contractual prohibition. An acceptance that passes its expiry date reverts to untreated and re-enters the queue. And if the DPO objects and is overruled, the objection stays on the register, where the auditor and the board can read it.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Under the GDPR a DPO must be free of conflicts of interest. A DPO who decides to carry risk for the business can drift into deciding how data is processed. Corvane records the process owner as the decision-maker who owns the risk, and the DPO's signature as independent approval. Confirm your own arrangement with counsel.</p></aside>
+</section>
+
+<section class="lx-sec" id="register">
+  <h2><span class="lx-n">7</span>The fields of a privacy risk register</h2>
+  <p>The register holds the results. Its columns are what make each score traceable to a processing activity, a person's harm and a decision.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Identity and links</p><p>Risk ID, RoPA entry, Corvane's role (controller or processor), platforms, linked security risk, impact assessment reference, class (security, privacy or both).</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Who and what harm</p><p>Risk statement, harm category, categories of people and a volume band, vulnerable population flag.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Inherent rating</p><p>Existing controls with the date each was last validated, likelihood, severity with any floor and modifiers applied, score and band.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Treatment and residual</p><p>Treatment option, residual likelihood, severity and band, justification for any severity movement, plan of action reference, evidence reference.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decision</p><p>Process owner and decision, acceptance authority and expiry date, DPO objection, priority, action owner, due date and status.</p></div>
+  </div>
+  <p>The validation date is the column auditors use most: it shows whether a likelihood of 2 was earned. The register also carries a field for whether the regulator must be consulted first, which is set during the impact assessment; screening for one is triggered by the nature of the processing rather than the score, as the lesson Impact assessments: screening, running and approving a DPIA explains. The register must also agree with the Statement of Applicability, covered in Controls and the Statement of Applicability.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: rescore three risks as harm to the individual</h2>
+  <ol class="lx-steps">
+    <li><strong>Pick three entries</strong> from your current risk register that involve personal data, and note the scores they carry today.</li>
+    <li><strong>Rewrite each statement</strong> so it names the people affected and one harm category from section 2.</li>
+    <li><strong>Rate severity</strong> on the five levels, apply any floor, and write one sentence on the modifiers you used.</li>
+    <li><strong>Rate likelihood on evidence.</strong> For each control you rely on, find the date it was last tested. If there is none, score it as absent.</li>
+    <li><strong>Apply the residual rule</strong> to the planned treatment: mark which actions lower likelihood and which, if any, reduce the data.</li>
+    <li><strong>Compare old and new scores</strong> and take the differences, with the name of who would have to accept each residual risk, to your DPO.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Privacy risk</dt><dd>The chance that processing personal data harms the individual, rated by likelihood and by severity for that person.</dd></div>
+    <div><dt>Harm category</dt><dd>A named type of harm to a person, such as discrimination or disclosure of sensitive data, used to make risk statements specific.</dd></div>
+    <div><dt>Severity floor</dt><dd>A minimum severity rating for defined situations, such as children's data, that judgement cannot lower.</dd></div>
+    <div><dt>Modifier</dt><dd>A factor such as volume or reversibility that guides the choice between adjacent severity levels.</dd></div>
+    <div><dt>Inherent risk</dt><dd>The score with validated controls as they stand, before further treatment.</dd></div>
+    <div><dt>Residual risk</dt><dd>The score that remains after treatment, which someone must accept or treat further.</dd></div>
+    <div><dt>Residual rule</dt><dd>Security controls lower likelihood only; severity falls only when the data itself is reduced.</dd></div>
+    <div><dt>Risk acceptance</dt><dd>A written, time-limited decision by the authorized role to carry a residual risk.</dd></div>
+    <div><dt>Privacy risk register</dt><dd>The maintained record of privacy risks with their ratings, treatment, decisions and evidence.</dd></div>
+  </dl>
+</section>
+
+          <section class="lx-check" id="check" aria-labelledby="lx-check-h">
+            <div class="lx-check-head"><h2 id="lx-check-h">Knowledge check</h2><span class="lx-check-score" data-score>5 questions</span></div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q1</span>Corvane's security register rates a misdirected email containing one clinic patient's appointment history as minor, because one record was involved and no service was affected. How should the privacy manager score it in the PIMS?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Keep the security rating, because scoring the same event twice would produce inconsistent registers</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Average the security rating and a privacy rating, so that both points of view are reflected fairly</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Score it once on severity of harm to the patient, applying the sensitive data floor, and cross-reference it</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Leave it unscored, because Corvane is a processor and the clinic is responsible for patient harm</span></button></div>
+              <p class="lx-why" data-why="Privacy risk is rated by harm to the individual, and health-related data carries a severity floor. A condition with both sides is scored once on the privacy scale and cross-referenced to the security register, never averaged." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q2</span>A process owner asks for a likelihood of 2 on a risk because an access review procedure was approved last year. The assessor finds no record that a review has been carried out this cycle. What rating fits Corvane's scale?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>4, because a control that has not been validated is scored as if it were absent</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>2, because an approved procedure shows that the control has been designed and adopted</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>1, because no incident involving this data has been reported since the procedure was approved</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>5, because any missing evidence means the harm should be treated as already occurring</span></button></div>
+              <p class="lx-why" data-why="The likelihood scale is anchored on evidence. A control with no validation this cycle is treated as absent, which is level 4. Level 5 is reserved for a condition that is present now, such as processing with no lawful basis." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q3</span>A risk involving children's data is scored likelihood 4, severity 4. The engineering lead encrypts the database, has the encryption tested, and proposes a residual score of likelihood 2, severity 2. What should the assessor record?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Likelihood 2 and severity 2, because tested encryption limits what an attacker could read</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>Likelihood 4 and severity 4, because encryption is a security control and has no place in a privacy register</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>Likelihood 4 and severity 2, because encryption changes the harm but not the chance of the event</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Likelihood 2 and severity 4, because security controls lower likelihood and the data itself is unchanged</span></button></div>
+              <p class="lx-why" data-why="Under the residual rule, a validated security control lowers likelihood only. Severity moves only when the data is reduced, and the floor for children's data keeps severity at 4 or above while that data is still held." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q4</span>After treatment, a risk in Corvane's marketing analytics has a residual score of 15. The marketing lead signs an acceptance with no end date so the campaign can proceed. What is wrong with this?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>Nothing, because the process owner owns the risk and may accept any residual score below Critical</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>A High residual risk needs joint written acceptance by the DPO and the executive sponsor, with an expiry</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>A score of 15 is in the Critical band, so the risk cannot be accepted by anyone at Corvane</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>Only the board may accept residual privacy risk, so the acceptance must wait for its next meeting</span></button></div>
+              <p class="lx-why" data-why="A score of 15 is in the High band. In Corvane's design the process owner may accept only Low residual risk; High needs the DPO and the executive sponsor jointly, in writing, and the acceptance expires after six months." aria-live="polite"></p>
+            </div>
+            <div class="lx-q">
+              <p class="lx-q-t"><span>Q5</span>During a register review the privacy manager finds a Moderate risk whose acceptance expired two months ago. The process owner says nothing has changed, so the old decision still stands. What should happen?</p>
+              <div class="lx-opts"><button type="button" class="lx-opt"><span class="lx-opt-l">A</span><span>The risk reverts to untreated and goes back through treatment or a fresh acceptance decision</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">B</span><span>The acceptance continues automatically, because the facts of the processing have not changed</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">C</span><span>The privacy manager extends the expiry date and notes the process owner's confirmation</span></button><button type="button" class="lx-opt"><span class="lx-opt-l">D</span><span>The entry is closed, because a risk that caused no incident during acceptance is no longer live</span></button></div>
+              <p class="lx-why" data-why="Acceptance is time-limited so that someone with authority looks again. An expired acceptance reverts to untreated; it needs treatment or a new decision by the right authority, not a silent extension." aria-live="polite"></p>
+            </div>
+            <div class="lx-check-foot">
+              <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="../../../account/">signed in</a>.</p>
+              <span>
+                <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
+                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
+                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+              </span>
+            </div>
+          </section>
+          
+          <nav class="lx-pager" aria-label="Lessons">
+            <a href="../ropa/"><small>← Previous</small><b>The record of processing: the hub of the program</b></a>
+            <a class="is-next" href="../dpia/"><small>Next lesson →</small><b>Impact assessments: screening, running and approving a DPIA</b></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="https://aivric.com/"><img src="../../../assets/brand/aivric-horizontal-reversed.svg" alt="AiVRIC" width="171" height="32" /></a>
+          <p>Security, compliance, and risk intelligence, hosted on Google Cloud in the US.</p>
+          <p class="footer-contact"><a href="mailto:info@aivric.com">info@aivric.com</a><br /><a href="tel:+19543426637">+1 954 342 6637</a></p>
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aivric">LinkedIn</a> · <a href="https://x.com/aivric">X</a> · <a href="https://www.facebook.com/61581937785235/">Facebook</a> · <a href="https://www.instagram.com/aivrictechnologies/">Instagram</a></p>
+        </div>
+        <div>
+          <h4>Use Cases</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/compliance/">Compliance Overview</a>
+            <a href="https://aivric.com/compliance/hipaa/">HIPAA</a>
+            <a href="https://aivric.com/compliance/soc2/">SOC 2</a>
+            <a href="https://aivric.com/compliance/cmmc/">CMMC</a>
+            <a href="https://aivric.com/compliance/eu-ai-act/">EU AI Act</a>
+            <a href="https://aivric.com/enterprise/ciso/">For the CISO</a>
+          </div>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/enterprise/">AiVRIC Enterprise Vision</a>
+            <a href="https://aivric.com/providers/">Client Vision</a>
+            <a href="https://aivric.com/solutions-portal.html#cloudsignals">CloudSignals</a>
+            <a href="https://aivric.com/solutions-portal.html#aisignals">AISignals</a>
+            <a href="https://aivric.com/solutions-portal.html#riskops">AiVRIC RiskOps</a>
+            <a href="https://aivric.com/solutions-portal.html#aire">AIRE Agentic Mesh™</a>
+            <a href="https://aivric.com/solutions-portal.html">All Products</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="https://aivric.com/about.html">About Us</a><a href="https://aivric.com/why-aivric.html">Why AiVRIC</a><a href="https://aivric.com/pricing.html">Pricing</a><a href="https://aivric.com/blog-portal.html">Blog</a
+            ><a href="https://aivric.com/trust/">Trust Center</a><a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a><a href="../../../">Academy</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 AiVRIC Technologies. All Rights Reserved.</span>
+        <span class="footer-pill">ISO 27001-Aligned</span>
+        <span><a href="https://aivric.com/terms-of-use.html">Terms of Service</a> · <a href="https://aivric.com/privacy-policy.html">Privacy Policy</a></span>
+      </div>
+    </footer>
+
+    <script type="application/json" id="lx-data">{"course":"privacy-program","lesson":"risk","title":"Privacy risk: scoring harm to the individual","checks":[{"answer":2},{"answer":0},{"answer":3},{"answer":1},{"answer":0}],"tldr":[],"activities":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AiVRIC Learning","item":"https://academy.aivric.com/"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://academy.aivric.com/foundations/"},{"@type":"ListItem","position":3,"name":"Building a Privacy Program: ISO/IEC 27701 and the PIMS","item":"https://academy.aivric.com/foundations/privacy-program/"},{"@type":"ListItem","position":4,"name":"Privacy risk: scoring harm to the individual","item":"https://academy.aivric.com/foundations/privacy-program/risk/"}]},{"@type":"LearningResource","name":"Privacy risk: scoring harm to the individual","description":"Why privacy risk is not security risk with a new label; harm categories; severity and likelihood scales anchored on evidence; severity floors for children and sensitive data; the residual rule; treatment options; who may accept which level of risk; and the fields of a privacy risk register.","url":"https://academy.aivric.com/foundations/privacy-program/risk/","isAccessibleForFree":true,"timeRequired":"PT45M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Building a Privacy Program: ISO/IEC 27701 and the PIMS","url":"https://academy.aivric.com/foundations/privacy-program/"},"provider":{"@type":"Organization","name":"AiVRIC","sameAs":"https://aivric.com/"}}]}</script>
+    <script defer src="../../../assets/kit/mnav.js"></script>
+    <script defer src="../../../assets/kit/site.js"></script>
+    <script defer src="../../../assets/learn/theme.js"></script>
+    <script defer src="../../../assets/learn/nav.js"></script>
+    <script defer src="../../../assets/learn/learn.js"></script>
+    <script defer src="../../../assets/learn/account.js"></script>
+    <script defer src="../../../assets/learn/tools.js"></script>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+<section class="lx-sec" id="trigger">
+  <h2><span class="lx-n">1</span>The trigger is the processing, not the score</h2>
+  <p>Data Security and Privacy Fundamentals explained what a DPIA is and that GDPR Article 35 requires one where processing is likely to result in a high risk to people. This lesson runs that duty as a repeatable process: deciding which processing needs an assessment, writing it, approving it and knowing when the regulator must be asked first. ISO/IEC 27701:2025 uses the term privacy impact assessment and includes a controller control on the topic; treat it as the same activity, and work from a licensed copy for the wording.</p>
+  <p>The first design decision is what triggers an assessment. It is tempting to reuse the risk register and run a DPIA when the score lands in the High band. That fails for two reasons. The score is an output of analysis that has not happened yet, so someone has to guess it, usually the project lead who wants to ship. And a score can be argued down with controls, while the legal test looks at what the processing <em>is</em>: who it concerns, what it does to them and at what scale. Encrypting a system that monitors employees does not stop it being a system that monitors employees.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>DPIA screening</strong> is a short, recorded test of the nature of a processing activity, asked before any risk is scored, that decides whether a full impact assessment, a limited one or none is required.</p></aside>
+  <p>So the trigger is a set of factual questions about the nature of the processing. The risk scoring taught in Privacy risk: scoring harm to the individual happens <em>inside</em> the DPIA, once screening has said one is needed.</p>
+</section>
+
+<section class="lx-sec" id="screening">
+  <h2><span class="lx-n">2</span>A screening questionnaire built on the regulators' criteria</h2>
+  <p>The European data protection authorities have published guidance listing nine criteria that point to likely high risk, with the rule of thumb that processing meeting two or more of them usually needs a DPIA. National authorities add their own lists of processing that always needs one. A screening questionnaire turns those sources into plain questions a product manager can answer without a lawyer in the room. Build yours from the current guidance and your authority's list, and map each question back to its source.</p>
+  <p>Corvane's design is one workable version. Each question is weighted High or Moderate, and each maps to one of the nine criteria or to a legal trigger.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Question theme</th><th>Example question</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td>Automated decisions</td><td>Does the output decide, or strongly shape, something that matters to a person, such as pay, hours, access to a service or eligibility?</td><td>High</td></tr>
+        <tr><td>Sensitive data at scale</td><td>Does it use health, biometric or other special category data, or children's data, for many people?</td><td>High</td></tr>
+        <tr><td>Systematic monitoring</td><td>Does it observe or track people's behavior, location or performance on an ongoing basis?</td><td>High</td></tr>
+        <tr><td>Evaluation or scoring</td><td>Does it profile, rank or predict anything about individuals?</td><td>Moderate</td></tr>
+        <tr><td>Vulnerable people</td><td>Are the people employees, patients, children or others who cannot easily say no?</td><td>Moderate</td></tr>
+        <tr><td>New technology or new use</td><td>Is the technique new to the organization, or is existing data being used for a new purpose?</td><td>Moderate</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Answers are Yes, No, Partial, Unknown or Not applicable. The rule that makes the questionnaire honest is that <strong>Partial and Unknown count as Yes</strong>. Without it, the easiest way to avoid a DPIA is not to find out. Three outcomes follow:</p>
+  <ul class="lx-list">
+    <li><strong>Full DPIA:</strong> any High trigger, or two or more Moderate triggers.</li>
+    <li><strong>Limited assessment:</strong> exactly one Moderate trigger. A shorter record of the description, the risk area raised and the measures.</li>
+    <li><strong>No DPIA, recorded:</strong> no triggers. The signed questionnaire is kept as evidence that the question was asked.</li>
+  </ul>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 320" role="img" aria-labelledby="fig6-t fig6-d">
+      <title id="fig6-t">From screening to a decision</title>
+      <desc id="fig6-d">A new or changed processing activity goes to a screening questionnaire, where partial and unknown answers count as yes. Screening has three outcomes: no triggers gives a recorded no DPIA decision; one Moderate trigger gives a limited assessment, which also ends in updated records; any High trigger or two Moderate triggers gives a full DPIA. A full DPIA passes through five approval stages, then a prior consultation determination, and the result is written to the record of processing and the risk register.</desc>
+      <defs>
+        <marker id="fig6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="20" width="220" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="120" y="44" text-anchor="middle" fill="#eef2f8" font-weight="600">New or changed processing</text>
+        <text x="120" y="62" text-anchor="middle">from change intake or the RoPA</text>
+        <rect x="270" y="20" width="220" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="44" text-anchor="middle" fill="#eef2f8" font-weight="600">Screening questionnaire</text>
+        <text x="380" y="62" text-anchor="middle">weighted High or Moderate</text>
+        <text x="510" y="44">Partial or Unknown</text>
+        <text x="510" y="62">counts as Yes</text>
+
+        <rect x="10" y="130" width="220" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="120" y="154" text-anchor="middle" fill="#eef2f8" font-weight="600">No DPIA, recorded</text>
+        <text x="120" y="172" text-anchor="middle">no triggers</text>
+        <rect x="270" y="130" width="220" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="380" y="154" text-anchor="middle" fill="#eef2f8" font-weight="600">Limited assessment</text>
+        <text x="380" y="172" text-anchor="middle">one Moderate trigger</text>
+        <rect x="530" y="130" width="220" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="640" y="154" text-anchor="middle" fill="#eef2f8" font-weight="600">Full DPIA</text>
+        <text x="640" y="172" text-anchor="middle">any High, or two Moderate</text>
+
+        <rect x="530" y="240" width="220" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="640" y="264" text-anchor="middle" fill="#eef2f8" font-weight="600">Five approval stages</text>
+        <text x="640" y="282" text-anchor="middle">owner to executive</text>
+        <rect x="270" y="240" width="220" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="380" y="264" text-anchor="middle" fill="#eef2f8" font-weight="600">Prior consultation?</text>
+        <text x="380" y="282" text-anchor="middle">determination recorded</text>
+        <rect x="10" y="240" width="220" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="120" y="264" text-anchor="middle" fill="#eef2f8" font-weight="600">Records updated</text>
+        <text x="120" y="282" text-anchor="middle">RoPA and risk register</text>
+
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M230 48 L268 48" marker-end="url(#fig6-arrow)"/>
+          <path d="M380 76 L380 128" marker-end="url(#fig6-arrow)"/>
+          <path d="M380 103 L120 103 L120 128" marker-end="url(#fig6-arrow)"/>
+          <path d="M380 103 L640 103 L640 128" marker-end="url(#fig6-arrow)"/>
+          <path d="M640 186 L640 238" marker-end="url(#fig6-arrow)"/>
+          <path d="M530 268 L492 268" marker-end="url(#fig6-arrow)"/>
+          <path d="M270 268 L232 268" marker-end="url(#fig6-arrow)"/>
+          <path d="M120 186 L120 238" stroke-dasharray="4 4" marker-end="url(#fig6-arrow)"/>
+          <path d="M380 186 L380 213 L120 213" stroke-dasharray="4 4"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Every screening ends in a record, including the ones that conclude no assessment is needed.</figcaption>
+  </figure>
+  <p>Screening runs whenever a record of processing entry is created or materially changed; The record of processing: the hub of the program covers that link. Wire it into product intake, vendor onboarding and architecture review.</p>
+</section>
+
+<section class="lx-sec" id="contents">
+  <h2><span class="lx-n">3</span>What a DPIA contains</h2>
+  <p>Article 35 sets a minimum content of four parts. A practical template adds context. ISO/IEC 29134 gives guidance on the process and report structure.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Description</p><p>The processing, its purposes, the data, the people, recipients, retention and a data flow diagram. Pull this from the record of processing entry instead of rewriting it, and state the organization's role: controller or processor.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Necessity and proportionality</p><p>The lawful basis, and whether the purpose could be met with less data, fewer people, shorter retention or a less intrusive method. This is where designs change.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Risks to individuals</p><p>Each risk scored with the program's methodology, as harm to the person and not to the company, with inherent and residual values.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Measures</p><p>The safeguards that address each risk, with an owner, a date and evidence. A measure that is planned but not validated does not lower the residual score.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Added by the template</p><p>Transfers and the mechanism relied on, the record of who was consulted and what they said, the DPO's advice, the prior-consultation determination and the review date.</p></div>
+  </div>
+  <p>Every risk in a DPIA also gets a line in the risk register carrying the DPIA reference, so there is one scoring and one place to track treatment.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>A DPIA written after launch is a description of a decision already made. If the necessity section cannot change the design, the assessment is late. Make a full DPIA outcome block release until the approval stages are complete.</p></aside>
+</section>
+
+<section class="lx-sec" id="consult">
+  <h2><span class="lx-n">4</span>Consulting the people who matter</h2>
+  <p>A DPIA written by one person at a desk mostly records that person's assumptions. Three kinds of input make it reliable, and the template should have a place to record each.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item"><p class="lx-trio-k">The DPO</p><p class="lx-trio-q">The GDPR requires the controller to seek the DPO's advice on a DPIA. Record the advice, and where it is not followed, record why.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">The individuals</p><p class="lx-trio-q">Where appropriate, the law expects the controller to seek the views of the people affected or their representatives. A user panel, a staff forum or past complaints all count.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">The builders and suppliers</p><p class="lx-trio-q">Engineering, security and any processor involved know what the system really does. Their answers replace the design document's intentions.</p></div>
+  </div>
+  <p>If the organization decides not to seek the views of individuals, write the reason down. An empty consultation section reads as an omission; a reasoned one reads as a decision.</p>
+  <p>A processor has its own part to play. Corvane's customers are the controllers for scheduling data, so the legal duty to carry out a DPIA on their use of the product is theirs. The GDPR expects a processor to assist its controllers with that work, and a sensible processor does it once: an assessment pack for each significant feature that customers can lift into their own DPIAs.</p>
+</section>
+
+<section class="lx-sec" id="approval">
+  <h2><span class="lx-n">5</span>Approval stages and prior consultation</h2>
+  <p>Approval is staged so that each reviewer signs for what they are competent to judge. Corvane uses five stages, in order:</p>
+  <ol class="lx-list">
+    <li><strong>System owner</strong> confirms the description is accurate and accepts ownership of the measures.</li>
+    <li><strong>Privacy</strong>, a privacy reviewer who did not prepare the DPIA, confirms the screening, lawful basis, necessity analysis and scoring follow the methodology.</li>
+    <li><strong>Security</strong>, the CISO's team, confirms the security measures exist and have been validated.</li>
+    <li><strong>Legal</strong> confirms the legal analysis, contracts and transfer position.</li>
+    <li><strong>Executive</strong>, the executive sponsor, accepts the residual risk within the limits the methodology sets.</li>
+  </ol>
+  <p>The DPO sits beside this chain, not inside it. The DPO advises, then records a sign-off or an objection before the DPIA is used, and an objection is escalated to the board; the DPO does not accept risk on the business's behalf, because that would make the role a judge of its own decisions. Governance: the charter, the DPO and who decides covers that separation.</p>
+  <p><strong>Prior consultation</strong> is the last gate. Under GDPR Article 36, a controller must consult the supervisory authority before starting where the DPIA shows the processing would result in a high risk that the controller's measures do not reduce. The law does not give a number, so the program has to choose one and apply it every time. Corvane's rule: a prior-consultation determination is written whenever a residual risk has severity of 4 or more and likelihood of 3 or more. The determination is a short reasoned record, written with the DPO's advice: consult, or do not consult and why. Processing does not start while the question is open. Confirm the threshold and the procedure with counsel and the authority's current guidance.</p>
+  <p>A DPIA is reviewed on a set date and whenever the processing changes: new data, new purpose, new supplier, new model.</p>
+</section>
+
+<section class="lx-sec" id="ai">
+  <h2><span class="lx-n">6</span>AI and automated decisions: a worked case</h2>
+  <p>AI features tend to trip several screening questions at once: they evaluate people, they are new, and their output often shapes a decision. The GDPR also restricts decisions based solely on automated processing that have legal or similarly significant effects, so a DPIA for an AI feature must establish how much a human really decides. Laws specific to AI add their own assessments; AI Governance Fundamentals covers those.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane screened its rota-suggestion feature, which proposes weekly staff schedules from availability, past shifts and demand. Three answers were Yes: it shapes workers' hours and so their pay (High), the people are employees of Corvane's customers (Moderate), and it predicts from individual shift history (Moderate). A fourth was Unknown: nobody could say whether absence reasons in the history included health information, so it counted as Yes (High). Outcome: full DPIA. The necessity analysis found that absence reasons added nothing the model needed, so they were removed from its inputs, which lowered severity because the data itself was reduced. A staff forum at one clinic customer raised a risk the team had missed: suggestions that repeated past patterns kept giving part-time staff the unpopular shifts. Corvane added a fairness check and made manager review a real step, with reasons shown and changes logged. Residual risk came out at likelihood 2, severity 3, a score of 6, Moderate. The pack recorded that, on Corvane's analysis, its prior-consultation threshold was not met, and went to customers, who as controllers make that determination for their own use.</p></aside>
+  <p>Three questions deserve space in any AI DPIA: whether the data that trains or tunes the model was collected for that purpose; whether the human reviewer has the information, time and authority to disagree; and what happens when the model changes. A model update changes the processing, so it goes back through screening.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: build and test a screening questionnaire</h2>
+  <ol class="lx-steps">
+    <li><strong>Draft the questions.</strong> Write ten to twenty plain questions from the regulators' criteria and your authority's list, and note the source beside each.</li>
+    <li><strong>Weight them.</strong> Mark each High or Moderate, and write the outcome rule, including that Partial and Unknown count as Yes.</li>
+    <li><strong>Test on three activities.</strong> Screen one obviously high-risk activity, one obviously routine one and one recent AI or analytics change. If the results surprise you, fix the questions, not the answers.</li>
+    <li><strong>Check the backlog.</strong> Run the questionnaire over the record of processing entries flagged as higher risk and list every activity that needs a DPIA and does not have one.</li>
+    <li><strong>Name the approvers.</strong> Write the approval stages by role, state what each signs for, and set your prior-consultation threshold with the DPO.</li>
+    <li><strong>Connect it to change.</strong> Add the screening step to product intake and vendor onboarding so no new processing skips it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>DPIA</dt><dd>A data protection impact assessment, the GDPR's term for the activity ISO/IEC 27701 calls a privacy impact assessment.</dd></div>
+    <div><dt>DPIA screening</dt><dd>A recorded test of the nature of a processing activity that decides whether an impact assessment is required.</dd></div>
+    <div><dt>Trigger</dt><dd>A screening answer that points to likely high risk, weighted High or Moderate in the questionnaire.</dd></div>
+    <div><dt>Limited assessment</dt><dd>A shorter impact record used when screening raises a single moderate concern.</dd></div>
+    <div><dt>Necessity and proportionality</dt><dd>The test of whether the purpose could be achieved with less data or a less intrusive method.</dd></div>
+    <div><dt>Residual risk</dt><dd>The risk to individuals that remains after validated measures are taken into account.</dd></div>
+    <div><dt>Prior consultation</dt><dd>Consulting the supervisory authority before processing starts, required under GDPR Article 36 where high risk remains.</dd></div>
+    <div><dt>Prior-consultation determination</dt><dd>The recorded, reasoned decision on whether a DPIA's residual risk requires consulting the authority.</dd></div>
+    <div><dt>Assessment pack</dt><dd>A processor's description of a feature, its risks and safeguards, supplied so controllers can complete their own DPIAs.</dd></div>
+  </dl>
+</section>
