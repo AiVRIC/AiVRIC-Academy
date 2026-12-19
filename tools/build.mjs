@@ -254,13 +254,50 @@ ${data && data.activities && data.activities.length ? `    <script defer src="${
 const pass = (c) => (c.assessment && c.assessment.pass) || 80;
 const chips = (c) => `<span class="lx-chip"><b>${esc(c.level)}</b></span><span class="lx-chip">${esc(c.hours)}</span>` +
   (c.status === 'live' ? `<span class="lx-chip">${c.lessons.length} lessons</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>` : `<span class="lx-chip is-soon"><span class="lx-dot"></span>In writing</span>`);
-const card = (c, root) => `<a class="lx-course sx-card" href="${root}${c.url}" data-reveal>
-            <p class="sx-eyebrow">${esc(c.school === 'foundations' ? 'Foundations' : 'AiVRIC Platform')}</p>
+const cardBody = (c) => `<p class="sx-eyebrow">${esc(c.school === 'foundations' ? 'Foundations' : 'AiVRIC Platform')}</p>
             <h3>${esc(c.title)}</h3>
             <p>${esc(c.summary)}</p>
             ${c.status === 'live' ? `<div class="lx-course-bar" data-course-bar="${c.slug}" data-total="${c.lessons.length}"><span></span></div>` : ''}
-            <div class="lx-meta">${chips(c)}</div>
+            <div class="lx-meta">${chips(c)}</div>`;
+// A course card. A course with a video shows it: the cover, a short silent teaser that plays while the pointer (or the
+// keyboard) is on the card (assets/learn/teaser.js), and a click on the picture opens the lesson the video belongs to;
+// the words under it still open the course. A course with a card picture but no video yet shows the picture and says so.
+const hasFile = (p) => existsSync(join(repo, p));
+const cardVideo = (c) => { const l = (c.lessons || []).find((x) => x.ready && videoFor(c.slug, x.slug)); return l ? { l, n: c.lessons.indexOf(l) + 1, v: videoFor(c.slug, l.slug), count: c.lessons.filter((x) => x.ready && videoFor(c.slug, x.slug)).length } : null; };
+const card = (c, root) => {
+  const cover = `assets/learn/video/${c.slug}/card.jpg`, f = c.status === 'live' && hasFile(cover) ? cardVideo(c) : null;   // tools/video/covers.mjs draws it
+  const img = `<img src="${root}${cover}" alt="" width="960" height="540" loading="lazy" decoding="async" />`;
+  if (f) {
+    const teaser = `assets/learn/video/${c.slug}/teaser.mp4`;
+    return `<article class="lx-course sx-card has-media" data-reveal${hasFile(teaser) ? ` data-teaser="${root}${teaser}" data-course="${c.slug}"` : ''}>
+            <a class="lx-course-media" href="${root}${c.url}${f.l.slug}/" aria-label="Watch lesson ${f.n} of ${esc(c.title)}: ${esc(f.l.title)} (${Math.max(1, Math.round(f.v.duration / 60))} minute video)">
+              ${img}
+              <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+              <span class="lx-course-tag">${f.count} video${f.count > 1 ? 's' : ''}</span>
+              <span class="lx-course-tag is-live" aria-hidden="true"><i></i>Preview</span>
+              <span class="lx-course-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><b>Watch lesson ${f.n}</b><small>${clock(f.v.duration)}</small></span>
+              <span class="lx-course-scrub" aria-hidden="true"></span>
+            </a>
+            <a class="lx-course-body" href="${root}${c.url}">
+            ${cardBody(c)}
+            </a>
+          </article>`;
+  }
+  if (c.status === 'live' && hasFile(cover)) {
+    return `<a class="lx-course sx-card has-media" href="${root}${c.url}" data-reveal>
+            <div class="lx-course-media">
+              ${img}
+              <span class="lx-course-tag is-soon">Video coming soon</span>
+            </div>
+            <div class="lx-course-body">
+            ${cardBody(c)}
+            </div>
           </a>`;
+  }
+  return `<a class="lx-course sx-card" href="${root}${c.url}" data-reveal>
+            ${cardBody(c)}
+          </a>`;
+};
 const catalogData = () => ({ catalog: COURSES.filter((c) => c.status === 'live').map((c) => ({ slug: c.slug, title: c.title, url: c.url, lessons: c.lessons.filter((l) => l.ready).map((l) => ({ slug: l.slug, title: l.title })) })) });
 const continueCard = `<a class="lx-continue" data-continue href="#">
               <span class="lx-continue-ring">0%</span>
@@ -441,7 +478,7 @@ for (const s of catalog.schools) {
     path: `${s.key}/index.html`,
     title: `${s.name} — AiVRIC Learning`,
     desc: s.tagline, data: catalogData(),
-    css: s.key === 'labs' ? ['labs'] : [], js: s.key === 'labs' ? ['labs'] : [],
+    css: s.key === 'labs' ? ['labs'] : [], js: s.key === 'labs' ? ['labs'] : /data-teaser=/.test(inner) ? ['teaser'] : [],
     crumbs: [['AiVRIC Learning', ''], [s.name, `${s.key}/`]],
     body: `
       <section class="sx-hero" aria-labelledby="lx-h1">

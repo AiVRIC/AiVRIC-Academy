@@ -7,6 +7,7 @@
 // For each video in content/video/published.json this draws tools/video/cover.html with the lesson's own words
 // and saves assets/learn/video/<course>/<lesson>.jpg. For each course with at least one video it also draws the
 // course's cover, assets/learn/video/<course>/cover.jpg, which the course page shows in its featured player.
+// Every live Foundations course also gets a card picture, assets/learn/video/<course>/card.jpg, for its course card.
 // AiVA's picture comes from tools/video/assets/aiva-cover-*.jpg; lessons take them in turn so neighbours differ.
 // Free and local: it needs Playwright, nothing else. tools/video/publish.mjs runs it for you.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
@@ -27,6 +28,8 @@ const logo = dataUrl(join(repo, 'assets/brand/aivric-horizontal-reversed.svg'), 
 const template = readFileSync(join(here, 'cover.html'), 'utf8');
 
 // what to draw: one cover per published lesson, one per course
+// a course's own cover takes AiVA's pictures in turn by the course's place in its school, so neighbouring cards differ
+const coursePhoto = (slug) => { const list = ((catalog.schools || []).find((x) => (x.courses || []).includes(slug)) || {}).courses || [slug]; return photos[list.indexOf(slug) % photos.length]; };
 const jobs = [];
 const courses = [...new Set(Object.keys(manifest.videos || {}).map((k) => k.split('/')[0]))].filter((c) => !only || c === only);
 for (const slug of courses) {
@@ -41,21 +44,30 @@ for (const slug of courses) {
   });
   if (withVideo.length) {
     const first = withVideo[0], n = lessons.indexOf(first) + 1;
-    jobs.push({ out: `assets/learn/video/${slug}/cover.jpg`, photo: photos[0],
+    jobs.push({ out: `assets/learn/video/${slug}/cover.jpg`, photo: coursePhoto(slug),
       eyebrow: `${school === 'foundations' ? 'Foundations' : 'AiVRIC Platform'} course`, badge: `${withVideo.length} video${withVideo.length > 1 ? 's' : ''}`, title: course.title,
       sub: `<b>Start with lesson ${n}.</b> ${first.title.replace(/[.?!]$/, '')}.` });
   }
 }
-if (!jobs.length) { console.log('No published videos to draw covers for.'); process.exit(0); }
+// The card picture, assets/learn/video/<course>/card.jpg: what the course's card on the Foundations page shows (with the
+// teaser playing over it for a course that has one). Every live Foundations course gets one, video or not, so the cards sit
+// evenly side by side; a card without a video says the video is on the way (tools/build.mjs).
+for (const [slug, c] of Object.entries(catalog.courses)) {
+  if (c.school !== 'foundations' || c.status !== 'live' || (only && only !== slug)) continue;
+  const course = json(`content/foundations/${slug}/course.json`);
+  jobs.push({ out: `assets/learn/video/${slug}/card.jpg`, photo: coursePhoto(slug), variant: 'card', scale: 0.6, eyebrow: '', badge: '', title: course.short || course.title, sub: '' });
+}
+if (!jobs.length) { console.log('No covers to draw.'); process.exit(0); }
 
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playwright is not installed: npm i -D playwright && npx playwright install chromium'); process.exit(1); }
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
-page.on('pageerror', (e) => console.error('cover error:', e.message));
+const pages = {};   // one page per output scale: the template is 1600 x 900, a card picture is saved at 960 x 540
+const pageAt = async (scale) => pages[scale] || (pages[scale] = await (async () => { const p = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: scale }); p.on('pageerror', (e) => console.error('cover error:', e.message)); return p; })());
 for (const j of jobs) {
-  const data = { photo: j.photo, logo, eyebrow: j.eyebrow, badge: j.badge, title: j.title, sub: j.sub };
+  const page = await pageAt(j.scale || 1);
+  const data = { photo: j.photo, logo, eyebrow: j.eyebrow, badge: j.badge, title: j.title, sub: j.sub, variant: j.variant || '' };
   await page.setContent(template.replace('/*DATA*/', `window.DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};`), { waitUntil: 'load' });
   await page.evaluate(() => window.ready);
   await page.waitForTimeout(150);
