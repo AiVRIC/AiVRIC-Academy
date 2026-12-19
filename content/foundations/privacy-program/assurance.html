@@ -1,0 +1,179 @@
+<section class="lx-sec" id="assurance">
+  <h2><span class="lx-n">1</span>What assurance adds</h2>
+  <p>The earlier lessons built the system: a charter, a scope statement, a record of processing, a risk register, a Statement of Applicability and working procedures. None of that tells Corvane's board whether the system works today. Assurance answers that question, and ISO/IEC 27701:2025 gives it clause 9 on performance evaluation and clause 10 on improvement.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>Assurance</strong> is evidence that a control or process operates as described, and it carries more weight the further it comes from the person doing the work. In a PIMS it comes in layers: measurement by the people who run the process, audit by people independent of it, and review by the management that is accountable for it.</p></aside>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Measure</p><p>Indicators with an owner and a threshold, reported on a schedule.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Audit internally</p><p>An independent, sampled test against the standard and Corvane's own rules (clause 9.2).</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Review</p><p>Top management reads the results and decides what changes (clause 9.3).</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Certify</p><p>An accredited certification body audits from outside, and checks that the other three layers are real.</p></div>
+  </div>
+</section>
+
+<section class="lx-sec" id="indicators">
+  <h2><span class="lx-n">2</span>Indicators with owners and thresholds</h2>
+  <p>A <strong>key performance indicator</strong> (KPI) shows whether a process is doing its job: the share of rights requests answered on time. A <strong>key risk indicator</strong> (KRI) shows a condition that should not exist at all: a processing activity with no entry in the record of processing. A KPI has a target and a tolerance. In a common design, privacy KRIs have a threshold of zero, because one transfer without a mechanism is a finding however many other transfers are in order.</p>
+  <p>An indicator that auditors and managers can use has six parts: a definition, a calculation, a data source, an owner, a reporting forum and a threshold with the action it triggers. Leave out the calculation and two people will report two numbers. Leave out the action and a missed threshold is only noted.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Indicator</th><th>Type</th><th>Calculation and source</th><th>Owner at Corvane</th></tr></thead>
+      <tbody>
+        <tr><td>Rights requests answered on time</td><td>KPI</td><td>Requests closed within the governing deadline, divided by requests due in the period; from the request log</td><td>Privacy manager</td></tr>
+        <tr><td>Record of processing currency</td><td>KPI</td><td>Entries reviewed by their owner within the review period, divided by all entries; from the register</td><td>Privacy manager, with process owners</td></tr>
+        <tr><td>Overdue rights requests</td><td>KRI</td><td>Count of open requests past their deadline today; from the request log</td><td>Support lead</td></tr>
+        <tr><td>Sub-processors without flow-down terms</td><td>KRI</td><td>Count of sub-processors handling customer data with no signed data protection terms</td><td>CISO</td></tr>
+        <tr><td>Expired risk acceptances</td><td>KRI</td><td>Count of accepted risks past their expiry date; from the risk register</td><td>DPO</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Keep the set small, calculate it the same way every period, and tie each indicator to an objective stated in the program document.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane sets a target of 98% for rights requests answered on time, with 95% as the level that triggers a corrective action, and 95% for privacy training completion. Every KRI in its set has a threshold of zero. In one quarter the timeliness KPI read 99% while the overdue KRI showed two open requests. Both were correct, because the KPI counted only closed cases. Corvane now reports the pair together.</p></aside>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Write each target in one place and have every other document refer to it. A program document and a procedure that set different timeliness targets give the auditor a finding before any testing starts.</p></aside>
+</section>
+
+<section class="lx-sec" id="poam">
+  <h2><span class="lx-n">3</span>The plan of action and milestones</h2>
+  <p>The <strong>plan of action and milestones</strong> (POA&amp;M) is the single list of everything the PIMS knows is not yet right. Gaps arrive from many places: a status below fully implemented in the Statement of Applicability, a risk above the accepted level, a consent assessment rated partial, an audit finding, a missed indicator. If each source keeps its own list, nobody can say how much work is open.</p>
+  <ul class="lx-checklist">
+    <li><strong>Source and reference:</strong> the SoA row, risk ID, assessment row or audit finding that raised it</li>
+    <li><strong>The gap,</strong> stated as a condition that can be shown to be closed</li>
+    <li><strong>Action, owner and due date,</strong> with milestones for anything longer than a quarter</li>
+    <li><strong>Priority,</strong> taken from the risk band so that the due date follows the risk</li>
+    <li><strong>Closure evidence and who validated it,</strong> which must be someone other than the action owner</li>
+    <li><strong>Status and history,</strong> including every change of date and who approved it</li>
+  </ul>
+  <p>An item closes when the fix has been validated, not when the owner says the work is done. This follows the rule from "Privacy risk: scoring harm to the individual" that an unvalidated control is scored as absent. An auditor reads the plan for two things: whether known gaps are admitted, and whether dates slip without anyone deciding to let them.</p>
+</section>
+
+<section class="lx-sec" id="internal-audit">
+  <h2><span class="lx-n">4</span>An independent internal audit</h2>
+  <p>Clause 9.2 requires internal audits at planned intervals, under an audit program, by auditors chosen for objectivity and impartiality. The practical test is that nobody audits their own work. At Corvane that excludes the privacy manager who built the procedures, the DPO whose sign-offs are among the things being tested, and any consultant who helped write the documents. Corvane engages an external firm that reports outside the privacy and security line.</p>
+  <p>The criteria are the standard's clauses 4 to 10, the controls the SoA marks as applicable, and Corvane's own policies and procedures. A first internal audit covers all of them and samples real records:</p>
+  <ul class="lx-list">
+    <li><strong>Follow cases end to end.</strong> Trace a sample of rights requests through the six phases, including a processor referral where a clinic patient wrote to Corvane directly.</li>
+    <li><strong>Check order as well as existence.</strong> Did the DPIA's approvals and the DPO's sign-off come before the feature went live? A sign-off dated after launch shows the control did not operate.</li>
+    <li><strong>Reconcile the documents.</strong> Compare SoA statuses with the risk register and the plan of action. A control rated implemented that also appears as a high risk is a finding.</li>
+    <li><strong>Test a control in a live system.</strong> Withdraw newsletter consent on the website and confirm it took effect in every downstream system.</li>
+  </ul>
+  <p>Findings are commonly graded as a major nonconformity (a requirement not met, or a breakdown that puts the system's results in doubt), a minor nonconformity (an isolated lapse) or an opportunity for improvement.</p>
+</section>
+
+<section class="lx-sec" id="review">
+  <h2><span class="lx-n">5</span>Management review and corrective action</h2>
+  <p>Clause 9.3 requires top management to review the PIMS at planned intervals. At Corvane the chief operating officer chairs it as executive sponsor, and the DPO reports independently. The inputs follow the usual management system pattern: the status of actions from the last review, changes in context and in what interested parties need, indicator results, audit results, nonconformities and corrective actions, the state of the risk assessment and treatment plan, and opportunities to improve. The outputs are decisions: what changes, what is funded, who owns it, by when. Corvane also uses the review to re-check the DPO's conflicts of interest, since roles shift during a year.</p>
+  <p>Keep minutes that show decisions. Minutes saying only that reports were noted are weak evidence.</p>
+  <p>Clause 10 covers what happens when something is found wrong. Three steps are often run together and should be kept apart:</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item"><p class="lx-trio-k">Correction</p><p class="lx-trio-q">Fix this instance. Answer the late request today.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Root cause</p><p class="lx-trio-q">Find why it happened. The request sat in a shared mailbox nobody owned.</p></div>
+    <div class="lx-trio-item"><p class="lx-trio-k">Corrective action</p><p class="lx-trio-q">Remove the cause, then check later that it stayed removed.</p></div>
+  </div>
+  <p>The record is complete only when someone has gone back later and confirmed that the problem has not recurred.</p>
+</section>
+
+<section class="lx-sec" id="certification">
+  <h2><span class="lx-n">6</span>The certification audit and what follows</h2>
+  <p>Certification is granted by an accredited certification body after an initial audit in two stages. The certificate runs on a three-year cycle and is kept alive by further audits.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 240" role="img" aria-labelledby="fig10-t fig10-d">
+      <title id="fig10-t">The certification cycle for a management system</title>
+      <desc id="fig10-d">Six stages left to right. First, an internal audit and a management review, completed before stage 2. Then stage 1, which reviews documentation and readiness. Then stage 2, which tests implementation and effectiveness and is followed by the certification decision. Then two surveillance audits in years one and two, and a recertification audit before the certificate expires. A dashed arrow from recertification back to the first surveillance audit shows that the three-year cycle repeats.</desc>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="10" y="40" width="110" height="56" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="65" y="64" text-anchor="middle" fill="#eef2f8" font-weight="600">Internal audit</text>
+        <text x="65" y="81" text-anchor="middle" fill="#eef2f8" font-weight="600">and review</text>
+        <rect x="136" y="40" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="191" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Stage 1</text>
+        <rect x="262" y="40" width="110" height="56" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="317" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Stage 2</text>
+        <rect x="388" y="40" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="443" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Surveillance</text>
+        <rect x="514" y="40" width="110" height="56" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="569" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Surveillance</text>
+        <rect x="640" y="40" width="110" height="56" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="695" y="73" text-anchor="middle" fill="#eef2f8" font-weight="600">Recertification</text>
+        <text x="65" y="122" text-anchor="middle">done before</text>
+        <text x="65" y="138" text-anchor="middle">stage 2</text>
+        <text x="191" y="122" text-anchor="middle">documents,</text>
+        <text x="191" y="138" text-anchor="middle">readiness</text>
+        <text x="317" y="122" text-anchor="middle">implementation,</text>
+        <text x="317" y="138" text-anchor="middle">effectiveness</text>
+        <text x="443" y="122" text-anchor="middle">year 1,</text>
+        <text x="443" y="138" text-anchor="middle">sampled</text>
+        <text x="569" y="122" text-anchor="middle">year 2,</text>
+        <text x="569" y="138" text-anchor="middle">sampled</text>
+        <text x="695" y="122" text-anchor="middle">year 3, before</text>
+        <text x="695" y="138" text-anchor="middle">expiry</text>
+        <text x="380" y="24" text-anchor="middle" fill="#eef2f8">certificate decision</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M120 68 L134 68"/>
+          <path d="M246 68 L260 68"/>
+          <path d="M372 68 L386 68"/>
+          <path d="M498 68 L512 68"/>
+          <path d="M624 68 L638 68"/>
+          <path d="M380 30 L380 60" stroke-dasharray="3 3"/>
+          <path d="M695 150 L695 195 L443 195 L443 154" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="#b6bfce">
+          <path d="M127 64 L135 68 L127 72 z"/>
+          <path d="M253 64 L261 68 L253 72 z"/>
+          <path d="M379 64 L387 68 L379 72 z"/>
+          <path d="M505 64 L513 68 L505 72 z"/>
+          <path d="M631 64 L639 68 L631 72 z"/>
+          <path d="M439 158 L443 150 L447 158 z"/>
+        </g>
+        <text x="380" y="218" text-anchor="middle" fill="#eef2f8">the three-year cycle repeats; internal audit and review continue every year</text>
+      </g>
+    </svg>
+    <figcaption>The initial audit has two stages. The certificate is then maintained through surveillance audits and renewed by recertification.</figcaption>
+  </figure>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Stage 1</p><p>A review of documentation and readiness: the scope statement, the SoA, the risk methodology and results. The auditor reports concerns that could become nonconformities at stage 2.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Stage 2</p><p>A test of implementation and effectiveness: interviews, sampled records and observation across the scope. An internal audit and a management review should have been completed before it, because the auditor examines both as evidence.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decision</p><p>Nonconformities are raised and graded. A major one generally has to be resolved before a certificate is issued; minor ones need an accepted corrective action plan.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Surveillance</p><p>Audits during the cycle, typically yearly, that sample part of the system and look again at internal audit, management review, corrective actions and changes.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Recertification</p><p>A full audit before the certificate expires, which starts the next three-year cycle.</p></div>
+  </div>
+  <p>Because Corvane already holds ISO/IEC 27001 certification, it can ask its certification body whether the two systems can be audited together. Whatever the arrangement, be exact about the claim. The certificate states that the management system, for the scope written on it, meets ISO/IEC 27701. It does not state that Corvane complies with the GDPR or any other law, and sales material must not suggest it does. Confirm the certification body's accreditation and rules, and work from a licensed copy of the standard.</p>
+</section>
+
+<section class="lx-sec" id="failures">
+  <h2><span class="lx-n">7</span>How programs fail a first audit</h2>
+  <p>First audits rarely fail on a missing policy. They fail where the documents disagree with each other or with what happened.</p>
+  <ul class="lx-checklist">
+    <li><strong>The documents contradict each other.</strong> The scope statement names one boundary and the program document another.</li>
+    <li><strong>Statuses outrun evidence.</strong> The SoA says fully implemented for a control nobody validated this cycle, or one the risk register rates Critical.</li>
+    <li><strong>Old identifiers survive.</strong> Templates still use 2019 edition control numbering, with no crosswalk to 2025.</li>
+    <li><strong>The system has no history.</strong> Everything is dated the month before stage 2: no indicator trend, no closed corrective action, no request traced end to end.</li>
+    <li><strong>Internal audit was not independent,</strong> or covered only part of the scope, or the management review produced no decisions.</li>
+    <li><strong>Approvals are missing or late.</strong> Signature blocks are empty, or sign-off came after the change went live.</li>
+    <li><strong>Roles are asserted, not evidenced.</strong> Corvane says it is a processor, but no signed agreement with the customer shows the instructions it acts on.</li>
+  </ul>
+  <p>Corvane can find every item on this list first. Schedule the internal audit early enough to fix what it finds.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: set up your indicators and plan the first audit</h2>
+  <ol class="lx-steps">
+    <li><strong>Choose three indicators,</strong> two KPIs and one KRI, each tied to an objective in your program document.</li>
+    <li><strong>Write the six parts</strong> for each: definition, calculation, data source, owner, reporting forum, and the threshold with the action it triggers.</li>
+    <li><strong>Calculate one period twice.</strong> Have a second person compute each indicator from the same source. If the numbers differ, fix the calculation before anyone reports it.</li>
+    <li><strong>Read the targets.</strong> List every numeric target for rights requests and training across your documents and confirm each appears once, with one value.</li>
+    <li><strong>Draft the internal audit plan:</strong> clauses 4 to 10, the applicable SoA controls, an auditor who built none of it, and samples such as one rights request traced end to end and one DPIA's sign-off dates.</li>
+    <li><strong>Take the result to the next management review</strong> as an input, with the decisions you need from it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Key performance indicator (KPI)</dt><dd>A measure of whether a process meets its objective, reported against a target and a tolerance.</dd></div>
+    <div><dt>Key risk indicator (KRI)</dt><dd>A measure of a condition that signals risk, often a count with a threshold of zero.</dd></div>
+    <div><dt>Plan of action and milestones (POA&amp;M)</dt><dd>The single tracked list of known gaps, each with a source, owner, due date and closure evidence.</dd></div>
+    <div><dt>Management review</dt><dd>Top management's planned review of the system's performance, ending in recorded decisions.</dd></div>
+    <div><dt>Nonconformity</dt><dd>A requirement of the standard or of the organization's own rules that has not been met.</dd></div>
+    <div><dt>Corrective action</dt><dd>Action that removes the cause of a nonconformity so it does not recur, followed by a check that it worked.</dd></div>
+    <div><dt>Certification body</dt><dd>An accredited, independent organization that audits a management system and decides whether to certify it.</dd></div>
+    <div><dt>Surveillance audit</dt><dd>A sampled audit during the certification cycle that confirms the system is still being operated.</dd></div>
+  </dl>
+</section>

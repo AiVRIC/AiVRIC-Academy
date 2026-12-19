@@ -1,0 +1,150 @@
+<section class="lx-sec" id="paper">
+  <h2><span class="lx-n">1</span>Between yes and signature</h2>
+  <p>The evaluation is over, the champion says the team wants to go ahead, and the opportunity moves to Commit. Nothing has been bought yet. A signature usually needs approvals from people who were rarely in the demo: vendor security reviewers, the privacy lead, legal and procurement. Each can delay or stop the deal, and none shares the champion's hurry.</p>
+  <p>Until now you have talked about how the buyer manages risk. Now the buyer manages the risk of you. A GRC, security or privacy product holds what an attacker would want: control gaps, audit findings, evidence with employees' names in it, and often read access to cloud and identity systems. It is reviewed closely, and how your company behaves under review is the buyer's first real evidence of how it operates.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>The <strong>paper process</strong> is every review, approval and document between a buyer's decision to choose a vendor and a signed contract: security review, privacy review, legal review, procurement and signature.</p></aside>
+  <p>Some teams add paper process to the MEDDICC checklist from the Qualifying lesson: a deal that learns these steps late closes late.</p>
+</section>
+
+<section class="lx-sec" id="review">
+  <h2><span class="lx-n">2</span>How a buyer reviews a vendor</h2>
+  <p>The buyer's side of this is third-party risk management, which the GRC Management course in Foundations teaches from the inside. Here you are the third party.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Intake and tiering</p><p>Your champion describes the purchase: what the product does, what data it will hold and what access it needs. The reviewer sets a tier from the data, the access and how far the buyer will depend on the service.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Due diligence</p><p>A security questionnaire, your independent reports and sometimes external signals such as a security rating, at the depth the tier calls for.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decision</p><p>Approve, approve with conditions, or decline, recorded with who decided. Conditions become contract terms or onboarding tasks.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Contract</p><p>Security requirements, prompt notice of a breach, a right to audit or to receive assurance reports, limits on subcontracting, and return or deletion of data at the end.</p></div>
+  </div>
+  <p>The tier comes from the intake, so help the champion describe the data and integrations accurately; an understated intake is found out later and the review starts again. And the reviewer is not trying to stop the deal. Their job is a decision they can defend to their own auditors, which complete, consistent and prompt answers make easier.</p>
+</section>
+
+<section class="lx-sec" id="assurance">
+  <h2><span class="lx-n">3</span>The questionnaire and your assurance reports</h2>
+  <p>A reviewer weighs two kinds of evidence: the vendor's own answers to a questionnaire, and independent reports, which count for more because someone outside the vendor checked. Your company should keep an <strong>assurance package</strong> ready, and you should know what is in it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>In the package</th><th>What it is</th><th>What the reviewer checks</th></tr></thead>
+      <tbody>
+        <tr><td>SOC 2 report</td><td>An attestation report from an independent CPA firm. Type 1 covers the design of controls at a point in time; Type 2 covers how they operated over a period.</td><td>Whether the scope covers this product, when the period ended, the exceptions, the controls left to the customer, and whether key suppliers were tested or carved out</td></tr>
+        <tr><td>Bridge letter</td><td>A letter from the vendor's management, not the auditor, on whether anything material has changed since the report period ended</td><td>That the gap is covered; it carries only management's word</td></tr>
+        <tr><td>ISO/IEC 27001 certificate</td><td>A certificate for an information security management system, issued by an accredited certification body</td><td>The scope statement, the issue and expiry dates, and who issued it</td></tr>
+        <tr><td>Penetration test summary</td><td>Independent security testing of the product, summarized</td><td>Its date, its scope and whether serious findings were fixed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The seller's part is mostly logistics and honesty.</p>
+  <ul class="lx-checklist">
+    <li><strong>Send the package early, under a non-disclosure agreement.</strong> A SOC 2 report is a restricted-use document, so the agreement comes first.</li>
+    <li><strong>Route the questionnaire to its owners.</strong> Your security or GRC team answers it, usually from a library of approved answers. Do not answer from memory.</li>
+    <li><strong>Say no when the answer is no.</strong> Add what you do instead, or when the gap closes. The buyer relies on these answers, some contracts refer to them, and the reviewer will compare them with your report.</li>
+    <li><strong>Offer a call between the two security teams</strong> once the written answers are in.</li>
+  </ul>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Never write "SOC 2 certified" or "HIPAA certified". SOC 2 produces an attestation report, not a certificate, and HIPAA has no official certification. A reviewer who meets either phrase reads every other answer with more suspicion. The Language, claims and trust lesson in The GRC, Security and Privacy Buyer covers the vocabulary.</p></aside>
+</section>
+
+<section class="lx-sec" id="dpa">
+  <h2><span class="lx-n">4</span>The data processing agreement</h2>
+  <p>If the product will hold personal data for the customer, a privacy review joins the security review. It nearly always will: user accounts, employees' names in evidence, training records. The customer is the <strong>controller</strong>, which decides why and how the data is processed; you are its <strong>processor</strong>, acting only on its instructions. The controller stays accountable, so the law makes it bind the processor by contract. Under Article 28 of the GDPR that contract is usually called a <strong>data processing agreement</strong> (DPA), and it must require the processor to:</p>
+  <ul class="lx-list">
+    <li>Process the data only on the controller's documented instructions</li>
+    <li>Bind its staff to confidentiality and apply appropriate security measures</li>
+    <li>Use sub-processors only with the controller's authorization, under the same terms</li>
+    <li>Help the controller with rights requests, breach duties and impact assessments</li>
+    <li>Delete or return the data at the end of the service</li>
+    <li>Show that it meets these duties, and allow audits</li>
+  </ul>
+  <p>Several US state privacy laws require similar contracts, and HIPAA requires a <strong>business associate agreement</strong> before a vendor handles protected health information for a covered entity or its business associate. Where personal data leaves the European Economic Area, the GDPR also needs a transfer mechanism, such as standard contractual clauses.</p>
+  <p>The privacy lead will ask where data is hosted, which <strong>sub-processors</strong> you use and how you announce changes to the list, how quickly you report a breach, and what happens to data at the end. Have your standard DPA, sub-processor list and hosting regions ready. Which law applies, and what it requires, is for counsel and the current text to settle; your job is to bring the documents and the right people together early.</p>
+</section>
+
+<section class="lx-sec" id="legal">
+  <h2><span class="lx-n">5</span>Legal review and procurement</h2>
+  <p>Legal and procurement ask on what terms, and through what process, this company buys.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Whose paper</p><p>The contract starts from one side's template: your agreement and order form, or the buyer's own. Large enterprises often insist on theirs, and then your counsel reviews first. Ask which before you send the proposal.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">What legal reads for</p><p>The clauses that allocate risk: limitation of liability, indemnification, breach notification, audit rights, return and deletion of data, service levels and termination. Each proposed change comes back as a <strong>redline</strong>.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">What procurement does</p><p>Registers you as a supplier, with company, tax and bank details and proof of insurance; checks the purchase against policy; collects approvals up to the right spending authority; and issues a purchase order.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Who signs</p><p>Signing authority depends on the size and length of the commitment, and the signer may be someone you have never met. Ask who signs, and what they will want to see first.</p></div>
+  </div>
+  <p>You do not negotiate legal terms, and you never promise one to save time. Your work is to keep the document moving: know who holds it and since when, and when the lawyers are stuck on a clause, find the business concern behind it and bring its owners together. Price and the trades around it belong to the next lesson, Negotiating, closing and forecasting.</p>
+</section>
+
+<section class="lx-sec" id="map">
+  <h2><span class="lx-n">6</span>Mapping the steps and running a mutual action plan</h2>
+  <p>The buyer has done all of this before, so ask. During Prove, not after the yes, put one question to the champion: "The last time you bought software that holds data like this, what happened between the decision and the signature?" For each step, note who owns it on their side, who owns it on yours, what they need from you, what it waits on and how long it took. A champion who does not know can find out, or introduce you to procurement.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig5-t fig5-d">
+      <title id="fig5-t">The path to signature in four lanes</title>
+      <desc id="fig5-d">A timeline across three opportunity stages, Prove, Propose and Commit, ending in a signature. Four lanes run side by side: security review, privacy review, legal and procurement. Security and privacy review start during Prove, when the seller sends its assurance package and its data processing agreement. Legal and procurement start during Propose, before the verbal yes that opens the Commit stage. All four lanes must finish before the signature.</desc>
+      <defs>
+        <marker id="fig5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <text x="250" y="24" text-anchor="middle" letter-spacing="2">PROVE</text>
+        <text x="395" y="24" text-anchor="middle" letter-spacing="2">PROPOSE</text>
+        <text x="563" y="24" text-anchor="middle" letter-spacing="2">COMMIT</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M180 38 L748 38" marker-end="url(#fig5-arrow)"/>
+          <path d="M180 32 L180 44"/>
+          <path d="M320 32 L320 44"/>
+          <path d="M470 38 L470 246" stroke="#b6bfce" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="rgba(255,255,255,.03)">
+          <rect x="180" y="56" width="476" height="38" rx="8"/>
+          <rect x="180" y="104" width="476" height="38" rx="8"/>
+          <rect x="180" y="152" width="476" height="38" rx="8"/>
+          <rect x="180" y="200" width="476" height="38" rx="8"/>
+        </g>
+        <text x="10" y="72" fill="#eef2f8" font-size="13" font-weight="600">Security review</text>
+        <text x="10" y="88">questionnaire, reports</text>
+        <text x="10" y="120" fill="#eef2f8" font-size="13" font-weight="600">Privacy review</text>
+        <text x="10" y="136">DPA, sub-processors</text>
+        <text x="10" y="168" fill="#eef2f8" font-size="13" font-weight="600">Legal</text>
+        <text x="10" y="184">agreement, redlines</text>
+        <text x="10" y="216" fill="#eef2f8" font-size="13" font-weight="600">Procurement</text>
+        <text x="10" y="232">supplier setup, order</text>
+        <rect x="230" y="62" width="350" height="26" rx="8" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="242" y="79" fill="#eef2f8">send the package</text>
+        <rect x="250" y="110" width="350" height="26" rx="8" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="262" y="127" fill="#eef2f8">send the DPA</text>
+        <rect x="330" y="158" width="310" height="26" rx="8" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="342" y="175" fill="#eef2f8">ask whose paper</text>
+        <rect x="360" y="206" width="296" height="26" rx="8" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="372" y="223" fill="#eef2f8">register early</text>
+        <rect x="668" y="56" width="82" height="182" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d" stroke-dasharray="5 4"/>
+        <text x="709" y="151" text-anchor="middle" fill="#eef2f8" font-size="13" font-weight="600">Signature</text>
+        <text x="470" y="264" text-anchor="middle">verbal yes</text>
+        <text x="380" y="290" text-anchor="middle" fill="#eef2f8" font-size="13">Every lane must finish before anyone signs; most can start before the yes</text>
+      </g>
+    </svg>
+    <figcaption>Four lanes, not a queue. Each bar shows the seller's first move.</figcaption>
+  </figure>
+  <p>Most lanes can start before the yes: send the assurance package once the evaluation is serious, and ask for the buyer's paper with the proposal. A deal that opens every lane on the day of the yes signs late by the length of the longest one.</p>
+  <p>A <strong>mutual action plan</strong> puts the map on one page: the steps to signature and on to first value, each with a date and an owner on each side, worked back from the buyer's own deadline. "Mutual" is the test: a plan only the seller has seen is a private close plan. Write it with the champion, send it to everyone named in it, review it together every week and move dates openly. A date that slips in the plan is the earliest honest signal your forecast will get.</p>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Orrin Freight must give notice on its old GRC suite by 30 June or it renews for another year. Halvern's account executive and Orrin's GRC lead wrote this plan on 12 April, during a proof of value run on sample data.</p><p><strong>16 April.</strong> Halvern sends its SOC 2 Type 2 report, bridge letter and penetration test summary under the non-disclosure agreement. Orrin's GRC lead files the vendor intake and requests Orrin's master agreement.</p><p><strong>23 April.</strong> Proof of value readout; Orrin decides. Halvern's counsel returns first redlines on the agreement and DPA.</p><p><strong>7 May.</strong> Halvern's security team returns Orrin's questionnaire, and the two security teams meet the week after.</p><p><strong>21 May.</strong> Orrin's third-party risk team and privacy office record their decisions. Procurement completes supplier registration.</p><p><strong>4 June.</strong> Counsel on both sides agree final terms. Orrin's executive sponsor approves the requisition.</p><p><strong>16 June.</strong> Orrin's authorized signatory signs, two weeks before the notice date. Onboarding kickoff is booked for 21 June.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: map one deal's path to signature</h2>
+  <p>Pick an opportunity in Prove or Propose with no written path to signature.</p>
+  <ol class="lx-steps">
+    <li><strong>Ask the champion</strong> what happened the last time the company bought software that holds data like this. Write the steps in order, with a name against each.</li>
+    <li><strong>Assemble your side:</strong> the assurance package, standard DPA, sub-processor list and agreement template, and the name of whoever answers questionnaires. If the SOC 2 report's period ended months ago, find the bridge letter.</li>
+    <li><strong>Draft the plan</strong> backward from the buyer's own date: each step, an owner on each side and a due date. Mark the steps that can start now.</li>
+    <li><strong>Correct it with the champion.</strong> Ask what is wrong or missing, then send the agreed version to everyone named in it.</li>
+    <li><strong>Open one lane this week.</strong> Send the assurance package under a non-disclosure agreement, or ask for the supplier registration form.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>Paper process</dt><dd>Every review, approval and document between a buyer's choice of vendor and a signed contract.</dd></div>
+    <div><dt>Vendor security review</dt><dd>A buyer's due diligence on a supplier's security, at a depth set by the data, access and dependence involved.</dd></div>
+    <div><dt>Assurance package</dt><dd>The independent reports and supporting documents a vendor keeps ready for reviewers.</dd></div>
+    <div><dt>Bridge letter</dt><dd>A letter from a vendor's management covering the time since its last SOC 2 report period ended.</dd></div>
+    <div><dt>Data processing agreement</dt><dd>The contract that binds a processor to the terms privacy law requires for handling a controller's personal data.</dd></div>
+    <div><dt>Sub-processor</dt><dd>A supplier the vendor uses to help process the customer's personal data, such as a hosting provider.</dd></div>
+    <div><dt>Mutual action plan</dt><dd>A shared, dated list of the steps to signature and first value, with an owner on each side for every step.</dd></div>
+  </dl>
+</section>

@@ -9,15 +9,15 @@
   <h2><span class="lx-n">2</span>Signal, Decide, Act, Show</h2>
   <p>The platform is built as four stages, and each AiVRIC app has one job in the chain. Keeping the stages separate is what lets the apps stay small and exchange signed events instead of reading each other's databases.</p>
   <div class="lx-lines">
-    <div class="lx-line-row"><p class="lx-line-k">Signal</p><p>CloudSignals senses cloud posture, and AISignals senses the AI you run. They detect, normalize and publish findings. They decide nothing downstream of detection.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">Decide</p><p>RiskOps is the system of record for risk. Findings become issues, treatments and acceptances there, owned by named people.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Signal</p><p>CloudSignals senses cloud posture, and AISignals senses the AI you run. They detect findings and publish them to RiskOps. They decide nothing downstream of detection.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Decide</p><p>RiskOps is the system of record for risk and the hub that aggregates and normalizes findings across every Signals app. Findings become issues, treatments and acceptances there, owned by named people.</p></div>
     <div class="lx-line-row"><p class="lx-line-k">Act</p><p>AIRE Agentic Mesh carries out remediation under a governed trust ladder, and keeps a hash-chained record of what it changed.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">Show</p><p>Enterprise Vision and Client Vision present the whole program: posture, decisions, the roadmap and the reports the business reads.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Show</p><p>Enterprise Vision and Client Vision connect to RiskOps and present the whole program: posture, decisions, the roadmap and the reports the business reads.</p></div>
   </div>
   <figure class="lx-fig">
     <svg viewBox="0 0 760 210" role="img" aria-labelledby="fig1-t fig1-d">
       <title id="fig1-t">The Signal, Decide, Act, Show pipeline</title>
-      <desc id="fig1-d">Four stages left to right. Signal (CloudSignals and AISignals) feeds Decide (RiskOps), which feeds Act (AIRE Agentic Mesh). Show (Enterprise Vision) reads from all three and is highlighted as the stage this course covers.</desc>
+      <desc id="fig1-d">Four stages left to right. Signal (CloudSignals and AISignals) feeds Decide (RiskOps), which feeds Act (AIRE Agentic Mesh). Show (Enterprise Vision) connects to RiskOps, which brings in findings from every Signals app, and is highlighted as the stage this course covers.</desc>
       <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
         <text x="12" y="26" font-size="11" letter-spacing="2" fill="#7f8a9d">ONE JOB EACH, SIGNED EVENTS BETWEEN THEM</text>
         <rect x="12" y="46" width="150" height="70" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
@@ -41,7 +41,7 @@
           <path d="M546 81 L586 81" marker-end="url(#fig1-a)"/>
         </g>
         <path d="M279 118 C 279 170, 668 170, 668 124" stroke="#a78bfa" stroke-width="1.4" fill="none" stroke-dasharray="4 4" opacity=".8" marker-end="url(#fig1-a)"/>
-        <text x="474" y="190" text-anchor="middle" font-size="13" fill="#eef2f8">Show reads from every earlier stage</text>
+        <text x="474" y="190" text-anchor="middle" font-size="13" fill="#eef2f8">Show connects to RiskOps for posture</text>
       </g>
     </svg>
     <figcaption>Enterprise Vision is the Show stage: it reports on what Signal, Decide and Act produce.</figcaption>

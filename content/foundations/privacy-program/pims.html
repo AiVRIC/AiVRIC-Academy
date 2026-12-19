@@ -1,0 +1,204 @@
+<section class="lx-sec" id="system">
+  <h2><span class="lx-n">1</span>A program versus a management system</h2>
+  <p>Most organizations already have a privacy program of some kind: a policy, a notice on the website, a person who answers rights requests, a spreadsheet of vendors. Data Security and Privacy Fundamentals described that operating core. What is usually missing is the machinery that keeps it working when the product changes or a key person leaves.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>privacy information management system</strong> (PIMS) is the set of policies, roles, processes, records and reviews an organization uses to direct and control how it processes personal data, and to show that it does so, on a repeating cycle of planning, operating, checking and improving.</p></aside>
+  <p>A management system adds four things to a program, and an auditor will ask to see each:</p>
+  <ul class="lx-checklist">
+    <li><strong>A stated boundary.</strong> A scope that says which entities, services and processing are covered, and which are not.</li>
+    <li><strong>Decisions driven by risk.</strong> Controls are chosen because an assessed risk or an obligation calls for them, and the reasoning is written down.</li>
+    <li><strong>Named authority.</strong> Top management authorizes the system, assigns the roles and reviews the results.</li>
+    <li><strong>A feedback loop.</strong> Monitoring, internal audit, management review and corrective action find what is not working and fix it.</li>
+  </ul>
+  <p>Throughout this course we follow <strong>Corvane</strong>, a software company of about 600 people that sells appointment and workforce scheduling software to clinics, fitness chains and local councils. It is a processor for its customers' data and a controller for its own marketing, website, recruiting, employee and billing-contact data. It has held ISO/IEC 27001:2022 certification for two years, and large customers now ask for ISO/IEC 27701 as well.</p>
+</section>
+
+<section class="lx-sec" id="edition">
+  <h2><span class="lx-n">2</span>The 2025 edition: a standalone standard</h2>
+  <p><strong>ISO/IEC 27701</strong> is the international standard for a PIMS. The first edition, in 2019, was written as an extension to ISO/IEC 27001: it added privacy requirements and controls on top of an information security management system (ISMS). The 2025 edition is a management system standard in its own right. For an implementer, three things changed:</p>
+  <ul class="lx-list">
+    <li><strong>It has its own requirements.</strong> Clauses 4 to 10 are a full set of management system requirements written for privacy, where the 2019 edition modified the clauses of ISO/IEC 27001.</li>
+    <li><strong>The controls were reorganized.</strong> Annex A now holds three tables of controls, and the guidance on implementing them sits in Annex B. In 2019, controller controls and processor controls were in two separate annexes.</li>
+    <li><strong>The identifiers changed.</strong> A control that had one number in 2019 has a different number in 2025.</li>
+  </ul>
+  <p>The standard uses its own vocabulary: <strong>PII</strong>, <strong>PII principal</strong>, <strong>PII controller</strong> and <strong>PII processor</strong>. These correspond to personal data, data subject, controller and processor in the GDPR.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Templates and workbooks built for the 2019 edition are still in circulation. A document set that cites 2025 clauses in one place and 2019 control numbers in another tells an auditor that nobody has read the set end to end. Pick the edition, build a crosswalk from old identifiers to new, and work from a licensed copy of the standard, not from a summary.</p></aside>
+  <p>Be precise about what the certificate means. An accredited certification body audits the management system and certifies that it meets the standard. It is not a finding that the organization complies with the GDPR or any other law, and it should never be described that way.</p>
+</section>
+
+<section class="lx-sec" id="clauses">
+  <h2><span class="lx-n">3</span>Clauses 4 to 10: the requirements</h2>
+  <p>The clauses follow the structure shared by ISO management system standards, so anyone who has worked on an ISMS will recognize the shape. They are requirements: every one applies, and none can be excluded.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Clause</th><th>What it asks the organization to do</th><th>Taught in</th></tr></thead>
+      <tbody>
+        <tr><td>4 Context</td><td>Understand its situation and interested parties, decide whether it acts as controller or processor, and define the scope (4.3)</td><td>Context, scope and roles</td></tr>
+        <tr><td>5 Leadership</td><td>Show top management commitment, set a privacy policy and assign roles and authority</td><td>Governance</td></tr>
+        <tr><td>6 Planning</td><td>Assess privacy risk (6.1.2), treat it and produce a Statement of Applicability (6.1.3), and set measurable objectives</td><td>Privacy risk; Controls and the SoA</td></tr>
+        <tr><td>7 Support</td><td>Provide resources, competence, awareness and communication, and control documented information</td><td>Governance</td></tr>
+        <tr><td>8 Operation</td><td>Run the planned processes, repeat risk assessments when things change and carry out the treatment plan</td><td>Record of processing, impact assessments, rights requests, consent</td></tr>
+        <tr><td>9 Performance evaluation</td><td>Monitor and measure, run internal audits (9.2) and hold management reviews (9.3)</td><td>Measuring, auditing and certifying</td></tr>
+        <tr><td>10 Improvement</td><td>Correct nonconformities, address their causes and keep improving</td><td>Measuring, auditing and certifying</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A common mistake is to treat the clauses as paperwork and Annex A as the real work. A set of good controls with no working risk process, internal audit or management review is not a management system, and an auditor will say so.</p>
+</section>
+
+<section class="lx-sec" id="annex">
+  <h2><span class="lx-n">4</span>Annex A: three tables of controls</h2>
+  <p>Annex A is a reference set of privacy controls. Unlike the clauses, a control applies only where the organization's role, risks and obligations call for it, and the decision for every control is recorded in the Statement of Applicability. The controls are grouped by the role the organization plays.</p>
+  <div class="lx-trio">
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Controller controls</p>
+      <p class="lx-trio-q">What do we owe people directly?</p>
+      <p>Purposes and lawful basis, consent, impact assessment, notices, rights, minimization, retention, transfers and disclosures. Corvane applies these to its marketing, website, recruiting and employee data.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Processor controls</p>
+      <p class="lx-trio-q">What do we owe our customers?</p>
+      <p>Customer agreements, acting only on documented instructions, helping customers meet their obligations, return and deletion of data, and managing subcontractors. Corvane applies these to its scheduling product.</p>
+    </div>
+    <div class="lx-trio-item">
+      <p class="lx-trio-k">Shared security controls</p>
+      <p class="lx-trio-q">How is the data protected?</p>
+      <p>Security topics that apply in either role, such as access, logging, cryptography, incident handling, supplier agreements and secure development.</p>
+    </div>
+  </div>
+  <p>An organization that holds both roles, as most software companies do, works through all three tables. The role is decided for each processing activity, not once for the company, which is why the scope statement and the record of processing have to settle it before control selection starts.</p>
+</section>
+
+<section class="lx-sec" id="isms">
+  <h2><span class="lx-n">5</span>How the PIMS relies on the ISMS</h2>
+  <p>The 2025 edition can be implemented without an ISO/IEC 27001 certificate, but a PIMS still needs security of processing, and the shared security controls in Annex A still have to be decided and evidenced. An organization with an ISMS has most of that already. The useful question is what carries over and what does not.</p>
+  <div class="lx-grid2">
+    <div class="lx-tile"><p class="lx-tile-k">Reuse: the machinery</p><p>Document control, the internal audit program, management review, corrective action, training records and the supplier process. Extend them to privacy and do not build a second set.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">Reuse: security evidence</p><p>Many shared security controls are satisfied, wholly or partly, by existing ISMS controls. Point to that evidence and record the link in the Statement of Applicability.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">New: the risk question</p><p>Security risk asks what could happen to the organization. Privacy risk asks what could happen to the person. The scoring method has to change, as the lesson on privacy risk explains.</p></div>
+    <div class="lx-tile"><p class="lx-tile-k">New: the privacy work</p><p>Lawful basis, notices, consent, rights requests, impact assessments, transfers and customer instructions have no equivalent in an ISMS. They need their own owners and records.</p></div>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's ISMS scope covers the scheduling product and the infrastructure it runs on. When the privacy manager lists the processing where Corvane is a controller, three systems fall outside that boundary: the marketing automation platform, the applicant tracking system and the HR system. The shared security controls cannot be marked as satisfied by the ISMS for those systems until Corvane either extends the ISMS scope or evidences the controls separately. Corvane records this as an open gap with an owner and a date, not as a footnote.</p></aside>
+  <p>The two boundaries do not have to match, but the difference must be stated and explained. The lesson on scope covers how.</p>
+</section>
+
+<section class="lx-sec" id="documents">
+  <h2><span class="lx-n">6</span>The document set, seen as one system</h2>
+  <p>A PIMS produces a recognizable set of documents. Each answers one question, and each depends on the one before it.</p>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 370" role="img" aria-labelledby="fig1-t fig1-d">
+      <title id="fig1-t">The PIMS document set with the record of processing as its hub</title>
+      <desc id="fig1-d">Nine documents in a chain. Top row, left to right: charter, giving authority; program document, giving requirements; scope statement, giving boundary and roles; risk methodology, giving how risk is scored. An arrow leads down to the bottom row, which runs right to left: risk register, giving results; Statement of Applicability; plan of action and milestones, giving gaps and dates; procedures and standards; workbooks and inventories. In the middle sits the record of processing, the RoPA. Dashed lines run from it to the scope statement, the risk register, the Statement of Applicability, the procedures and the workbooks, showing that each reads from it.</desc>
+      <defs>
+        <marker id="fig1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="20" y="24" width="160" height="58" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="100" y="49" text-anchor="middle" fill="#eef2f8" font-weight="600">Charter</text>
+        <text x="100" y="67" text-anchor="middle">authority</text>
+        <rect x="204" y="24" width="160" height="58" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="284" y="49" text-anchor="middle" fill="#eef2f8" font-weight="600">Program document</text>
+        <text x="284" y="67" text-anchor="middle">requirements</text>
+        <rect x="388" y="24" width="160" height="58" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="468" y="49" text-anchor="middle" fill="#eef2f8" font-weight="600">Scope statement</text>
+        <text x="468" y="67" text-anchor="middle">boundary and roles</text>
+        <rect x="572" y="24" width="160" height="58" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="652" y="49" text-anchor="middle" fill="#eef2f8" font-weight="600">Risk methodology</text>
+        <text x="652" y="67" text-anchor="middle">how risk is scored</text>
+
+        <rect x="40" y="140" width="500" height="64" rx="12" fill="rgba(255,196,107,.06)" stroke="#ffc46b"/>
+        <text x="290" y="167" text-anchor="middle" fill="#eef2f8" font-weight="600" font-size="14">Record of processing (RoPA)</text>
+        <text x="290" y="187" text-anchor="middle">each activity: purpose, role, data, systems, recipients, retention</text>
+
+        <rect x="612" y="262" width="128" height="58" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="676" y="287" text-anchor="middle" fill="#eef2f8" font-weight="600">Risk register</text>
+        <text x="676" y="305" text-anchor="middle">results</text>
+        <rect x="464" y="262" width="128" height="58" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="528" y="287" text-anchor="middle" fill="#eef2f8" font-weight="600">Statement of</text>
+        <text x="528" y="305" text-anchor="middle" fill="#eef2f8" font-weight="600">Applicability</text>
+        <rect x="316" y="262" width="128" height="58" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="380" y="287" text-anchor="middle" fill="#eef2f8" font-weight="600">POA&amp;M</text>
+        <text x="380" y="305" text-anchor="middle">gaps and dates</text>
+        <rect x="168" y="262" width="128" height="58" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="232" y="287" text-anchor="middle" fill="#eef2f8" font-weight="600">Procedures</text>
+        <text x="232" y="305" text-anchor="middle">and standards</text>
+        <rect x="20" y="262" width="128" height="58" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="84" y="287" text-anchor="middle" fill="#eef2f8" font-weight="600">Workbooks</text>
+        <text x="84" y="305" text-anchor="middle">and inventories</text>
+
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M180 53 L202 53" marker-end="url(#fig1-arrow)"/>
+          <path d="M364 53 L386 53" marker-end="url(#fig1-arrow)"/>
+          <path d="M548 53 L570 53" marker-end="url(#fig1-arrow)"/>
+          <path d="M700 82 L700 260" marker-end="url(#fig1-arrow)"/>
+          <path d="M612 291 L594 291" marker-end="url(#fig1-arrow)"/>
+          <path d="M464 291 L446 291" marker-end="url(#fig1-arrow)"/>
+          <path d="M316 291 L298 291" marker-end="url(#fig1-arrow)"/>
+          <path d="M168 291 L150 291" marker-end="url(#fig1-arrow)"/>
+        </g>
+        <g fill="none" stroke="#ffc46b" stroke-width="1.4" stroke-dasharray="4 4">
+          <path d="M468 140 L468 84"/>
+          <path d="M540 172 L640 172 L640 260"/>
+          <path d="M500 204 L500 260"/>
+          <path d="M232 204 L232 260"/>
+          <path d="M84 204 L84 260"/>
+        </g>
+        <text x="476" y="116">role per activity</text>
+        <text x="548" y="164">what to assess</text>
+        <text x="508" y="238" text-anchor="start">which tables</text>
+        <text x="240" y="238">where to search</text>
+        <text x="92" y="238">which services</text>
+
+        <path d="M20 350 L52 350" fill="none" stroke="#7f8a9d" stroke-width="1.4" marker-end="url(#fig1-arrow)"/>
+        <text x="60" y="354">builds on the document before</text>
+        <path d="M300 350 L332 350" fill="none" stroke="#ffc46b" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text x="340" y="354">reads from the RoPA</text>
+      </g>
+    </svg>
+    <figcaption>The chain runs from authority to evidence. The record of processing sits in the middle because the scope, the risk register, the Statement of Applicability, the procedures and the workbooks all take their facts from it.</figcaption>
+  </figure>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Document</th><th>The question it answers</th></tr></thead>
+      <tbody>
+        <tr><td>Charter</td><td>Who authorized the PIMS, who holds which role, and what the DPO alone may approve?</td></tr>
+        <tr><td>Privacy program document</td><td>What does the organization require of itself, topic by topic?</td></tr>
+        <tr><td>Scope statement</td><td>What is inside the audit boundary, and what is our role for each activity?</td></tr>
+        <tr><td>Risk methodology</td><td>How is privacy risk scored, treated and accepted?</td></tr>
+        <tr><td>Risk assessment and register</td><td>What risks did the method find, and what was decided about each?</td></tr>
+        <tr><td>Statement of Applicability (SoA)</td><td>For each control: does it apply, why, how far is it implemented, and where is the evidence?</td></tr>
+        <tr><td>Plan of action and milestones (POA&amp;M)</td><td>Which gaps are open, who owns each, and by when will it close?</td></tr>
+        <tr><td>Procedures and standards</td><td>How is recurring work done, such as rights requests and identity verification?</td></tr>
+        <tr><td>Assessment workbooks and inventories</td><td>Does a control, such as consent or withdrawal, work in each service, with evidence?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The <strong>record of processing</strong> (RoPA) is the hub. The scope statement takes the role for each activity from it, the risk assessment its list of processing, the SoA the roles that decide which control tables apply, the rights procedure its search scope and the consent workbook its list of services. If the RoPA is wrong or stale, every one of those documents inherits the error.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Sets written by several people over several months drift apart. The program document describes one boundary and the scope statement another. The SoA rates a control as fully implemented while the risk register lists the same weakness as a high risk. Give each fact one home, make the other documents refer to it, and read the whole set side by side before an auditor does.</p></aside>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">7</span>In practice: map what you already have</h2>
+  <p>Before writing anything new, find out how much of the set exists.</p>
+  <ol class="lx-steps">
+    <li><strong>List the nine documents</strong> from the table above in a sheet, with columns for what exists, its owner, its last review date and the edition it cites.</li>
+    <li><strong>Fill in what exists.</strong> Count partial equivalents, such as a vendor spreadsheet for the RoPA. Mark each row present, partial or missing.</li>
+    <li><strong>Check the edition.</strong> Note whether each document uses 2019 or 2025 identifiers, and flag a mixed set for a crosswalk.</li>
+    <li><strong>Trace one activity.</strong> Take a single processing activity, such as the newsletter, and follow it through each document that exists. Note every place where two documents disagree about its role, owner, systems or status.</li>
+    <li><strong>Compare the boundaries.</strong> List the systems that hold personal data but sit outside the ISMS scope, if you have an ISMS.</li>
+    <li><strong>Rank the gaps.</strong> Start with the RoPA, because every other document reads from it, then the charter, because nothing else has authority without it.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">8</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>PIMS</dt><dd>A privacy information management system: the policies, roles, processes, records and reviews used to direct, control and evidence the processing of personal data.</dd></div>
+    <div><dt>ISMS</dt><dd>An information security management system, the subject of ISO/IEC 27001, which a PIMS relies on for security of processing.</dd></div>
+    <div><dt>PII principal</dt><dd>The standard's term for the person the data relates to, corresponding to the data subject in the GDPR.</dd></div>
+    <div><dt>PII controller and PII processor</dt><dd>The standard's terms for the party that decides why and how data is processed and the party that processes it on the controller's behalf.</dd></div>
+    <div><dt>Statement of Applicability</dt><dd>The record of whether each control applies, the justification, its implementation status and where the evidence is.</dd></div>
+    <div><dt>Plan of action and milestones</dt><dd>The tracked list of open gaps, each with an owner, a due date and the control or risk it relates to.</dd></div>
+    <div><dt>Record of processing (RoPA)</dt><dd>The activity-by-activity record of what personal data is processed, why, in which role, where and for how long.</dd></div>
+    <div><dt>Crosswalk</dt><dd>A table that maps identifiers in one edition or framework to their equivalents in another.</dd></div>
+  </dl>
+</section>

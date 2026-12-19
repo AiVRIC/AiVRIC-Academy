@@ -1,0 +1,172 @@
+<section class="lx-sec" id="charter">
+  <h2><span class="lx-n">1</span>The charter and what it authorizes</h2>
+  <p>The charter sits at the top of the PIMS document set, and everything below it borrows its authority. It is why the privacy manager can tell the marketing lead that a new tracking tool cannot go live this week.</p>
+  <aside class="lx-def"><p class="lx-def-k">Definition</p><p>A <strong>PIMS charter</strong> is a short document, approved by the board, that establishes the privacy information management system, names who is accountable for it, designates the independent oversight role and states which decisions need that role's sign-off before they take effect.</p></aside>
+  <p>A charter is a few pages long and changes rarely; requirements live in the privacy program document. A workable charter contains:</p>
+  <ul class="lx-checklist">
+    <li><strong>A preamble</strong> saying the program manages risk to the individuals whose data is processed (PII principals in ISO/IEC 27701, data subjects in the GDPR), not only to the organization</li>
+    <li><strong>A pointer to the scope statement</strong> and a short list of commitments the board will be held to</li>
+    <li><strong>A role table</strong>, from the board to control owners</li>
+    <li><strong>The designation of the DPO</strong>, the terms of that role's independence and the conflict-of-interest assessment</li>
+    <li><strong>The reserved decisions</strong> (section 4 of this lesson)</li>
+    <li><strong>The relationship to the ISMS</strong>, then signatures and dates</li>
+  </ul>
+  <p>This is how top management shows the leadership asked for in clause 5.1 and assigns the responsibilities and authorities of clause 5.3. Check the wording against a licensed copy of ISO/IEC 27701:2025.</p>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Two defects recur. An unsigned charter authorizes nothing, and an auditor will ask on what authority the DPO has been approving things. And a 2019-edition template still calls the PIMS an extension of the ISMS; the 2025 edition is standalone, so fix the language before the board signs.</p></aside>
+</section>
+
+<section class="lx-sec" id="roles">
+  <h2><span class="lx-n">2</span>Roles from the board to control owners</h2>
+  <p>A role table needs a third column: what each role cannot do. That column stops one person from quietly holding the whole program. This is Corvane's table.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Role</th><th>Does</th><th>Cannot</th></tr></thead>
+      <tbody>
+        <tr><td>Board</td><td>Approves the charter, designates the DPO, receives the DPO's reports directly</td><td>Delegate its accountability for the program</td></tr>
+        <tr><td>Executive sponsor (chief operating officer)</td><td>Provides resources; chairs the steering committee and the management review</td><td>Instruct the DPO on what to conclude, or penalize the DPO for a conclusion</td></tr>
+        <tr><td>DPO</td><td>Oversees, advises and signs off the reserved decisions</td><td>Build, operate or own a control, or decide why and how data is used</td></tr>
+        <tr><td>CISO</td><td>Owns the security controls the PIMS relies on</td><td>Sign off a privacy position in place of the DPO</td></tr>
+        <tr><td>Privacy manager</td><td>Runs the program day to day: prepares assessments, drafts documents, tracks actions</td><td>Approve work the privacy manager prepared</td></tr>
+        <tr><td>Process owners (product, engineering, marketing, HR, support)</td><td>Operate the controls in their area and keep their entries in the record of processing accurate</td><td>Start or change processing without the review the program requires</td></tr>
+        <tr><td>Internal auditor (external firm)</td><td>Tests whether the system works as documented and reports the result to top management</td><td>Audit anything it designed, built or approved</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Use the same role names in every document. If the charter gives the CISO a job that the scope statement gives to the DPO, the auditor has a finding before testing a single control. Search the set for strays before each release.</p>
+</section>
+
+<section class="lx-sec" id="independence">
+  <h2><span class="lx-n">3</span>DPO independence and segregation of duties</h2>
+  <p>Data Security and Privacy Fundamentals covered when the GDPR makes a DPO mandatory. Where one is designated, the GDPR protects the role: the DPO receives no instructions on how to carry out the tasks, is not dismissed or penalized for performing them, and reports directly to the highest level of management (Article 38(3)). The DPO may hold other duties only if they do not create a conflict of interest (Article 38(6)). Guidance from European regulators treats roles that decide the purposes and means of processing, such as the head of marketing, HR or IT, as typical conflicts. Confirm the position for your organization with counsel.</p>
+  <p>The practical test: would this person ever review their own decision? A CISO who is also DPO assesses controls the CISO built. Where a combined role cannot be avoided, the charter records a written <strong>conflict-of-interest assessment</strong> and its safeguards, for example:</p>
+  <ul class="lx-list">
+    <li>A direct reporting line to the board that does not pass through the person's other manager</li>
+    <li>No implementation duties for anything in the PIMS</li>
+    <li>A recusal rule naming the situations where the DPO steps aside, and a named deputy who then acts</li>
+    <li>The assessment repeated at every management review and whenever the person's duties change</li>
+  </ul>
+  <figure class="lx-fig">
+    <svg viewBox="0 0 760 310" role="img" aria-labelledby="fig2-t fig2-d">
+      <title id="fig2-t">Who builds, who signs off and who tests in a PIMS</title>
+      <desc id="fig2-d">The board is at the top. It appoints an executive sponsor, who directs the privacy manager, CISO and process owners. They submit work to the DPO for sign-off. The DPO reports directly to the board. An internal auditor, also reporting upward, tests that sign-off came before the work went live.</desc>
+      <defs>
+        <marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker>
+      </defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
+        <rect x="280" y="20" width="200" height="54" rx="10" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/>
+        <text x="380" y="43" text-anchor="middle" fill="#eef2f8" font-weight="600">Board</text>
+        <text x="380" y="61" text-anchor="middle">approves the charter</text>
+        <rect x="30" y="122" width="200" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="130" y="145" text-anchor="middle" fill="#eef2f8" font-weight="600">Executive sponsor</text>
+        <text x="130" y="163" text-anchor="middle">resources and direction</text>
+        <rect x="280" y="122" width="200" height="54" rx="10" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/>
+        <text x="380" y="145" text-anchor="middle" fill="#eef2f8" font-weight="600">DPO</text>
+        <text x="380" y="163" text-anchor="middle">oversight and sign-off</text>
+        <rect x="530" y="122" width="200" height="54" rx="10" fill="rgba(255,196,107,.06)" stroke="#ffc46b" stroke-dasharray="5 4"/>
+        <text x="630" y="145" text-anchor="middle" fill="#eef2f8" font-weight="600">Internal auditor</text>
+        <text x="630" y="163" text-anchor="middle">independent testing</text>
+        <rect x="30" y="236" width="200" height="54" rx="10" fill="rgba(0,209,255,.08)" stroke="#00d1ff"/>
+        <text x="130" y="259" text-anchor="middle" fill="#eef2f8" font-weight="600">Privacy manager, CISO,</text>
+        <text x="130" y="277" text-anchor="middle" fill="#eef2f8" font-weight="600">process owners</text>
+        <g fill="none" stroke="#7f8a9d" stroke-width="1.4">
+          <path d="M280 47 L130 47 L130 120" marker-end="url(#fig2-arrow)"/>
+          <path d="M380 122 L380 76" marker-end="url(#fig2-arrow)"/>
+          <path d="M630 122 L630 47 L482 47" marker-end="url(#fig2-arrow)"/>
+          <path d="M130 176 L130 234" marker-end="url(#fig2-arrow)"/>
+          <path d="M230 263 L380 263 L380 178" marker-end="url(#fig2-arrow)"/>
+          <path d="M630 176 L630 212 L384 212" stroke-dasharray="4 4" marker-end="url(#fig2-arrow)"/>
+        </g>
+        <text x="120" y="92" text-anchor="end">appoints</text>
+        <text x="390" y="103">reports directly</text>
+        <text x="640" y="92">reports findings</text>
+        <text x="140" y="210">directs</text>
+        <text x="305" y="282" text-anchor="middle">submits for sign-off</text>
+        <text x="507" y="232" text-anchor="middle">tests that sign-off came first</text>
+      </g>
+    </svg>
+    <figcaption>Three jobs that must sit with different people: building and operating, signing off, and testing. The DPO's line to the board does not run through the executive who directs the builders.</figcaption>
+  </figure>
+  <p><strong>Segregation of duties</strong> applies the same idea to everyone else. Whoever prepares a document does not approve it, an outside advisor who drafts the program cannot sign it off, and the internal auditor is independent of the builders, the DPO and the certification body.</p>
+</section>
+
+<section class="lx-sec" id="reserved">
+  <h2><span class="lx-n">4</span>Decisions reserved for the DPO</h2>
+  <p>Independence means little if the DPO hears about decisions afterwards. The charter lists <strong>reserved decisions</strong>: matters that cannot take effect until the DPO has reviewed them and recorded a sign-off or an objection, each with who prepares it.</p>
+  <div class="lx-tablewrap">
+    <table class="lx-table">
+      <thead><tr><th>Matter</th><th>Prepared by</th><th>DPO's part</th></tr></thead>
+      <tbody>
+        <tr><td>Entries in the record of processing, with their lawful basis or controller instruction</td><td>Process owner with the privacy manager</td><td>Signs off before processing starts or changes</td></tr>
+        <tr><td>DPIAs, privacy notices and retention schedules</td><td>Process owner with the privacy manager</td><td>Advises and signs off before use</td></tr>
+        <tr><td>Transfer bases and new or changed sub-processors</td><td>Privacy manager with procurement or engineering</td><td>Signs off before the contract or change takes effect</td></tr>
+        <tr><td>Whether a breach must be notified</td><td>CISO and privacy manager</td><td>Gives a recorded opinion before the decision is made</td></tr>
+        <tr><td>Privacy positions and exclusions in the Statement of Applicability</td><td>Privacy manager and CISO</td><td>Signs off before issue</td></tr>
+        <tr><td>Acceptance of residual privacy risk</td><td>Risk owner</td><td>Takes the part the risk methodology assigns (see Privacy risk: scoring harm to the individual)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="lx-note"><p class="lx-note-k">Watch out</p><p>Reserved does not mean the DPO runs the business. A DPO who chooses the vendor or decides whether a feature ships is deciding how data is used, the very conflict the charter prevents. The owner decides whether to proceed; the DPO decides whether the privacy position is sound. Where top management goes ahead over a DPO objection, the objection stays on the record and is reported to the board.</p></aside>
+  <aside class="lx-note"><p class="lx-note-k">Example</p><p>Corvane's marketing lead wants a new product-analytics tool on the website. The privacy manager updates the record of processing and the consent notice, the DPO signs off on the 3rd, and the tool goes live on the 10th. The internal auditor later samples the change and compares the dates. Had the tool gone live on the 1st, the sign-off would be a rubber stamp, however careful the review.</p></aside>
+</section>
+
+<section class="lx-sec" id="committee">
+  <h2><span class="lx-n">5</span>The steering committee</h2>
+  <p>Neither the DPO nor the privacy manager can settle a dispute between product and marketing or move budget; a <strong>privacy steering committee</strong> does. At Corvane the executive sponsor chairs it, and the DPO attends as an advisor whose opinions are not put to a vote.</p>
+  <ul class="lx-list">
+    <li><strong>Cadence.</strong> Corvane meets at least twice a year, and also when something triggers it: a notifiable breach, a new product or AI feature that handles personal data, an acquisition, a significant change in law, or a DPO objection.</li>
+    <li><strong>Standing briefings.</strong> Privacy, security, technology and AI, risk, and legal each report changes and overdue items.</li>
+    <li><strong>Minutes.</strong> Each decision is recorded with an owner and a date. To an auditor, a committee without minutes did not meet.</li>
+  </ul>
+  <p>The formal management review required by clause 9.3 is a separate event, covered in Measuring, auditing and certifying the PIMS.</p>
+</section>
+
+<section class="lx-sec" id="hierarchy">
+  <h2><span class="lx-n">6</span>The documentation hierarchy</h2>
+  <p>Below the charter and the privacy program document, working documents come in levels, each with its own approver, so a change to a form field does not need a board vote.</p>
+  <div class="lx-lines">
+    <div class="lx-line-row"><p class="lx-line-k">Policy</p><p>What the organization commits to, in a page or two. Approved by top management.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Control objective</p><p>What must be true for a commitment to be met, stated so it can be tested. Held in the program document.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Standard</p><p>A mandatory, specific rule: which evidence proves identity for which kind of request. Signed off by the DPO where it touches a reserved decision.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Procedure</p><p>The steps, in order, with the role for each. Approved by the process owner.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">Guideline</p><p>Advice and worked examples. Not mandatory, and not auditable as a requirement.</p></div>
+  </div>
+  <p>The levels call each other: Corvane's rights request procedure does not restate how to verify identity; its third phase calls the identity verification standard. Write each rule once, at the right level, and point to it. Every document carries an owner, approver, version and review date.</p>
+</section>
+
+<section class="lx-sec" id="paper">
+  <h2><span class="lx-n">7</span>The decision paper that gets a program resourced</h2>
+  <p>None of this exists until someone with authority decides who holds the DPO role and who does the work. A common mistake is a paper that explains privacy to the board. A <strong>decision paper</strong> asks for a decision instead, in five parts.</p>
+  <ol class="lx-list">
+    <li><strong>The decision, first.</strong> A short table at the top: what is being decided, by whom, by what date.</li>
+    <li><strong>The options, with coverage.</strong> Two or three real options and a matrix of the needs each covers: independent oversight, capacity for sign-offs, day-to-day operation, and running the system after certification. Cost each the same way.</li>
+    <li><strong>The recommendation,</strong> with the reasons and what it leaves uncovered.</li>
+    <li><strong>The timeline, with the consequence if missed.</strong> Each milestone states what slips if it is late.</li>
+    <li><strong>The decisions requested,</strong> each with an owner and a date.</li>
+  </ol>
+  <p>Corvane's paper compared adding the DPO role to the general counsel's duties, hiring an internal DPO, and retaining an external DPO alongside the internal privacy manager. The matrix made the argument: the first option failed on independence. The milestone that moved the board was "DPO designated before the first DPIA is signed off", with its consequence: approvals made before a designation cannot be shown to have come from an independent role.</p>
+</section>
+
+<section class="lx-sec lx-practice" id="practice">
+  <h2><span class="lx-n">8</span>In practice: test your own governance on paper</h2>
+  <ol class="lx-steps">
+    <li><strong>Draw the lines.</strong> Sketch who builds, signs off and tests in your program, as in the figure. Mark anyone who appears twice.</li>
+    <li><strong>Add the "cannot" column.</strong> Write one thing each role must not do.</li>
+    <li><strong>Run the conflict test.</strong> List the other duties of whoever holds privacy oversight, mark where they would review their own decision, and write the safeguard for each.</li>
+    <li><strong>Draft the reserved decisions.</strong> List the matters that should need sign-off, who prepares each, and where the sign-off is recorded.</li>
+    <li><strong>Check three dates.</strong> For three recent changes that touched personal data, compare the sign-off date with the go-live date.</li>
+    <li><strong>Outline the paper.</strong> Write the first table of a decision paper for the largest gap you found: the decision, the decider and the date.</li>
+  </ol>
+</section>
+
+<section class="lx-sec" id="terms">
+  <h2><span class="lx-n">9</span>Key terms</h2>
+  <dl class="lx-terms">
+    <div><dt>PIMS charter</dt><dd>The board-approved document that establishes the PIMS, assigns accountability and designates independent oversight.</dd></div>
+    <div><dt>Conflict of interest</dt><dd>A situation where a person's other duties would have them review or defend their own decisions about personal data.</dd></div>
+    <div><dt>Segregation of duties</dt><dd>Assigning preparation, sign-off and testing to different people so no one checks their own work.</dd></div>
+    <div><dt>Reserved decision</dt><dd>A matter that cannot take effect until the DPO has reviewed it and recorded a sign-off or an objection.</dd></div>
+    <div><dt>Steering committee</dt><dd>The cross-functional group that resolves priorities and resources for the program between management reviews.</dd></div>
+    <div><dt>Documentation hierarchy</dt><dd>The levels of governing documents, from policy to guideline, each with its own purpose and approver.</dd></div>
+    <div><dt>Decision paper</dt><dd>A short paper that leads with the decision requested and gives options, a recommendation, a timeline and owners.</dd></div>
+  </dl>
+</section>

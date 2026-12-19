@@ -1,6 +1,6 @@
 <section class="lx-sec" id="what-it-is">
   <h2><span class="lx-n">1</span>What CloudSignals is</h2>
-  <p>CloudSignals is the platform's cloud security posture engine. It connects to the clouds an organization runs, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. In the platform's four stages it is a <strong>Signal</strong> app: it senses, normalizes and publishes, and leaves the decisions to the stages downstream of it. What it publishes becomes the raw material for risk decisions in RiskOps and for the reports in the Vision apps.</p>
+  <p>CloudSignals is the platform's cloud security posture engine. It connects to the clouds an organization runs, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status. In the platform's four stages it is a <strong>Signal</strong> app: it senses, normalizes and publishes, and leaves the decisions to the stages downstream of it. What it publishes goes to RiskOps, the platform's hub, where it becomes the raw material for risk decisions and, through RiskOps, for the reports in the Vision apps.</p>
   <p>It began as, and still builds on, a well-known open-source cloud scanner, extended into a full posture and governance product. For a learner that heritage is good news: the checks are mature and broad, and they cover the clouds and platforms most organizations actually run. This course follows Harbor Group, a freight-software company, as it connects its first cloud and grows into continuous compliance.</p>
   <p>It helps to be clear about what CloudSignals is not. It is not an agent you install on every server, and it is not a tool that changes your cloud for you. It reads your configuration from the outside, through credentials you grant it, and tells you where that configuration falls short of a control. The fixing happens in your cloud, by your team or, further along the platform, through governed remediation. Keeping that boundary in mind explains many of its design choices, from the read-only access it asks for to the way it hands findings onward rather than acting on them itself.</p>
   <aside class="lx-def"><p class="lx-def-k">Definition</p><p><strong>CloudSignals</strong> is the cloud security posture and compliance engine that senses an organization's clouds and publishes findings the rest of the platform acts on.</p></aside>
@@ -21,7 +21,7 @@
       </tbody>
     </table>
   </div>
-  <p>The <strong>white-label provider edition</strong> is a different shape. A provider runs many client tenants from one console under its own branding, and some capabilities, such as the RiskOps module, are off by default and switched on per client. If you are learning on a provider deployment, expect to see a Provider Console that a single-company deployment does not have.</p>
+  <p>The <strong>white-label provider edition</strong> is a different shape. A provider runs many client tenants from one console under its own branding, and some capabilities, such as risk operations, are off by default and switched on per client. If you are learning on a provider deployment, expect to see a Provider Console that a single-company deployment does not have.</p>
   <p>The practical reason the edition matters to an operator is that it changes what you should expect to see and do. On a single-company Premium or Enterprise deployment, everyone works in one tenant and the whole feature set is simply present. On a provider deployment, a given client's workspace may have risk operations turned off, a different brand on the login page, and a layer of provider staff above the client's own users. Knowing which world you are in saves you from hunting for a feature that was never enabled, or from assuming a branding choice is a bug. The Client Vision course covers the provider side in depth; here it is enough to recognize the edition from what is on screen.</p>
 </section>
 
@@ -36,7 +36,7 @@
   <figure class="lx-fig">
     <svg viewBox="0 0 760 180" role="img" aria-labelledby="fig1-t fig1-d">
       <title id="fig1-t">CloudSignals in the Signal stage</title>
-      <desc id="fig1-d">Clouds on the left (AWS, Azure, GCP, Kubernetes) feed CloudSignals in the centre, which publishes findings, a score and compliance status outward to RiskOps and the Vision apps on the right.</desc>
+      <desc id="fig1-d">Clouds on the left (AWS, Azure, GCP, Kubernetes) feed CloudSignals in the center, which publishes findings, a score and compliance status to RiskOps on the right; the Vision apps connect to RiskOps for that posture.</desc>
       <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#b6bfce">
         <text x="12" y="22" font-size="11" letter-spacing="2" fill="#7f8a9d">SENSE, THEN PUBLISH</text>
         <g font-size="12" fill="#eef2f8" text-anchor="middle">
@@ -48,14 +48,14 @@
         <text x="380" y="84" text-anchor="middle" fill="#eef2f8" font-size="14" font-weight="700">CloudSignals</text>
         <text x="380" y="103" text-anchor="middle">scan &amp; publish</text>
         <g font-size="12" fill="#eef2f8" text-anchor="middle">
-          <rect x="628" y="46" width="120" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="688" y="66">RiskOps</text>
-          <rect x="628" y="86" width="120" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="688" y="106">Vision apps</text>
+          <rect x="628" y="73" width="120" height="30" rx="7" fill="rgba(46,229,157,.07)" stroke="#2ee59d"/><text x="688" y="93">RiskOps</text>
+          <rect x="628" y="134" width="120" height="30" rx="7" fill="rgba(167,139,250,.08)" stroke="#a78bfa"/><text x="688" y="154">Vision apps</text>
         </g>
         <defs><marker id="fig1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b6bfce"/></marker></defs>
         <g stroke="#b6bfce" stroke-width="1.4" fill="none" opacity=".75">
           <path d="M132 88 C 220 88, 220 88, 298 88" marker-end="url(#fig1-a)"/>
-          <path d="M460 80 C 540 80, 540 61, 626 61" marker-end="url(#fig1-a)"/>
-          <path d="M460 96 C 540 96, 540 101, 626 101" marker-end="url(#fig1-a)"/>
+          <path d="M460 88 C 540 88, 540 88, 626 88" marker-end="url(#fig1-a)"/>
+          <path d="M688 103 L688 132" marker-end="url(#fig1-a)"/>
         </g>
       </g>
     </svg>
@@ -69,7 +69,7 @@
   <div class="lx-lines">
     <div class="lx-line-row"><p class="lx-line-k">Command</p><p>Overview, where the posture score and the shape of the estate live, and the Vision assistant.</p></div>
     <div class="lx-line-row"><p class="lx-line-k">Surface</p><p>Assets, Findings and Attack Surface: what you run and what is wrong with it.</p></div>
-    <div class="lx-line-row"><p class="lx-line-k">RiskOps</p><p>Risk governance and risk operations: the registers, treatments, projects and third-party risk, gated by the risk permissions.</p></div>
+    <div class="lx-line-row"><p class="lx-line-k">RiskOps</p><p>The way into risk governance: the registers, treatments, projects and third-party risk held in RiskOps, the platform's own risk application, gated by the risk permissions.</p></div>
     <div class="lx-line-row"><p class="lx-line-k">Assurance</p><p>Compliance, scans and reports: framework status, TrustSignals, scan scheduling and the AI briefs.</p></div>
     <div class="lx-line-row"><p class="lx-line-k">Platform</p><p>Settings: cloud providers, users and roles, integrations, API keys and the audit log.</p></div>
   </div>

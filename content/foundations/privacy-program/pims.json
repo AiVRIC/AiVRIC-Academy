@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain what turns a privacy program into a privacy information management system that can be audited",
+    "Describe how ISO/IEC 27701:2025 is structured and what changed from the 2019 edition",
+    "Decide what a PIMS can reuse from an existing ISMS and what has to be built new for privacy",
+    "Map an organization's existing privacy documents to the PIMS document set and find where they disagree"
+  ],
+  "checks": [
+    {
+      "q": "A privacy manager inherits a consent assessment workbook from a previous project. Its control numbers do not match the Annex A tables in the licensed 2025 copy of the standard. What should the privacy manager do first?",
+      "options": [
+        "Keep the workbook as it is, because auditors accept control numbers from either edition of the standard",
+        "Discard the workbook and start again, because material built for the 2019 edition cannot be reused",
+        "Build a crosswalk from the old identifiers to the 2025 ones and update the workbook to a single edition",
+        "Renumber the Statement of Applicability to match the workbook, so the document set is consistent"
+      ],
+      "answer": 2,
+      "why": "Identifiers changed between the 2019 and 2025 editions. The method in an older template is usually still sound, but the set must cite one edition, so the old numbers are mapped to the new ones and the document is updated."
+    },
+    {
+      "q": "A sales lead at Corvane drafts a web page saying that, once the audit is passed, Corvane will be 'ISO/IEC 27701 certified and therefore GDPR compliant'. What should the privacy manager advise?",
+      "options": [
+        "State only that an accredited body certified the management system against the standard, and drop the claim about the law",
+        "Approve the wording, because the standard was written to cover the requirements of the GDPR in full",
+        "Approve the wording once the DPO has confirmed that every Annex A control is rated fully implemented",
+        "Replace 'GDPR compliant' with 'compliant with all privacy laws', because the standard is international"
+      ],
+      "answer": 0,
+      "why": "Certification shows that the management system meets the standard, as assessed by an accredited certification body. It is not a finding of compliance with the GDPR or any other law and must not be presented as one."
+    },
+    {
+      "q": "Corvane's ISMS scope covers its scheduling product. Its marketing automation platform and HR system, which hold personal data Corvane controls, are outside that scope. How should the shared security controls be treated for those systems?",
+      "options": [
+        "Mark them satisfied by the ISMS, because the certificate covers the company's security program as a whole",
+        "Exclude those systems from the PIMS, because a PIMS cannot extend beyond the boundary of the ISMS",
+        "Mark them not applicable, because shared security controls apply only where Corvane is a processor",
+        "Record a gap with an owner and date, then extend the ISMS scope or evidence the controls separately"
+      ],
+      "answer": 3,
+      "why": "ISMS evidence can be reused only for systems inside the ISMS boundary. The shared security controls apply in either role, so for systems outside that boundary the security has to be evidenced another way, and until then it is an open gap."
+    },
+    {
+      "q": "During a read-through, the privacy manager finds that the Statement of Applicability rates the control on customer agreements as fully implemented, while the risk register lists missing customer agreements as a high risk. What is the right response?",
+      "options": [
+        "Leave both as they are, because the two documents serve different readers and need not agree",
+        "Establish the facts from the evidence, correct whichever document is wrong and link the gap to the plan of action",
+        "Lower the risk score in the register, because the Statement of Applicability is the document auditors read",
+        "Delete the risk from the register, because a control rated as implemented cannot also be a risk"
+      ],
+      "answer": 1,
+      "why": "The document set is one system, so a status in one document has to match the findings in another. The evidence decides which is right, and any real gap is tracked in the plan of action and milestones with an owner and a date."
+    },
+    {
+      "q": "A company with a mature ISMS wants to build its PIMS quickly. A project lead proposes copying the security risk register into a new file, renaming it the privacy risk register and moving on to the controls. What is the main problem?",
+      "options": [
+        "The standard forbids any reuse of ISMS material, so the register has to be rebuilt from an empty template",
+        "Risk registers are optional in a PIMS, so the time would be better spent on the Annex A controls",
+        "Security risk rates consequences to the organization, while privacy risk rates harm to the individual",
+        "The register would be too long, because privacy risks are always fewer than security risks"
+      ],
+      "answer": 2,
+      "why": "The management system machinery and much security evidence carry over from the ISMS, but the risk question does not. Privacy risk is assessed as harm to the person, so the scoring method and the entries have to be reworked, not relabeled."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain in general terms what CAN-SPAM, the GDPR with the ePrivacy rules, and CASL ask of commercial email, and why calls and texts need a separate check",
+    "Run an opt-out so that it reaches every system that can send, using a shared suppression list",
+    "Judge a source of contact data and keep the record that shows where each contact came from",
+    "Describe what SPF, DKIM and DMARC each do, and keep a list healthy enough to reach the inbox"
+  ],
+  "checks": [
+    {
+      "q": "A Halvern sales development rep has one email sequence for privacy leads in the United States, Germany and Canada. A colleague says the unsubscribe link in each email makes it lawful in all three. What should the rep do?",
+      "options": [
+        "Send it as it is, because a working unsubscribe link meets the email rules in all three places",
+        "Split the list by country and confirm with counsel what each requires, since some regimes want consent before sending",
+        "Remove the unsubscribe link for the German contacts, because it implies that they once subscribed",
+        "Send each email by hand from a personal mailbox, because one-to-one messages are not commercial email"
+      ],
+      "answer": 1,
+      "why": "An unsubscribe link answers the question an opt-out regime asks. Consent regimes ask first whether you may send at all, and the rules differ by country, so the list has to be split and the answer confirmed with counsel. A single prospecting email is still commercial email."
+    },
+    {
+      "q": "A privacy counsel replies to a rep's email: \"Please take me off your list.\" The rep stops the sequence in the sales engagement tool. What else needs to happen?",
+      "options": [
+        "Nothing, because the sequence has stopped in the tool that sent the message she replied to",
+        "Her record should be deleted from the CRM, so that no system holds her address any longer",
+        "She should be asked to confirm on the unsubscribe page, so that there is a proper record of it",
+        "She should go on the shared suppression list, so that every tool, including marketing's, blocks her"
+      ],
+      "answer": 3,
+      "why": "A clear request to stop is an opt-out whatever channel it arrives through, and it must reach every system that can send. Deleting the record removes the block, so the next list import would bring her back. Asking her to do more work to opt out adds an obstacle."
+    },
+    {
+      "q": "An email to a security leader has gone unanswered. The rep has the leader's mobile number from a data provider and wants to add an automated text message to the sequence. What should the rep do first?",
+      "options": [
+        "Add it, because permission to email a work address extends to the other details on the same record",
+        "Add it but send only during office hours, because timing is the main thing that text rules control",
+        "Confirm with counsel what texts require in that country, since they are often regulated more tightly than email",
+        "Add it but send from a personal phone, because the rules on texts apply only to company systems"
+      ],
+      "answer": 2,
+      "why": "Calls and texts have their own rules, written separately from email rules and often stricter. Automated texts to mobile numbers commonly need prior consent, and the answer differs by country, so the channel has to be checked before it is used."
+    },
+    {
+      "q": "Halvern starts using a new webinar platform that sends invitations from Halvern's domain. Many of the invitations land in spam, and the DMARC reports show the platform's mail failing. What is the most likely cause, and the fix?",
+      "options": [
+        "The platform was never added to SPF or set up to sign with DKIM for the domain; ask IT to authenticate it",
+        "The invitations are too long for most spam filters; ask marketing to shorten the copy and send again",
+        "The DMARC policy is too strict for marketing mail; ask IT to remove the record so mail is not checked",
+        "The recipients' companies block webinar invitations; move the invitations to reps' own mailboxes"
+      ],
+      "answer": 0,
+      "why": "A new tool that sends as the company's domain fails authentication until it is listed in SPF and signing with DKIM. The DMARC report is doing its job by showing the failure. Removing DMARC would hide the problem and weaken protection against forgery."
+    },
+    {
+      "q": "The first send to a purchased list produces many hard bounces and several spam complaints. The manager wants the rest of the list sent on schedule to meet the month's meeting target. What should the team do?",
+      "options": [
+        "Send the rest, because the bounces remove the bad addresses and the list improves with each send",
+        "Pause, suppress the bounces and complaints, and question the provider about the source before sending more",
+        "Send the rest from a newly registered domain, so that the main domain's reputation is not affected",
+        "Send again to the bounced addresses a few times, because a hard bounce is usually a temporary failure"
+      ],
+      "answer": 1,
+      "why": "Hard bounces and complaints are the signals mailbox providers use to judge a sender, and many of them from one list point to a problem with its source. Continuing damages the domain's reputation for all mail. A hard bounce is permanent, and a sudden burst from a new domain looks like spam and leaves the list unfixed."
+    }
+  ]
+}

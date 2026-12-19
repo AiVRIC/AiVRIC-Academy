@@ -1,0 +1,65 @@
+{
+  "objectives": [
+    "Explain why a DPIA is triggered by the nature of the processing and not by a risk score",
+    "Build a weighted screening questionnaire with full, limited and recorded no-DPIA outcomes",
+    "Write a DPIA that covers the required content and records who was consulted and what they said",
+    "Apply staged approval and a prior-consultation determination, including for AI and automated decisions"
+  ],
+  "checks": [
+    {
+      "q": "A product lead completes the screening questionnaire for a new analytics feature and answers Unknown to whether the source data includes health information. Every other answer is No. What should the privacy manager do?",
+      "options": [
+        "Record a no-DPIA outcome, because no question was answered Yes and the form is complete",
+        "Treat the Unknown as a Yes on that question and apply the outcome its weight produces",
+        "Leave the screening open until engineering has time to confirm what the data contains",
+        "Score the feature in the risk register first and run a DPIA only if it lands in the High band"
+      ],
+      "answer": 1,
+      "why": "Unknown and Partial count as Yes, otherwise not finding out becomes the easy way to avoid an assessment. The outcome then follows from the weight of the question that was triggered."
+    },
+    {
+      "q": "An engineering lead argues that a new employee-monitoring feature needs no DPIA because strong encryption and access controls bring its risk score down to Low. How should the privacy manager respond?",
+      "options": [
+        "Agree, because a DPIA is only required when the residual score is in the High or Critical band",
+        "Agree, provided the security team confirms in writing that the controls have been validated",
+        "Disagree, because encryption is never accepted as a safeguard in a privacy risk assessment",
+        "Disagree, because the trigger is what the processing is, and scoring happens inside the DPIA"
+      ],
+      "answer": 3,
+      "why": "Screening tests the nature of the processing, such as systematic monitoring of people who cannot easily refuse. Controls may lower likelihood within the assessment, but they do not change what the processing is or remove the need to assess it."
+    },
+    {
+      "q": "A DPIA for a new feature is drafted, and the DPO advises that location data should be dropped. The system owner wants to keep it. What should happen next?",
+      "options": [
+        "The advice and the reasons for not following it are recorded, and the DPO may object and escalate",
+        "The DPO signs the residual risk acceptance, since the DPO is the most senior privacy role",
+        "The advice is removed from the DPIA so that the approved version shows a consistent position",
+        "The system owner's view prevails without a record, because the owner is accountable for the feature"
+      ],
+      "answer": 0,
+      "why": "The controller must seek the DPO's advice and should document where it departs from it. The DPO advises and can object, but does not accept risk on the business's behalf, which would compromise the role's independence."
+    },
+    {
+      "q": "After all measures, one risk in a DPIA has a residual likelihood of 3 and severity of 4. The organization's rule sets its prior-consultation threshold at exactly those values. What is the right next step?",
+      "options": [
+        "Start the processing and notify the supervisory authority in the next annual report",
+        "Ask the executive sponsor to accept the risk, which closes the question of consultation",
+        "Write a reasoned prior-consultation determination, and hold the processing until it is settled",
+        "Lower the severity score by one point, since the security controls have all been validated"
+      ],
+      "answer": 2,
+      "why": "The threshold triggers a recorded determination on whether to consult the authority under Article 36, and processing waits for it. Risk acceptance does not replace that decision, and security controls lower likelihood, not severity."
+    },
+    {
+      "q": "Corvane is the processor for its customers' scheduling data. A clinic customer asks who must carry out the DPIA on the clinic's use of the AI rota-suggestion feature. What is the best answer?",
+      "options": [
+        "Corvane must, because the provider that built an AI feature always carries the DPIA duty for it",
+        "Nobody must, because Corvane's own assessment of the feature already covers every customer",
+        "The clinic's staff must, because they are the individuals whose shift data is being processed",
+        "The clinic must as controller, and Corvane assists by supplying its assessment pack for the feature"
+      ],
+      "answer": 3,
+      "why": "The DPIA duty sits with the controller, which knows its own context and workforce. The processor assists, and a well-prepared assessment pack lets each customer complete its own DPIA without starting from nothing."
+    }
+  ]
+}

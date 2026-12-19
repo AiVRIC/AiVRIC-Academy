@@ -3,7 +3,7 @@
     "Place AIRE as the Act stage and say what it acts on",
     "Explain why remediation is built governance-first",
     "Describe AIRE's handoffs with RiskOps and why the lanes are kept",
-    "State honestly what is stable to learn now versus still rolling out"
+    "Trace the remediation loop and confirm which actions are enabled before relying on AIRE"
   ],
   "checks": [
     {
@@ -40,15 +40,15 @@
       "why": "If the component that could change production also decided what to change, one mistake or compromise could both choose and carry out harm. Separating the lanes prevents that."
     },
     {
-      "q": "How should a learner treat this course given AIRE's rollout status?",
+      "q": "After a fix that RiskOps sent to AIRE is complete, what happens before the findings close?",
       "options": [
-        "As a click-by-click guide to a finished product",
-        "As proof automation can be trusted broadly from day one",
-        "As irrelevant until the product is complete",
-        "As teaching the stable governance model and controls, which are what you will configure, rather than a finished feature set"
+        "AIRE marks the findings closed itself as soon as the change is applied",
+        "The findings stay open until someone re-checks them by hand at the next audit",
+        "The decision is sent back to RiskOps to be made again",
+        "An independent validation step re-tests the changed environment and reports to RiskOps, which closes the findings and updates risk posture"
       ],
       "answer": 3,
-      "why": "The governance model, trust ladder, approvals and evidence, is the durable, right way to think about the problem; the depth of what AIRE can do is rolling out over time."
+      "why": "In the remediation loop, RiskOps sends a job to AIRE's remediation queue; once the fix is complete, independent validation re-tests what was changed and reports back, and RiskOps closes the findings and updates risk posture in real time, on proof rather than assertion."
     }
   ]
 }

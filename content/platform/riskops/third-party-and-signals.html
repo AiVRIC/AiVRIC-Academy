@@ -20,7 +20,7 @@
 
 <section class="lx-sec" id="signals">
   <h2><span class="lx-n">3</span>How the signals arrive</h2>
-  <p>Everything in this course has started from findings, and it is worth closing the loop on where they come from. RiskOps does not scan anything itself; the Signals apps publish into it. CloudSignals publishes cloud findings; AISignals publishes the AI systems it discovers and the risks it detects. They do not reach into the RiskOps database, and RiskOps does not reach into theirs. Instead each app sends <strong>signed events</strong> to RiskOps, which it receives and turns into things to decide.</p>
+  <p>Everything in this course has started from findings, and it is worth closing the loop on where they come from. RiskOps does not scan anything itself; the Signals apps publish into it. CloudSignals publishes cloud findings; AISignals publishes the AI systems it discovers and the risks it detects; OTSignals is still in build. RiskOps aggregates and normalizes findings across all of them, which is what makes it the hub. The apps do not reach into the RiskOps database, and RiskOps does not reach into theirs. Instead each app sends <strong>signed events</strong> to RiskOps, which it receives and turns into things to decide.</p>
   <p>Connecting a source is a deliberate act with a key. A RiskOps workspace issues a <strong>connection key</strong> on its Sources page, and the Signals app is configured with it, so the flow is authenticated and intentional: you know which sources feed your decisions, and you can stop one. This is the same pattern throughout the platform, apps integrate through signed contracts and a gateway, never by sharing a database, which is what lets each app be replaced or scaled without breaking the others.</p>
   <figure class="lx-fig">
     <svg viewBox="0 0 760 170" role="img" aria-labelledby="fig1-t fig1-d">
@@ -46,13 +46,13 @@
 
 <section class="lx-sec" id="decide-stage">
   <h2><span class="lx-n">4</span>RiskOps as the platform's decide stage</h2>
-  <p>Putting it together: RiskOps sits at the center of the platform as the place decisions are made and kept. The Signals apps feed it findings and discovered assets; it turns those into owned risks, treatments, exceptions and tracked remediation; and the Vision apps read from it to report the program. When the platform acts on a decision through governed remediation, and when that remediation is independently validated, those outcomes flow back to RiskOps as evidence, so a remediation item can close on proof rather than assertion. Learning RiskOps is, in a real sense, learning how the whole platform turns observation into accountable action.</p>
+  <p>Putting it together: RiskOps sits at the center of the platform as its hub, the place decisions are made and kept. The Signals apps feed it findings and discovered assets; it turns those into owned risks, treatments, exceptions and tracked remediation; and the Vision apps connect to it for the posture they report. When a decision calls for a fix, RiskOps sends a job to AIRE Agentic Mesh, where it enters a remediation queue. When the fix is complete, an independent validation step re-tests the environment that was just changed and reports the result back to RiskOps, which closes the findings and updates risk posture in real time, so a remediation item closes on proof rather than assertion. Learning RiskOps is, in a real sense, learning how the whole platform turns observation into accountable action.</p>
   <p>This is also why the distinction from the first lesson matters so much in practice. A Signals app can tell you a thousand true things about your estate, but none of them is a decision until a person in RiskOps makes it one. The platform is deliberately built so that the machine's job ends at the observation and the human's job begins at the judgement, with a clean, authenticated handoff between them. Everything you have learned in this course, the registers, the treatments, the quantification, the projects and the vendor tracking, is the human side of that handoff: the discipline of turning a flood of observations into a short list of owned, defensible decisions that the rest of the platform can act on and report. That discipline is what a program is, and the tool is only as good as the judgement poured into it.</p>
 </section>
 
 <section class="lx-sec lx-practice" id="practice">
   <h2><span class="lx-n">5</span>In practice: vendors and sources</h2>
-  <p>Spend about forty minutes in a workspace with the RiskOps pages.</p>
+  <p>Spend about forty minutes in a RiskOps workspace.</p>
   <ol class="lx-steps">
     <li><strong>Read the register.</strong> Open the third-party register and find your most critical vendor and its rating.</li>
     <li><strong>Weigh rating against role.</strong> Find a low-rated vendor you barely use and a well-rated one you depend on, and say which worries you more and why.</li>
@@ -72,6 +72,6 @@
     <div><dt>Vendor audit</dt><dd>The record of assessments and questionnaires run against a vendor.</dd></div>
     <div><dt>Signed event</dt><dd>The authenticated message a Signals app sends to publish into RiskOps.</dd></div>
     <div><dt>Connection key</dt><dd>The key a RiskOps workspace issues to authorize a signal source.</dd></div>
-    <div><dt>Decide stage</dt><dd>RiskOps' role: turning observations into owned, accountable decisions.</dd></div>
+    <div><dt>Decide stage</dt><dd>RiskOps' role as the platform's hub: turning observations into owned, accountable decisions.</dd></div>
   </dl>
 </section>

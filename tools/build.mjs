@@ -100,9 +100,10 @@ function navMenus() {
     chips: c.status === 'live' ? [c.level, c.hours, `${c.lessons.length} lessons`, 'Certificate'] : [c.level, 'In writing'],
     course: c.status === 'live' ? c.slug : null, order: c.lessons.filter((l) => l.ready).map((l) => l.slug),
   });
-  const menus = ['foundations', 'platform'].map((key) => {
-    const s = school(key);
-    return { key, label: s.name, tight: s.name.replace(/^AiVRIC /, ''), k: s.name, desc: s.tagline, all: [`All ${s.name} courses`, `${key}/`], cols: 2, items: s.courses.map((k) => courseItem(bySlug[k])) };
+  // one menu for every school that has courses (Foundations, AiVRIC Platform, Sales & Marketing, and any added later)
+  const menus = catalog.schools.filter((s) => (s.courses || []).length).map((s) => {
+    const key = s.key;
+    return { key, label: s.name, tight: s.tight || s.name.replace(/^AiVRIC /, ''), k: s.name, desc: s.tagline, all: [`All ${s.name} courses`, `${key}/`], cols: 2, items: s.courses.map((k) => courseItem(bySlug[k])) };
   });
   const labs = school('labs');
   if (labs) menus.push({ key: 'labs', label: 'Labs', k: 'Labs', desc: labs.tagline, all: ['All labs', 'labs/'], cols: 1,
@@ -254,7 +255,7 @@ ${data && data.activities && data.activities.length ? `    <script defer src="${
 const pass = (c) => (c.assessment && c.assessment.pass) || 80;
 const chips = (c) => `<span class="lx-chip"><b>${esc(c.level)}</b></span><span class="lx-chip">${esc(c.hours)}</span>` +
   (c.status === 'live' ? `<span class="lx-chip">${c.lessons.length} lessons</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>` : `<span class="lx-chip is-soon"><span class="lx-dot"></span>In writing</span>`);
-const cardBody = (c) => `<p class="sx-eyebrow">${esc(c.school === 'foundations' ? 'Foundations' : 'AiVRIC Platform')}</p>
+const cardBody = (c) => `<p class="sx-eyebrow">${esc(schoolOf(c).name)}</p>
             <h3>${esc(c.title)}</h3>
             <p>${esc(c.summary)}</p>
             ${c.status === 'live' ? `<div class="lx-course-bar" data-course-bar="${c.slug}" data-total="${c.lessons.length}"><span></span></div>` : ''}
@@ -332,11 +333,12 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
 /* ================================== home ================================== */
 {
   const grc = bySlug['grc-management'];
-  const [fnd, plat, paths] = catalog.schools;
+  const bySchool = (key) => catalog.schools.find((x) => x.key === key);
+  const fnd = bySchool('foundations'), plat = bySchool('platform'), gtm = bySchool('sales-marketing'), paths = bySchool('paths');
   page({
     path: 'index.html',
     title: 'AiVRIC Learning — security, risk and compliance, taught by practitioners',
-    desc: 'Free courses in GRC management, AI governance, AI auditing, security operations, DevSecOps, data privacy and information management, plus training and certification for the AiVRIC platform.',
+    desc: 'Free courses in GRC management, AI governance, AI auditing, security operations, DevSecOps, data privacy and information management, training and certification for the AiVRIC platform, and courses for the sales and marketing teams who take it to market.',
     data: catalogData(), ld: [orgLd], css: LABS.length ? ['labs'] : [],
     body: `
       <section class="sx-hero center" aria-labelledby="lx-h1">
@@ -358,13 +360,14 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
       <section class="sx-section" aria-labelledby="lx-schools-h">
         <div class="sx-wrap">
           <div class="sx-head" data-reveal>
-            <p class="sx-eyebrow">Three schools</p>
+            <p class="sx-eyebrow">Where to start</p>
             <h2 class="sx-h" id="lx-schools-h">Start with the discipline. <span class="sx-grad">Finish in the platform.</span></h2>
-            <p class="sx-lede">Foundations teaches the work any security, risk or compliance professional needs. The Platform school teaches doing it in AiVRIC. Paths string them together for the job you have.</p>
+            <p class="sx-lede">Foundations teaches the work any security, risk or compliance professional needs. The Platform school teaches doing it in AiVRIC. Sales &amp; Marketing is for the people who take this technology to market. Paths string the courses together for the job you have.</p>
           </div>
-          <div class="lx-schools">
+          <div class="lx-schools${gtm ? ' is-four' : ''}">
             ${[[fnd, 'foundations/', ['GRC Management', 'AI Governance', 'AI Auditing & Security', 'Security Operations', 'DevSecOps', 'Data Security & Privacy', 'Information Management']],
                [plat, 'platform/', ['AiVRIC Enterprise Vision', 'CloudSignals', 'RiskOps', 'Client Vision']],
+               ...(gtm ? [[gtm, 'sales-marketing/', gtm.courses.map((k) => bySlug[k].short || bySlug[k].title)]] : []),
                [paths, 'paths/', catalog.paths.map((p) => p.role).slice(0, 4)]].map(([s, href, items], i) => `<a class="lx-school" href="${href}" style="--tone:${s.tone};--glow:${s.glow};--d:${(i * 0.08).toFixed(2)}s" data-reveal>
               <p class="lx-school-k">${esc(s.name)}</p>
               <h3>${esc(s.tagline)}</h3>
@@ -465,8 +468,8 @@ for (const s of catalog.schools) {
   const root = '../';
   const list = s.courses.map((k) => bySlug[k]);
   let inner = '';
-  if (s.key === 'foundations') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>`;
-  if (s.key === 'platform') inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>
+  if (list.length) inner = `<div class="lx-courses">${list.map((c) => card(c, root)).join('\n          ')}</div>`;
+  if (s.key === 'platform') inner += `
           <div class="lx-soon" data-reveal><h2>Need the app in front of you?</h2><p>The <a href="https://aivric.com/AiVRIC-UserGuide/index.html">Platform Guide</a> covers setup and connectors, and the <a href="https://aivric.com/compliance/">compliance pages</a> walk through Enterprise Vision screen by screen. Want a guided tour? <a href="https://calendly.com/aivric-sales/aivric-walkthrough-demo?primary_color=00b8ff&utm_source=academy&utm_medium=web&utm_campaign=learning&utm_content=platform_school">Book a walkthrough</a>.</p></div>`;
   if (s.key === 'labs') inner = `<div class="lab-cards">${LABS.map((l) => labCard(l, root)).join('\n          ')}
           ${(catalog.labs_planned || []).map(labSoon).join('\n          ')}</div>
@@ -748,7 +751,7 @@ for (const c of COURSES) {
       desc: l.summary,
       data: { course: c.slug, lesson: l.slug, title: l.title, checks: checks.map((q) => ({ answer: q.answer })), tldr, activities: acts },
       css: vid ? ['video'] : [], js: vid ? ['video'] : [],
-      crumbs: [['AiVRIC Learning', ''], ['Foundations', 'foundations/'], [c.title, c.url], [l.title, `${c.url}${l.slug}/`]],
+      crumbs: [['AiVRIC Learning', ''], [sch.name, `${c.school}/`], [c.title, c.url], [l.title, `${c.url}${l.slug}/`]],
       ld: [...(vid ? [{ '@type': 'VideoObject', name: `${l.title} (${c.short || c.title})`, description: l.summary, thumbnailUrl: `${SITE}assets/learn/video/${c.slug}/${l.slug}.jpg`, uploadDate: vid.published,
         duration: `PT${Math.floor(vid.duration / 60)}M${Math.round(vid.duration % 60)}S`, embedUrl: `${SITE}${c.url}${l.slug}/#video`, isAccessibleForFree: true, inLanguage: 'en' }] : []), { '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
       body: `

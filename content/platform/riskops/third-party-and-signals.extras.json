@@ -3,7 +3,7 @@
     { "section": "tprm", "text": "Most organizations run more critical work through other companies than their own systems, and a weakness in any of them can hurt you. Third-party risk management is how a program tracks the risk its vendors carry on its behalf. The third-party register is the vendor equivalent of the risk register: your vendors, each assessed, rated and watched." },
     { "section": "ratings", "text": "You cannot scan a vendor's cloud the way you scan your own, so third-party risk leans on external ratings: a grade and cyber score to compare vendors, specific signals like ransomware susceptibility and probable loss, an elevated-vendors view for the ones above the line, and a record of vendor audits. A rating is an input to a decision, not the decision; role matters as much as score." },
     { "section": "signals", "text": "RiskOps scans nothing itself; the Signals apps publish into it. CloudSignals publishes cloud findings, AISignals the AI systems and risks it finds. They do not share a database; each sends signed events to RiskOps, authorized by a connection key issued on the Sources page. The same pattern runs through the platform: signed contracts and a gateway, never a shared database.", "say": "each sends signed events to RiskOps, authorized by a connection key issued on the Sources page." },
-    { "section": "decide-stage", "text": "Putting it together: RiskOps sits at the center as the place decisions are made and kept. Signals feed it findings and assets; it turns those into owned risks, treatments, exceptions and remediation; and Vision reads from it to report. When remediation is applied and independently validated, those outcomes flow back as evidence, so an item can close on proof, not assertion." },
+    { "section": "decide-stage", "text": "Putting it together: RiskOps is the hub, where decisions are made and kept. Signals feed it findings and assets; it turns those into owned risks, treatments, exceptions and remediation; and the Vision apps connect to it to report. When a decision calls for a fix, RiskOps sends a job to AIRE Agentic Mesh; an independent validation re-tests the change and reports back, and RiskOps closes the findings on proof, not assertion." },
     { "section": "check", "text": "Next, sort the vendor signals and choose how to weigh a vendor's risk, then take the knowledge check. The close of the course: vendors are risks you track without scanning, findings arrive from the Signals apps as signed events, and RiskOps is where the whole platform turns observation into accountable action." }
   ],
   "activities": [
@@ -45,10 +45,10 @@
           "why": "A rating is an input; dependence and role decide how much a vendor's risk actually matters to you."
         },
         {
-          "a": "A validated remediation outcome flows back to RiskOps so an item can close on proof",
+          "a": "An independent validation re-tests the fix and reports back to RiskOps, which then closes the findings",
           "b": "An item closes as soon as someone believes it is fixed, with no validation",
           "better": "a",
-          "why": "Independent validation flowing back as evidence lets an item close on proof rather than assertion, which is the whole point of the record."
+          "why": "In the remediation loop, independent validation re-tests the changed environment and reports back, so RiskOps closes the findings on proof rather than assertion."
         }
       ]
     }
