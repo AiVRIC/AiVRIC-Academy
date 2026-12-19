@@ -1,0 +1,44 @@
+/* AiVRIC Learning: the lesson video. A player above the lesson, the chapters as buttons that jump to their moment, and
+   the transcript for anyone who would rather read (assets/learn/video.js). The video itself carries its captions. */
+
+.lx-video { margin-top: 34px; padding: 22px; border-radius: 20px; background: var(--sx-panel); box-shadow: inset 0 0 0 1px var(--sx-line); scroll-margin-top: 96px; }
+.lx-article .lx-video-head h2 { margin: 8px 0 0; font: 600 24px/1.2 var(--sx-display); color: var(--sx-ink); }
+.lx-article .lx-video-head p:not(.sx-eyebrow) { margin: 8px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.55; color: var(--sx-ink-2); }
+
+.lx-video-frame { position: relative; margin-top: 18px; border-radius: 14px; overflow: hidden; background: #050c18; aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 1px var(--sx-line), 0 30px 60px -34px rgba(0, 0, 0, .7); }
+.lx-video-frame video { display: block; width: 100%; height: 100%; background: #050c18; }
+.lx-video-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; padding: 0; cursor: pointer; color: #04101f;
+  background: linear-gradient(180deg, rgba(5, 12, 24, 0) 40%, rgba(5, 12, 24, .55)); }
+.lx-video-play svg { width: 86px; height: 86px; padding: 24px 22px 24px 28px; border-radius: 50%; background: #00d1ff; box-shadow: 0 0 0 10px rgba(0, 209, 255, .18), 0 18px 40px -12px rgba(0, 209, 255, .6);
+  transition: transform .2s ease, box-shadow .2s ease; }
+.lx-video-play:hover svg, .lx-video-play:focus-visible svg { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(0, 209, 255, .22), 0 18px 40px -12px rgba(0, 209, 255, .7); }
+.lx-video-play:focus-visible { outline: 3px solid #00d1ff; outline-offset: -3px; }
+.lx-video.is-started .lx-video-play { display: none; }
+
+.lx-article .lx-video-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }   /* two classes: the article's own list rules are one deep */
+.lx-article .lx-video-chapters li { margin: 0; padding: 0; }
+.lx-article .lx-video-chapters li::before { content: none; }
+.lx-video-chapters button { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 9px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 500 13.5px/1.2 var(--sx-ui); color: var(--sx-ink-2); background: transparent; box-shadow: inset 0 0 0 1px var(--sx-line); transition: color .15s ease, box-shadow .15s ease, background .15s ease; }
+.lx-video-chapters button span { padding: 3px 7px; border-radius: 999px; font: 600 11.5px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--lx-cyan-ink); background: rgba(0, 209, 255, .1); }
+.lx-video-chapters button:hover { color: var(--sx-ink); box-shadow: inset 0 0 0 1px var(--sx-line-2); }
+.lx-video-chapters button.is-current { color: var(--sx-ink); background: rgba(0, 209, 255, .08); box-shadow: inset 0 0 0 1px rgba(0, 209, 255, .55); }
+.lx-video-chapters button:focus-visible { outline: 2px solid #00d1ff; outline-offset: 2px; }
+
+.lx-video-tr { margin-top: 16px; border-top: 1px solid var(--sx-line); }
+.lx-video-tr summary { padding: 14px 0 2px; cursor: pointer; font: 600 14px/1.2 var(--sx-ui); color: var(--sx-ink); list-style-position: inside; }
+.lx-video-tr summary:focus-visible { outline: 2px solid #00d1ff; outline-offset: 4px; border-radius: 6px; }
+.lx-video-tr-body { max-height: 420px; margin-top: 12px; padding-right: 10px; overflow-y: auto; }
+.lx-article .lx-video-tr-body h3 { margin: 18px 0 0; font: 600 12px/1 var(--sx-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--lx-cyan-ink); }
+.lx-article .lx-video-tr-body h3:first-child { margin-top: 0; }
+.lx-article .lx-video-tr-body p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--sx-ink-2); }
+
+@media (max-width: 640px) {
+  .lx-video { margin-left: -6px; margin-right: -6px; padding: 16px 14px; border-radius: 16px; }
+  .lx-article .lx-video-head h2 { font-size: 21px; }
+  .lx-video-play svg { width: 68px; height: 68px; padding: 19px 17px 19px 22px; }
+  .lx-video-chapters button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-video-play svg, .lx-video-chapters button { transition: none; } }
+@media print { .lx-video-frame, .lx-video-chapters { display: none; } .lx-video-tr-body { max-height: none; overflow: visible; } }
