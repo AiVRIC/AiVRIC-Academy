@@ -1,0 +1,320 @@
+{
+  "_note": "What is on screen for each numbered section of 01-soc-foundations.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Segment 6 uses the lesson's own figure, the detection pipeline. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone. \"ITDR\" is spelled out for the voice so that it is not read as the word \"it\".",
+  "lessonLabel": "Lesson 1 of 6",
+  "say": [
+    ["ITDR", "I T D R"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Security Operations Fundamentals · Lesson 1",
+      "title": "Security operations foundations",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "3 a.m. An attacker is in.",
+          "sub": "Past your defenses",
+          "at": 0
+        },
+        {
+          "text": "Would you see it? Would anyone notice?",
+          "at": 1
+        },
+        {
+          "text": "Is the person on call allowed to act?",
+          "at": "1:And is the person"
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "How visibility, detection and response depend on each other",
+          "at": "1:how visibility"
+        },
+        {
+          "text": "Choosing a SOC operating model",
+          "at": "1:how to choose"
+        },
+        {
+          "text": "The telemetry and tools you need",
+          "at": "1:what data and tools"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What security operations is for",
+      "title": "What security operations <span class=\"grad\">is for</span>",
+      "cols": [
+        {
+          "k": "Visibility",
+          "tone": "cyan",
+          "q": "Can we see it?",
+          "p": "Logs and telemetry of what users, systems and attackers\u00a0do",
+          "at": "1:Visibility"
+        },
+        {
+          "k": "Detection",
+          "tone": "amber",
+          "q": "Would we notice it?",
+          "p": "Rules, analytics and people: alerts worth a\u00a0human's\u00a0time",
+          "at": 2
+        },
+        {
+          "k": "Response",
+          "tone": "green",
+          "q": "Can we act on it?",
+          "p": "Authority, playbooks and tools to contain a\u00a0threat",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Definition",
+        "at": "5:security operations is the people",
+        "html": "<b>Security operations</b> is the <b>people, process and technology</b> that continuously monitor an organization's environment, detect threats and vulnerabilities, respond to incidents and feed what they learn back into the organization's defenses. The team is usually called the security operations center, or <b>SOC</b>."
+      }
+    },
+    "4": {
+      "template": "table",
+      "chapter": "SOC operating models",
+      "title": "Four ways to run <span class=\"grad\">a SOC</span>",
+      "head": [
+        "Model",
+        "How it works",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "In-house",
+            "You staff, tool and run it",
+            "Cost, hiring, night-shift burnout"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "MSSP",
+            "Monitors logs, forwards alerts",
+            "Alerts passed on with little investigation"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "MDR",
+            "Detects, investigates, takes first actions",
+            "Unclear limits on acting without asking"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Co-managed or hybrid",
+            "You own detections; a provider covers nights",
+            "Handovers between the two teams"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Outsourcing the work does not outsource <b>accountability</b>.",
+        "at": "5:outsourcing the work"
+      }
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Telemetry",
+      "title": "Telemetry: <span class=\"grad\">what you can see</span>",
+      "sub": "Detection starts with data, and an attack usually crosses several sources.",
+      "rows": [
+        {
+          "k": "Identity",
+          "tag": "Usually highest value",
+          "tone": "violet",
+          "p": "Sign-ins, multi-factor prompts, token grants, privilege changes",
+          "at": 1
+        },
+        {
+          "k": "Endpoint",
+          "tag": "Host activity",
+          "tone": "cyan",
+          "p": "From an agent on laptops and servers",
+          "at": 3
+        },
+        {
+          "k": "Cloud and SaaS",
+          "tag": "Audit logs",
+          "tone": "green",
+          "p": "Every API call that creates, changes or deletes a resource",
+          "at": "3:Cloud logs"
+        },
+        {
+          "k": "Network and email",
+          "tag": "Where agents can't run",
+          "tone": "amber",
+          "p": "DNS, firewall and proxy logs, flow records, mail gateway verdicts",
+          "at": "3:Network and email"
+        }
+      ],
+      "asks": [
+        {
+          "text": "Coverage: every system",
+          "at": "4:Coverage"
+        },
+        {
+          "text": "Time: synchronized clocks",
+          "at": "4:Time:"
+        },
+        {
+          "text": "Retention: long enough",
+          "at": "4:retention"
+        }
+      ]
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "The tooling stack",
+      "title": "The tooling stack, <span class=\"grad\">by function</span>",
+      "figure": {
+        "index": 0,
+        "at": 1
+      },
+      "notes": [
+        {
+          "text": "SIEM: collects, normalizes, stores, raises\u00a0alerts",
+          "at": 2
+        },
+        {
+          "text": "EDR, NDR, ITDR: one signal each. XDR\u00a0correlates\u00a0them",
+          "at": 3
+        },
+        {
+          "text": "SOAR: playbooks that enrich alerts and act",
+          "at": "4:SOAR"
+        },
+        {
+          "text": "Detection is a loop: triage feeds the rules",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Detection basics",
+      "title": "Detection basics: <span class=\"grad\">outcomes and noise</span>",
+      "left": {
+        "tag": "Every alert",
+        "k": "Four outcomes",
+        "tone": "cyan",
+        "at": "0:four outcomes",
+        "items": [
+          {
+            "text": "True positive: fired, and it was malicious",
+            "at": "1:A true positive"
+          },
+          {
+            "text": "False positive: fired on harmless activity",
+            "at": "1:A false positive"
+          },
+          {
+            "text": "False negative: malicious, nothing fired",
+            "at": "1:A false negative"
+          },
+          {
+            "text": "True negative: nothing malicious, nothing fired",
+            "at": "1:A true negative"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Against alert fatigue",
+        "k": "Detection-as-code",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "An owner and the behavior it looks for",
+            "at": "3:an owner"
+          },
+          {
+            "text": "The data it needs",
+            "at": "3:the data it needs"
+          },
+          {
+            "text": "A test that proves it fires",
+            "at": "3:a test"
+          },
+          {
+            "text": "A version history",
+            "at": "3:version history"
+          }
+        ]
+      },
+      "note": {
+        "html": "Big Venture's noisy rule: <b>120 alerts a day to about 3</b>, and a real account takeover caught.",
+        "at": "5:Its daily alerts"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "See it, notice it, act on it",
+          "sub": "Most failures are gaps between the three",
+          "at": 1
+        },
+        {
+          "text": "Accountability stays with you",
+          "sub": "Write down who may act at 3 a.m.",
+          "at": 2
+        },
+        {
+          "text": "Fix alert fatigue with engineering",
+          "sub": "Tune the noise, and test rules like software",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Map your coverage",
+          "sub": "About an hour: your model, sources, agents, noise and one\u00a0rule",
+          "at": "0:map your coverage"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Threat intelligence and threat\u00a0modeling",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

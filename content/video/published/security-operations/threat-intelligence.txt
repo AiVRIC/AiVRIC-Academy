@@ -1,0 +1,123 @@
+Cold open
+
+Your team subscribes to six indicator feeds, and loads them all into the SIEM.
+
+Alerts rise sharply. No real incidents are found.
+
+The feeds added noise, not intelligence. And a false sense of coverage.
+
+This lesson shows you where to start instead.
+
+
+Introduction
+
+Welcome back. The last lesson covered what security operations is for, and the telemetry and tools it runs on. This one is about deciding what to detect first.
+
+You'll tell the three levels of intelligence apart and run the lifecycle from requirements. You'll use MITRE ATT&CK to set priorities, see why behavior outlasts indicators, and run a basic threat model with STRIDE.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Intelligence, not information
+
+Start with what intelligence is for. A SOC that only waits for alerts is always reacting.
+
+Knowing who's likely to attack, how they operate and what they want lets your team get ahead: tune detections, hunt, and fix weaknesses before an attacker arrives.
+
+Intelligence is produced at three levels, for three audiences. Each has a different shelf life.
+
+Strategic intelligence is for executives and the board: which groups target your sector, why, and how the threat is changing. It's useful for months to years.
+
+Operational intelligence is for responders, hunters and detection engineers: a campaign's techniques, tooling and targeting. Weeks to months.
+
+Tactical intelligence is for analysts and security tools: indicators of compromise, such as file hashes, domains and IP addresses. Hours to days.
+
+Confuse them, and executives end up reading lists of IP addresses, while analysts read geopolitics.
+
+The test is simple. If it can't change a decision or an action, it's information, however interesting.
+
+
+The intelligence lifecycle
+
+Next, the intelligence lifecycle. Good intelligence starts with a question, not a feed.
+
+Direction comes first. Agree the questions your organization needs answered, often written as priority intelligence requirements.
+
+For example: which ransomware groups are targeting logistics software firms, and how do they get in?
+
+Collection gathers data that could answer them. Processing normalizes and deduplicates it.
+
+Analysis turns data into judgments, with a stated confidence. Dissemination delivers each product in a form its user can act on: a block list to the firewall, a one-page summary to leadership.
+
+Feedback asks whether it helped. Requirements that no longer matter are dropped; new ones are added.
+
+That's what went wrong with those six feeds. Subscribing to many feeds is not an intelligence program.
+
+
+MITRE ATT&CK
+
+Now, MITRE ATT&CK: a free, public knowledge base of adversary behavior, built from real-world observation. It gives defenders a shared vocabulary for what attackers do.
+
+Tactics are the attacker's goal at a stage of an intrusion: the why. Credential Access is one. Techniques are the how.
+
+Procedures are the specific way a particular group carries out a technique. Two groups can use the same technique very differently.
+
+Security operations uses it in three main ways. Coverage mapping: tag each detection with the techniques it covers, then lay the tags over the matrix to see the gaps.
+
+Threat-informed prioritization: take the groups most likely to target you, and close the gaps in their techniques first.
+
+And adversary emulation: run the techniques in a controlled test, often as a purple-team exercise, to prove the detections fire.
+
+Here's the trap. A fully shaded heat map isn't the goal. One detection rarely covers every procedure, and an untested rule may not work. Measure coverage of the techniques that matter to you, verified by test.
+
+
+Indicators and behaviors
+
+Which brings us to indicators and behaviors. Not all intelligence is equally durable.
+
+David Bianco's Pyramid of Pain ranks what defenders can detect by how much it costs an attacker to change. Hash values and IP addresses sit at the base; tactics, techniques and procedures at the top.
+
+Blocking a file hash stops one sample. The attacker recompiles in seconds.
+
+Detecting a behavior forces them to change how they operate. That's slow and expensive.
+
+Indicators still have a place. They're cheap to apply, they help scope an incident quickly, and fresh ones from a trusted partner can block an active campaign. But they should carry an expiry date.
+
+Put the bulk of your detection effort into behavior: what the attacker has to do, whatever tool they use.
+
+
+Threat modeling
+
+Last, threat modeling. Threat intelligence looks outward at attackers. Threat modeling looks inward at a system, and asks how it could be attacked before it's built or changed.
+
+The Threat Modeling Manifesto reduces it to four questions. What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?
+
+A data-flow diagram answers the first. For the second, many teams walk each element through STRIDE.
+
+Spoofing violates authentication. Tampering, integrity. Repudiation, non-repudiation: an admin deletes data, and no log shows who did it.
+
+Information disclosure violates confidentiality. Denial of service, availability. And elevation of privilege, authorization.
+
+Threat models help the SOC too. Big Venture modeled a new customer API before launch. STRIDE flagged that partner API keys never expired, and that key creation wasn't logged.
+
+Engineering added expiry and logging. The SOC wrote a detection for key creation outside partner onboarding.
+
+Every "what can go wrong" is a candidate detection.
+
+
+Recap
+
+Three things to take with you.
+
+Start with requirements, not feeds. If it can't change a decision or an action, it isn't intelligence.
+
+Build detections on behavior, and count coverage only when a test proves it.
+
+And model your systems. Every "what can go wrong" is a candidate detection.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then build a threat profile. Write three requirements, pick the likely adversaries, map their techniques, sort your feeds, and model one system.
+
+Then take the knowledge check. Next up: vulnerability management. I'll see you there.
