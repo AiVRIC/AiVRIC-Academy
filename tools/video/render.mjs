@@ -32,7 +32,10 @@ const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i
 const scriptPath = resolve(argv.find((a) => a.endsWith('.md')) || '');
 if (!existsSync(scriptPath)) { console.error('usage: node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md [--silent] [--stills]'); process.exit(2); }
 const name = basename(scriptPath, '.md'), courseDir = basename(dirname(scriptPath));
-const scenes = JSON.parse(readFileSync(scriptPath.replace(/\.md$/, '.scenes.json'), 'utf8'));
+// a course's defaults (voice, model, pronunciation) live in _course.json beside its scripts; a lesson's scenes file can override them
+const lessonScenes = JSON.parse(readFileSync(scriptPath.replace(/\.md$/, '.scenes.json'), 'utf8'));
+const courseFile = join(dirname(scriptPath), '_course.json'), courseDefaults = existsSync(courseFile) ? JSON.parse(readFileSync(courseFile, 'utf8')) : {};
+const scenes = { ...courseDefaults, ...lessonScenes, say: [...(lessonScenes.say || []), ...(courseDefaults.say || [])] };
 const FPS = +opt('fps', 30), WORKERS = +opt('workers', 4), SILENT = flag('silent');
 const VOICE = opt('voice', scenes.voice), MODEL = opt('model', scenes.model || 'eleven_v4');
 const AUDIO = opt('audio', 'mp3_44100_128');   // mp3_44100_192 needs ElevenLabs' Creator plan or above
