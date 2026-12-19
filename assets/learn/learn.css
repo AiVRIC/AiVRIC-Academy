@@ -69,6 +69,8 @@ body { margin: 0; background: var(--sx-bg); }
 /* ---- paths by role ------------------------------------------------------------------------------- */
 .lx-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 30px; }
 .lx-path { padding: 20px; border-radius: 16px; background: var(--sx-panel); box-shadow: inset 0 0 0 1px var(--sx-line); }
+.lx-path { scroll-margin-top: 110px; transition: box-shadow .3s ease; }
+.lx-path:target { box-shadow: inset 0 0 0 2px #00d1ff, 0 0 0 6px rgba(0, 209, 255, .14); }
 .lx-path h3 { font: 600 18px/1.25 var(--sx-display); color: var(--sx-ink); }
 .lx-path ol { counter-reset: lxp; display: grid; gap: 6px; margin-top: 12px; font-size: 14px; color: var(--sx-ink-2); }
 .lx-path li { counter-increment: lxp; display: flex; gap: 8px; }

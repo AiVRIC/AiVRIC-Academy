@@ -57,6 +57,8 @@ const toSite = (html) => html
 const header = toSite(pick('<header class="site-header mnav"', 'header') + '\n    ' + pick('<div class="mnav-sheet"', 'div'));
 const footer = toSite(pick('<footer class="site-footer"', 'footer'));
 mkdirSync(join(repo, 'partials'), { recursive: true });
+// The academy now builds its own header (academyHeader() in tools/build.mjs) on this same shell and script; the copy of
+// aivric.com's header written here is no longer placed on pages. It is kept as the reference for the shell's markup.
 writeFileSync(join(repo, 'partials/header.html'), header + '\n');
 writeFileSync(join(repo, 'partials/footer.html'), footer + '\n');
 const rel = header.match(/href="(?!https?:|\{\{ROOT\}\}|mailto:|#)[^"]+"/g) || [];
