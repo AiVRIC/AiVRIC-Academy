@@ -1,6 +1,6 @@
 # Video script: What GRC is, and why it exists
 
-**Pilot script, for approval.** GRC Management Fundamentals, lesson 1 of 8. Follows `content/video/aiva-trainer-guide.md`.
+**Pilot script, for approval.** GRC Management Fundamentals, lesson 1 of 8. Follows `content/video/aiva-trainer-guide.md`. What is on screen, and when, is in `01-what-grc-is.scenes.json`.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 | Chapters | Three questions · Why GRC exists · What fragmentation costs · The Three Lines Model · What good looks like |
 | Bridge | Optional, last 10 seconds |
 
-**Pronunciation.** GRC: "G-R-C". SOC 2: "sock two". ISO 27001: "eye-so twenty-seven thousand and one". HIPAA: "hip-ah". GDPR: spelled out. IIA: not said; AiVA says "the Institute of Internal Auditors".
+**Pronunciation.** AiVA: "AY-vuh" and AiVRIC: "AY-vrick" (both to be confirmed). GRC: "G-R-C". SOC 2: "sock two". ISO 27001: "eye-so twenty-seven thousand and one". HIPAA: "hip-ah". GDPR: spelled out. IIA: not said; AiVA says "the Institute of Internal Auditors".
 
 Only the **AiVA** lines are spoken. **On screen** describes what the viewer sees.
 

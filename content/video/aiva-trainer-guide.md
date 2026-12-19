@@ -2,7 +2,7 @@
 
 How AiVA presents course videos in AiVRIC Learning. Every script follows this guide, so that seven courses made one at a time still sound like one trainer.
 
-Status: **draft for approval**. The pilot script is `grc-management/01-what-grc-is.md`.
+Status: **draft for approval**. The pilot is `grc-management/01-what-grc-is.md` with its scenes in `01-what-grc-is.scenes.json`.
 
 ## Who AiVA is on camera
 
@@ -63,10 +63,17 @@ Rules for a beat:
 
 Each script is one Markdown file, `content/video/<course>/<nn>-<lesson>.md`, with a header (lesson, target length, word count, pronunciation) and one section per segment. Each section has **On screen** (what the viewer sees) and **AiVA** (exactly what is said). Only the AiVA lines are spoken.
 
+## How a video is produced
+
+**Format: AiVA's voice over animated lesson visuals.** AiVA's portrait sits in a corner of the frame with a ring that moves with the voice. AiVA is never shown speaking words AiVA did not record on camera, so there is no faked lip movement. A course may open with a short on-camera clip of AiVA, rendered separately.
+
+- **Voice.** ElevenLabs. The voice id and model are set in each lesson's scenes file. Speech is generated per paragraph with character timings, so on-screen items appear on the word they belong to and captions are exact.
+- **Visuals.** `tools/video/stage.html` draws every frame from the scenes file: the lesson's own figures, its definitions and lists, in the site's dark palette.
+- **Render.** `node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md` writes the MP4, captions (`.vtt`), chapters and a transcript to `video-out/`. Add `--stills` to check the layout first, or `--silent` to time a script without spending narration.
+- **Pronunciation.** Each scenes file has a `say` list of spellings sent to the voice (for example "SOC 2" as "sock two").
+
 ## Open decisions
 
-These decide how the videos are produced. They do not change the scripts.
-
-1. **AiVA's on-screen form.** A voice with an animated presence over the lesson visuals, or a talking avatar.
-2. **AiVA's voice.** Whether a brand voice already exists, and which voice service produces it.
-3. **Where videos are hosted.** Files in the site, or a video host with its own player and analytics.
+1. **AiVA's voice.** Which ElevenLabs voice is AiVA's. The pilot uses a stand-in.
+2. **How "AiVA" and "AiVRIC" are said.** The pilot says "AY-vuh" and "AY-vrick".
+3. **Where videos are hosted.** The files are too large to keep in this repository. Options: a storage bucket behind the site, or a video host with its own player and analytics.
