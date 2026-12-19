@@ -1,0 +1,69 @@
+# Lesson videos
+
+Turns a lesson's video script into a narrated 1080p video with AiVA as the trainer. The format and voice rules are in `content/video/aiva-trainer-guide.md`.
+
+```
+node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md            # the video (uses ElevenLabs characters)
+node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md --stills   # one frame per segment, with narration
+node tools/video/render.mjs content/video/<course>/<nn>-<lesson>.md --silent --stills --out <dir>   # layout check, free
+```
+
+Output goes to `video-out/<course>/` (not committed): the `.mp4`, captions (`.vtt`), chapters, a transcript and a poster. Speech is cached per paragraph in `.video-cache/`, so a re-render only pays for paragraphs whose text changed.
+
+## Files for one lesson
+
+| File | What it holds |
+|---|---|
+| `content/video/<course>/_course.json` | Defaults for the course: `course` (title shown top right), `voice`, `model`, and `say` (pronunciation: `["as written", "as sent to the voice"]`). |
+| `<nn>-<lesson>.md` | The script. A header table with `| Lesson | \`path to the lesson's .html\` |`, then one section per segment: `## 3. Title (1:50)`, a `**On screen.**` paragraph for people, and `**AiVA.**` followed by the paragraphs AiVA says. A section without a number (for example the fact check) is ignored. |
+| `<nn>-<lesson>.scenes.json` | What is on screen for each numbered section, and when: `{ "lessonLabel": "Lesson 2 of 8", "segments": { "1": { "template": ... }, ... } }`. May add its own `say` entries. |
+
+## Cues
+
+Every `at` (and `until`, `title_at`, `count_to`) is a cue, relative to the section's own paragraphs. Paragraph 0 is the first thing AiVA says in the section.
+
+| Cue | Means |
+|---|---|
+| `2` | when paragraph 2 starts |
+| `"2$"` | when paragraph 2 ends |
+| `"2+0.5"` | halfway through paragraph 2 |
+| `"2:the words"` | when those words are spoken in paragraph 2 (case-insensitive; use a short phrase that appears once) |
+| `"start"`, `"end"` | the section's start and end |
+
+A scene with no `at` of its own starts with its section. Nothing should appear before AiVA mentions it, so give every item a cue at or just before the words that introduce it. A phrase that is not found prints a warning and falls back to the paragraph's start.
+
+## Segment fields
+
+Every segment has a `template`. `chapter` is optional: it shows as the small label top left and becomes a chapter marker; leave it off the cold open, the introduction and the bridge. `"skip": true` leaves a section out of the video.
+
+Text is plain unless a field is called `html` or is a `title` (titles may use `<span class="grad">…</span>` for the gradient words). Tones are `cyan`, `green`, `amber`, `violet`, `red`.
+
+The content area is about 1660 by 640 pixels. The limits below are what fits; test with `--silent --stills` and look at the frames.
+
+| Template | Fields | Fits |
+|---|---|---|
+| `open` | `kicker`, `title`, `title_at`, `docs: [{ title, total, at, count_to, rows: [8 strings] }]` | Two scrolling questionnaires, then the lesson title. Specific to lesson 1. |
+| `hook` | `kicker`, `title`, `title_at`, `lines: [{ text, sub?, at }]` | A cold open in 2 or 3 large lines (each up to about 60 characters), which clear at `title_at` for the title card. |
+| `intro` | `tag`, `name`, `role`, `course`, `items: [{ text, at }]`, `foot?: { text, at }` | AiVA's large portrait and name. First video of a course only. Three items. |
+| `agenda` | `kicker`, `title`, `items: [{ text, at }]` | The lesson title and 3 or 4 things it covers. Lessons after the first. |
+| `columns` | `title`, `cols: [{ k, q, p?, tone, at }]` (three), `def?: { k, html, at }` | Three columns and a definition box of up to three lines. |
+| `cards` | `title`, `cols` (2 or 3), `cards: [{ k, p?, tone?, at }]`, `note?` | Up to 6 cards in 3 columns, or 4 in 2. `p` up to about 70 characters. |
+| `steps` | `title`, `steps: [{ k, p?, at }]`, `note?` | 3 to 5 steps in a row (6 is tight). `k` one or two words, `p` up to about 40 characters. |
+| `compare` | `title`, `left` and `right`: `{ tag, k, tone, at, items: [{ text, at }] }`, `note?` | Two panels with up to 4 items each. |
+| `rows` | `title`, `sub?`, `rows: [{ k, tag, tone, p, apart?, at }]`, `asks?: [{ text, at }]` | 4 rows (5 without `asks`). `p` one line, up to about 85 characters. |
+| `table` | `title`, `head: [..]`, `rows: [{ cells: [..], at }]`, `note?` | 2 to 4 columns, up to 5 rows. Cells up to about 45 characters; the first column does not wrap. |
+| `checklist` | `title`, `items: [{ text, at }]` | 5 ticked lines (6 is tight), each up to about 85 characters. |
+| `hub` | `title`, `center`, `center_sub?`, `spokes: [{ k, p, at }]` (four), `chips?: [{ text, ghost?, at }]`, `once?: { text, at }` | A centre with four things pointing at it; up to 6 chips beneath, replaced by `once`. |
+| `figure` | `title`, `figure: { index, caption?, at? }`, `notes?: [{ text, at }]` | The lesson's own figure (`index` 0 is the first `<svg>` in the lesson), with up to 4 short notes beside it. |
+| `split` | `title`, `islands: [{ k, p, at }]` (four), `symptoms: [{ k, p, at }]` (four), `figure: { index, at, title, caption }` | Four separate things and four problems, which clear for the lesson's figure. |
+| `statement` | `kicker`, `html`, `sub?: { text, at }` | One sentence to remember, up to about 150 characters, with `<b>` for the key phrases. |
+| `recap` | `kicker`, `title`, `items: [{ text, sub?, at }]` | Exactly three. |
+| `handoff` | `title`, `steps: [{ text, sub?, at }]` (three), `next: { k, title, at }` | What to do on the page now, and the next lesson. |
+| `still` | `kicker`, `title`, `text`, `image`, `caption` | A product still from `assets/learn/stills/` (`image` without `.jpg`). The optional bridge at the end. |
+
+`note` is `{ text, at }` or `{ html, at }`: one line under the scene that lands the point.
+
+## Checking a render
+
+- Look at the `--stills` frames for every segment: nothing clipped, nothing overlapping the captions or the chapter label.
+- After a narrated render, the transcript (`.txt`) should match the script, and the `.vtt` captions should line up with the speech.

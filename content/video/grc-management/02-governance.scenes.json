@@ -1,0 +1,309 @@
+{
+  "_note": "What is on screen for each numbered section of 02-governance.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json.",
+  "lessonLabel": "Lesson 2 of 8",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "GRC Management Fundamentals · Lesson 2",
+      "title": "Governance: direction, accountability\u00a0and\u00a0policy",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Who approved it, and when?",
+          "sub": "An auditor asks about your security policy",
+          "at": 0
+        },
+        {
+          "text": "One wiki page, several editors",
+          "sub": "Which version was approved?",
+          "at": 1
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 8",
+      "title": "Governance: direction, accountability and policy",
+      "items": [
+        {
+          "text": "Governance and management",
+          "at": "1:how governance differs"
+        },
+        {
+          "text": "The steering committee and decision rights",
+          "at": "1:how a steering committee"
+        },
+        {
+          "text": "Policy, standard, procedure and guideline",
+          "at": "1:how to sort"
+        },
+        {
+          "text": "Risk appetite and measurable tolerances",
+          "at": "1:how to turn"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Direction and accountability",
+      "title": "Governance is not <span class=\"grad\">management</span>",
+      "cols": [
+        {
+          "k": "Direction",
+          "tone": "cyan",
+          "q": "What are we trying to achieve?",
+          "p": "Objectives, risk appetite and policy",
+          "at": "2:Direction asks"
+        },
+        {
+          "k": "Accountability",
+          "tone": "amber",
+          "q": "Who answers for it?",
+          "p": "Named owners, with authority and resources",
+          "at": 3
+        },
+        {
+          "k": "Oversight",
+          "tone": "green",
+          "q": "How do we know it is working?",
+          "p": "Regular reporting, challenge and review",
+          "at": 4
+        }
+      ],
+      "def": {
+        "k": "Definition",
+        "at": "7:Security governance is the system",
+        "html": "<b>Security governance</b> is the system by which an organization's leadership <b>sets direction</b> for security, <b>assigns accountability</b> for it, and <b>oversees</b> whether that direction is being followed."
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Committee and decision rights",
+      "title": "The steering committee and <span class=\"grad\">decision rights</span>",
+      "left": {
+        "tag": "Charter",
+        "k": "What the committee may decide",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Purpose and membership",
+            "at": "1:purpose and membership"
+          },
+          {
+            "text": "Decision rights",
+            "at": "1:its decision rights"
+          },
+          {
+            "text": "Cadence and quorum",
+            "at": "1:its cadence"
+          },
+          {
+            "text": "Escalation and reporting",
+            "at": "1:what it escalates"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Decision-rights matrix · RACI",
+        "k": "Who does what for each decision",
+        "tone": "violet",
+        "at": 2,
+        "items": [
+          {
+            "text": "Responsible: for doing the work",
+            "at": "3:Who is Responsible"
+          },
+          {
+            "text": "Accountable: for the outcome",
+            "at": "3:Who is Accountable"
+          },
+          {
+            "text": "Consulted: before",
+            "at": "3:Who is Consulted"
+          },
+          {
+            "text": "Informed: after",
+            "at": "3:who is Informed"
+          }
+        ]
+      },
+      "note": {
+        "html": "Each decision needs <b>exactly one A</b>.",
+        "at": 4
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The document hierarchy",
+      "title": "The document <span class=\"grad\">hierarchy</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:four kinds",
+        "caption": "One topic, four documents. Each level implements the one above it; only the guideline is optional."
+      },
+      "notes": [
+        {
+          "text": "Policy: approved by executive management",
+          "at": "1:The policy"
+        },
+        {
+          "text": "Standard: steering committee or CISO",
+          "at": 2
+        },
+        {
+          "text": "Procedure: the owning team's manager",
+          "at": 3
+        },
+        {
+          "text": "Big Venture: forty pages cut to two",
+          "at": "5:two pages"
+        }
+      ]
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "The policy lifecycle",
+      "title": "The policy <span class=\"grad\">lifecycle</span>",
+      "steps": [
+        {
+          "k": "Draft",
+          "p": "By the owner",
+          "at": 1
+        },
+        {
+          "k": "Review",
+          "p": "Before approval",
+          "at": "1:Legal"
+        },
+        {
+          "k": "Approve",
+          "p": "Date and version",
+          "at": "1:Then the named approver"
+        },
+        {
+          "k": "Publish",
+          "p": "Everyone can find it",
+          "at": 2
+        },
+        {
+          "k": "Attest",
+          "p": "Staff confirm",
+          "at": "2:and staff attest"
+        },
+        {
+          "k": "Review on a cadence",
+          "p": "At least yearly",
+          "at": 3
+        },
+        {
+          "k": "Retire",
+          "p": "Withdrawn formally",
+          "at": "3:And when it no longer"
+        }
+      ],
+      "note": {
+        "html": "Keep <b>every issued version</b>, with its approval record and the dates it was in force.",
+        "at": "4:Keep every"
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Risk appetite and tolerance",
+      "title": "Risk appetite and <span class=\"grad\">risk tolerance</span>",
+      "head": [
+        "Area",
+        "Appetite (set by leadership)",
+        "Tolerance (measured)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Customer data",
+            "Low",
+            "Critical flaws on internet-facing systems fixed within 7 days"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Service availability",
+            "Moderate",
+            "Tracking platform restored within 4 hours"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "New technology",
+            "Moderate to high",
+            "No customer data in any tool before a security review"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "A manager can tell <b>from a dashboard</b> whether the organization is inside appetite.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Direction, accountability, oversight",
+          "sub": "Management runs the program",
+          "at": 1
+        },
+        {
+          "text": "Decide it, write it, keep it",
+          "sub": "One A per decision · four tiers · every issued version",
+          "at": 2
+        },
+        {
+          "text": "Appetite in words, tolerance in thresholds",
+          "sub": "Measurable, so you can tell whether you are inside appetite",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Test your governance",
+          "sub": "About forty minutes, with the documents you have today",
+          "at": 1
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Frameworks, standards and regulations",
+        "at": "2:In the next lesson"
+      }
+    },
+    "10": {
+      "template": "still",
+      "kicker": "See it in AiVRIC Enterprise Vision",
+      "title": "Your risk appetite, on\u00a0the\u00a0record",
+      "text": "A short look is at the end of this page.",
+      "image": "groc",
+      "caption": "Demo workspace · sample data"
+    }
+  }
+}

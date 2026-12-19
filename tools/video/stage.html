@@ -131,6 +131,50 @@
   .still { display: grid; grid-template-columns: 1fr 900px; gap: 60px; align-items: center; }
   .still figure { border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 50px 100px -50px rgba(0,0,0,.9); } .still img { display: block; width: 100%; }
   .still figcaption { padding: 12px 18px; font: 500 16px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); background: #0b1528; }
+
+  /* hook: a short situation in large lines, then the lesson title */
+  .hook-lines { display: grid; gap: 30px; max-width: 1500px; }
+  .hook-lines p { font: 600 64px/1.12 var(--display); letter-spacing: -.015em; color: #fff; }
+  .hook-lines small { display: block; margin-top: 12px; font: 400 31px/1.4 var(--ui); letter-spacing: 0; color: var(--ink2); }
+  /* agenda: what this lesson covers */
+  .agenda h1 { font-size: 70px; max-width: 1500px; }
+  .agenda .learn { max-width: 1250px; }
+  .agenda .tag { align-self: flex-start; }
+  /* figure with optional notes beside it */
+  .figrow { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; margin-top: 26px; }
+  .figrow.has-notes { grid-template-columns: 1080px 1fr; }
+  .figrow .fig { margin: 0 auto; width: 1200px; } .figrow.has-notes .fig { width: 1080px; }
+  .fnotes { display: grid; gap: 14px; }
+  .fnote { padding: 18px 22px; border-radius: 16px; font: 500 24px/1.38 var(--ui); color: #fff; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line), inset 4px 0 0 var(--cyan); }
+  /* steps in a row */
+  .stepsrow { display: grid; gap: 22px; margin-top: 40px; }
+  .stepc { position: relative; padding: 26px 24px; border-radius: 20px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); }
+  .stepc b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; font: 500 19px/1 var(--mono); color: var(--cyan); background: rgba(0,209,255,.1); box-shadow: inset 0 0 0 1px rgba(0,209,255,.35); }
+  .stepc h3 { margin-top: 18px; font-size: 28px; line-height: 1.18; } .stepc p { margin-top: 10px; font: 400 20px/1.42 var(--ui); color: var(--ink2); }
+  .stepc:not(:last-child)::after { content: "›"; position: absolute; right: -17px; top: 50%; transform: translateY(-58%); font: 600 34px/1 var(--display); color: var(--ink3); }
+  /* cards in a grid */
+  .cardgrid { display: grid; gap: 20px; margin-top: 38px; }
+  .gcard { padding: 26px 28px; border-radius: 20px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line), inset 0 4px 0 var(--tone, var(--cyan)); }
+  .gcard h3 { font-size: 29px; line-height: 1.2; } .gcard p { margin-top: 10px; font: 400 21.5px/1.42 var(--ui); color: var(--ink2); }
+  /* two things side by side */
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 38px; }
+  .cmp-p { padding: 30px 32px; border-radius: 24px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line), inset 0 5px 0 var(--tone); }
+  .cmp-p .k { color: var(--tone); } .cmp-p h3 { margin-top: 12px; font-size: 36px; }
+  .cmp-p ul { display: grid; gap: 12px; margin-top: 20px; list-style: none; }
+  .cmp-p li { padding-left: 28px; position: relative; font: 400 24px/1.4 var(--ui); color: var(--ink); }
+  .cmp-p li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+  /* one statement to remember */
+  .stmt { max-width: 1420px; padding: 54px 60px; border-radius: 30px; background: linear-gradient(120deg, rgba(0,209,255,.1), rgba(167,139,250,.08)); box-shadow: inset 0 0 0 1.5px rgba(0,209,255,.4); text-align: left; }
+  .stmt .k { color: var(--cyan); } .stmt p { margin-top: 22px; font: 600 52px/1.2 var(--display); letter-spacing: -.012em; color: #fff; } .stmt p b { color: var(--cyan); font-weight: 600; }
+  .stmt small { display: block; margin-top: 22px; font: 400 28px/1.4 var(--ui); color: var(--ink2); }
+  /* a small table */
+  .tbl { width: 100%; margin-top: 34px; border-collapse: separate; border-spacing: 0 10px; }
+  .tbl th { padding: 0 24px 4px; text-align: left; font: 600 15px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ink3); }
+  .tbl td { padding: 19px 24px; font: 400 23px/1.36 var(--ui); color: var(--ink2); background: rgba(255,255,255,.04); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tbl td:first-child { border-left: 1px solid var(--line); border-radius: 16px 0 0 16px; font: 600 26px/1.2 var(--display); color: #fff; white-space: nowrap; }
+  .tbl td:last-child { border-right: 1px solid var(--line); border-radius: 0 16px 16px 0; }
+  .foot-note { margin-top: 26px; font: 500 26px/1.4 var(--ui); color: var(--ink2); }
+  .foot-note b { color: var(--cyan); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -280,6 +324,67 @@
     g.appendChild(l);
     g.appendChild(rev(el('figure', '', '<img src="' + D.stills[s.image] + '" alt="" /><figcaption>' + esc(s.caption) + '</figcaption>'), s.at + 0.3, 'scale', 0.9));
     n.appendChild(g); return n;
+  };
+
+
+  // a note under a scene: one line that lands the point
+  function foot(n, note) { if (note) n.appendChild(rev(el('p', 'foot-note', note.html || esc(note.text)), note.at, 'up', 0.6)); }
+  B.hook = function (s) {
+    var n = el('div', 'scene'), l = el('div', 'hook-lines');
+    s.lines.forEach(function (x) { l.appendChild(rev(el('p', '', esc(x.text) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '')), x.at, 'up', 0.7, s.title_at)); });
+    n.appendChild(l);
+    n.appendChild(rev(el('div', 'o-title', '<p class="k" style="color:var(--cyan)">' + esc(s.kicker) + '</p><h1 style="margin-top:26px">' + esc(s.title) + '</h1>'), s.title_at + 0.25, 'up', 0.8));
+    return n;
+  };
+  B.agenda = function (s) {
+    var n = el('div', 'scene agenda');
+    n.appendChild(rev(el('span', 'tag', esc(s.kicker)), s.at, 'up'));
+    n.appendChild(rev(el('h1', '', esc(s.title)), s.at + 0.15, 'up', 0.7)).style.marginTop = '24px';
+    var learn = el('div', 'learn');
+    s.items.forEach(function (it, i) { learn.appendChild(rev(el('div', '', '<b>0' + (i + 1) + '</b><span>' + esc(it.text) + '</span>'), it.at, 'up')); });
+    n.appendChild(learn); return n;
+  };
+  B.figure = function (s) {
+    var n = el('div', 'scene'), notes = s.notes || [], row = el('div', 'figrow' + (notes.length ? ' has-notes' : ''));
+    n.appendChild(rev(el('h2', '', s.title), s.at, 'up'));
+    row.appendChild(rev(el('figure', 'fig', D.figures[s.figure.index || 0] + (s.figure.caption ? '<figcaption>' + esc(s.figure.caption) + '</figcaption>' : '')), s.figure.at != null ? s.figure.at : s.at + 0.3, 'scale', 0.9));
+    if (notes.length) { var c = el('div', 'fnotes'); notes.forEach(function (x) { c.appendChild(rev(el('div', 'fnote', esc(x.text)), x.at, 'left', 0.55)); }); row.appendChild(c); }
+    n.appendChild(row); return n;
+  };
+  B.steps = function (s) {
+    var n = el('div', 'scene'), r = el('div', 'stepsrow'); r.style.gridTemplateColumns = 'repeat(' + s.steps.length + ', 1fr)';
+    n.appendChild(rev(el('h2', '', s.title), s.at, 'up'));
+    s.steps.forEach(function (x, i) { r.appendChild(rev(el('div', 'stepc', '<b>' + (i + 1) + '</b><h3>' + esc(x.k) + '</h3>' + (x.p ? '<p>' + esc(x.p) + '</p>' : '')), x.at, 'up', 0.55)); });
+    n.appendChild(r); foot(n, s.note); return n;
+  };
+  B.cards = function (s) {
+    var n = el('div', 'scene'), g = el('div', 'cardgrid'); g.style.gridTemplateColumns = 'repeat(' + (s.cols || 3) + ', 1fr)';
+    n.appendChild(rev(el('h2', '', s.title), s.at, 'up'));
+    s.cards.forEach(function (x) { var c = el('div', 'gcard', '<h3>' + esc(x.k) + '</h3>' + (x.p ? '<p>' + esc(x.p) + '</p>' : '')); if (x.tone) c.style.setProperty('--tone', TONE[x.tone] || TONE.cyan); g.appendChild(rev(c, x.at, 'up', 0.55)); });
+    n.appendChild(g); foot(n, s.note); return n;
+  };
+  B.compare = function (s) {
+    var n = el('div', 'scene'), c = el('div', 'cmp');
+    n.appendChild(rev(el('h2', '', s.title), s.at, 'up'));
+    [s.left, s.right].forEach(function (side, i) {
+      var p = el('div', 'cmp-p', '<p class="k">' + esc(side.tag || '') + '</p><h3>' + esc(side.k) + '</h3>'), ul = el('ul');
+      p.style.setProperty('--tone', TONE[side.tone] || (i ? TONE.green : TONE.amber));
+      side.items.forEach(function (x) { ul.appendChild(rev(el('li', '', esc(x.text)), x.at, 'up', 0.5)); });
+      p.appendChild(ul); c.appendChild(rev(p, side.at, i ? 'left' : 'right', 0.6));
+    });
+    n.appendChild(c); foot(n, s.note); return n;
+  };
+  B.statement = function (s) {
+    var n = el('div', 'scene'), b = el('div', 'stmt', '<span class="k">' + esc(s.kicker || '') + '</span><p>' + s.html + '</p>');
+    if (s.sub) b.appendChild(rev(el('small', '', esc(s.sub.text)), s.sub.at, 'up', 0.6));
+    n.appendChild(rev(b, s.at, 'up', 0.8)); return n;
+  };
+  B.table = function (s) {
+    var n = el('div', 'scene'), t = el('table', 'tbl'), h = el('tr');
+    n.appendChild(rev(el('h2', '', s.title), s.at, 'up'));
+    s.head.forEach(function (x) { h.appendChild(el('th', '', esc(x))); }); t.appendChild(rev(h, s.at + 0.3, 'fade'));
+    s.rows.forEach(function (r) { var tr = el('tr'); r.cells.forEach(function (x) { tr.appendChild(el('td', '', esc(x))); }); t.appendChild(rev(tr, r.at, 'up', 0.5)); });
+    n.appendChild(t); foot(n, s.note); return n;
   };
 
   /* ---------------- build ---------------- */

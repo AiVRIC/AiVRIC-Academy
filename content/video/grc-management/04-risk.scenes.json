@@ -1,0 +1,326 @@
+{
+  "_note": "What is on screen for each numbered section of 04-risk.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. The next-lesson title in segment 9 uses non-breaking spaces (\\u00a0) so that it wraps as two balanced lines instead of leaving \"on\" alone.",
+  "lessonLabel": "Lesson 4 of 8",
+  "say": [
+    [
+      "ISO 31000",
+      "ISO thirty-one thousand"
+    ],
+    [
+      "R-07",
+      "R seven"
+    ],
+    [
+      "R-12",
+      "R twelve"
+    ],
+    [
+      "31 March 2027",
+      "the thirty-first of March, twenty twenty-seven"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "GRC Management Fundamentals · Lesson 4",
+      "title": "Risk management: from register to decision",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "A register entry, one word long",
+          "at": 0
+        },
+        {
+          "text": "“Ransomware.”",
+          "sub": "Rated high.",
+          "at": "0:Ransomware"
+        },
+        {
+          "text": "“We'll live with it.”",
+          "sub": "Said in a meeting. Not written down.",
+          "at": 1
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 8",
+      "title": "Risk management: from register to decision",
+      "items": [
+        {
+          "text": "Write a risk statement",
+          "at": "1:write a risk statement"
+        },
+        {
+          "text": "Assess a risk, and know the matrix's limits",
+          "at": "1:score a risk"
+        },
+        {
+          "text": "Compare residual risk with tolerance",
+          "at": "1:measure"
+        },
+        {
+          "text": "Record an owned, time-bound decision",
+          "at": "1:record a decision"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What a risk is",
+      "title": "Written well, a risk has <span class=\"grad\">three parts</span>",
+      "cols": [
+        {
+          "k": "Cause",
+          "tone": "amber",
+          "q": "Why could it happen?",
+          "p": "The remote access gateway is unpatched",
+          "at": "1:The cause"
+        },
+        {
+          "k": "Event",
+          "tone": "cyan",
+          "q": "What would happen?",
+          "p": "Ransomware reaches the warehouse system; shipping stops at all four sites",
+          "at": 2
+        },
+        {
+          "k": "Consequence",
+          "tone": "green",
+          "q": "What would it cost us?",
+          "p": "Missed delivery commitments and contract penalties",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Definition",
+        "at": 5,
+        "html": "A <b>risk statement</b> describes one risk in a fixed shape: <b>If</b> an event occurs, <b>because</b> of a cause, <b>then</b> something happens, <b>resulting in</b> a consequence for an objective."
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Assessing risk",
+      "title": "Two ways to <span class=\"grad\">assess a risk</span>",
+      "left": {
+        "tag": "Where most programs start",
+        "k": "Qualitative",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "Likelihood and impact, each on a five-point scale",
+            "at": "1:a likelihood"
+          },
+          {
+            "text": "Multiplied into a score from 1 to 25",
+            "at": "1:multiplied"
+          },
+          {
+            "text": "Fast, and good at sorting a long list",
+            "at": 2
+          },
+          {
+            "text": "Ordered labels, not measurements",
+            "at": "2:the numbers"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Money and frequency",
+        "k": "Quantitative",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Set against the cost of a treatment",
+            "at": "3:compared"
+          },
+          {
+            "text": "Needs data, and people who can defend the estimates",
+            "at": "3:it needs"
+          },
+          {
+            "text": "For the few decisions large enough to justify it",
+            "at": "4:the few decisions"
+          }
+        ]
+      },
+      "note": {
+        "html": "Use the matrix to <b>prioritize</b>, not to measure.",
+        "at": "4:Use the matrix"
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Inherent and residual risk",
+      "title": "Inherent, residual and <span class=\"grad\">the yardstick</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:Here are two"
+      },
+      "notes": [
+        {
+          "text": "Inherent: the rating before controls",
+          "at": 1
+        },
+        {
+          "text": "Residual: with the controls that exist and work today",
+          "at": 2
+        },
+        {
+          "text": "Tolerance: the measurable threshold",
+          "at": "3:the measurable threshold"
+        },
+        {
+          "text": "Above the line: someone with more authority decides",
+          "at": "4:above the line"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Treating risk",
+      "title": "Every assessed risk ends in <span class=\"grad\">one of four responses</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Mitigate (reduce)",
+          "p": "Add or strengthen controls to lower likelihood or impact",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Accept",
+          "p": "Keep the risk, knowingly",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Transfer (share)",
+          "p": "Insurance or contracts: moves money, not accountability",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Avoid",
+          "p": "Stop the activity that creates the risk",
+          "tone": "green",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "“We'll live with it” is <b>not a decision</b>.",
+        "at": "5:live with it"
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "The risk register",
+      "title": "In the register: <span class=\"grad\">a risk accepted properly</span>",
+      "head": [
+        "Field",
+        "R-12 · Legacy file server"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Decider",
+            "Executive risk committee"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Rationale",
+            "Isolating the server now would break three customers' shipments"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Controls",
+            "Compensating: daily log review"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Decision",
+            "Accepted above tolerance until 31 March 2027"
+          ],
+          "at": 4
+        },
+        {
+          "cells": [
+            "Review date",
+            "Monthly until expiry; early if a new exploit appears or the migration slips"
+          ],
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "The register points two ways: to <b>controls</b> and to <b>remediation</b>.",
+        "at": "6:Each risk names"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Cause, event, consequence",
+          "sub": "A risk statement, not a one-word threat",
+          "at": 1
+        },
+        {
+          "text": "Residual risk against tolerance",
+          "sub": "The matrix ranks risks; it doesn't measure them",
+          "at": 2
+        },
+        {
+          "text": "Every risk ends in a decision",
+          "sub": "Who decided, why and until when",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Take one risk to a decision",
+          "sub": "About forty minutes, with a risk of your own",
+          "at": "0:then take"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Controls: designing what\u00a0you\u00a0rely\u00a0on",
+        "at": "1:The next lesson"
+      }
+    },
+    "10": {
+      "template": "still",
+      "kicker": "See it in AiVRIC Enterprise Vision",
+      "title": "Every decision measured against the line",
+      "text": "A short look is at the end of this page.",
+      "image": "decisions",
+      "caption": "Demo workspace · sample data"
+    }
+  }
+}
