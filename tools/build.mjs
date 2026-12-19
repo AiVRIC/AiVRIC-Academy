@@ -24,10 +24,13 @@ const VIDEOS = existsSync(join(repo, 'content/video/published.json')) ? json('co
 const videoFor = (course, lesson) => { const v = VIDEOS.base && (VIDEOS.videos || {})[`${course}/${lesson}`]; return v ? { ...v, url: `${VIDEOS.base.replace(/\/$/, '')}/${v.file}` } : null; };
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 // the player itself: the video, and over it the designed cover with a labelled play control (tools/video/covers.mjs draws the cover)
-const videoFrame = (vid, cover, label) => `<div class="lx-video-frame">
-              <video controls playsinline preload="none" poster="${cover}" width="1920" height="1080">
+// The videos are for watching here, not for saving: the player offers no download (controlslist), assets/learn/video.js takes
+// away the right-click "Save video as", and nothing on the page links to the file. Someone who digs the address out of the
+// page can still fetch it; closing that needs the host to refuse requests that do not come from the academy.
+const videoFrame = (vid, cover, label, fallback = 'The transcript is below the player.') => `<div class="lx-video-frame">
+              <video controls controlslist="nodownload" playsinline preload="none" poster="${cover}" width="1920" height="1080">
                 <source src="${vid.url}" type="video/mp4" />
-                <p>Your browser cannot play this video. <a href="${vid.url}">Download it</a>, or read the transcript.</p>
+                <p>Your browser cannot play this video. ${fallback}</p>
               </video>
               <button type="button" class="lx-video-play" data-video-play aria-label="${esc(label)}">
                 <img src="${cover}" alt="" width="1600" height="900" decoding="async" />
@@ -590,7 +593,7 @@ for (const c of COURSES) {
   const nVideos = c.lessons.filter((l) => l.ready && videoFor(c.slug, l.slug)).length;
   const feature = feat ? `
             <section class="lx-video is-feature" aria-label="Course video" data-lx-video data-key="${c.slug}/${featL.slug}" data-reveal style="--d:.2s">
-            ${videoFrame(feat, `${root}assets/learn/video/${c.slug}/cover.jpg`, `Play the course video: lesson ${c.lessons.indexOf(featL) + 1}, ${featL.title}`)}
+            ${videoFrame(feat, `${root}assets/learn/video/${c.slug}/cover.jpg`, `Play the course video: lesson ${c.lessons.indexOf(featL) + 1}, ${featL.title}`, 'The lesson page has its transcript.')}
               <div class="lx-feature-cap">
                 <p><b>Lesson ${c.lessons.indexOf(featL) + 1}: ${esc(featL.title)}</b><span>AiVA, AiVRIC's AI guide, opens the course${nVideos > 1 ? `. ${nVideos} of its ${c.lessons.length} lessons have a video` : ''}.</span></p>
                 <a class="sx-btn sx-btn-ghost" href="${featL.slug}/">Open the lesson <span class="sx-arrow" aria-hidden="true">→</span></a>
@@ -710,7 +713,7 @@ for (const c of COURSES) {
       css: vid ? ['video'] : [], js: vid ? ['video'] : [],
       crumbs: [['AiVRIC Learning', ''], ['Foundations', 'foundations/'], [c.title, c.url], [l.title, `${c.url}${l.slug}/`]],
       ld: [...(vid ? [{ '@type': 'VideoObject', name: `${l.title} (${c.short || c.title})`, description: l.summary, thumbnailUrl: `${SITE}assets/learn/video/${c.slug}/${l.slug}.jpg`, uploadDate: vid.published,
-        duration: `PT${Math.floor(vid.duration / 60)}M${Math.round(vid.duration % 60)}S`, contentUrl: vid.url, embedUrl: `${SITE}${c.url}${l.slug}/#video`, isAccessibleForFree: true, inLanguage: 'en' }] : []), { '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
+        duration: `PT${Math.floor(vid.duration / 60)}M${Math.round(vid.duration % 60)}S`, embedUrl: `${SITE}${c.url}${l.slug}/#video`, isAccessibleForFree: true, inLanguage: 'en' }] : []), { '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
       body: `
       <div class="lx-progress" aria-hidden="true"><span></span></div>
       <div class="sx-wrap lx-lesson${vid ? ' has-video' : ''}">

@@ -1,7 +1,7 @@
 /* AiVRIC Learning: the lesson video player. The <video> element does the playing; this adds the large play button
    over the poster, chapter buttons that jump to their moment and show which one is playing, and remembering where
    the learner stopped (in this browser only, localStorage "aivric.video.v1" = { "<course>/<lesson>": seconds }).
-   Nothing loads from the video host until the learner presses play. */
+   Nothing loads from the video host until the learner presses play, and the player offers no way to save the file. */
 (function () {
   'use strict';
   var box = document.querySelector('[data-lx-video]');
@@ -18,6 +18,7 @@
 
   var pending = null, started = false, half = false, lastSave = 0;
   v.controls = false;   // the large play button stands in until the video starts; without this script the browser's controls stay
+  v.addEventListener('contextmenu', function (e) { e.preventDefault(); });   // no "Save video as": the videos are for watching here
   function go(t) {
     box.classList.add('is-started'); v.controls = true;
     if (v.readyState >= 1) { v.currentTime = t; } else { pending = t; }
