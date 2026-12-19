@@ -45,16 +45,17 @@ for (const slug of courses) {
   if (withVideo.length) {
     const first = withVideo[0], n = lessons.indexOf(first) + 1;
     jobs.push({ out: `assets/learn/video/${slug}/cover.jpg`, photo: coursePhoto(slug),
-      eyebrow: `${school === 'foundations' ? 'Foundations' : 'AiVRIC Platform'} course`, badge: `${withVideo.length} video${withVideo.length > 1 ? 's' : ''}`, title: course.title,
+      eyebrow: `${({ foundations: 'Foundations', platform: 'AiVRIC Platform', 'sales-marketing': 'Sales & Marketing' })[school] || 'AiVRIC Learning'} course`, badge: `${withVideo.length} video${withVideo.length > 1 ? 's' : ''}`, title: course.title,
       sub: `<b>Start with lesson ${n}.</b> ${first.title.replace(/[.?!]$/, '')}.` });
   }
 }
-// The card picture, assets/learn/video/<course>/card.jpg: what the course's card on the Foundations page shows (with the
-// teaser playing over it for a course that has one). Every live Foundations course gets one, video or not, so the cards sit
-// evenly side by side; a card without a video says the video is on the way (tools/build.mjs).
+// The card picture, assets/learn/video/<course>/card.jpg: what the course's card on its school page shows (with the
+// teaser playing over it for a course that has one). Every live Foundations and Sales & Marketing course gets one, video or
+// not, so the cards sit evenly side by side; a card without a video says the video is on the way (tools/build.mjs).
+const CARD_SCHOOLS = ['foundations', 'sales-marketing'];
 for (const [slug, c] of Object.entries(catalog.courses)) {
-  if (c.school !== 'foundations' || c.status !== 'live' || (only && only !== slug)) continue;
-  const course = json(`content/foundations/${slug}/course.json`);
+  if (!CARD_SCHOOLS.includes(c.school) || c.status !== 'live' || (only && only !== slug)) continue;
+  const course = json(`content/${c.school}/${slug}/course.json`);
   jobs.push({ out: `assets/learn/video/${slug}/card.jpg`, photo: coursePhoto(slug), variant: 'card', scale: 0.6, eyebrow: '', badge: '', title: course.short || course.title, sub: '' });
 }
 if (!jobs.length) { console.log('No covers to draw.'); process.exit(0); }
