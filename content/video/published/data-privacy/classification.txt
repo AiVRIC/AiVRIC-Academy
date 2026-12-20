@@ -1,0 +1,121 @@
+Cold open
+
+You run your first automated scan for customer data. It finds forty-one copies of your shipment database outside production.
+
+Analytics extracts, test restores, spreadsheets on a shared drive. Only six of them appear in any document.
+
+Undocumented copies carry the same obligations. And they're often less protected.
+
+This lesson shows you how to find your data, and decide what it needs.
+
+
+Introduction
+
+Welcome back. The last lesson covered privacy regulations and principles. This one is about deciding which data gets which protection.
+
+You'll design a classification scheme defined by harm, and give it accountable owners. Then you'll build a data inventory, and use labels, DLP and retention to change behavior.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+A scheme people can apply
+
+Start with the scheme. No organization can protect all its data to the highest standard, and it shouldn't try.
+
+Data classification is assigning data to a defined level of sensitivity, based on the harm its exposure, change or loss would cause, so that matching handling rules apply wherever it goes.
+
+Most organizations do best with four levels. Fewer leaves no room between internal and secret. More, and people stop telling them apart.
+
+Public data is already published, or approved for release. Internal data would cause minor embarrassment. It's for staff and approved contractors only.
+
+Confidential data would cause real harm. It's encrypted at rest and in transit, with access by role.
+
+Restricted data would cause severe harm. Only named individuals get access, and every access is logged and reviewed.
+
+Personal data isn't a level. It can sit anywhere from internal to restricted, so track it as its own attribute.
+
+And classify by the most sensitive element. A spreadsheet that's mostly internal, but includes employees' bank details, is restricted.
+
+
+Who decides
+
+Next, who decides, and who does the work. Classification fails when nobody owns it. The usual model splits four roles.
+
+The data owner is a business leader accountable for a dataset. The owner sets its classification, approves access, and accepts risks to it.
+
+The data steward looks after quality, definitions and correct use day to day, on the owner's behalf.
+
+The data custodian is the team that runs the systems, and implements the controls the classification requires. And data users handle the data, bound by the handling rules.
+
+Security and privacy write the scheme, train people, and check it's applied. They don't own the data.
+
+So when security asks engineering to classify every database, it stalls. Engineers are custodians, not owners.
+
+Classification is a business decision about harm. It needs a named business owner.
+
+
+Discovery and inventory
+
+Now, finding the data. You can't classify data you don't know you have. Two approaches work together.
+
+Top-down, you interview the owners of each business process: what data they collect, where it goes, and who receives it. That captures purpose and context, which no scanner can infer.
+
+Bottom-up, automated tools scan databases, storage, file shares and email for patterns, like card numbers. That finds the copies and exports nobody mentioned.
+
+Those forty-one copies were Big Venture's, the fictional freight-software company in this course. Deleting the undocumented ones cut its breach exposure, and the work of answering erasure requests.
+
+The results go into a data inventory: each dataset with its owner, classification, personal data, locations, recipients and retention. Keep it current: tie updates to events that already happen, like vendor onboarding.
+
+Interviews tell you why. Scans tell you where. You need both.
+
+
+Labeling and DLP
+
+Next, labels. A classification that lives only in a spreadsheet changes nothing. It has to travel with the data, as a label.
+
+Visible labels, in document headers and email subjects, remind people what they're handling.
+
+Metadata labels on files, tables and storage let systems enforce rules, like blocking external sharing of restricted files.
+
+And default labels on whole repositories cover most data without anyone labeling by hand. Everything in the HR system is confidential.
+
+Data loss prevention, or DLP, watches for labeled or pattern-matched data leaving approved places, and warns, blocks or logs.
+
+Generative AI tools are now one of those flows. Your rules should say which levels may go into which approved AI services.
+
+Broad rules on day one produce alert floods that teams learn to ignore. So start in monitor mode, tune, then block the few flows that matter most.
+
+
+Retention
+
+Last, retention that ends in deletion. Storage limitation, from lesson two, means personal data must not be kept longer than its purpose needs.
+
+A retention schedule sets each record's period, the event that starts the clock, and the action at the end.
+
+Shipment recipient details are kept as the customer contract sets. Payroll records, as tax law requires. Unsuccessful job applications, six months. Security logs, one year.
+
+Periods are set by law, contract and genuine business need, and the owner signs them off.
+
+The hard part is the action at the end: automated deletion in each system, backups included as they age out, and a record that it happened.
+
+A legal hold suspends deletion for records relevant to litigation or an investigation. Lift it when the matter ends.
+
+A retention schedule only works if deletion actually runs.
+
+
+Recap
+
+Three things to take with you.
+
+Define each level by the harm, and classify by the most sensitive element.
+
+Give every dataset a named owner, and find your data with interviews and scans together.
+
+And make the rules act: labels that travel, DLP that starts narrow, and deletion that actually runs.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend an hour with one system's owner. Confirm the roles, list the datasets, hunt for copies, check the handling, and set retention.
+
+Then take the knowledge check. The next lesson is technical data security controls. I'll see you there.
