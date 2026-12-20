@@ -1,0 +1,322 @@
+{
+  "_note": "What is on screen for each numbered section of 07-permission.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one, ePrivacy. Segment 6 uses the lesson's own figure (its only <svg>). Segment 3 sets the lesson's email table and its calls-and-texts section as rows, with calls and texts set apart.",
+  "lessonLabel": "Lesson 7 of 8",
+  "say": [
+    [
+      "ePrivacy",
+      "e-privacy"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building Pipeline: Inbound and Outbound · Lesson 7",
+      "title": "Consent, privacy and deliverability",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A privacy lead opens your cold email",
+          "sub": "First question: not the product",
+          "at": 0
+        },
+        {
+          "text": "How did you get the address?",
+          "sub": "And would you treat a customer's data the same way?",
+          "at": 1
+        },
+        {
+          "text": "A sample of your own controls",
+          "sub": "Sent to someone qualified to grade it",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 7 of 8",
+      "title": "Consent, privacy and deliverability",
+      "items": [
+        {
+          "text": "What the rules ask of email and calls",
+          "at": "1:what the rules ask"
+        },
+        {
+          "text": "A stop that reaches every system",
+          "at": "1:how to make a stop"
+        },
+        {
+          "text": "Where contact data comes from",
+          "at": "1:where contact data"
+        },
+        {
+          "text": "Reaching the inbox",
+          "at": "1:how to reach the inbox"
+        }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "What the rules ask",
+      "title": "What the rules ask of <span class=\"grad\">email and calls</span>",
+      "rows": [
+        {
+          "k": "CAN-SPAM Act",
+          "tag": "United States · opt-out",
+          "tone": "cyan",
+          "p": "No prior consent needed. Honest sender, a postal address, an opt-out honored promptly",
+          "at": "1:CAN-SPAM"
+        },
+        {
+          "k": "GDPR and ePrivacy",
+          "tag": "EU and UK · two layers",
+          "tone": "violet",
+          "p": "A lawful basis, and generally prior consent to email individuals",
+          "at": 2
+        },
+        {
+          "k": "CASL",
+          "tag": "Canada · opt-in",
+          "tone": "green",
+          "p": "Consent comes first, and the sender must be able to prove it",
+          "at": 3
+        },
+        {
+          "k": "Calls and texts",
+          "tag": "Their own rules",
+          "tone": "amber",
+          "p": "Often stricter. Automated calls and texts commonly need prior consent",
+          "apart": true,
+          "at": 4
+        }
+      ],
+      "asks": [
+        {
+          "text": "An unsubscribe link answers opt-out",
+          "at": "5:It answers"
+        },
+        {
+          "text": "Consent asks: may you send at all?",
+          "at": "5:A consent regime"
+        }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Opt-out and suppression",
+      "title": "When a person says stop, <span class=\"grad\">you stop</span>",
+      "left": {
+        "tag": "Orrin Freight and Halvern",
+        "k": "A stop that reached one tool",
+        "tone": "red",
+        "at": "1:Orrin Freight",
+        "items": [
+          {
+            "text": "“Please remove me”: the sequence stopped",
+            "at": "1:please remove me"
+          },
+          {
+            "text": "Marketing's platform never heard",
+            "at": "1:never heard"
+          },
+          {
+            "text": "Three weeks later: a webinar invitation",
+            "at": "1:Three weeks later"
+          },
+          {
+            "text": "Her vendor review: both emails in hand",
+            "at": "2:both emails"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Suppression",
+        "k": "A stop that sticks",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Any clear request is an opt-out",
+            "at": 3
+          },
+          {
+            "text": "One step: no login, no survey, no reason",
+            "at": "3:make it one step"
+          },
+          {
+            "text": "Suppress, don't delete",
+            "at": 4
+          },
+          {
+            "text": "Applied everywhere, checked before every send",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "A stop has to reach <b>every system that can send</b>.",
+        "at": "5:everywhere"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Where contact data comes from",
+      "title": "Where contact data <span class=\"grad\">comes from</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Given to you",
+          "p": "A form, a trial sign-up, a webinar registration. The strongest source",
+          "tone": "green",
+          "at": 1
+        },
+        {
+          "k": "Shared by an event or partner",
+          "p": "Consent given to someone else rarely stretches to cover you",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Bought or licensed",
+          "p": "Assess the provider as your buyers assess their vendors",
+          "tone": "amber",
+          "at": 3
+        },
+        {
+          "k": "Researched by hand",
+          "p": "Public does not mean free to use. In Europe, still personal data",
+          "tone": "violet",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Record <b>the source, the date</b> and <b>what the person was told</b>.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Sender authentication",
+      "title": "Sender authentication: <span class=\"grad\">SPF, DKIM and DMARC</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:Three standards"
+      },
+      "notes": [
+        {
+          "text": "SPF: which servers may send?",
+          "at": 2
+        },
+        {
+          "text": "DKIM: signed and unaltered?",
+          "at": 3
+        },
+        {
+          "text": "DMARC: does it match, and if not?",
+          "at": 4
+        },
+        {
+          "text": "New tool? Tell IT before it sends",
+          "at": "6:Setting the records"
+        }
+      ]
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Keeping a list healthy",
+      "title": "Keeping a list <span class=\"grad\">healthy</span>",
+      "head": [
+        "Signal",
+        "What it means",
+        "What to do"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Hard bounce",
+            "The address does not exist",
+            "Suppress at once"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Soft bounce",
+            "A temporary failure, such as a full mailbox",
+            "Retry a few times, then suppress"
+          ],
+          "at": "2:A soft bounce"
+        },
+        {
+          "cells": [
+            "Spam complaint",
+            "The strongest negative signal",
+            "Suppress, then review who was targeted"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Spam trap",
+            "An address no real person uses",
+            "Fix the source"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Hygiene is <b>routine work</b>, not a clean-up project.",
+        "at": "5:routine work"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Know your permission",
+          "sub": "Its source, the rule for that channel, any request to stop",
+          "at": 1
+        },
+        {
+          "text": "One stop, every system",
+          "sub": "Suppress, don't delete",
+          "at": 2
+        },
+        {
+          "text": "Protect the inbox",
+          "sub": "Authenticate every tool; keep the list healthy",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Audit one live sequence",
+          "sub": "Five steps, with revenue operations",
+          "at": "0:then audit"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Measuring the funnel",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

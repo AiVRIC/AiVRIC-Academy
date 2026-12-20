@@ -1,0 +1,115 @@
+Cold open
+
+A privacy lead opens your cold email. Their first question isn't whether your product is any good.
+
+It's how you got the address. And whether you'd treat a customer's data the same way.
+
+Every message you send is a sample of your own controls, sent to someone qualified to grade it.
+
+This lesson is about outreach that passes its own audit.
+
+
+Introduction
+
+Welcome back. The last lesson covered sequences, emails and calls. This one asks: are they lawful, and are they delivered?
+
+You'll learn what the rules ask of email and calls, how to make a stop reach every system, where contact data comes from, and how to reach the inbox.
+
+One term runs through it: permission, the recorded ground on which you may contact one person through one channel. It's a working term, not a legal one.
+
+And this is a practitioner's map, not legal advice. Counsel and your privacy lead decide what your team may do.
+
+
+What the rules ask
+
+Start with commercial email. Three regimes cover most of what you'll meet selling into North America and Europe.
+
+In the United States, the CAN-SPAM Act is opt-out: no prior consent is needed. Every message needs honest sender information, a subject line that doesn't mislead, a valid postal address and a clear opt-out, honored promptly.
+
+In the EU and UK, there are two layers. Data protection law needs a lawful basis, and the ePrivacy rules, set country by country, generally want prior consent to email individuals.
+
+Canada's CASL is opt-in. Consent comes first, and the sender must be able to prove it.
+
+Calls and texts have their own, often stricter rules. Automated calls and texts commonly need prior consent. A contact you may email isn't automatically one you may call or text.
+
+So an unsubscribe link doesn't make a message lawful everywhere. It answers the question an opt-out regime asks. A consent regime asks an earlier one: were you allowed to send at all?
+
+
+Opt-out and suppression
+
+Next, opt-out and suppression. Every regime agrees: when a person says stop, you stop. The hard part is operational.
+
+The privacy counsel at Orrin Freight replied "please remove me" to a Halvern rep, who stopped the sequence in the sales engagement tool. Marketing's platform never heard. Three weeks later, she received a webinar invitation.
+
+When Orrin Freight evaluated vendors, she reviewed Halvern's data processing agreement with both emails in hand.
+
+So treat any clear request as an opt-out, whatever the wording or the channel. Make it one step: no login, no survey, no reason required.
+
+Suppress, don't delete. Delete the whole record, and the next list import brings the person back.
+
+Then apply the suppression list everywhere that can send, and check it before every import and every send.
+
+
+Where contact data comes from
+
+Now, where contact data comes from. Every record in your CRM got there somehow, and the buyer is entitled to ask how.
+
+Data given to you, through a form, a trial or a webinar, is the strongest source, provided the form said plainly what the person would receive.
+
+With a list from an event or partner, what matters is what the attendee was told. Consent given to someone else rarely stretches to cover you.
+
+If you buy a list, assess the provider the way your buyers assess their vendors.
+
+And a name you researched by hand? Public doesn't mean free to use. In Europe, it's still personal data.
+
+So record the source, the date and what the person was told. That's the evidence behind your permission.
+
+
+Sender authentication
+
+Next, sender authentication. Email was designed with no check on who is sending, so a From address is easy to forge.
+
+Three standards, each a record in your DNS, let a receiving server test whether a message comes from your domain.
+
+SPF is a published list of the servers allowed to send mail for the domain.
+
+With DKIM, the sending system signs each message, and the receiver checks the signature against a public key in DNS.
+
+DMARC asks for an SPF or DKIM pass that matches the visible From domain. It tells receivers what to do with failures, and sends the domain owner reports.
+
+The usual failure is a new tool, like a webinar platform, that sends as your domain. Nobody adds it to SPF or sets up its DKIM signing, so its mail fails the checks.
+
+Setting the records is IT's job. Yours is to tell them about every tool before it sends.
+
+
+Keeping a list healthy
+
+Authentication shows who sent a message, not that it was wanted. Reputation measures that.
+
+Mailbox providers build your domain's reputation from how recipients treat your mail.
+
+A hard bounce means the address doesn't exist: suppress at once. A soft bounce is temporary: retry a few times, then suppress.
+
+A spam complaint is the strongest negative signal. Suppress, then review who was targeted and why.
+
+A spam trap is an address no real person uses. It usually arrives in a bought, scraped or very old list, so fix the source.
+
+A list decays on its own as people change jobs. So hygiene is routine work, not a clean-up project.
+
+
+Recap
+
+Three things to take with you.
+
+Know your permission for every contact: its source, the rule for that channel, and any request to stop.
+
+When someone says stop, suppress, don't delete, and make the stop reach every system that can send.
+
+And protect the inbox: authenticate every tool that sends as your domain, and keep the list healthy.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then audit one live sequence. Trace ten contacts, read the first message as a regulator would, test the stop, check authentication, and take the gaps to counsel.
+
+Then take the knowledge check. The next lesson is Measuring the funnel. I'll see you there.
