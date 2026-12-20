@@ -1,0 +1,340 @@
+{
+  "_note": "What is on screen for each numbered section of 06-maturity.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds no pronunciations to the course's. It is the last lesson of the course: there is no bridge, and the handoff ends on the certificate. Some cards in segments 3 and 7 use a non-breaking space (\\u00a0) so that a last word is not left alone on a line.",
+  "lessonLabel": "Lesson 6 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals · Lesson 6",
+      "title": "Program maturity and governance",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "Scanners. Signed builds. A hardened cluster.",
+          "sub": "The practices are in place",
+          "at": 0
+        },
+        {
+          "text": "“Is it working? What do we fund next?”",
+          "sub": "Leadership asks",
+          "at": "1:leadership asks"
+        },
+        {
+          "text": "A count of findings",
+          "at": "1:All you can show"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 6",
+      "title": "Program maturity and governance",
+      "items": [
+        {
+          "text": "Assess with a maturity model",
+          "at": "1:assess a program"
+        },
+        {
+          "text": "Write security rules as code",
+          "at": "1:write rules"
+        },
+        {
+          "text": "Choose metrics that drive decisions",
+          "at": "1:choose metrics"
+        },
+        {
+          "text": "Govern AI, and build a roadmap",
+          "at": "1:govern AI"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Maturity models",
+      "title": "Where you stand, <span class=\"grad\">and where to aim</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Prescriptive: OWASP SAMM",
+          "p": "What good looks like, and how to get there: for setting targets",
+          "tone": "cyan",
+          "at": "2:OWASP SAMM is"
+        },
+        {
+          "k": "Descriptive: BSIMM",
+          "p": "What real organizations actually do: for comparing with peers",
+          "tone": "violet",
+          "at": "2:BSIMM is"
+        },
+        {
+          "k": "5 business functions",
+          "p": "Governance, Design, Implementation, Verification, Operations",
+          "tone": "green",
+          "at": "3:five business functions"
+        },
+        {
+          "k": "Level 1",
+          "p": "The practice happens, at least informally",
+          "tone": "amber",
+          "at": "4:Level one"
+        },
+        {
+          "k": "Level 2",
+          "p": "Defined, repeatable, covers most of the\u00a0portfolio",
+          "tone": "amber",
+          "at": "4:Level two"
+        },
+        {
+          "k": "Level 3",
+          "p": "Measured, optimized, built into how you work",
+          "tone": "amber",
+          "at": "4:Level three"
+        }
+      ],
+      "note": {
+        "html": "Few need level 3 everywhere: <b>choose targets that match your risk</b>.",
+        "at": "6:Choose targets"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Policy as code",
+      "title": "Rules that run <span class=\"grad\">on every change</span>",
+      "rows": [
+        {
+          "k": "In the pipeline",
+          "tag": "Before merge or release",
+          "tone": "cyan",
+          "p": "No new critical findings, an SBOM present, the artifact signed",
+          "at": 2
+        },
+        {
+          "k": "Infrastructure as code",
+          "tag": "Before it is created",
+          "tone": "cyan",
+          "p": "Reject public storage buckets, unencrypted databases, open admin ports",
+          "at": "3:infrastructure as code"
+        },
+        {
+          "k": "At admission",
+          "tag": "In the cluster",
+          "tone": "cyan",
+          "p": "Reject unsigned images, privileged pods, workloads without an owner",
+          "at": "3:At admission"
+        },
+        {
+          "k": "Exceptions",
+          "tag": "A reviewed change",
+          "tone": "amber",
+          "p": "An owner, a reason and an expiry date that the automation enforces",
+          "at": 4
+        }
+      ],
+      "asks": [
+        {
+          "text": "Rules in force on any past date",
+          "at": "5:in force"
+        },
+        {
+          "text": "Who approved each change",
+          "at": "5:who approved"
+        },
+        {
+          "text": "Every exception granted",
+          "at": "5:every exception"
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Champions and metrics",
+      "title": "Reach, and <span class=\"grad\">numbers someone acts on</span>",
+      "left": {
+        "tag": "Extend the security team's reach",
+        "k": "Security champions",
+        "tone": "cyan",
+        "at": "0:Security champions",
+        "items": [
+          {
+            "text": "Volunteers, not conscripts",
+            "at": "1:volunteers"
+          },
+          {
+            "text": "Protected time each sprint",
+            "at": "1:protected time"
+          },
+          {
+            "text": "Real training and a community",
+            "at": "1:real training"
+          },
+          {
+            "text": "Recognition in performance reviews",
+            "at": "1:recognition"
+          }
+        ]
+      },
+      "right": {
+        "tag": "A question someone will act on",
+        "k": "Metrics that drive decisions",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Coverage of required controls",
+            "at": "4:coverage"
+          },
+          {
+            "text": "Time to remediate, by severity",
+            "at": "4:mean time"
+          },
+          {
+            "text": "Production versus before release",
+            "at": "4:production versus"
+          },
+          {
+            "text": "The oldest open items, not just averages",
+            "at": "5:oldest open"
+          }
+        ]
+      },
+      "note": {
+        "html": "Tie each measure to the <b>risk register</b>.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Governing AI",
+      "title": "Two ways AI <span class=\"grad\">touches delivery</span>",
+      "left": {
+        "tag": "Coding assistants and agents",
+        "k": "AI that helps build software",
+        "tone": "cyan",
+        "at": "1:First, AI",
+        "items": [
+          {
+            "text": "The same review, scans and gates",
+            "at": "1:same review"
+          },
+          {
+            "text": "Approved tools and repositories",
+            "at": "2:Approve which"
+          },
+          {
+            "text": "No secrets or customer data outside the terms",
+            "at": "2:Never give"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Features that call models",
+        "k": "AI inside the product",
+        "tone": "violet",
+        "at": 3,
+        "items": [
+          {
+            "text": "Threat modeling, as in lesson 2",
+            "at": "3:threat modeling"
+          },
+          {
+            "text": "Tested against the OWASP Top 10 for LLM Applications",
+            "at": "3:testing against"
+          },
+          {
+            "text": "An inventory of models, providers and datasets",
+            "at": "3:inventory"
+          }
+        ]
+      },
+      "note": {
+        "html": "Invented package names? <b>Lockfiles, composition analysis, a controlled registry.</b>",
+        "at": 5
+      }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "Building the roadmap",
+      "title": "From assessment <span class=\"grad\">to roadmap</span>",
+      "steps": [
+        {
+          "k": "Assess",
+          "p": "Each SAMM practice, with\u00a0evidence",
+          "at": "1:Assess each"
+        },
+        {
+          "k": "Set targets",
+          "p": "12 to 18 months, based on\u00a0risk",
+          "at": "1:Set a target"
+        },
+        {
+          "k": "Prioritize",
+          "p": "The paved road, and frequent severe findings",
+          "at": 2
+        },
+        {
+          "k": "Plan by quarter",
+          "p": "Owners, funded as engineering work",
+          "at": 3
+        },
+        {
+          "k": "Reassess",
+          "p": "Yearly, against outcome\u00a0metrics",
+          "at": "3:Reassess"
+        }
+      ],
+      "note": {
+        "html": "Big Venture: <b>threat modeling first</b>, the new scanner the year after.",
+        "at": "5:threat modeling"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Assess with evidence, target by risk",
+          "sub": "Not level 3 everywhere",
+          "at": 1
+        },
+        {
+          "text": "Put the rules in code",
+          "sub": "Exceptions included, each with an expiry date",
+          "at": 2
+        },
+        {
+          "text": "Measure what someone acts on",
+          "sub": "And plan around the findings that matter most",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Assess and plan",
+          "sub": "Practices, policy, metrics, AI use, roadmap",
+          "at": "0:then assess"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Claim your certificate",
+        "at": "1:Complete all"
+      }
+    }
+  }
+}

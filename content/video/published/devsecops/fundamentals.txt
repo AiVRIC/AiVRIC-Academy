@@ -1,0 +1,113 @@
+Cold open
+
+Your team ships small changes many times a week, built and tested automatically.
+
+Then security reviews them at the end: a separate team, seeing the code for the first time.
+
+So that review either slows every release, or gets skipped.
+
+If that sounds familiar, this lesson is for you.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for DevSecOps Fundamentals.
+
+In this lesson you'll learn what DevSecOps changes, where security lands at each stage of delivery, and when a check should block a build.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+What DevSecOps is
+
+Start with what DevSecOps is. It makes security part of the same flow of work, owned by the same people, and checked by the same automation that already checks quality.
+
+It rests on three things. People: who owns security in the work? Developers own the security of their code, and security engineers coach and build guardrails.
+
+Process: where does security happen? In the backlog, in design review, and in the definition of done.
+
+Technology: what checks it automatically? Scanning, signed builds, and policy at deployment and at runtime.
+
+Here's the definition to keep. DevSecOps is the practice of building security into every stage of software delivery, from planning to operation, so that the teams who build and run a system also own its security, supported by automated checks and specialist help.
+
+It's not a job title or a tool. Most stalled programs have plenty of tools, and no agreement about who acts on what they find.
+
+
+Shifting left and right
+
+Next, shifting left. Picture delivery as a line, from requirements on the left to production on the right. Shifting left means doing security work earlier on that line.
+
+A missing authorization check caught in design is a sentence in a design document. In code review, it's a small change. In production, it's an incident and a hotfix.
+
+You'll see precise multipliers quoted for that difference. Most trace back to thin or untraceable sources. Trust the direction, not the numbers.
+
+In practice, shifting left means three things. Security thinking at design time. Feedback where developers already work. And automated validation at every stage.
+
+But don't abandon the right. Some problems only appear in a running system. Mature programs also shift right: testing and monitoring in production, and feeding the lessons back into design.
+
+The goal is to catch each problem at the earliest point it can reliably be seen.
+
+
+Shared ownership
+
+Now, ownership. "Security is everyone's job" is true, and unhelpful. It only works when each role knows which part is theirs.
+
+Take Big Venture Incorporated, the fictional freight-software company this course follows. It runs about forty product teams and one platform team.
+
+Product teams own the security of the code they ship. Security champions, one developer per team, answer first-line questions and bring hard cases to security.
+
+The platform team owns the shared pipeline, base images and the paved road: templates that make the secure way the easy way.
+
+The security team sets standards, tunes tools and measures the program. Leadership makes room for security work, and accepts or rejects risk when a fix can't ship on time.
+
+Don't underrate the platform team. With one hardened template, an improvement reaches every service at once. Without it, security has forty pipelines to review, and no leverage.
+
+
+Security at every stage
+
+Next, the delivery stages. DevOps is usually pictured as a loop. DevSecOps adds security work at each point on it.
+
+On the build side, planning gets security requirements and a threat model. Code gets editor checks and peer review.
+
+The build runs static analysis, dependency and secrets scanning, and infrastructure-as-code checks. Testing runs dynamic and API tests against a running build.
+
+On the run side, a release is signed, with an SBOM and provenance. Deploy verifies signatures and policy before anything runs. Then come hardened configuration, runtime detection and incident response.
+
+Each stage gets the checks that can see its kind of problem. And the dashed line, from monitoring back to planning, is what turns incidents into better designs.
+
+
+Guardrails, not gates
+
+Last, guardrails, not gates. A gate stops work until someone outside the team approves it. A guardrail lets work move, and stops it only when it's about to go somewhere it shouldn't.
+
+A gate that delays every release gets routed around, and then it protects nothing.
+
+A check earns the right to block when it's fast: minutes, not an hour. Accurate, so developers trust a red build. And explained: what's wrong, and how to fix it.
+
+It blocks only new problems, while existing debt is tracked separately. And its threshold is agreed with engineering.
+
+Until then, it still runs, but reports rather than blocks.
+
+At Big Venture, dependency scanning went on for every repository on the same day, failing any build with a known vulnerability. Within a week, teams added a flag to skip it.
+
+The security team reset it: new critical findings block merges, existing ones go to backlogs with due dates, and the skip flag needs a ticket and expires after thirty days.
+
+Blocking stayed, and the workarounds disappeared.
+
+
+Recap
+
+Three things to take with you.
+
+DevSecOps changes ownership more than tooling. The teams who build and run a system own its security.
+
+Shift left, but don't abandon the right. Catch each problem at the earliest point it can reliably be seen.
+
+And build guardrails, not gates. A check earns the right to block. Until then, it reports.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then map your delivery loop. Set aside forty minutes with one product team's lead and one of its pipelines.
+
+Then take the knowledge check. The next lesson is Secure SDLC and threat modeling. I'll see you there.

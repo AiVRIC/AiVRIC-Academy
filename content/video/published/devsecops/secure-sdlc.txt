@@ -1,0 +1,111 @@
+Cold open
+
+A customer changes one thing in the URL: the shipment ID.
+
+The page loads. It shows another company's shipment.
+
+An hour of threat modeling, before it was built, could have caught that.
+
+This lesson shows you how.
+
+
+Introduction
+
+Welcome back. The last lesson covered what DevSecOps is, and where security work lands at each stage of delivery. This one is about building security into the design.
+
+You'll learn the four practice groups of the NIST SSDF, and write testable security requirements. Then you'll draw a data flow diagram, find threats with STRIDE, and extend the model to features that use AI.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+The SSDF
+
+Start with the secure SDLC: the set of security practices an organization commits to across every phase of building software.
+
+The reference everyone now uses is NIST's Secure Software Development Framework, the SSDF. It describes outcomes, not a fixed process, so it fits agile and DevOps teams.
+
+Its practices sit in four groups. Prepare the Organization asks: are people, process and tooling ready? Protect the Software: can the code and releases be trusted?
+
+Produce Well-Secured Software: is security designed, built and tested in? And Respond to Vulnerabilities: what happens when a flaw is found?
+
+In twenty twenty-four, NIST added a profile for generative AI. If your teams train, fine-tune or embed models, start there.
+
+And it's a framework, not a checklist to tick once. A claim of code review is only as good as the evidence that reviews happen on every change.
+
+
+Security requirements
+
+Next, security requirements. A system can't be tested against security expectations nobody wrote down.
+
+They belong in the same backlog as functional ones, with acceptance criteria a tester can check.
+
+Identity and access: which role may read or change each kind of record. Most serious web flaws are failures here.
+
+Data protection: what's sensitive, and what must never appear in logs. Input and output: validation, encoding and limits. And logging and audit: which events are recorded, and who can alter them.
+
+You don't have to start from nothing. The OWASP Application Security Verification Standard is a catalog of testable requirements in three levels. Choose a level per application, and pull in the matching ones.
+
+Then add abuse cases: user stories from the attacker's side. "As a customer, I change the shipment ID in the URL to view another company's shipment." A test case, a requirement and a threat in one sentence.
+
+
+Threat modeling
+
+Now, threat modeling: examining a design to find what could go wrong before it's built, so mitigations go into the design, not bolted on later.
+
+At its core are four questions. What are we working on? What can go wrong? What are we going to do about it? And did we do a good job?
+
+The first is usually answered with a data flow diagram. It needs only four kinds of element: external entities, processes, data stores, and the flows between them.
+
+Then draw trust boundaries: lines where the level of trust changes, such as between the internet and your API. Most threats sit on flows that cross one.
+
+Here's Big Venture's shipment tracking feature. It now uses an external AI model. Five flows cross a trust boundary.
+
+For one feature, this can take an hour at a whiteboard. A rough model that finds the missing authorization check is worth far more than a polished one that arrives after release.
+
+
+Finding threats with STRIDE
+
+The most widely used way to answer "what can go wrong?" is STRIDE, developed at Microsoft. Each letter is a category of threat, mapped to the property it violates.
+
+Walk each element, and each flow that crosses a boundary, and ask which apply.
+
+Spoofing violates authentication: a forged carrier webhook. Tampering, integrity. Repudiation, non-repudiation: a support agent changes a delivery status, and denies it.
+
+Information disclosure violates confidentiality: that changed shipment ID. Denial of service, availability. And elevation of privilege, authorization: a customer calls an admin-only endpoint.
+
+Then rank what you find. You may meet DREAD, but Microsoft itself stopped using it: scores varied too much from person to person.
+
+A simple likelihood and impact rating, consistent with your risk method, is easier to defend, and feeds the risk register directly.
+
+
+Features that use AI
+
+Last, features that use AI. When a feature sends data to a large language model, the model's output is untrusted input. And anything in its context, including retrieved documents, can carry instructions.
+
+The standard reference is the OWASP Top Ten for LLM Applications. Four entries come up in almost every threat model.
+
+Prompt injection: text in input or retrieved content changes what the model does. Never rely on the prompt alone to enforce rules.
+
+Sensitive information disclosure: send only what the task needs. Improper output handling: validate model output like any other input. And excessive agency: the narrowest tools, and human approval for consequential steps.
+
+Finally, write down when to model. A new internet-facing service, a new third-party integration, a feature that uses AI: each is a trigger.
+
+Revisit each model when the architecture changes. A model of last year's architecture gives false comfort.
+
+
+Recap
+
+Three things to take with you.
+
+Write security requirements down, so they can be tested. ASVS and abuse cases give you a head start.
+
+Draw the data flow diagram, mark the trust boundaries, and walk every crossing with STRIDE.
+
+And keep your threat models current. Write down the triggers, including any feature that uses AI.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then run a first threat model on one feature in design. Draw the diagram, walk the crossings, decide on each threat, pull requirements, and check later.
+
+Then take the knowledge check. Next up: application security testing. I'll see you there.

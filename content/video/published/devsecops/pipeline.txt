@@ -1,0 +1,111 @@
+Cold open
+
+A vendor ships a routine software update. Thousands of customers install it as a trusted release.
+
+It carries a backdoor, inserted from inside the vendor's build system.
+
+The source code that reviewers looked at wasn't the whole story.
+
+This lesson is about protecting the pipeline that builds your software.
+
+
+Introduction
+
+Welcome back. The last lesson covered application security testing. This one secures the pipeline that ships your code.
+
+You'll see why pipelines are a prime target, lock down their identities and secrets, and protect your source and dependencies. Then you'll prove what you deployed.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+A prime target
+
+Start with why pipelines are a prime target. Your CI/CD pipeline can read all of your code, holds credentials for your cloud accounts and registries, and is trusted to put software into production.
+
+To an attacker, that's better than a production server. Compromise the pipeline once, and every release carries the attacker's code, signed and delivered by the victim.
+
+That update from the start was real, in twenty twenty. And in twenty twenty-four, a long social-engineering campaign gave an attacker maintainer rights on the xz compression library. A backdoor went into its release packages.
+
+In twenty twenty-three, CISA and NSA published joint guidance on defending CI/CD environments. Its themes: control who and what can change the pipeline, manage its secrets and identities tightly, and prove that what you deployed is what you built.
+
+Every stage, from source to deployment, is a place to insert code. Each needs its own control, because a check at one stage can't see tampering at the next.
+
+
+Identities and secrets
+
+Next, identities and secrets. A pipeline job often holds credentials to push images and deploy. Anyone who can make that job run their code inherits them.
+
+So treat a pipeline compromise as an infrastructure incident, not only a code integrity event.
+
+Five controls help. First, least privilege per job: the test job needs no deploy rights.
+
+Second, short-lived, federated credentials. The job proves its identity with a signed OpenID Connect token, and gets credentials that expire within the hour.
+
+Third, keep secrets in a secrets manager, never in pipeline files or the repository. Fourth, pull requests from forks get no secrets until a maintainer approves them.
+
+And fifth, changes to pipeline files need review by a code owner, just like production code.
+
+Build pull requests in a job that holds deployment credentials, and anyone who can open a pull request can run code with them. That's poisoned pipeline execution, one of the most common pipeline weaknesses.
+
+
+Source and dependencies
+
+Now source and dependencies: the code your developers wrote, and the code you pulled in from others. Both need to be trustworthy before a build starts.
+
+Protect your own code with branch protection. No direct pushes to the main or release branches, and every change reviewed by someone who isn't the author.
+
+Back it with phishing-resistant multi-factor sign-in, and signed commits on protected branches.
+
+For code from others, pin pipeline actions and plugins by full commit hash, not a version tag. A tag can be moved to point at new code. A commit hash can't.
+
+Enforce lockfiles with integrity hashes. Reserve your internal package names and use a controlled registry, to prevent dependency confusion with look-alike public packages.
+
+Pinned components don't update themselves. So pair pinning with automated update pull requests, and review each change, rather than trusting whatever the tag points to today.
+
+
+Build integrity and SLSA
+
+Next, the build itself. Ephemeral runners start clean for every job and are destroyed afterwards. Self-hosted runners that persist between jobs are a frequent weak point.
+
+SLSA, maintained under the OpenSSF, says how far you can trust a build. Version one point oh, from twenty twenty-three, has a Build track with four levels.
+
+Level zero is the starting point. At level one, the build produces provenance: a record of what was built, from which source, by which process.
+
+At level two, a hosted platform generates and signs that provenance. That protects against tampering after the build.
+
+Level three isolates builds and keeps signing material out of reach of build steps. That protects against tampering during the build.
+
+For most organizations, a realistic goal is level two on every production artifact, and a plan for level three on the most critical.
+
+
+SBOMs, signing and verification
+
+Last, SBOMs, signing and verification. A software bill of materials, or SBOM, is a machine-readable inventory of the components in a piece of software, with versions and identifiers.
+
+Two formats dominate, SPDX and CycloneDX. Pick one, and generate it automatically at build time.
+
+An SBOM is only useful if something reads it. Store it with the artifact, and monitor it against new vulnerability advisories.
+
+When a critical flaw in a common logging library was announced, Big Venture's teams spent four days searching repositories by hand. A year later, with SBOMs for every release, the same question took twenty minutes.
+
+Then close the loop. The build signs the artifact and its provenance. The deployment platform verifies both before anything runs, and rejects images that are unsigned, signed by the wrong identity, or built from an unexpected source.
+
+That's how you prove that what you deployed is what you built.
+
+
+Recap
+
+Three things to take with you.
+
+Give each job short-lived, least-privilege credentials, and give untrusted code no secrets.
+
+Pin and lock what you pull in, and review each update.
+
+And prove what you deployed, with provenance, SBOMs and verified signatures.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then harden one pipeline. List the credentials, replace long-lived keys, pin and lock, check untrusted triggers, and produce evidence.
+
+Then take the knowledge check. The next lesson is Container and Kubernetes security. I'll see you there.

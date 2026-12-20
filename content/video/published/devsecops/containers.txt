@@ -1,0 +1,119 @@
+Cold open
+
+One step of your build copies a cloud credentials file into an image. A later step deletes it.
+
+The final image looks clean. But each step created a layer, and the earlier layer still holds the file.
+
+Anyone who can pull that image can read your credentials.
+
+This lesson is about container and Kubernetes security.
+
+
+Introduction
+
+Welcome back. The last lesson covered CI/CD pipeline security. This one moves to containers and the clusters that run them.
+
+You'll place container risks in five areas, harden images and secure a cluster, enforce workload restrictions, and restrict traffic and respond to runtime alerts.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Where container risk lives
+
+First, where container risk lives. A container is not a small virtual machine. It's a process on a shared host kernel, isolated by kernel features.
+
+It starts from an image that someone built, stored and pulled. Each of those steps carries its own risks.
+
+NIST's Application Container Security Guide sorts them into five areas: images, registries, the orchestrator, the running containers, and the host operating system.
+
+The risks range from embedded secrets in an image to broad admin access in the orchestrator.
+
+With a managed Kubernetes service, the provider runs the control plane. You still own workload configuration, access control, network policy, and everything in your images.
+
+And controls at one layer don't cover another. A perfectly hardened image can still run as privileged if the orchestrator allows it.
+
+
+Hardening images
+
+Next, images. Most container vulnerabilities arrive through the image: an old base layer, packages nobody needed, or a secret copied in during the build.
+
+Hardening is cheap to do once, in a shared base image, and expensive to retrofit across hundreds of services. Six habits do most of the work.
+
+Start small, with a minimal or distroless base. Big Venture, our fictional company, did this for its Java services. Open findings dropped from several hundred to a handful.
+
+Use multi-stage builds, so compilers and build tools never ship. Pin base images by digest, not a floating tag such as latest. And run as a non-root user, so the default is safe.
+
+Keep secrets out. Remember that credentials file? Never copy credentials into an image, or pass them as build arguments.
+
+And scan and rebuild. Block on new critical findings, and rebuild on a schedule. Containers are replaced, not patched in place.
+
+
+Securing the cluster
+
+Now the cluster. The CIS Kubernetes Benchmark is the standard configuration baseline for clusters, and open-source tools can check against it.
+
+The controls that matter most fall into four groups. The API server: not reachable from the internet, anonymous access off, and audit logging on.
+
+RBAC: roles scoped to namespaces, no wildcard permissions, and the cluster administrator role kept for break-glass use.
+
+Service accounts: one per workload, with only the permissions it needs. And secrets and versions: Secrets are only base sixty-four encoded by default, so enable encryption at rest, and stay on a supported version.
+
+Permission to create pods in a namespace is effectively permission to use every Secret and service account in it, because a new pod can mount them.
+
+So review who can create pods as carefully as who holds administrator rights.
+
+
+Workloads and admission control
+
+Next, what workloads are allowed to do. Kubernetes once had PodSecurityPolicy for that. It was removed in twenty twenty-two.
+
+Its replacement is the Pod Security Standards, enforced by the Pod Security Admission controller, with a label on each namespace. There are three profiles.
+
+Privileged allows anything, so keep it for trusted system components.
+
+Baseline blocks known privilege escalations. It's the minimum for all application namespaces.
+
+Restricted adds hardening: run as non-root, no privilege escalation, all capabilities dropped. That's the target for application workloads.
+
+Each namespace can enforce, warn or audit, so teams see what would break before enforcement is switched on.
+
+For anything else, clusters use a policy engine as an admission controller. Allow images only from the company registry, and require signatures from your build pipeline.
+
+That's where last lesson's signing is enforced. An unsigned image, or one signed by the wrong identity, never starts.
+
+
+Network and runtime
+
+Last, network and runtime. By default, every pod in a cluster can talk to every other pod, in every namespace.
+
+An attacker in one web pod can reach the database, the internal admin tool and the metadata service. NetworkPolicy objects change that, but only if the cluster's network plugin enforces them.
+
+Start with default deny in each application namespace. Then allow by label, only the flows the application needs. And control egress, blocking the metadata endpoint where it isn't needed.
+
+Your data flow diagram from lesson two helps: its allowed flows are the cluster's allowed flows.
+
+Prevention will sometimes fail, so watch running workloads too. Alert on behavior that should never happen, like a shell starting in a production container.
+
+Because containers are meant to be immutable, drift from the image is itself a strong signal.
+
+To respond, capture what you need and isolate the container with a network policy. Then delete it, and let the orchestrator replace it from a known-good image.
+
+Finally, fix the cause, so the replacement isn't compromised the same way.
+
+
+Recap
+
+Three things to take with you.
+
+Controls at one layer don't cover another. A hardened image still needs a cluster that limits it.
+
+Enforce the restricted profile for application workloads, and let admission policy stop unsigned images.
+
+And declare every network flow, then watch for drift. A compromised container is replaced, not cleaned.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then assess one cluster. Run the benchmark, label the namespaces, review RBAC, test the network, and trigger an alert.
+
+Then take the knowledge check. The next lesson is program maturity and governance. I'll see you there.

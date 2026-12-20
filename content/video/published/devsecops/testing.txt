@@ -1,0 +1,119 @@
+Cold open
+
+Your tracking API has passed static analysis on every pull request for six months. No critical findings.
+
+Then a tester logs in as one customer, changes a shipment ID, and gets another customer's shipment details.
+
+Static analysis did its job. It just can't know that rule.
+
+This lesson shows you what each test can and can't see.
+
+
+Introduction
+
+Welcome back. The last lesson covered the secure SDLC and threat modeling. This one is about testing what you build.
+
+You'll see what each test finds and misses, and how to rank dependency findings. Then you'll map coverage to the OWASP Top Ten, and keep findings actionable.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+The testing toolbox
+
+Start with the toolbox. Testing isn't one activity, but several, each looking at your software from a different angle.
+
+SAST, static analysis, reads the code without running it, tracing how data flows from inputs to dangerous functions.
+
+SCA, software composition analysis, lists the open-source and third-party components you use. Most of a modern application's code arrives this way.
+
+DAST sends crafted requests to the running application, as an attacker would. IAST puts an agent inside it while your functional tests run.
+
+Secrets scanning looks for keys, passwords and tokens in code and commit history. IaC scanning checks infrastructure-as-code templates before anything is deployed.
+
+Scanners built to crawl web pages miss API problems, so API security testing drives requests from the API's own schema.
+
+No single technique sees everything. Rely on one, and you'll have predictable blind spots.
+
+
+Finds and misses
+
+Next, what each technique finds best, and what it misses.
+
+SAST finds injection paths and unsafe functions, but not business logic or authorization intent. SCA finds components with published vulnerabilities, but not flaws nobody has disclosed yet.
+
+DAST finds misconfiguration and authentication flaws, but only on the paths it reaches. IAST confirms flaws with the exact line, but only in code your tests exercise.
+
+Manual review and penetration testing find access-control and business logic flaws. They're expensive, so coverage is narrow.
+
+That tracking API was Big Venture's, the fictional freight-software company in this course. Its code fetched exactly the record requested, but never checked whether the caller was allowed to see it.
+
+That's broken object-level authorization, the most common serious flaw in web applications.
+
+The defense: a requirement that every object lookup checks ownership, a test with two users, and code review that looks for it.
+
+
+Prioritizing dependencies
+
+Now dependencies. SCA usually produces your largest pile of findings, because one popular package can pull in hundreds of others.
+
+Sort it by severity alone, and teams patch flaws that can't be exploited in their code, while real exposures wait. Three signals give a better order.
+
+Severity. The CVSS score says how bad a flaw could be in general, not how likely exploitation is, or whether it applies to you.
+
+Exploitation. CISA's KEV catalog lists flaws seen exploited in the wild. EPSS estimates the probability of exploitation in the coming month. A KEV entry should jump the queue.
+
+Reachability and exposure. Does your code call the vulnerable function, and can the internet reach the service? Treat reachability as evidence, not proof.
+
+Keep SCA running after release. A component clean when it shipped can have a critical vulnerability disclosed next month. So recheck against new advisories daily.
+
+Known exploitation and reachability say far more about real risk than a severity score alone.
+
+
+Mapping to the OWASP Top 10
+
+Next, coverage. The OWASP Top Ten is the most widely used awareness list of web application risks, and OWASP published a new edition in twenty twenty-five.
+
+For each category, ask which part of your toolbox can detect it.
+
+Broken access control stays at the top. Multi-user API tests, manual review and penetration testing find it.
+
+Software supply chain failures now have a category of their own. SCA, SBOM monitoring and pipeline controls cover it.
+
+Scanners help with injection. But insecure design is found by threat modeling and design review.
+
+And a new entry covers mishandling of exceptional conditions. SAST, fuzzing and negative testing help there.
+
+So access control and insecure design, two of the most serious categories, are found mainly by people, not scanners. If you report "Top Ten covered" because you run SAST and DAST, you've missed the point.
+
+
+Keeping findings actionable
+
+Last, keeping findings actionable. Testing only reduces risk when findings get fixed. The work between reported and fixed is where most programs fail.
+
+Deliver findings where developers work, on the pull request or in their backlog. Not in a portal nobody opens.
+
+Deduplicate, so one flaw from three tools is one ticket. And tune before you scale: turn off rules that don't apply to your stack.
+
+Make suppression accountable: a reason and a name for every false positive. Suppressing to pass a gate is a risk acceptance, so record it as one.
+
+Set fix times by severity and exposure, with exceptions that expire. Then measure time to fix and the age of open findings, not just the count.
+
+If developers suppress most of a tool's findings as false positives, it needs tuning or replacing. They're telling you something true.
+
+
+Recap
+
+Three things to take with you.
+
+No single test sees everything. Access control and design flaws need people, and tests with two users.
+
+Rank dependency findings by exploitation and reachability, not by severity alone.
+
+And findings only reduce risk once they're fixed. Deliver them where developers work, and make suppression accountable.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then check testing coverage for your three most important services. List what runs, scan history for secrets, map to the Top Ten, test two users, and read the suppressions.
+
+Then take the knowledge check. The next lesson is CI/CD pipeline security. I'll see you there.

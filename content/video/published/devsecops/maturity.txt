@@ -1,0 +1,123 @@
+Cold open
+
+Your pipelines run scanners. Your builds are signed. Your cluster is hardened.
+
+Then leadership asks if it's working, and what to fund next. All you can show is a count of findings.
+
+This lesson is about running DevSecOps as a program.
+
+
+Introduction
+
+Welcome back to the last lesson of DevSecOps Fundamentals. This one is about knowing where you stand, and what to improve next.
+
+You'll assess a program, write rules as code, choose metrics that drive decisions, govern AI in delivery, and build a roadmap.
+
+The full lesson is on this page. This video is the map.
+
+
+Maturity models
+
+First, maturity models. Without knowing where you stand, DevSecOps tends to become a collection of tools bought in the year someone was worried, each half adopted.
+
+A maturity model gives a structured view of how well you perform a set of practices.
+
+OWASP SAMM is prescriptive: it describes what good looks like, for setting targets. BSIMM is descriptive: it records what real organizations do, for comparing with peers.
+
+SAMM organizes software security into five business functions, each with three practices, and each practice has three levels.
+
+Level one: it happens, at least informally. Level two: it's defined and repeatable. Level three: it's measured and built in.
+
+Watch out. A self-assessment by the security team alone almost always scores too high. Ask the people who do the work for evidence.
+
+Few organizations need level three everywhere. Choose targets that match your risk.
+
+
+Policy as code
+
+Next, policy as code. A standard in a document is read once and forgotten. Written as code, it's applied on every change.
+
+Policy as code means security and configuration rules written in a machine-readable form, version-controlled and enforced by automation.
+
+In the pipeline, rules decide what must pass before merge or release: no new critical findings, an SBOM present, the artifact signed.
+
+On infrastructure as code, rules reject public storage buckets before they're created. At admission, the cluster rejects unsigned images and privileged pods.
+
+An approved exception is a reviewed change in the policy repository, with an owner, a reason, and an expiry date the automation enforces.
+
+The repository then shows which rules were in force on any past date, who approved each change, and every exception.
+
+That's evidence for an auditor, collected as a side effect of doing the work.
+
+
+Champions and metrics
+
+Now people and numbers. No security team can review every change from hundreds of developers. Security champions extend its reach.
+
+Good programs use volunteers, not conscripts, with protected time each sprint, real training, a community, and recognition in performance reviews.
+
+Measure the program by its effects: do severe findings decline in the champions' teams?
+
+Good metrics answer a question someone will act on. Counting findings shows how busy the scanners are. It says little about risk.
+
+Better measures include coverage of required controls, mean time to remediate by severity, and findings in production versus before release. Give each an owner and a target.
+
+Watch how they mislead. Averages hide a long tail, so report the oldest open items too. Fewer production findings may mean less testing there.
+
+Tie your measures to the risk register, so a missed fix time becomes a risk decision someone owns.
+
+
+Governing AI
+
+Now AI. It touches delivery in two ways, and your program needs a position on both.
+
+First, AI that helps build software, like coding assistants. Its output is code like any other, so it gets the same review, scans and gates.
+
+Approve which tools may be used, with which repositories. Never give them secrets or customer data the tool's terms don't cover.
+
+Second, AI inside the product. It needs threat modeling, testing against the OWASP Top Ten for LLM Applications, and an inventory of models, providers and datasets.
+
+One new supply chain risk links the two. Coding assistants sometimes suggest packages that don't exist, and attackers register those names with malicious code.
+
+Composition analysis, lockfiles and a controlled package registry catch this.
+
+These controls sit inside your wider AI governance. Your job is to make delivery enforce what governance decides.
+
+
+Building the roadmap
+
+Last, the roadmap. It turns an assessment into a sequence of work that leadership can fund and track.
+
+Assess each SAMM practice with evidence, across a sample of teams. Set a target for the next twelve to eighteen months, based on risk.
+
+Prioritize changes to the paved road, which reach every team at once, and practices behind your most frequent severe findings.
+
+Plan by quarter, with owners, and fund it as engineering work. Reassess each year against outcome metrics, not just the last score.
+
+Big Venture, the fictional company in this course, found strong Security Testing but almost no Threat Assessment. Its severe findings were mostly access-control flaws.
+
+So its roadmap put threat modeling for new internet-facing features first, backed by champions training. It deferred a new dynamic scanner to the following year.
+
+Target the gap behind your most frequent severe findings.
+
+
+Recap
+
+Three things to take with you.
+
+Assess with evidence, and set targets by risk. Few organizations need level three everywhere.
+
+Put the rules in code, exceptions included, so each one has an owner and an expiry date.
+
+And measure what someone will act on. Then build the roadmap around the findings that matter most.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then assess and plan. Score three practices, write one policy as code, pick four metrics, check AI use, and draft the roadmap.
+
+Then take the knowledge check. Complete all six lessons, score eighty percent across the knowledge checks, and sign in to claim your certificate.
+
+This course began with three questions: who owns security in the work, where does it happen, and what checks it automatically? Keep asking them.
+
+Thank you for learning with me.
