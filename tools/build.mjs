@@ -89,7 +89,7 @@ const labSoon = (x) => `<div class="lab-card sx-card is-soon" data-reveal>
    It reuses the site header's shell and its script (assets/kit/mnav.*), so the bar, the sheet that opens beneath it
    and the phone menu behave as they do on aivric.com. assets/learn/nav.js adds the previews and the learner's progress. */
 const CHEV = '<svg class="mnav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const LAUNCH = 'https://gcp-defense.aivric.com/sign-up?plan=pkg-cloudsignals-free&source=enterprise_vision&utm_content=academy_header';
+const LAUNCH = 'https://vision.aivric.com/sign-up?plan=enterprise-vision-free&source=enterprise_vision&utm_content=academy_header';
 const pathId = (p) => p.role.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hasPreview = (key) => existsSync(join(repo, `assets/learn/previews/${key}.jpg`));
 function navMenus() {
