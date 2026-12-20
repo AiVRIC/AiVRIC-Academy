@@ -1,0 +1,303 @@
+{
+  "_note": "What is on screen for each numbered section of 01-fundamentals.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Segment 6 uses the lesson's own figure, security activities around the delivery loop. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals · Lesson 1",
+      "title": "DevSecOps fundamentals",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Small changes. Many releases a week.",
+          "sub": "Built and tested automatically",
+          "at": 0
+        },
+        {
+          "text": "Then one security review, at the end",
+          "sub": "A separate team, seeing the code for the first time",
+          "at": 1
+        },
+        {
+          "text": "It slows every release, or gets skipped",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "What DevSecOps changes: ownership more than tooling",
+          "at": "1:learn what"
+        },
+        {
+          "text": "Where security work lands at each stage of delivery",
+          "at": "1:where security lands"
+        },
+        {
+          "text": "When a security check should block a build",
+          "at": "1:when a check"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What DevSecOps is",
+      "title": "What DevSecOps <span class=\"grad\">rests on</span>",
+      "cols": [
+        {
+          "k": "People",
+          "tone": "cyan",
+          "q": "Who owns security in the work?",
+          "p": "Developers own their code; security engineers coach and build\u00a0guardrails",
+          "at": "1:People:"
+        },
+        {
+          "k": "Process",
+          "tone": "amber",
+          "q": "Where does security happen?",
+          "p": "The backlog, design review and the definition\u00a0of\u00a0done",
+          "at": 2
+        },
+        {
+          "k": "Technology",
+          "tone": "green",
+          "q": "What checks it automatically?",
+          "p": "Scanning, signed builds, and policy at deployment and\u00a0runtime",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Definition",
+        "at": "4:is the practice of building",
+        "html": "<b>DevSecOps</b> is the practice of building security into <b>every stage of software delivery</b>, from planning to operation, so that the teams who build and run a system <b>also own its security</b>, supported by automated checks and specialist help."
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Shifting left and right",
+      "title": "What shifting left <span class=\"grad\">really means</span>",
+      "left": {
+        "tag": "Earlier on the line",
+        "k": "Shift left",
+        "tone": "cyan",
+        "at": "0:Shifting left means",
+        "items": [
+          {
+            "text": "Security thinking at design time",
+            "at": "3:Security thinking"
+          },
+          {
+            "text": "Feedback where developers already work",
+            "at": "3:Feedback where"
+          },
+          {
+            "text": "Automated validation at every stage",
+            "at": "3:automated validation"
+          }
+        ]
+      },
+      "right": {
+        "tag": "In production",
+        "k": "Shift right",
+        "tone": "green",
+        "at": "4:But don't abandon",
+        "items": [
+          {
+            "text": "Some problems only appear in a running system",
+            "at": "4:Some problems"
+          },
+          {
+            "text": "Test and monitor in production",
+            "at": "4:testing and monitoring"
+          },
+          {
+            "text": "Feed the lessons back into design",
+            "at": "4:feeding the lessons"
+          }
+        ]
+      },
+      "note": {
+        "html": "A missing check: in design, <b>a sentence</b>. In production, <b>an incident and a hotfix</b>.",
+        "at": "1:In production"
+      }
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Shared ownership",
+      "title": "Shared ownership, <span class=\"grad\">clearly divided</span>",
+      "sub": "It only works when each role knows which part is theirs.",
+      "rows": [
+        {
+          "k": "Product teams",
+          "tag": "The code they ship",
+          "tone": "cyan",
+          "p": "Own their code and configuration; fix findings in their services",
+          "at": 2
+        },
+        {
+          "k": "Security champions",
+          "tag": "One developer per team",
+          "tone": "violet",
+          "p": "First-line questions, risky pull requests, hard cases to security",
+          "at": "2:Security champions"
+        },
+        {
+          "k": "Platform team",
+          "tag": "The paved road",
+          "tone": "green",
+          "p": "Shared pipeline and base images: the secure way made the easy way",
+          "at": 3
+        },
+        {
+          "k": "Security team",
+          "tag": "Standards and tools",
+          "tone": "amber",
+          "p": "Sets standards, tunes tools, tests high-risk systems, measures the program",
+          "at": 4
+        },
+        {
+          "k": "Engineering leadership",
+          "tag": "Planning and risk",
+          "tone": "cyan",
+          "p": "Makes room for security work; accepts or rejects risk when a fix can't ship",
+          "at": "4:Leadership makes room"
+        }
+      ]
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Security at every stage",
+      "title": "Security around <span class=\"grad\">the delivery loop</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:pictured as a loop"
+      },
+      "notes": [
+        {
+          "text": "Build side: requirements, review, scans,\u00a0tests",
+          "at": 1
+        },
+        {
+          "text": "Run side: sign, verify, harden, detect",
+          "at": 3
+        },
+        {
+          "text": "Each stage gets the checks that can see\u00a0its\u00a0problems",
+          "at": 4
+        },
+        {
+          "text": "Lessons learned go back to planning",
+          "at": "4:the dashed line"
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Guardrails, not gates",
+      "title": "When a check <span class=\"grad\">earns the right to block</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Fast",
+          "p": "Adds a few minutes, not an hour",
+          "tone": "cyan",
+          "at": "2:fast"
+        },
+        {
+          "k": "Accurate",
+          "p": "Findings usually real, so a red build is trusted",
+          "tone": "cyan",
+          "at": "2:Accurate"
+        },
+        {
+          "k": "Explained",
+          "p": "What is wrong, why it matters, how to fix it",
+          "tone": "cyan",
+          "at": "2:explained"
+        },
+        {
+          "k": "Scoped to new problems",
+          "p": "Existing debt is tracked and burned down\u00a0separately",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Agreed",
+          "p": "Threshold set with engineering, exceptions\u00a0time-limited",
+          "tone": "cyan",
+          "at": "3:agreed"
+        },
+        {
+          "k": "Not there yet?",
+          "p": "Still run it, but report rather than block, until\u00a0it's\u00a0tuned",
+          "tone": "amber",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Big Venture's reset: <b>new critical findings block</b>, and the skip flag expires after <b>30 days</b>.",
+        "at": 6
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Ownership more than tooling",
+          "sub": "The teams who build and run a system own its security",
+          "at": 1
+        },
+        {
+          "text": "Shift left, and keep the right",
+          "sub": "Catch each problem at the earliest point it can reliably be\u00a0seen",
+          "at": 2
+        },
+        {
+          "text": "Guardrails, not gates",
+          "sub": "A check earns the right to block. Until then, it reports",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Map your delivery loop",
+          "sub": "40 minutes: the stages, their checks, the gaps and\u00a0owners",
+          "at": "0:map your delivery loop"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Secure SDLC and threat\u00a0modeling",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "_note": "What is on screen for each numbered section of 02-secure-sdlc.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; the one \"say\" entry here spells out URL, which the lesson's abuse case uses. Segment 5 shows the lesson's own figure, the data flow diagram for Big Venture's shipment tracking feature (index 0, the only <svg> in secure-sdlc.html). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "say": [
+    ["URL", "U R L"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals · Lesson 2",
+      "title": "Secure SDLC and threat\u00a0modeling",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "The shipment ID, changed in the URL",
+          "sub": "One edit, by a customer",
+          "at": 0
+        },
+        {
+          "text": "Another company's shipment",
+          "sub": "Shown to the wrong customer",
+          "at": 1
+        },
+        {
+          "text": "An hour of threat modeling",
+          "sub": "Before it was built, could have caught it",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "Secure SDLC and threat\u00a0modeling",
+      "items": [
+        {
+          "text": "The NIST SSDF's four practice groups",
+          "at": "1:four practice groups"
+        },
+        {
+          "text": "Testable security requirements",
+          "at": "1:write testable"
+        },
+        {
+          "text": "Data flow diagrams and STRIDE",
+          "at": "1:draw a data flow"
+        },
+        {
+          "text": "Threat models for features that use AI",
+          "at": "1:extend the model"
+        }
+      ]
+    },
+    "3": {
+      "template": "hub",
+      "chapter": "The SSDF",
+      "title": "The SSDF: <span class=\"grad\">four practice groups</span>",
+      "center": "Secure SDLC",
+      "center_sub": "Across every phase of building\u00a0software",
+      "spokes": [
+        {
+          "k": "Prepare the Organization",
+          "p": "Are people, process and tooling ready?",
+          "at": "2:Prepare the Organization"
+        },
+        {
+          "k": "Protect the Software",
+          "p": "Can the code and releases be trusted?",
+          "at": "2:Protect the Software"
+        },
+        {
+          "k": "Produce Well-Secured Software",
+          "p": "Designed, built and tested in?",
+          "at": 3
+        },
+        {
+          "k": "Respond to Vulnerabilities",
+          "p": "What happens when a flaw is found?",
+          "at": "3:Respond to Vulnerabilities"
+        }
+      ],
+      "chips": [
+        {
+          "text": "SP 800-218A · generative AI · 2024",
+          "at": 4
+        }
+      ],
+      "once": {
+        "text": "A framework, not a checklist",
+        "at": "5:not a checklist"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Security requirements",
+      "title": "Security requirements, <span class=\"grad\">written down</span>",
+      "rows": [
+        {
+          "k": "Identity and access",
+          "tone": "cyan",
+          "p": "Which role may read or change each kind of record",
+          "at": 2
+        },
+        {
+          "k": "Data protection",
+          "tone": "green",
+          "p": "What is sensitive; what must never appear in logs",
+          "at": 3
+        },
+        {
+          "k": "Input and output",
+          "tone": "amber",
+          "p": "Validate what comes in, encode what goes out, limit size and rate",
+          "at": "3:Input and output"
+        },
+        {
+          "k": "Logging and audit",
+          "tone": "violet",
+          "p": "Which security events are recorded; who can alter the logs",
+          "at": "3:logging and audit"
+        }
+      ],
+      "asks": [
+        {
+          "text": "OWASP ASVS 5.0",
+          "at": "4:OWASP"
+        },
+        {
+          "text": "Levels 1, 2 and 3",
+          "at": "4:three levels"
+        },
+        {
+          "text": "Abuse cases: the attacker's side",
+          "at": 5
+        }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Threat modeling",
+      "title": "Threat modeling: <span class=\"grad\">four questions</span>",
+      "figure": {
+        "index": 0,
+        "at": "2:data flow diagram"
+      },
+      "notes": [
+        {
+          "text": "1. What are we working on?",
+          "at": "1:What are we working on"
+        },
+        {
+          "text": "2. What can go wrong?",
+          "at": "1:What can go wrong"
+        },
+        {
+          "text": "3. What are we going to do about\u00a0it?",
+          "at": "1:going to do"
+        },
+        {
+          "text": "4. Did we do a good job?",
+          "at": "1:did we do"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Finding threats with STRIDE",
+      "title": "Finding threats with <span class=\"grad\">STRIDE</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Spoofing",
+          "p": "Authentication: a forged carrier webhook",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Tampering",
+          "p": "Integrity: a request edited to change another shipment's address",
+          "tone": "cyan",
+          "at": "2:Tampering"
+        },
+        {
+          "k": "Repudiation",
+          "p": "Non-repudiation: an agent changes a status, then denies it",
+          "tone": "cyan",
+          "at": "2:Repudiation"
+        },
+        {
+          "k": "Information disclosure",
+          "p": "Confidentiality: another customer's data, by shipment\u00a0ID",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Denial of service",
+          "p": "Availability: large requests exhaust database connections",
+          "tone": "violet",
+          "at": "3:Denial of service"
+        },
+        {
+          "k": "Elevation of privilege",
+          "p": "Authorization: a customer calls an admin-only endpoint",
+          "tone": "violet",
+          "at": "3:elevation"
+        }
+      ],
+      "note": {
+        "html": "Rank by <b>likelihood and impact</b>, consistent with your risk method.",
+        "at": "5:likelihood"
+      }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Features that use AI",
+      "title": "Threat modeling <span class=\"grad\">features that use AI</span>",
+      "left": {
+        "tag": "OWASP Top 10 for LLM Applications (2025)",
+        "k": "Four in almost every model",
+        "tone": "violet",
+        "at": 1,
+        "items": [
+          {
+            "text": "Prompt injection: never rely on the prompt alone",
+            "at": "2:Prompt injection"
+          },
+          {
+            "text": "Sensitive information disclosure: send only what's needed",
+            "at": "3:Sensitive"
+          },
+          {
+            "text": "Improper output handling: validate model output",
+            "at": "3:Improper"
+          },
+          {
+            "text": "Excessive agency: narrow tools, human approval",
+            "at": "3:excessive agency"
+          }
+        ]
+      },
+      "right": {
+        "tag": "When to threat model",
+        "k": "Write down the triggers",
+        "tone": "green",
+        "at": 4,
+        "items": [
+          {
+            "text": "A new internet-facing service",
+            "at": "4:internet-facing"
+          },
+          {
+            "text": "A new third-party integration",
+            "at": "4:third-party"
+          },
+          {
+            "text": "A feature that uses AI",
+            "at": "4:a feature that uses AI"
+          }
+        ]
+      },
+      "note": {
+        "html": "Architecture changed? <b>Revisit the model.</b>",
+        "at": "5:Revisit"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Write requirements down",
+          "sub": "Testable, with ASVS and abuse cases",
+          "at": 1
+        },
+        {
+          "text": "Walk the crossings with STRIDE",
+          "sub": "A data flow diagram, with trust boundaries",
+          "at": 2
+        },
+        {
+          "text": "Keep threat models current",
+          "sub": "Written triggers, including features that use AI",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Run a first threat model",
+          "sub": "One feature in design, in five steps",
+          "at": "0:run a first threat model"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Application security testing",
+        "at": "1:Next up"
+      }
+    }
+  }
+}

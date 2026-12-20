@@ -1,0 +1,315 @@
+{
+  "_note": "What is on screen for each numbered section of 05-containers.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one: distroless, read as \"distro-less\". Segment 3 shows the lesson's own figure, the five container risk areas of NIST SP 800-190.",
+  "lessonLabel": "Lesson 5 of 6",
+  "say": [
+    [
+      "distroless",
+      "distro-less"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals \u00b7 Lesson 5",
+      "title": "Container and Kubernetes security",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Credentials copied in, then deleted",
+          "sub": "Two steps of one build",
+          "at": 0
+        },
+        {
+          "text": "The final image looks clean",
+          "sub": "The earlier layer still holds the file",
+          "at": 1
+        },
+        {
+          "text": "Anyone who can pull can read it",
+          "sub": "The credential is exposed",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 6",
+      "title": "Container and Kubernetes security",
+      "items": [
+        {
+          "text": "The five areas of container risk",
+          "at": "1:five areas"
+        },
+        {
+          "text": "Hardened images and a secured cluster",
+          "at": "1:harden images"
+        },
+        {
+          "text": "Pod Security Standards and admission policy",
+          "at": "1:enforce workload"
+        },
+        {
+          "text": "Network policy and runtime alerts",
+          "at": "1:restrict traffic"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "Where container risk lives",
+      "title": "Where container <span class=\"grad\">risk lives</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:built"
+      },
+      "notes": [
+        {
+          "text": "Not a small VM: a process on a shared kernel",
+          "at": "0:not a small virtual machine"
+        },
+        {
+          "text": "NIST SP 800-190: five risk areas",
+          "at": "2:five areas"
+        },
+        {
+          "text": "Managed service: you still own the workloads",
+          "at": 4
+        },
+        {
+          "text": "Controls at one layer don't cover another",
+          "at": "5:don't cover another"
+        }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Hardening images",
+      "title": "Hardening images: <span class=\"grad\">six habits</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Start small",
+          "p": "Minimal or distroless; Big Venture's findings fell to a handful",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Multi-stage builds",
+          "p": "Compilers and build tools never ship",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Pin by digest",
+          "p": "Not a floating tag such as \"latest\"",
+          "tone": "cyan",
+          "at": "3:Pin base images"
+        },
+        {
+          "k": "Run as non-root",
+          "p": "A specific unprivileged user, set in the image",
+          "tone": "cyan",
+          "at": "3:non-root"
+        },
+        {
+          "k": "Keep secrets out",
+          "p": "Every layer can be read by anyone who can pull it",
+          "tone": "amber",
+          "at": 4
+        },
+        {
+          "k": "Scan and rebuild",
+          "p": "Block new critical findings; rebuild on a schedule",
+          "tone": "violet",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Containers are <b>replaced, not patched in place</b>.",
+        "at": "5:Containers are replaced"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Securing the cluster",
+      "title": "Securing the cluster: <span class=\"grad\">CIS Kubernetes Benchmark</span>",
+      "at": "0:The CIS",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "The API server",
+          "p": "Not on the internet; anonymous access off; audit logging on",
+          "tone": "cyan",
+          "at": "1:The API server"
+        },
+        {
+          "k": "RBAC",
+          "p": "Namespace-scoped roles, no wildcards, admin kept for break-glass",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "Service accounts",
+          "p": "One per workload, with only the permissions it needs",
+          "tone": "green",
+          "at": 3
+        },
+        {
+          "k": "Secrets and versions",
+          "p": "Encryption at rest; a supported Kubernetes version",
+          "tone": "amber",
+          "at": "3:secrets and versions"
+        }
+      ],
+      "note": {
+        "html": "Can create pods = <b>can use every Secret in the namespace</b>.",
+        "at": "4:create pods"
+      }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Workloads and admission control",
+      "title": "Pod Security Standards: <span class=\"grad\">three profiles</span>",
+      "rows": [
+        {
+          "k": "Privileged",
+          "tag": "Anything",
+          "tone": "red",
+          "p": "No restrictions. Only for trusted system components that need host access",
+          "at": 2
+        },
+        {
+          "k": "Baseline",
+          "tag": "The minimum",
+          "tone": "amber",
+          "p": "Blocks known privilege escalations. The minimum for all application namespaces",
+          "at": 3
+        },
+        {
+          "k": "Restricted",
+          "tag": "The target",
+          "tone": "green",
+          "p": "Non-root, no privilege escalation, all capabilities dropped. The target for apps",
+          "at": 4
+        }
+      ],
+      "asks": [
+        {
+          "text": "PodSecurityPolicy: removed in 2022",
+          "at": "0:removed"
+        },
+        {
+          "text": "Enforce, warn or audit per namespace",
+          "at": 5
+        },
+        {
+          "text": "Unsigned images never start",
+          "at": "7:never starts"
+        }
+      ]
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Network and runtime",
+      "title": "Network policy and <span class=\"grad\">runtime detection</span>",
+      "left": {
+        "tag": "Network policy",
+        "k": "Declare every flow",
+        "tone": "cyan",
+        "at": "1:NetworkPolicy",
+        "items": [
+          {
+            "text": "Default deny, per namespace",
+            "at": 2
+          },
+          {
+            "text": "Allow by label",
+            "at": "2:allow by label"
+          },
+          {
+            "text": "Control egress, block metadata",
+            "at": "2:control egress"
+          },
+          {
+            "text": "Flows from your data flow diagram",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "tag": "Runtime detection",
+        "k": "Watch for drift",
+        "tone": "amber",
+        "at": 4,
+        "items": [
+          {
+            "text": "A shell in a production container",
+            "at": "4:a shell"
+          },
+          {
+            "text": "Drift from the image",
+            "at": 5
+          },
+          {
+            "text": "Capture, isolate, replace",
+            "at": 6
+          },
+          {
+            "text": "Fix the cause",
+            "at": 7
+          }
+        ]
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "One layer doesn't cover another",
+          "sub": "A hardened image still needs a cluster that limits it",
+          "at": 1
+        },
+        {
+          "text": "Restricted, and signed",
+          "sub": "The restricted profile; admission policy stops unsigned images",
+          "at": 2
+        },
+        {
+          "text": "Declare flows, replace on drift",
+          "sub": "A compromised container is replaced, not cleaned",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Assess one cluster",
+          "sub": "Five steps; allow an hour",
+          "at": "0:then assess"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Program maturity and governance",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

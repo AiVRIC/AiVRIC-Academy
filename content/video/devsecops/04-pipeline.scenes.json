@@ -1,0 +1,323 @@
+{
+  "_note": "What is on screen for each numbered section of 04-pipeline.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; the one \"say\" entry here spells out xz, the compression library, as letters. Segment 3 uses the lesson's own figure, where a delivery pipeline can be attacked (the only <svg> in pipeline.html). Segment 4 sets the lesson's five controls as cards, with its warning as a sixth; segment 5 splits the lesson's four tiles into the two inputs it names; segment 6 pairs build runners with the lesson's SLSA Build levels; segment 7 sets section 5 as five steps, with the lesson's Big Venture example beneath. A non-breaking hyphen (\\u2011) keeps \"read-only\" whole in segment 4, and a non-breaking space (\\u00a0) keeps the last two words of the next-lesson title together in segment 9.",
+  "lessonLabel": "Lesson 4 of 6",
+  "say": [
+    ["xz", "X Z"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals · Lesson 4",
+      "title": "CI/CD pipeline security",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A routine software update",
+          "sub": "Installed by thousands as a trusted release",
+          "at": 0
+        },
+        {
+          "text": "A backdoor inside",
+          "sub": "Inserted from the vendor's build system",
+          "at": 1
+        },
+        {
+          "text": "The reviewed source",
+          "sub": "Wasn't the whole story",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "CI/CD pipeline security",
+      "items": [
+        {
+          "text": "Why pipelines are a prime target",
+          "at": "1:prime target"
+        },
+        {
+          "text": "Pipeline identities and secrets",
+          "at": "1:lock down"
+        },
+        {
+          "text": "Source and dependencies",
+          "at": "1:protect your source"
+        },
+        {
+          "text": "Proving what you deployed",
+          "at": "1:prove what"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "A prime target",
+      "title": "Why pipelines are a <span class=\"grad\">prime target</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:pipeline can read",
+        "caption": "Every stage is a place to insert code, and needs its own control"
+      },
+      "notes": [
+        {
+          "text": "Can read all your code; holds credentials",
+          "at": "0:holds credentials"
+        },
+        {
+          "text": "2020: a backdoor in a vendor's build",
+          "at": 2
+        },
+        {
+          "text": "2024: a backdoor in xz release packages",
+          "at": "2:twenty twenty-four"
+        },
+        {
+          "text": "2023: CISA and NSA guidance",
+          "at": "3:joint guidance"
+        }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Identities and secrets",
+      "title": "Pipeline <span class=\"grad\">identities and secrets</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Least privilege per job",
+          "p": "No deploy rights for tests; default tokens read\u2011only",
+          "tone": "cyan",
+          "at": "2:least privilege"
+        },
+        {
+          "k": "Short-lived, federated credentials",
+          "p": "A signed OpenID Connect token; expire within the hour",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "A secrets manager",
+          "p": "Never in pipeline files, Dockerfiles or the repository",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "No secrets for untrusted code",
+          "p": "Fork pull requests wait for a maintainer's approval",
+          "tone": "green",
+          "at": "4:Fourth"
+        },
+        {
+          "k": "Protected pipeline definitions",
+          "p": "Changes reviewed by a code owner",
+          "tone": "cyan",
+          "at": 5
+        },
+        {
+          "k": "Poisoned pipeline execution",
+          "p": "Anyone who can open a pull request runs code with your credentials",
+          "tone": "red",
+          "at": "6:poisoned pipeline"
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Source and dependencies",
+      "title": "Protecting <span class=\"grad\">source and dependencies</span>",
+      "left": {
+        "tag": "The code your developers wrote",
+        "k": "Your own code",
+        "tone": "cyan",
+        "at": "0:the code your developers wrote",
+        "items": [
+          {
+            "text": "No direct pushes to main or release",
+            "at": "1:No direct pushes"
+          },
+          {
+            "text": "Reviewed by someone who isn't the author",
+            "at": "1:reviewed by"
+          },
+          {
+            "text": "Phishing-resistant multi-factor sign-in",
+            "at": 2
+          },
+          {
+            "text": "Signed commits on protected branches",
+            "at": "2:signed commits"
+          }
+        ]
+      },
+      "right": {
+        "tag": "The code you pulled in",
+        "k": "Code from others",
+        "tone": "amber",
+        "at": "0:pulled in",
+        "items": [
+          {
+            "text": "Actions and plugins pinned by full commit hash",
+            "at": 3
+          },
+          {
+            "text": "Lockfiles with integrity hashes, enforced",
+            "at": 4
+          },
+          {
+            "text": "Internal names reserved; a controlled registry",
+            "at": "4:Reserve"
+          },
+          {
+            "text": "Automated update pull requests",
+            "at": "5:automated update"
+          }
+        ]
+      },
+      "note": {
+        "html": "A tag can be moved. <b>A commit hash can't.</b>",
+        "at": "3:A tag can be moved"
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Build integrity and SLSA",
+      "title": "Build integrity and <span class=\"grad\">SLSA</span>",
+      "left": {
+        "tag": "Isolated and repeatable",
+        "k": "Build runners",
+        "tone": "cyan",
+        "at": "0:Ephemeral runners",
+        "items": [
+          {
+            "text": "Ephemeral: start clean for every job",
+            "at": "0:start clean"
+          },
+          {
+            "text": "Destroyed afterwards",
+            "at": "0:destroyed"
+          },
+          {
+            "text": "Persistent self-hosted runners: a weak point",
+            "at": "0:Self-hosted"
+          }
+        ]
+      },
+      "right": {
+        "tag": "SLSA v1.0, 2023",
+        "k": "Build track levels",
+        "tone": "green",
+        "at": 1,
+        "items": [
+          {
+            "text": "L0: the starting point",
+            "at": "2:Level zero"
+          },
+          {
+            "text": "L1: the build produces provenance",
+            "at": "2:At level one"
+          },
+          {
+            "text": "L2: a hosted platform signs it",
+            "at": 3
+          },
+          {
+            "text": "L3: isolated builds, signing out of reach",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "A realistic goal: <b>L2 on every production artifact</b>, a plan for L3 on the most critical.",
+        "at": 5
+      }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "SBOMs, signing and verification",
+      "title": "SBOMs, signing <span class=\"grad\">and verification</span>",
+      "steps": [
+        {
+          "k": "Generate",
+          "p": "An SBOM at build time, SPDX or CycloneDX",
+          "at": "1:Two formats"
+        },
+        {
+          "k": "Store",
+          "p": "With the artifact",
+          "at": "2:Store it"
+        },
+        {
+          "k": "Monitor",
+          "p": "Against new vulnerability advisories",
+          "at": "2:monitor it"
+        },
+        {
+          "k": "Sign",
+          "p": "The artifact and its provenance",
+          "at": "4:The build signs"
+        },
+        {
+          "k": "Verify",
+          "p": "Before anything runs",
+          "at": "4:verifies both"
+        }
+      ],
+      "note": {
+        "html": "Big Venture: 4 days by hand, then <b>20 minutes</b> with SBOMs.",
+        "at": "3:A year later"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Short-lived, least-privilege credentials",
+          "sub": "And no secrets for untrusted code",
+          "at": 1
+        },
+        {
+          "text": "Pin, lock and review",
+          "sub": "A tag can be moved; a commit hash can't",
+          "at": 2
+        },
+        {
+          "text": "Prove what you deployed",
+          "sub": "Provenance, SBOMs and verified signatures",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Harden one pipeline",
+          "sub": "About an hour, for one production service",
+          "at": "0:harden one pipeline"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Container and Kubernetes\u00a0security",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

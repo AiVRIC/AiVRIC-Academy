@@ -1,0 +1,119 @@
+{
+  "_note": "What is on screen for each numbered section of 03-testing.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Segment 3 sets the lesson's six toolbox tiles as cards; segment 4 is five rows of the lesson's 'finds and misses' table, without its 'Runs at' column; segment 5 is the lesson's three signals; segment 6 is five of the ten rows of its OWASP Top 10 (2025) table; segment 7 is its checklist, with deduplication and tuning on one line.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "DevSecOps Fundamentals · Lesson 3",
+      "title": "Application security testing",
+      "title_at": 3,
+      "lines": [
+        { "text": "6 months of clean scans", "sub": "Every pull request, no critical findings", "at": 0 },
+        { "text": "One changed shipment ID", "sub": "Another customer's shipment details", "at": 1 },
+        { "text": "Static analysis did its job", "sub": "It can't know that rule", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Application security testing",
+      "items": [
+        { "text": "What each test finds, and misses", "at": "1:finds and misses" },
+        { "text": "Dependency findings, in a better order", "at": "1:rank dependency" },
+        { "text": "Coverage mapped to the OWASP Top 10", "at": "1:map coverage" },
+        { "text": "Findings that stay actionable", "at": "1:keep findings" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "The testing toolbox",
+      "title": "The testing <span class=\"grad\">toolbox</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "SAST", "p": "Static analysis: reads the code without running\u00a0it", "tone": "cyan", "at": 1 },
+        { "k": "SCA", "p": "Composition analysis: open-source and third\u2011party components", "tone": "cyan", "at": 2 },
+        { "k": "DAST", "p": "Dynamic analysis: crafted requests to the running application", "tone": "green", "at": 3 },
+        { "k": "IAST", "p": "Interactive analysis: an agent inside the app while tests run", "tone": "green", "at": "3:puts an agent" },
+        { "k": "Secrets scanning", "p": "Keys, passwords and tokens in code and commit history", "tone": "amber", "at": 4 },
+        { "k": "IaC scanning", "p": "Templates and Kubernetes manifests, before deployment", "tone": "amber", "at": "4:checks infrastructure" }
+      ],
+      "note": { "html": "For APIs, drive requests from <b>the API's own schema</b>.", "at": "5:API security testing" }
+    },
+    "4": {
+      "template": "table",
+      "chapter": "Finds and misses",
+      "title": "What each technique <span class=\"grad\">finds, and misses</span>",
+      "head": ["Technique", "Finds best", "Main blind spot"],
+      "rows": [
+        { "cells": ["SAST", "Injection paths, unsafe functions", "Business logic and authorization intent"], "at": "1:SAST finds" },
+        { "cells": ["SCA", "Components with published vulnerabilities", "Undisclosed flaws; whether code is reachable"], "at": "1:SCA finds" },
+        { "cells": ["DAST", "Misconfiguration, authentication flaws", "Code paths the scan never reaches"], "at": 2 },
+        { "cells": ["IAST", "Confirmed flaws, with the exact line", "Anything the tests don't exercise"], "at": "2:confirms flaws" },
+        { "cells": ["Manual review", "Access-control and business logic flaws", "Expensive: narrow, periodic coverage"], "at": 3 }
+      ],
+      "note": { "html": "Broken object-level authorization: <b>a requirement, a test, a review</b>.", "at": "6:The defense" }
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Prioritizing dependencies",
+      "title": "Three signals for <span class=\"grad\">dependency findings</span>",
+      "rows": [
+        { "k": "Severity", "tag": "CVSS", "tone": "cyan", "p": "How bad a flaw could be in general, not how likely, or whether it applies", "at": 2 },
+        { "k": "Exploitation", "tag": "KEV and EPSS", "tone": "amber", "p": "Exploited in the wild, or likely in the coming month; KEV jumps the queue", "at": 3 },
+        { "k": "Reachability and exposure", "tag": "Evidence, not proof", "tone": "green", "p": "Does your code call the vulnerable function? Can the internet reach it?", "at": 4 }
+      ],
+      "asks": [
+        { "text": "Keep SCA running after release", "at": 5 },
+        { "text": "Recheck against new advisories daily", "at": "5:recheck" }
+      ]
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Mapping to the OWASP Top 10",
+      "title": "Mapping coverage to the <span class=\"grad\">OWASP Top 10</span>",
+      "head": ["OWASP Top 10 (2025)", "Detected mainly by"],
+      "rows": [
+        { "cells": ["A01 Broken Access Control", "Multi-user API tests, manual review, penetration testing"], "at": 2 },
+        { "cells": ["A03 Software Supply Chain Failures", "SCA, SBOM monitoring, pipeline controls"], "at": 3 },
+        { "cells": ["A05 Injection", "SAST, DAST, IAST"], "at": 4 },
+        { "cells": ["A06 Insecure Design", "Threat modeling and design review"], "at": "4:insecure design" },
+        { "cells": ["A10 Mishandling of Exceptional Conditions", "SAST, fuzzing, negative testing"], "at": 5 }
+      ],
+      "note": { "html": "Access control and design: found mainly by <b>people, not scanners</b>.", "at": "6:people, not scanners" }
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "Keeping findings actionable",
+      "title": "Keeping findings <span class=\"grad\">actionable</span>",
+      "items": [
+        { "text": "Deliver findings where developers work", "at": 1 },
+        { "text": "Deduplicate, and tune before you scale", "at": 2 },
+        { "text": "Accountable suppression: a reason and a name", "at": 3 },
+        { "text": "Fix times by severity and exposure; exceptions expire", "at": 4 },
+        { "text": "Measure time to fix and the age of open findings", "at": "4:measure" }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "No single test sees everything", "sub": "Access control and design need people, and two-user tests", "at": 1 },
+        { "text": "Exploitation and reachability first", "sub": "Not severity alone", "at": 2 },
+        { "text": "Findings count once they're fixed", "sub": "Delivered where developers work, with accountable suppression", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Check your testing coverage", "sub": "45 minutes, for your 3 most important services", "at": "0:check testing coverage" },
+        { "text": "Take the knowledge check", "sub": "It counts toward the course certificate", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "CI/CD pipeline security", "at": "1:The next lesson" }
+    }
+  }
+}
