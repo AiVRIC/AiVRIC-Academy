@@ -1,0 +1,311 @@
+{
+  "_note": "What is on screen for each numbered section of 04-controls.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 3 sets four of the six rows of the lesson's threat table; segment 4 sets section 2's three layers of encryption at rest, with encryption in transit as a fourth row; segment 5 uses the lesson's own figure, envelope encryption (the only <svg> in controls.html), with the key-management checklist and crypto-shredding as notes; segment 6 sets section 4 as cards, the principle first; segment 7 joins sections 5 and 6 as six cards, with the lesson's warning about hashing in red. Non-breaking spaces (\\u00a0) keep the last two words of a line together where a wrap would leave one word alone: the third column of the table in segment 3 (each of its cells stays on one line), one cell beside it, and six cards in segments 6 and 7.",
+  "lessonLabel": "Lesson 4 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Data Security and Privacy Fundamentals · Lesson 4",
+      "title": "Technical data security controls",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A phished password",
+          "sub": "Thousands of records exported",
+          "at": 0
+        },
+        {
+          "text": "Encrypted at rest",
+          "sub": "It made no difference",
+          "at": 1
+        },
+        {
+          "text": "A valid login",
+          "sub": "Reads the data in plain form",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "Technical data security controls",
+      "items": [
+        {
+          "text": "Matching controls to threats",
+          "at": "1:match controls"
+        },
+        {
+          "text": "The right layer of encryption, with keys held apart",
+          "at": "1:choose the right layer"
+        },
+        {
+          "text": "Least privilege, for people and services",
+          "at": "1:apply least privilege"
+        },
+        {
+          "text": "Tokenization, masking, logging and sanitization",
+          "at": "1:use tokenization"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "Match the control to the threat",
+      "title": "Match the control <span class=\"grad\">to the threat</span>",
+      "head": [
+        "Threat",
+        "Helps most",
+        "Doesn't help much"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Stolen disk, snapshot or backup",
+            "Encryption at rest, separately managed keys",
+            "Application\u00a0access\u00a0control"
+          ],
+          "at": "1:stolen disk"
+        },
+        {
+          "cells": [
+            "Interception on the network",
+            "Encryption in transit",
+            "Encryption at rest"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Attacker using valid credentials",
+            "Strong authentication, least privilege, monitoring, field-level encryption or\u00a0tokenization",
+            "Disk\u00a0or\u00a0storage\u00a0encryption"
+          ],
+          "at": "3:valid credentials"
+        },
+        {
+          "cells": [
+            "Data copied to test or analytics",
+            "Masking, tokenization, pseudonymization",
+            "Perimeter firewalls"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Controls work in layers: each covers <b>a gap the others leave</b>.",
+        "at": "5:work in layers"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Encryption at rest and in transit",
+      "title": "Encryption <span class=\"grad\">at rest and in transit</span>",
+      "rows": [
+        {
+          "k": "Storage or disk",
+          "tag": "Cheap; on everywhere",
+          "tone": "cyan",
+          "p": "Lost devices, stolen drives, copied snapshots; transparent to anyone who logs in",
+          "at": 1
+        },
+        {
+          "k": "Database",
+          "tag": "Files and backups",
+          "tone": "cyan",
+          "p": "Protected from someone with access to the storage but not the database",
+          "at": 2
+        },
+        {
+          "k": "Field-level",
+          "tag": "Before the database",
+          "tone": "green",
+          "p": "Fields such as national ID numbers; a database login sees only ciphertext",
+          "at": 3
+        },
+        {
+          "k": "In transit",
+          "tag": "Over the network",
+          "tone": "violet",
+          "p": "TLS 1.2 at minimum, prefer TLS 1.3; internal traffic too",
+          "at": 4
+        }
+      ],
+      "asks": [
+        {
+          "text": "NIST post-quantum standards, 2024",
+          "at": "5:post-quantum"
+        },
+        {
+          "text": "Crypto agility",
+          "at": "5:crypto agility"
+        }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Key management",
+      "title": "Key management: <span class=\"grad\">envelope encryption</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:envelope encryption",
+        "caption": "The data key protects the data; the key service protects the data key"
+      },
+      "notes": [
+        {
+          "text": "Held apart: a key service or HSM",
+          "at": "1:never leaves"
+        },
+        {
+          "text": "Checks who is asking; logs every use",
+          "at": "2:checks who"
+        },
+        {
+          "text": "Separation of duties, rotation, recovery",
+          "at": 3
+        },
+        {
+          "text": "Crypto-shredding: destroy the key",
+          "at": "4:crypto-shredding"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Access control",
+      "title": "Access control: <span class=\"grad\">least privilege</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Least privilege",
+          "p": "The minimum access a task needs, for no longer than needed",
+          "tone": "violet",
+          "at": "1:least privilege"
+        },
+        {
+          "k": "Strong authentication",
+          "p": "Multi-factor everywhere; phishing-resistant for\u00a0administrators",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Roles and attributes",
+          "p": "Permissions by job, plus conditions such\u00a0as\u00a0region",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Privileged access",
+          "p": "Just in time: approved, time-limited, recorded",
+          "tone": "cyan",
+          "at": 4
+        },
+        {
+          "k": "Access reviews",
+          "p": "Owners confirm the need; quarterly for restricted data",
+          "tone": "green",
+          "at": "4:review access"
+        },
+        {
+          "k": "Service accounts and agents",
+          "p": "API keys, automation and AI agents: the same\u00a0discipline",
+          "tone": "amber",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Tokenization, logging and disposal",
+      "title": "Tokenization, logging <span class=\"grad\">and disposal</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Tokenization",
+          "p": "A random token; the real value in a secured\u00a0vault",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Pseudonymization",
+          "p": "Consistent pseudonyms; the key kept separate",
+          "tone": "cyan",
+          "at": "1:Pseudonymization"
+        },
+        {
+          "k": "Static masking",
+          "p": "Realistic fakes in a copy, for test and\u00a0development",
+          "tone": "green",
+          "at": "2:static masking"
+        },
+        {
+          "k": "Hashing is not anonymizing",
+          "p": "Candidate values can be hashed and matched",
+          "tone": "red",
+          "at": 3
+        },
+        {
+          "k": "Access logs",
+          "p": "What was accessed, and by whom",
+          "tone": "violet",
+          "at": 4
+        },
+        {
+          "k": "Sanitization",
+          "p": "NIST SP 800-88: clear, purge or destroy, with\u00a0records",
+          "tone": "amber",
+          "at": 5
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Match the control to the threat",
+          "sub": "Encryption at rest won't stop a valid login",
+          "at": 1
+        },
+        {
+          "text": "Keys apart from the data",
+          "sub": "In a key service that checks and logs every use",
+          "at": 2
+        },
+        {
+          "text": "Least privilege for every identity",
+          "sub": "People and services, behind strong authentication",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Test one restricted store",
+          "sub": "About an hour, with the custodian team",
+          "at": "0:test one restricted store"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Privacy program operations",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

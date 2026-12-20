@@ -1,0 +1,317 @@
+{
+  "_note": "What is on screen for each numbered section of 06-by-design.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. This lesson adds two pronunciations to the course's: Schrems and PIMS. It is the last lesson of the course: there is no bridge, and the handoff ends on the certificate and then names the next Foundations course by its title.",
+  "lessonLabel": "Lesson 6 of 6",
+  "say": [
+    ["Schrems", "Shrems"],
+    ["PIMS", "pims"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Data Security and Privacy Fundamentals · Lesson 6",
+      "title": "Privacy by design and third-party risk",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "A date of birth nobody needs",
+          "sub": "Asked for on a form",
+          "at": "0:date of birth"
+        },
+        {
+          "text": "Full request bodies, logged",
+          "at": "0:A log records"
+        },
+        {
+          "text": "Raw identifiers, kept forever",
+          "sub": "In the analytics pipeline",
+          "at": "0:raw identifiers"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 6",
+      "title": "Privacy by design and third-party risk",
+      "items": [
+        {
+          "text": "Build privacy in, by design and by default",
+          "at": "1:privacy by design"
+        },
+        {
+          "text": "Find privacy threats with LINDDUN",
+          "at": "1:find privacy threats"
+        },
+        {
+          "text": "Put processor contracts in place",
+          "at": "1:processor contracts"
+        },
+        {
+          "text": "Manage transfers and vendors, AI included",
+          "at": "1:manage transfers"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "By design and by default",
+      "title": "Privacy built in, <span class=\"grad\">private by default</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "By design",
+          "p": "Measures such as pseudonymization and minimization, built\u00a0in",
+          "tone": "cyan",
+          "at": "1:By design"
+        },
+        {
+          "k": "By default",
+          "p": "Only the data each purpose needs, and nothing made\u00a0public",
+          "tone": "cyan",
+          "at": "2:By default"
+        },
+        {
+          "k": "Big Venture's tracking page",
+          "p": "Town and delivery window; the full address only for the\u00a0recipient",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Minimize",
+          "p": "Collect an age range, not a date of\u00a0birth",
+          "tone": "green",
+          "at": "4:Minimize"
+        },
+        {
+          "k": "Expire",
+          "p": "Delete raw location 30 days after\u00a0delivery",
+          "tone": "green",
+          "at": "4:Expire"
+        },
+        {
+          "k": "Gates you already have",
+          "p": "Requirements template, architecture review, release\u00a0checklist",
+          "tone": "amber",
+          "at": "5:gates you already"
+        }
+      ],
+      "note": {
+        "html": "Start from <b>the most private setting</b>.",
+        "at": 6
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Privacy threat modeling",
+      "title": "Harm from a system <span class=\"grad\">working as designed</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Linking and identifying",
+          "p": "Combining data about a person, then singling them\u00a0out",
+          "tone": "cyan",
+          "at": "2:Linking"
+        },
+        {
+          "k": "Non-repudiation",
+          "p": "People can't deny an action when deniability\u00a0matters",
+          "tone": "violet",
+          "at": "3:Non-repudiation"
+        },
+        {
+          "k": "Detecting",
+          "p": "Learning someone used a service, from side effects\u00a0alone",
+          "tone": "violet",
+          "at": "3:detecting"
+        },
+        {
+          "k": "Data disclosure",
+          "p": "Beyond what the purpose\u00a0needs",
+          "tone": "amber",
+          "at": "4:Data disclosure"
+        },
+        {
+          "k": "Unawareness",
+          "p": "People don't know, or can't do anything about\u00a0it",
+          "tone": "amber",
+          "at": "4:Unawareness"
+        },
+        {
+          "k": "Non-compliance",
+          "p": "With law, policy or your own\u00a0promises",
+          "tone": "amber",
+          "at": "4:non-compliance"
+        }
+      ],
+      "note": {
+        "html": "Look for harm <b>in the design itself</b>, not only in attacks.",
+        "at": 6
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Processor contracts",
+      "title": "Duties that <span class=\"grad\">flow down the chain</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:A controller"
+      },
+      "notes": [
+        {
+          "text": "Only on documented instructions",
+          "at": "2:documented instructions"
+        },
+        {
+          "text": "Sub-processors: authorized, under the same terms",
+          "at": "3:sub-processors"
+        },
+        {
+          "text": "Delete or return all personal data at the end",
+          "at": "3:deletes or returns"
+        },
+        {
+          "text": "US: service provider terms; HIPAA's business associate agreement",
+          "at": "4:California"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "International transfers",
+      "title": "Protection that <span class=\"grad\">travels with the data</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Adequacy decisions",
+          "p": "Certain countries found adequate. US: the Data Privacy Framework (July\u00a02023), for self-certified organizations",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Standard contractual clauses",
+          "p": "The 2021 clauses, backed by a transfer impact assessment since Schrems\u00a0II\u00a0(2020)",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Binding corporate rules",
+          "p": "Transfers within a multinational group: strong, but slow to\u00a0obtain",
+          "tone": "violet",
+          "at": 4
+        },
+        {
+          "k": "Derogations",
+          "p": "Narrow Article 49 exceptions, not a basis for routine\u00a0flows",
+          "tone": "amber",
+          "at": "4:Derogations"
+        }
+      ],
+      "note": {
+        "html": "Whichever route you take, <b>the protection travels with the data</b>.",
+        "at": 5
+      }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Vendors and AI services",
+      "title": "Every vendor, <span class=\"grad\">across its whole life</span>",
+      "left": {
+        "tag": "Not only at signing",
+        "k": "Across the vendor's life",
+        "tone": "cyan",
+        "at": "0:whole life",
+        "items": [
+          {
+            "text": "Before contract: security, data, location, sub-processors",
+            "at": "1:Before contract"
+          },
+          {
+            "text": "At contract: the DPA and transfer terms",
+            "at": "1:At contract"
+          },
+          {
+            "text": "During: sub-processor changes, reviews by risk",
+            "at": "2:During"
+          },
+          {
+            "text": "At exit: written confirmation of deletion or return",
+            "at": "2:At exit"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Extra questions",
+        "k": "AI services",
+        "tone": "violet",
+        "at": 3,
+        "items": [
+          {
+            "text": "Prompts and files used for training? Can that be switched off?",
+            "at": "4:used for training"
+          },
+          {
+            "text": "How long are inputs kept, and where are they processed?",
+            "at": "4:How long"
+          },
+          {
+            "text": "Which classification levels may be sent?",
+            "at": "4:Which classification"
+          }
+        ]
+      },
+      "note": {
+        "html": "Settle <b>the data question</b> first.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Build privacy in from the start",
+          "sub": "Testable requirements, private by default",
+          "at": 1
+        },
+        {
+          "text": "Model privacy threats, not just attacks",
+          "sub": "A system working as designed can still harm people",
+          "at": 2
+        },
+        {
+          "text": "Hold every third party to account",
+          "sub": "The contract, the transfer, the AI questions",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Review one feature and one vendor",
+          "sub": "Fields, defaults, DPA, transfers, AI answers",
+          "at": "0:then review"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete · Next course",
+        "title": "Building a Privacy Program: ISO/IEC 27701 and the PIMS",
+        "at": "2:the next Foundations course"
+      }
+    }
+  }
+}
