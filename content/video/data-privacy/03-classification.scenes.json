@@ -1,0 +1,137 @@
+{
+  "_note": "What is on screen for each numbered section of 03-classification.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Segment 3 sets the lesson's four classification levels as rows, with its 'Watch out' and the most-sensitive-element rule as labels; segment 4 is its four roles and the governance line; segment 5 is its top-down and bottom-up tiles, with the Big Venture example as the last bottom-up item and the data inventory as the note; segment 6 is its three kinds of label and DLP; segment 7 is its retention schedule without the 'Why' column.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Data Security and Privacy Fundamentals · Lesson 3",
+      "title": "Data classification and governance",
+      "title_at": 3,
+      "lines": [
+        { "text": "41 copies outside production", "sub": "Of your shipment database", "at": "0:forty-one copies" },
+        { "text": "Only 6 in any document", "sub": "Extracts, test restores, spreadsheets", "at": "1:Only six" },
+        { "text": "The same obligations", "sub": "And often less protected", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Data classification and governance",
+      "items": [
+        { "text": "A classification scheme defined by harm", "at": "1:design a classification" },
+        { "text": "Owners accountable for each dataset", "at": "1:accountable owners" },
+        { "text": "A data inventory that stays current", "at": "1:build a data inventory" },
+        { "text": "Labels, DLP and retention that change behavior", "at": "1:use labels" }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "A scheme people can apply",
+      "title": "Four levels, <span class=\"grad\">defined by harm</span>",
+      "rows": [
+        { "k": "Public", "tag": "No harm", "tone": "green", "p": "Approval before publishing; integrity controls", "at": 3 },
+        { "k": "Internal", "tag": "Minor harm", "tone": "cyan", "p": "Staff and approved contractors only; no public links", "at": "3:Internal data" },
+        { "k": "Confidential", "tag": "Real harm", "tone": "amber", "p": "Encrypted at rest and in transit; access by role", "at": 4 },
+        { "k": "Restricted", "tag": "Severe harm", "tone": "red", "p": "Named individuals only; every access logged and reviewed", "at": 5 }
+      ],
+      "asks": [
+        { "text": "Personal data: its own attribute", "at": 6 },
+        { "text": "The most sensitive element decides", "at": 7 }
+      ]
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Who decides",
+      "title": "Who decides, and <span class=\"grad\">who does the work</span>",
+      "rows": [
+        { "k": "Data owner", "tag": "Decides", "tone": "violet", "p": "Sets the classification, approves access, accepts the risks", "at": 1 },
+        { "k": "Data steward", "tag": "Day to day", "tone": "cyan", "p": "Quality, definitions and correct use, on the owner's behalf", "at": 2 },
+        { "k": "Data custodian", "tag": "Runs the systems", "tone": "green", "p": "Engineering or IT: implements the controls the level requires", "at": 3 },
+        { "k": "Data user", "tag": "Handles the data", "tone": "amber", "p": "Bound by the handling rules and the acceptable use policy", "at": "3:data users" }
+      ],
+      "asks": [
+        { "text": "Security and privacy: write, train, check", "at": 4 },
+        { "text": "Custodians, not owners", "at": "5:custodians, not owners" }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Discovery and inventory",
+      "title": "Finding the data: <span class=\"grad\">discovery and inventory</span>",
+      "left": {
+        "tag": "Top-down",
+        "k": "Ask the owners",
+        "tone": "violet",
+        "at": "1:Top-down",
+        "items": [
+          { "text": "Interview each business process owner", "at": "1:interview" },
+          { "text": "What is collected, where it goes, who gets it", "at": "1:what data they collect" },
+          { "text": "Purpose and context, no scanner can infer", "at": "1:That captures" }
+        ]
+      },
+      "right": {
+        "tag": "Bottom-up",
+        "k": "Scan the estate",
+        "tone": "cyan",
+        "at": 2,
+        "items": [
+          { "text": "Databases, storage, file shares, email", "at": "2:scan databases" },
+          { "text": "Patterns such as card numbers", "at": "2:for patterns" },
+          { "text": "The copies and exports nobody mentioned", "at": "2:That finds" },
+          { "text": "Big Venture: 41 copies, only 6 documented", "at": "3:forty-one" }
+        ]
+      },
+      "note": { "html": "Both feed a <b>data inventory</b>, kept current by events that already happen.", "at": "4:data inventory" }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Labeling and DLP",
+      "title": "Labels that <span class=\"grad\">travel with the data</span>",
+      "rows": [
+        { "k": "Visible labels", "tag": "For people", "tone": "cyan", "p": "Document headers, email subjects, dashboards", "at": 1 },
+        { "k": "Metadata labels", "tag": "For systems", "tone": "green", "p": "Files, tables, storage: block external sharing of restricted files", "at": 2 },
+        { "k": "Default labels", "tag": "Whole repositories", "tone": "violet", "p": "Everything in the HR system is confidential", "at": 3 },
+        { "k": "Data loss prevention", "tag": "DLP", "tone": "amber", "p": "Data leaving approved places: warn, block or log", "at": 4 }
+      ],
+      "asks": [
+        { "text": "AI tools: which levels, which services", "at": 5 },
+        { "text": "Monitor, tune, then block", "at": "6:Start in monitor mode" }
+      ]
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Retention",
+      "title": "Retention that <span class=\"grad\">ends in deletion</span>",
+      "head": ["Record", "Clock starts", "Period"],
+      "rows": [
+        { "cells": ["Shipment recipient details", "Delivery", "As the customer contract sets, then delete"], "at": 2 },
+        { "cells": ["Payroll records", "End of tax year", "As tax law requires"], "at": "2:Payroll records" },
+        { "cells": ["Unsuccessful job applications", "Decision", "6 months"], "at": "2:Unsuccessful job" },
+        { "cells": ["Security logs", "Creation", "1 year"], "at": "2:Security logs" }
+      ],
+      "note": { "html": "A <b>legal hold</b> suspends deletion, until the matter ends.", "at": 5 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Levels defined by harm", "sub": "Tied to handling rules; the most sensitive element decides", "at": 1 },
+        { "text": "A named owner for every dataset", "sub": "And data found by interviews and scans together", "at": 2 },
+        { "text": "Rules that act", "sub": "Labels that travel, DLP that starts narrow, deletion that runs", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Classify one system", "sub": "An hour with its owner, in five steps", "at": "0:spend an hour" },
+        { "text": "Take the knowledge check", "sub": "It counts toward the course certificate", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Technical data security controls", "at": "1:The next lesson" }
+    }
+  }
+}

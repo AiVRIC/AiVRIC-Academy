@@ -1,0 +1,316 @@
+{
+  "_note": "What is on screen for each numbered section of 01-foundations.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Segment 5 uses the lesson's own figure, the data lifecycle. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Data Security and Privacy Fundamentals · Lesson 1",
+      "title": "Data security foundations",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Encrypted databases. Multi-factor logins.",
+          "sub": "The security controls hold",
+          "at": 0
+        },
+        {
+          "text": "Then a use nobody was told about",
+          "sub": "Customer data, used for a new purpose",
+          "at": 1
+        },
+        {
+          "text": "Nothing stolen. Privacy still failed.",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "How data security and privacy differ, and why you need both",
+          "at": "1:how data security"
+        },
+        {
+          "text": "What makes data personal, even without a name",
+          "at": "1:what makes data personal"
+        },
+        {
+          "text": "How data actually gets lost, and what to fund first",
+          "at": "1:how data actually"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Security and privacy",
+      "title": "Two questions about <span class=\"grad\">the same data</span>",
+      "left": {
+        "tag": "Is it protected?",
+        "k": "Data security",
+        "tone": "cyan",
+        "at": "0:Security asks",
+        "items": [
+          {
+            "text": "From people and events that shouldn't touch\u00a0it",
+            "at": "0:from people and events"
+          },
+          {
+            "text": "Data of every kind, personal or not",
+            "at": "2:data of every kind"
+          },
+          {
+            "text": "Trade secrets, source code, customer records",
+            "at": "2:trade secrets"
+          },
+          {
+            "text": "Fails alone: a stolen password",
+            "at": "3:a stolen password"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Should we have it at all?",
+        "k": "Privacy",
+        "tone": "green",
+        "at": "1:Privacy asks",
+        "items": [
+          {
+            "text": "Collected, used, shared and kept at\u00a0all?",
+            "at": "1:collecting, using"
+          },
+          {
+            "text": "Do the people it describes know?",
+            "at": "1:the people it describes"
+          },
+          {
+            "text": "Protects people, through their data",
+            "at": "2:Privacy protects people"
+          },
+          {
+            "text": "Fails alone: a use nobody was told\u00a0about",
+            "at": "3:a use nobody"
+          }
+        ]
+      },
+      "note": {
+        "html": "<b>Data protection</b>: securing data and governing its use, to meet obligations to the people it\u00a0describes.",
+        "at": "4:Data protection is"
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "Confidentiality, integrity, availability",
+      "title": "The classic objectives, <span class=\"grad\">applied to data</span>",
+      "cols": [
+        {
+          "k": "Confidentiality",
+          "tone": "cyan",
+          "q": "Who can see it?",
+          "p": "Only authorized people and systems, in every\u00a0copy",
+          "at": 1
+        },
+        {
+          "k": "Integrity",
+          "tone": "amber",
+          "q": "Can we trust it?",
+          "p": "Accurate, complete, and changed only through authorized\u00a0processes",
+          "at": 2
+        },
+        {
+          "k": "Availability",
+          "tone": "green",
+          "q": "Is it there when needed?",
+          "p": "Reachable when needed, and restorable after\u00a0loss",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Watch out",
+        "at": 4,
+        "html": "Programs often over-invest in <b>confidentiality</b>. <b>Integrity</b> failures are quieter, and can be worse."
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The data lifecycle",
+      "title": "The data <span class=\"grad\">lifecycle</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:through its lifecycle"
+      },
+      "notes": [
+        {
+          "text": "Where controls are needed, and where obligations\u00a0fall",
+          "at": "0:shows where controls"
+        },
+        {
+          "text": "Each stage raises its own question",
+          "at": 2
+        },
+        {
+          "text": "The dashed line: the one most often\u00a0forgotten",
+          "at": "5:the one most often"
+        },
+        {
+          "text": "Destruction: the most common gap",
+          "at": "5:Destruction is"
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "What makes data personal",
+      "title": "Does it relate to an <span class=\"grad\">identifiable person?</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Direct identifiers",
+          "p": "Name a person on their own: name, email, government\u00a0ID",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Indirect identifiers",
+          "p": "Identify in combination: postcode, date of birth, employer",
+          "tone": "cyan",
+          "at": "2:Indirect identifiers"
+        },
+        {
+          "k": "Special categories",
+          "p": "Stricter rules: health, biometric or genetic\u00a0data",
+          "tone": "amber",
+          "at": "2:Special categories"
+        },
+        {
+          "k": "Pseudonymized",
+          "p": "Identifiers replaced, but linkable back. Still personal\u00a0data",
+          "tone": "violet",
+          "at": "3:Pseudonymized data"
+        },
+        {
+          "k": "Anonymized",
+          "p": "No one can reasonably link it back. Only then outside the\u00a0law",
+          "tone": "green",
+          "at": 4
+        },
+        {
+          "k": "Removing names",
+          "p": "Is not anonymization: addresses and dates still\u00a0identify",
+          "tone": "red",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "hub",
+      "chapter": "How data is lost",
+      "title": "How data is <span class=\"grad\">actually lost</span>",
+      "at": "0:Year after year",
+      "center": "The same few patterns",
+      "center_sub": "Year after year",
+      "spokes": [
+        {
+          "k": "Stolen credentials",
+          "p": "Attackers log in rather than break\u00a0in",
+          "at": 1
+        },
+        {
+          "k": "Misconfiguration",
+          "p": "Reachable from the internet, no exploit\u00a0needed",
+          "at": 2
+        },
+        {
+          "k": "Insiders and human error",
+          "p": "Mostly mistakes, like a spreadsheet sent to the wrong\u00a0person",
+          "at": 3
+        },
+        {
+          "k": "Third parties and extortion",
+          "p": "Breaches at vendors; ransomware that steals\u00a0first",
+          "at": "3:Third parties"
+        }
+      ],
+      "chips": [
+        {
+          "text": "Unapproved generative AI",
+          "at": "4:generative AI"
+        },
+        {
+          "text": "Production copy in test",
+          "at": "5:near miss"
+        },
+        {
+          "text": "No multi-factor authentication",
+          "at": "5:no multi-factor"
+        },
+        {
+          "text": "Contractor, broad access",
+          "at": "5:a contractor account"
+        }
+      ],
+      "once": {
+        "text": "Nothing stolen. Every pattern one step away.",
+        "at": 6
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Two questions, and you need both",
+          "sub": "Security and privacy fail independently",
+          "at": 1
+        },
+        {
+          "text": "Every copy carries the obligations",
+          "sub": "Of the original, from collection to destruction",
+          "at": 2
+        },
+        {
+          "text": "Removing names is not anonymization",
+          "sub": "Pseudonymized data is still personal data",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Map one dataset",
+          "sub": "45 minutes: 6 stages, the gaps and the main\u00a0threat",
+          "at": "0:map one dataset"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Privacy regulations and\u00a0principles",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

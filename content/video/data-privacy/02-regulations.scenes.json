@@ -1,0 +1,326 @@
+{
+  "_note": "What is on screen for each numbered section of 02-regulations.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure, so no segment uses the figure template. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Data Security and Privacy Fundamentals · Lesson 2",
+      "title": "Privacy regulations and principles",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "No office in Europe",
+          "sub": "A US software company",
+          "at": 0
+        },
+        {
+          "text": "Customers in Germany and France",
+          "sub": "Their staff's use of its web app, tracked",
+          "at": 1
+        },
+        {
+          "text": "Does the GDPR apply? Yes.",
+          "sub": "Reach is wider than many expect",
+          "at": "2:Yes"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "Privacy regulations and principles",
+      "items": [
+        {
+          "text": "Controllers, processors and reach",
+          "at": "1:tell controllers"
+        },
+        {
+          "text": "The GDPR's principles and lawful bases",
+          "at": "1:apply the"
+        },
+        {
+          "text": "GDPR rights, breaches and enforcement",
+          "at": "1:in the EU"
+        },
+        {
+          "text": "California, other US states and HIPAA",
+          "at": "1:and the US"
+        }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "Roles and reach",
+      "title": "Roles and reach: <span class=\"grad\">the first two questions</span>",
+      "rows": [
+        {
+          "k": "Controller",
+          "tag": "California: business",
+          "tone": "cyan",
+          "p": "Decides why and how personal data is processed · carries most of the obligations",
+          "at": 1
+        },
+        {
+          "k": "Processor",
+          "tag": "California: service provider",
+          "tone": "violet",
+          "p": "Processes it on a controller's behalf, only on its instructions",
+          "at": 2
+        },
+        {
+          "k": "GDPR",
+          "tag": "Reach",
+          "tone": "green",
+          "apart": true,
+          "p": "Established in the EU · or offers goods or services to people there, or monitors their behavior",
+          "at": "3:The GDPR applies"
+        },
+        {
+          "k": "US state laws",
+          "tag": "Reach",
+          "tone": "green",
+          "p": "Thresholds of revenue or volume of residents' data",
+          "at": 4
+        },
+        {
+          "k": "HIPAA",
+          "tag": "Reach",
+          "tone": "green",
+          "p": "Type of organization, not location of the data",
+          "at": "4:HIPAA applies"
+        }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "The GDPR's principles",
+      "title": "The GDPR's principles: <span class=\"grad\">Article 5</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Lawfulness, fairness and transparency",
+          "p": "A lawful basis; nothing people would not reasonably expect",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Purpose limitation",
+          "p": "Specified, explicit purposes; no incompatible reuse",
+          "tone": "cyan",
+          "at": "2:Purpose limitation"
+        },
+        {
+          "k": "Data minimization",
+          "p": "Adequate, relevant and necessary for the purpose",
+          "tone": "cyan",
+          "at": "2:data minimization"
+        },
+        {
+          "k": "Accuracy",
+          "p": "Correct and up to date; fixed or erased when not",
+          "tone": "green",
+          "at": 3
+        },
+        {
+          "k": "Storage limitation",
+          "p": "Identifiable data kept no longer than the purpose needs",
+          "tone": "green",
+          "at": "3:Storage limitation"
+        },
+        {
+          "k": "Integrity and confidentiality",
+          "p": "Appropriate security, which Article 32 expands on",
+          "tone": "green",
+          "at": "3:Integrity"
+        }
+      ],
+      "note": {
+        "html": "<b>Accountability</b>: the controller must be able to demonstrate all of the above.",
+        "at": 4
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Lawful bases and consent",
+      "title": "Six lawful bases, <span class=\"grad\">chosen before processing begins</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Consent",
+          "p": "A genuine choice; can refuse without detriment",
+          "tone": "amber",
+          "at": 1
+        },
+        {
+          "k": "Contract",
+          "p": "Necessary to perform a contract with the person",
+          "tone": "cyan",
+          "at": "1:Contract"
+        },
+        {
+          "k": "Legal obligation",
+          "p": "Required by law",
+          "tone": "cyan",
+          "at": "1:legal obligation"
+        },
+        {
+          "k": "Vital interests",
+          "p": "Needed to protect someone's life",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Public task",
+          "p": "Official functions, mainly public bodies",
+          "tone": "cyan",
+          "at": "2:Public task"
+        },
+        {
+          "k": "Legitimate interests",
+          "p": "A real interest, necessary, not overridden; shown by a balancing test",
+          "tone": "violet",
+          "at": "2:legitimate interests"
+        }
+      ],
+      "note": {
+        "html": "Valid consent: <b>freely given, specific, informed, unambiguous</b>; as easy to withdraw as to give.",
+        "at": "3:freely given"
+      }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Rights, breaches and enforcement",
+      "title": "Rights, breaches and <span class=\"grad\">enforcement</span>",
+      "rows": [
+        {
+          "k": "Rights",
+          "tag": "For people",
+          "tone": "cyan",
+          "p": "Informed, access, rectification, erasure, restriction, portability, objection",
+          "at": "0:The GDPR gives"
+        },
+        {
+          "k": "1 month",
+          "tag": "To respond",
+          "tone": "cyan",
+          "p": "Without undue delay · +2 months for complex or numerous requests",
+          "at": 1
+        },
+        {
+          "k": "72 hours",
+          "tag": "Breach report",
+          "tone": "amber",
+          "p": "To the supervisory authority, without undue delay and where feasible",
+          "at": "2:seventy-two"
+        },
+        {
+          "k": "Fines",
+          "tag": "Most serious",
+          "tone": "red",
+          "p": "Up to €20 million or 4% of total worldwide annual turnover, whichever is higher",
+          "at": 4
+        },
+        {
+          "k": "Still moving",
+          "tag": "Late 2025",
+          "tone": "violet",
+          "apart": true,
+          "p": "Targeted GDPR amendments proposed by the European Commission · check status",
+          "at": "5:European Commission"
+        }
+      ]
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "The United States",
+      "title": "The US: <span class=\"grad\">no comprehensive federal law</span>",
+      "rows": [
+        {
+          "k": "California",
+          "tag": "CCPA as amended by CPRA",
+          "tone": "cyan",
+          "p": "Know, delete, correct, opt out, limit use of sensitive personal information",
+          "at": 1
+        },
+        {
+          "k": "45 days",
+          "tag": "To respond",
+          "tone": "cyan",
+          "p": "Extendable once by 45 · honor opt-out preference signals such as Global Privacy Control",
+          "at": 2
+        },
+        {
+          "k": "1 January 2026",
+          "tag": "California regulations",
+          "tone": "amber",
+          "p": "Phased in: risk assessments, cybersecurity audits, automated decision-making rules",
+          "at": 3
+        },
+        {
+          "k": "Other states",
+          "tag": "Since 2023",
+          "tone": "green",
+          "p": "Most programs: one baseline for the strictest common requirements, then exceptions",
+          "at": 5
+        },
+        {
+          "k": "HIPAA",
+          "tag": "Covered entities",
+          "tone": "violet",
+          "p": "Access: 30 days, +30 once · breach notice: no later than 60 days",
+          "at": 6
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Role and reach first",
+          "sub": "Controller or processor, and which laws reach you",
+          "at": 1
+        },
+        {
+          "text": "A lawful basis, recorded first",
+          "sub": "Consent only where there is a genuine choice",
+          "at": 2
+        },
+        {
+          "text": "Know your clocks",
+          "sub": "1 month · 72 hours · 45 days · 30 days",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "Including the NIST Privacy Framework and ISO/IEC 27701",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build your obligations map",
+          "sub": "Five steps, ideally with someone from legal",
+          "at": 1
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Data classification and governance",
+        "at": "2:Next up"
+      }
+    }
+  }
+}
