@@ -263,9 +263,12 @@
   }
 
   function renderSignedOut() {
+    var gated = /^(video|lab)$/.test(searchq.get('for') || '');   // arrived from the free-account prompt (assets/learn/gate.js)
     acctBox.innerHTML = '<div class="lx-acct-grid"><div class="lx-acct-card">' +
-      '<h2>Sign in to AiVRIC Learning</h2>' +
-      '<p>An account keeps your progress and knowledge-check answers across devices, and lets you claim a verifiable certificate when you finish a course. Lessons stay open without one.</p>' +
+      (gated ? '<h2>Create your free account</h2>' +
+        '<p>A free account unlocks every lesson video and lab, keeps your progress and knowledge-check answers on any device, and lets you claim a verifiable certificate when you finish a course. Already have one? Sign in the same way.</p>'
+      : '<h2>Sign in to AiVRIC Learning</h2>' +
+        '<p>An account unlocks every lesson video and lab, keeps your progress and knowledge-check answers across devices, and lets you claim a verifiable certificate when you finish a course. The lesson text stays open without one.</p>') +
       (authError ? '<p class="lx-acct-err" role="alert">' + esc(authError) + '</p>' : '') +
       '<form class="lx-acct-form" data-email-form novalidate><label for="lx-email">Work email</label>' +
       '<input id="lx-email" type="email" name="email" autocomplete="email" required placeholder="you@company.com" />' +
@@ -440,7 +443,14 @@
       if (shareBox) window.AivricProfile.mountLanding(shareBox, { keys: keys, data: data });
     });
   }
+  // back to the video or lab that asked for an account (assets/learn/gate.js): once, within the hour, after signing in
+  function returnAfterSignIn() {
+    var r = null; try { r = JSON.parse(localStorage.getItem('lx-return')); localStorage.removeItem('lx-return'); } catch (e) {}
+    if (!r || typeof r.u !== 'string' || !/^\/(?!\/)/.test(r.u) || Date.now() - (+r.t || 0) > 60 * 60 * 1000) return false;
+    location.replace(r.u); return true;
+  }
   start().then(function () {
+    if (acctBox && user && returnAfterSignIn()) return;
     if (acctBox) return renderAccount();
     if (!user) return;
     // catch up on badges now and then (lesson completions check straight away)
