@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 
 const here = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 const repo = join(here, '..');
@@ -187,7 +188,21 @@ function academyHeader(root, path) {
     </header>`;
 }
 
+// The social preview image for a page (tools/og.mjs draws them). Its address carries a hash of the file, because LinkedIn and
+// others keep what they fetched from an address, a failed fetch included, for days: a changed or newly added image gets a
+// new address and is fetched fresh. A page whose image has not been drawn falls back to default.jpg, with a warning.
+const ogSeen = {}, ogMissing = new Set();
+function ogImage(name) {
+  if (!(name in ogSeen)) {
+    const f = join(repo, `assets/og/${name}.jpg`);
+    ogSeen[name] = existsSync(f) ? createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 10) : null;
+  }
+  if (ogSeen[name] === null) { if (name !== 'default') ogMissing.add(name); return name === 'default' ? `${SITE}assets/og/default.jpg` : ogImage('default'); }
+  return `${SITE}assets/og/${name}.jpg?v=${ogSeen[name]}`;
+}
+
 function page({ path, title, desc, body, data, ld, crumbs, image, noindex, css = [], js = [] }) {
+  const ogImg = ogImage(image || 'default');
   const depth = path.split('/').length - 1;
   const root = '../'.repeat(depth);
   const canonical = SITE + path.replace(/index\.html$/, '');
@@ -207,13 +222,16 @@ function page({ path, title, desc, body, data, ld, crumbs, image, noindex, css =
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:site_name" content="AiVRIC Learning" />
-    <meta property="og:image" content="${SITE}assets/og/${image || 'default'}.jpg" />
+    <meta property="og:image" content="${ogImg}" />
+    <meta property="og:image:secure_url" content="${ogImg}" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(title)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(desc)}" />
-    <meta name="twitter:image" content="${SITE}assets/og/${image || 'default'}.jpg" />
+    <meta name="twitter:image" content="${ogImg}" />
 ${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name="theme-color" content="#050c18" />
     <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="${root}assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -934,4 +952,5 @@ COMMIT;
   writeFileSync(join(repo, 'supabase/learn-catalog.sql'), sql);
   console.log(`answer keys: ${certifiable.length} courses, ${Object.values(keys).reduce((n, k) => n + k.lessons.length, 0)} lessons -> supabase/learn-catalog.sql`);
 }
+if (ogMissing.size) console.warn(`WARNING: no social preview image for ${[...ogMissing].join(', ')}: those pages use default.jpg. Run node tools/og.mjs.`);
 console.log(`built ${written} pages`);
