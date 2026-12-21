@@ -155,6 +155,49 @@
   document.addEventListener('lx:progress', onChange);
   addEventListener('pagehide', function () { if (timer) flush(); });
 
+  /* ---- lab results sync: best score and runs per lab (table learn_lab_results, written by record_lab_run) ---- */
+  var LABS = 'aivric.labs.v1', labsOff = false;
+  function labStore() { try { var x = JSON.parse(localStorage.getItem(LABS)); return x && x.labs ? x : { labs: {} }; } catch (e) { return { labs: {} }; } }
+  function recordLab(slug, pct, runs, at) {
+    if (!user || !sbc || labsOff) return Promise.resolve(false);
+    inflight = inflight.then(function () {
+      return sbc.rpc('record_lab_run', { p_lab: slug, p_pct: pct, p_runs: Math.max(1, runs || 1), p_at: at ? new Date(at).toISOString() : null });
+    }).then(function (r) { if (r && r.error) throw r.error; return true; })
+      .catch(function (e) { console.warn('AiVRIC Learning: could not save the lab result to your account', e); return false; });
+    return inflight;
+  }
+  // a lab finished here: save it to the account, then check for badges
+  document.addEventListener('lx:lab', function (e) {
+    var d = e.detail || {}; if (!user || !d.slug) return;
+    var m = labStore().labs[d.slug] || {};
+    recordLab(d.slug, d.pct, m.runs || 1, Date.now()).then(function (ok) { if (ok) award(); });
+  });
+  // account → browser (best score and runs), then browser → account for what the account is missing
+  function pullLabs() {
+    if (labsOff) return Promise.resolve(0);
+    return sbc.from('learn_lab_results').select('lab_slug,best_pct,runs,best_at').then(function (r) {
+      if (r.error) { labsOff = true; throw r.error; }   // not set up in the database yet
+      var st = labStore(), changed = false, remote = {};
+      r.data.forEach(function (row) {
+        remote[row.lab_slug] = row;
+        var m = st.labs[row.lab_slug] || (st.labs[row.lab_slug] = { runs: 0, best: null, run: null });
+        if (!m.best || row.best_pct > m.best.pct) { m.best = { pct: row.best_pct, t: Date.parse(row.best_at) || Date.now() }; changed = true; }
+        if ((m.runs || 0) < row.runs) { m.runs = row.runs; changed = true; }
+      });
+      if (changed) {
+        try { localStorage.setItem(LABS, JSON.stringify(st)); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('lx:labs', { detail: { synced: true } }));
+        document.dispatchEvent(new CustomEvent('lx:progress', { detail: { refresh: true } }));   // the menu shows lab scores
+      }
+      var push = Object.keys(st.labs).filter(function (k) {
+        var m = st.labs[k], t = remote[k];
+        return m.best && (!t || m.best.pct > t.best_pct || (m.runs || 0) > t.runs);
+      });
+      return push.reduce(function (pr, k) { var m = st.labs[k]; return pr.then(function () { return recordLab(k, m.best.pct, m.runs, m.best.t); }); }, Promise.resolve())
+        .then(function () { return push.length; });
+    }).catch(function (e) { console.warn('AiVRIC Learning: lab results are not saved to accounts yet', e); return 0; });
+  }
+
   // account → browser, then browser → account for anything the account is missing
   function pull() {
     return sbc.from('learn_progress').select('course_slug,lesson_slug,done,answers,completed_at,updated_at').then(function (r) {
@@ -206,6 +249,8 @@
       if (!user) return null;
       claimReferral();
       return pull().then(function (hereChanged) {
+        return pullLabs().then(function (pushed) { if (pushed) award(); return hereChanged; });
+      }).then(function (hereChanged) {
         var flag = 'lx-acct-reloaded';
         if (hereChanged && !sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, '1'); location.reload(); }
         else sessionStorage.removeItem(flag);

@@ -160,6 +160,18 @@
       '<p class="pf-sub">' + plural(active, 'learning day') + ' in the last six months</p>';
   }
 
+  // the labs a learner has run: best score and runs; for the owner, an invitation when there are none yet
+  function labsCard(s, owner) {
+    var labs = s.labs || [];
+    if (!owner && !labs.length) return '';
+    return '<div class="pf-card"><div class="pf-card-h"><h3>Labs</h3><a href="' + ROOT + 'labs/">All labs</a></div>' +
+      (labs.length ? '<ul class="pf-labs">' + labs.map(function (l) {
+        return '<li><a href="' + ROOT + 'labs/' + esc(l.slug) + '/"><b>' + esc(l.title) + '</b><small>Best ' + l.best + '%' + (l.strong ? ' · in command' : '') +
+          (owner ? ' · ' + plural(l.runs || 1, 'run') : '') + '</small><span class="pf-bar" style="--p:' + l.best + '%"><i></i></span></a></li>';
+      }).join('') + '</ul>' : '<p class="pf-empty-sm">Run a tabletop exercise: decisions against the clock, and an after-action report at the end.</p>') +
+      (owner && s.labs_total ? '<p class="pf-sub">' + (s.labs_done || 0) + ' of ' + s.labs_total + ' labs finished</p>' : '') + '</div>';
+  }
+
   function achievements(d, limit) {
     var items = (d.badges || []).map(function (b) { var def = B.byId(b.id); return def && { t: b.earned_at, html: B.svg(def, { size: 44, uid: 'a' + b.id }), title: def.title, sub: B.TIERS[def.tier].name + ' badge', act: 'share-badge', id: b.id }; })
       .concat((d.certificates || []).map(function (c) { return { t: c.issued_at, html: certSeal('ac' + c.id, 44), title: c.title, sub: 'Certificate · ' + c.score + '%', act: 'share-cert', id: c.id }; }))
@@ -247,12 +259,13 @@
       '<div class="pf-col">' +
         (cont ? '<a class="pf-card pf-continue" href="' + ROOT + cont.k.url + cont.next.slug + '/"><div><p class="pf-k">Continue learning</p><h3>' + esc(cont.c.title) + '</h3><p class="pf-sub">Next: ' + esc(cont.next.title) + '</p>' +
           '<span class="pf-bar" style="--p:' + Math.round(100 * cont.c.done / cont.c.lessons) + '%"><i></i></span><p class="pf-sub">' + cont.c.done + ' of ' + cont.c.lessons + ' lessons</p></div><span class="pf-go">' + ic('arrow') + '</span></a>'
-          : '<a class="pf-card pf-continue" href="' + ROOT + 'platform/"><div><p class="pf-k">Start something new</p><h3>Pick your next course</h3><p class="pf-sub">Ten free courses, each with a certificate.</p></div><span class="pf-go">' + ic('arrow') + '</span></a>') +
+          : '<a class="pf-card pf-continue" href="' + ROOT + 'platform/"><div><p class="pf-k">Start something new</p><h3>Pick your next course</h3><p class="pf-sub">' + Object.keys(st.keys).length + ' free courses, each with a certificate.</p></div><span class="pf-go">' + ic('arrow') + '</span></a>') +
         '<div class="pf-card"><div class="pf-card-h"><h3>Within reach</h3><a href="#badges" data-tab-link="badges">All badges</a></div>' +
           (close.length ? '<ul class="pf-next">' + close.map(function (x) {
             var n = x.b.need(s);
             return '<li>' + B.svg(x.b, { earned: false, size: 52, uid: 'n' + x.b.id }) + '<div><b>' + esc(x.b.title) + '</b><small>' + esc(x.b.how) + '</small><span class="pf-bar" style="--p:' + Math.round(100 * x.r) + '%"><i></i></span></div><em>' + Math.min(n[0] || 0, n[1]) + '/' + n[1] + '</em></li>';
           }).join('') + '</ul>' : '<p class="pf-empty-sm">You\'ve earned every badge that tracks progress. Remarkable.</p>') + '</div>' +
+        labsCard(s, true) +
         '<div class="pf-card"><div class="pf-card-h"><h3>Learning activity</h3><span class="pf-sub">' + ic('flame') + ' ' + plural(s.streak_current || 0, 'day') + ' streak</span></div>' + heatmap(s.activity) + '</div>' +
       '</div>' +
       '<div class="pf-col">' +
@@ -565,6 +578,7 @@
     return '<div class="pf-grid"><div class="pf-col">' +
       (p.bio ? '<div class="pf-card"><div class="pf-card-h"><h3>About</h3></div><p class="pf-bio">' + esc(p.bio) + '</p></div>' : '') +
       ((d.certificates || []).length ? '<div class="pf-card"><div class="pf-card-h"><h3>Certificates</h3><a href="#certificates" data-tab-link="certificates">All</a></div><div class="pf-certs pf-certs-1">' + certCard(d.certificates[0], d, false) + '</div></div>' : '') +
+      labsCard(d.stats || {}, false) +
       '</div><div class="pf-col"><div class="pf-card"><div class="pf-card-h"><h3>Recent achievements</h3></div>' + achievements(d, 8) + '</div></div></div>';
   }
 
