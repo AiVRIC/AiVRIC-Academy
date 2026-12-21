@@ -452,3 +452,27 @@ a.lx-mod:hover { box-shadow: inset 0 0 0 1px rgba(0,209,255,.45); background: rg
 
 /* the kit's `.sx-page a { color: inherit }` outranks `.sx-btn-primary { color }`: keep dark text on the bright buttons */
 .sx-page a.sx-btn-primary, .sx-page a.sx-btn-primary:hover { color: #04101f; }
+
+/* ---- the free-account prompt (assets/learn/gate.js) ----------------------------------------------- */
+html.lx-gate-open { overflow: hidden; }
+.lx-gate { width: min(520px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 0; overflow: auto;
+  border-radius: 24px; color: var(--sx-ink); font-family: var(--sx-ui); background: transparent; }
+.lx-gate::backdrop { background: rgba(2, 6, 14, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lx-gate[open] { animation: lx-gate-in .3s var(--sx-ease); }
+@keyframes lx-gate-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.lx-gate-card { position: relative; padding: 34px 32px 22px; border-radius: 24px;
+  background: radial-gradient(120% 80% at 50% -10%, rgba(0, 209, 255, .13), transparent 60%), var(--lx-surface);
+  box-shadow: inset 0 0 0 1px var(--sx-line-2), 0 40px 120px -30px rgba(0, 0, 0, .9); }
+.lx-gate h2 { margin: 14px 0 0; font: 600 clamp(24px, 4vw, 30px)/1.15 var(--sx-display); color: var(--lx-strong); }
+.lx-gate p { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--sx-ink-2); }
+.lx-gate-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.lx-gate-act .sx-btn { flex: 1 1 auto; justify-content: center; }
+.lx-gate p.lx-gate-fine { margin-top: 16px; font-size: 13.5px; line-height: 1.5; color: var(--sx-ink-3); }
+.lx-gate-later { display: block; margin: 14px auto 0; padding: 6px 10px; border: 0; background: none; cursor: pointer; font: 500 14px/1 var(--sx-ui); color: var(--sx-ink-3); }
+.lx-gate-later:hover { color: var(--sx-ink); }
+.lx-gate-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: var(--sx-ink-3); background: transparent; }
+.lx-gate-x:hover { color: var(--sx-ink); background: rgba(var(--lx-fg), .06); }
+.lx-gate-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lx-gate-x:focus-visible, .lx-gate-later:focus-visible { outline: 2px solid var(--sx-cyan); outline-offset: 2px; }
+@media (max-width: 560px) { .lx-gate-card { padding: 30px 20px 18px; } .lx-gate-act .sx-btn { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .lx-gate[open] { animation: none; } }

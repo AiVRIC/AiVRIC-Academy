@@ -3,7 +3,9 @@
    exercise in its place: injects on a scenario clock, decisions that cannot be undone, consequences that carry forward
    through flags and meters, and an after-action report at the end.
    Storage: localStorage "aivric.labs.v1" = { labs: { <slug>: { run: { picks, stage, team }, best: { pct, t }, runs } } }.
-   Everything is derived by replaying the picks, so a run can be resumed or reviewed at any point. */
+   Everything is derived by replaying the picks, so a run can be resumed or reviewed at any point.
+   A visitor without an account can run one lab (their first); starting any other asks them to create a free account
+   (assets/learn/gate.js). Signed-in learners can run them all. */
 (function () {
   'use strict';
   var data = {};
@@ -68,7 +70,9 @@
     if (mine.best) bits.push('<span class="lx-chip is-cyan"><span class="lx-dot"></span>Your best: ' + mine.best.pct + '%</span>');
     if (mine.runs) bits.push('<span class="lx-chip">' + mine.runs + ' run' + (mine.runs > 1 ? 's' : '') + ' completed</span>');
     var midway = mine.run && Object.keys(mine.run.picks || {}).length && !mine.run.done;
-    slot.innerHTML = bits.join('') + (midway ? '<button type="button" class="lab-link" data-lab-fresh>Start over instead</button>' : '');
+    slot.innerHTML = bits.join('') + (midway ? '<button type="button" class="lab-link" data-lab-fresh>Start over instead</button>' : '') +
+      (window.AivricGate && window.AivricGate.check('lab', lab.slug) === 'locked' ? '<p class="lab-gate-note">You\u2019ve used your free lab. <a href="' +
+        window.AivricGate.account('lab') + '" data-lab-gate>Create a free account</a> to run this one and every other lab.</p>' : '');
     start.firstChild.nodeValue = midway ? 'Resume the exercise ' : mine.runs ? 'Run it again ' : 'Start the exercise ';
     start.setAttribute('data-resume', midway ? '1' : '');
   }
@@ -211,9 +215,13 @@
   }
 
   /* ---------------- wiring ---------------- */
+  // a visitor gets one free lab; any other start shows the free-account prompt
+  var mayRun = function () { return !window.AivricGate || window.AivricGate.allow('lab', lab.slug); };
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
     var b;
+    if (t.closest('[data-lab-gate]')) { e.preventDefault(); window.AivricGate.show('lab', lab.slug); return; }
+    if (t.closest('[data-lab-start], [data-lab-fresh], [data-lab-again]') && !mayRun()) { e.preventDefault(); return; }
     if ((b = t.closest('[data-lab-start]'))) { e.preventDefault(); begin(b.getAttribute('data-resume') === '1'); return; }
     if (t.closest('[data-lab-fresh]')) { mine.run = null; save(); begin(false); return; }
     if (!run) return;

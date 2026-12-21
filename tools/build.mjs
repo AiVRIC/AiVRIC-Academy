@@ -27,9 +27,11 @@ const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStar
 // The videos are for watching here, not for saving: the player offers no download (controlslist), assets/learn/video.js takes
 // away the right-click "Save video as", and nothing on the page links to the file. Someone who digs the address out of the
 // page can still fetch it; closing that needs the host to refuse requests that do not come from the academy.
+// The address sits in data-src: video.js attaches it only when assets/learn/gate.js lets the learner watch (signed in, or a
+// visitor's one free video), so the page needs its scripts to play.
 const videoFrame = (vid, cover, label, fallback = 'The transcript is below the player.') => `<div class="lx-video-frame">
               <video controls controlslist="nodownload" playsinline preload="none" poster="${cover}" width="1920" height="1080">
-                <source src="${vid.url}" type="video/mp4" />
+                <source data-src="${vid.url}" type="video/mp4" />
                 <p>Your browser cannot play this video. ${fallback}</p>
               </video>
               <button type="button" class="lx-video-play" data-video-play aria-label="${esc(label)}">
@@ -431,7 +433,7 @@ ${LABS.length ? `      <section class="sx-section" aria-labelledby="lx-labs-h">
             <h2 class="sx-h" id="lx-how-h">Read. Check. <span class="sx-grad">Certify.</span></h2>
           </div>
           <div class="lx-how" data-reveal>
-            <div><p class="lx-how-n">01 · LEARN</p><h3>Every lesson is open</h3><p>No sign-up to read. Lessons are written by practitioners, cite the frameworks they draw on, and end with something to try on your own program.</p></div>
+            <div><p class="lx-how-n">01 · LEARN</p><h3>Every lesson is open</h3><p>No sign-up to read. Lessons are written by practitioners, cite the frameworks they draw on, and end with something to try on your own program. Your first lesson video and lab need no account either; a free one unlocks the rest.</p></div>
             <div><p class="lx-how-n">02 · CHECK</p><h3>Knowledge checks as you go</h3><p>A short check closes each lesson, with the reasoning behind every answer. Progress is saved in this browser, and to your account on every device once you <a href="account/">sign in</a>.</p></div>
             <div><p class="lx-how-n">03 · CERTIFY</p><h3>Earn a certificate</h3><p>Finish every lesson in a course with 80% across its knowledge checks, then <a href="account/">sign in</a> and claim a certificate with an ID anyone can verify.</p></div>
           </div>
@@ -514,7 +516,7 @@ for (const lab of LABS) {
   page({
     path: `${lab.url}index.html`,
     title: `${lab.title} — ${lab.eyebrow} | AiVRIC Learning`,
-    desc: lab.summary, css: ['labs'], js: ['labs'],
+    desc: lab.summary, css: ['labs'], js: ['gate', 'labs'],
     data: { lab: playable, root },
     crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url]],
     ld: [{ '@type': 'LearningResource', name: lab.title, description: lab.summary, url: SITE + lab.url, isAccessibleForFree: true, timeRequired: `PT${lab.minutes}M`, learningResourceType: 'Simulation', educationalLevel: lab.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
@@ -644,7 +646,7 @@ for (const c of COURSES) {
     path: `${c.url}index.html`,
     title: `${c.title} — AiVRIC Learning`,
     desc: c.summary, data: catalogData(),
-    css: feat ? ['video'] : [], js: feat ? ['video'] : [],
+    css: feat ? ['video'] : [], js: feat ? ['gate', 'video'] : [],
     crumbs: [['AiVRIC Learning', ''], [sch.name, `${c.school}/`], [c.title, c.url]],
     ld: [{ '@type': 'Course', name: c.title, description: c.summary, url: SITE + c.url, isAccessibleForFree: true, inLanguage: 'en', educationalLevel: c.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
     body: `
@@ -750,7 +752,7 @@ for (const c of COURSES) {
       title: `${l.title} — ${c.short || c.title} | AiVRIC Learning`,
       desc: l.summary,
       data: { course: c.slug, lesson: l.slug, title: l.title, checks: checks.map((q) => ({ answer: q.answer })), tldr, activities: acts },
-      css: vid ? ['video'] : [], js: vid ? ['video'] : [],
+      css: vid ? ['video'] : [], js: vid ? ['gate', 'video'] : [],
       crumbs: [['AiVRIC Learning', ''], [sch.name, `${c.school}/`], [c.title, c.url], [l.title, `${c.url}${l.slug}/`]],
       ld: [...(vid ? [{ '@type': 'VideoObject', name: `${l.title} (${c.short || c.title})`, description: l.summary, thumbnailUrl: `${SITE}assets/learn/video/${c.slug}/${l.slug}.jpg`, uploadDate: vid.published,
         duration: `PT${Math.floor(vid.duration / 60)}M${Math.round(vid.duration % 60)}S`, embedUrl: `${SITE}${c.url}${l.slug}/#video`, isAccessibleForFree: true, inLanguage: 'en' }] : []), { '@type': 'LearningResource', name: l.title, description: l.summary, url: `${SITE}${c.url}${l.slug}/`, isAccessibleForFree: true, timeRequired: `PT${l.minutes}M`, learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: c.title, url: SITE + c.url }, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
