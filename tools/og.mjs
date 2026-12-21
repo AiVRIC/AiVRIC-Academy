@@ -60,7 +60,7 @@ const jobs = [
   ...certs.map((c) => ({ file: `cert-${c.slug}`, html: card({ art: B.svg({ id: 'cert', title: 'Certificate', tier: 'gold', icon: 'medal' }, { size: 360, uid: 'c' }), eyebrow: 'Certificate earned',
     title: c.title, sub: 'A verified AiVRIC Learning certificate. The course is free: earn yours.', chips: [`${c.lessons} lessons`, c.hours, `${c.pass}% to certify`].filter(Boolean), cta: 'Start free at academy.aivric.com' }) })),
   ...B.BADGES.map((b) => ({ file: `badge-${b.id}`, html: card({ art: B.svg(b, { size: 360, uid: 'b' }), eyebrow: `${B.TIERS[b.tier].name} badge unlocked`,
-    title: b.title, sub: b.what, chips: [`+${b.xp} XP`, '17 badges to collect', 'Free courses'], cta: 'Learn free at academy.aivric.com' }) })),
+    title: b.title, sub: b.what, chips: [`+${b.xp} XP`, `${B.BADGES.length} badges to collect`, 'Free courses'], cta: 'Learn free at academy.aivric.com' }) })),
   { file: 'profile', html: card({ art: profileArt, eyebrow: 'Learner profile', title: 'Certificates, badges and progress', sub: 'Free courses in governance, risk, compliance and AI assurance.', chips: ['Verifiable certificates', 'Badges', 'Streaks'], cta: 'Join free at academy.aivric.com' }) },
   { file: 'default', html: card({ art: B.svg('grand-master', { size: 360, uid: 'd' }), eyebrow: 'AiVRIC Learning', title: 'Learn the work. Then prove it.', sub: 'Free, practitioner-written courses in governance, risk, compliance and AI assurance.', chips: ['10 courses', 'Certificates', 'Badges'], cta: 'Start free at academy.aivric.com' }) },
 ];

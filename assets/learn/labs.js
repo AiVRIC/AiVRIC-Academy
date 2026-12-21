@@ -3,6 +3,7 @@
    exercise in its place: injects on a scenario clock, decisions that cannot be undone, consequences that carry forward
    through flags and meters, and an after-action report at the end.
    Storage: localStorage "aivric.labs.v1" = { labs: { <slug>: { run: { picks, stage, team }, best: { pct, t }, runs } } }.
+   Signed in, the best score and the number of runs are also saved to the account (account.js, on the lx:lab event).
    Everything is derived by replaying the picks, so a run can be resumed or reviewed at any point.
    A visitor without an account can run one lab (their first); starting any other asks them to create a free account
    (assets/learn/gate.js). Signed-in learners can run them all. */
@@ -22,7 +23,18 @@
   if (!lab || !app) return;
   var ROOT = data.root || '';
   var mine = store.labs[lab.slug] || (store.labs[lab.slug] = { runs: 0, best: null, run: null });
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  // take in results saved since this page loaded (another tab, or the account): the best score and the most runs win
+  function absorb() {
+    var cur = null; try { cur = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!cur || !cur.labs) return;
+    Object.keys(cur.labs).forEach(function (k) {
+      var a = cur.labs[k], m = store.labs[k];
+      if (!m) { store.labs[k] = a; return; }
+      if (a.best && (!m.best || a.best.pct > m.best.pct)) m.best = a.best;
+      if ((a.runs || 0) > (m.runs || 0)) m.runs = a.runs;
+    });
+  }
+  function save() { absorb(); try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var paras = function (a) { return (a || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); };
   var track = function (name, extra) { try { if (window.gtag) window.gtag('event', name, Object.assign({ lab: lab.slug }, extra || {})); } catch (e) {} };
@@ -245,5 +257,7 @@
     if (t.closest('[data-lab-print]')) { window.print(); return; }
     if (t.closest('[data-lab-again]')) { mine.run = null; save(); begin(false); return; }
   });
+  // results arrived from the account: show them on the briefing
+  document.addEventListener('lx:labs', function () { absorb(); if (!run) briefing(); });
   briefing();
 })();
