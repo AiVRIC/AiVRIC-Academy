@@ -619,6 +619,8 @@ ${(lab.terms || []).length ? `        <h2>Terms the group will need</h2>
 }
 
 /* ============================== course pages ============================== */
+// how many knowledge-check questions a lesson has: learn.js counts a lesson complete once every one is answered
+const qCount = (c, l) => (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).length;
 for (const c of COURSES) {
   const root = '../../';
   const sch = schoolOf(c);
@@ -626,7 +628,7 @@ for (const c of COURSES) {
   const first = order[0];
   const syllabus = (c.lessons || []).map((l, i) => {
     const inner = `<span class="lx-mod-n"><span>${String(i + 1).padStart(2, '0')}</span></span><span><h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p></span><span class="lx-mod-t">${l.ready ? `${l.minutes} min${videoFor(c.slug, l.slug) ? ' · video' : ''}` : 'In writing'}</span>`;
-    return l.ready ? `<a class="lx-mod" href="${l.slug}/" data-course="${c.slug}" data-lesson="${l.slug}">${inner}</a>` : `<div class="lx-mod is-locked">${inner}</div>`;
+    return l.ready ? `<a class="lx-mod" href="${l.slug}/" data-course="${c.slug}" data-lesson="${l.slug}" data-q="${qCount(c, l)}">${inner}</a>` : `<div class="lx-mod is-locked">${inner}</div>`;
   }).join('\n            ');
   const certifiable = c.status === 'live' && c.lessons.length && c.lessons.every((l) => l.ready);
   const nq = certifiable ? c.lessons.reduce((n, l) => n + (json(`content/${c.school}/${c.slug}/${l.slug}.json`).checks || []).length, 0) : 0;
@@ -698,7 +700,7 @@ for (const c of COURSES) {
     const ri = ready.indexOf(l), prev = ready[ri - 1], next = ready[ri + 1];
     const nextAll = c.lessons[i + 1];
     const rail = c.lessons.map((x, j) => x.ready
-      ? `<li><a href="../${x.slug}/" data-course="${c.slug}" data-lesson="${x.slug}"${x.slug === l.slug ? ' aria-current="page"' : ''}><span class="lx-rail-n"><span>${j + 1}</span></span><span>${esc(x.title)}</span></a></li>`
+      ? `<li><a href="../${x.slug}/" data-course="${c.slug}" data-lesson="${x.slug}" data-q="${qCount(c, x)}"${x.slug === l.slug ? ' aria-current="page"' : ''}><span class="lx-rail-n"><span>${j + 1}</span></span><span>${esc(x.title)}</span></a></li>`
       : `<li><a aria-disabled="true" style="opacity:.45;pointer-events:none"><span class="lx-rail-n"><span>${j + 1}</span></span><span>${esc(x.title)}</span></a></li>`).join('');
     const bridges = existsSync(join(repo, `content/${c.school}/${c.slug}/bridges.json`)) ? json(`content/${c.school}/${c.slug}/bridges.json`) : {};
     const b = bridges[l.slug] || meta.bridge;
@@ -786,8 +788,9 @@ ${lessonBody}
               <p>Answer every question to complete the lesson. Answers count toward the course certificate, and are saved to your account when you're <a href="${root}account/">signed in</a>.</p>
               <span>
                 <button type="button" class="sx-btn sx-btn-ghost" data-retry style="cursor:pointer;font:inherit">Try again</button>
-                <button type="button" class="sx-btn sx-btn-primary" data-complete disabled style="cursor:pointer;font:inherit">Complete the lesson <span class="sx-arrow" aria-hidden="true">✓</span></button>
-                <span class="lx-done" data-complete-msg hidden>✓ Lesson complete</span>
+                <span class="lx-done" data-complete-msg hidden role="status">✓ Lesson complete</span>
+                ${next ? `<a class="sx-btn sx-btn-primary" data-complete-next href="../${next.slug}/" hidden>Next lesson <span class="sx-arrow" aria-hidden="true">→</span></a>`
+                  : `<a class="sx-btn sx-btn-primary" data-complete-next href="../" hidden>Finish the course <span class="sx-arrow" aria-hidden="true">→</span></a>`}
               </span>
             </div>
           </section>` : ''}
