@@ -1,0 +1,303 @@
+{
+  "_note": "What is on screen for each numbered section of 06-dpia.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 uses the lesson's own figure, the screening flow. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 6 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 6",
+      "title": "Impact assessments: screening, running and approving a DPIA",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A new feature monitors employees",
+          "at": 0
+        },
+        {
+          "text": "The engineering lead: it needs no DPIA",
+          "sub": "Encryption and access controls bring its risk score down to Low",
+          "at": 1
+        },
+        {
+          "text": "It is still a system that monitors employees",
+          "sub": "Encrypting it does not change what it is",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 10",
+      "title": "Impact assessments: screening, running and approving a DPIA",
+      "items": [
+        {
+          "text": "Why the trigger is the processing, not the score",
+          "at": "1:what triggers"
+        },
+        {
+          "text": "A screening questionnaire with 3 outcomes",
+          "at": "1:how to screen"
+        },
+        {
+          "text": "What a DPIA contains, and who is consulted",
+          "at": "1:what it contains"
+        },
+        {
+          "text": "Staged approval and prior consultation",
+          "at": "1:how approval"
+        }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Trigger: processing, not score",
+      "title": "The trigger is the processing, <span class=\"grad\">not the score</span>",
+      "left": {
+        "tag": "Tempting",
+        "k": "Trigger on the risk score",
+        "tone": "amber",
+        "at": "1:It's tempting",
+        "items": [
+          {
+            "text": "An output of analysis that has not happened yet",
+            "at": "1:But the score"
+          },
+          {
+            "text": "So someone has to guess it",
+            "at": "1:someone has to guess"
+          },
+          {
+            "text": "A score can be argued down with controls",
+            "at": 2
+          }
+        ]
+      },
+      "right": {
+        "tag": "The legal test",
+        "k": "Trigger on the processing",
+        "tone": "green",
+        "at": "2:the legal test",
+        "items": [
+          {
+            "text": "Who it concerns, what it does to them, and at what scale",
+            "at": "2:who it concerns"
+          },
+          {
+            "text": "DPIA screening: a short, recorded test, asked before any risk is scored",
+            "at": "3:DPIA screening"
+          },
+          {
+            "text": "Decides: a full impact assessment, a limited one or none",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "Risk scoring happens <b>inside the DPIA</b>, once screening says one is needed.",
+        "at": "4:Risk scoring happens"
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The screening questionnaire",
+      "title": "Screening: <span class=\"grad\">three outcomes, and always a record</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:the screening questionnaire"
+      },
+      "notes": [
+        {
+          "text": "9 criteria: 2 or more usually needs\u00a0a\u00a0DPIA",
+          "at": "0:nine criteria"
+        },
+        {
+          "text": "Plain questions a product manager can\u00a0answer",
+          "at": "1:plain questions"
+        },
+        {
+          "text": "Runs when a record of processing entry is created or materially changed",
+          "at": 2
+        },
+        {
+          "text": "Without the rule, the easy way out is not\u00a0to\u00a0find\u00a0out",
+          "at": "3:Without it"
+        }
+      ]
+    },
+    "5": {
+      "template": "hub",
+      "chapter": "What a DPIA contains",
+      "title": "What a DPIA contains, <span class=\"grad\">and who is consulted</span>",
+      "center": "A DPIA",
+      "center_sub": "Article 35: 4 parts",
+      "spokes": [
+        {
+          "k": "Description",
+          "p": "From the record of processing entry",
+          "at": 1
+        },
+        {
+          "k": "Necessity and proportionality",
+          "p": "Less data, or a less intrusive method?",
+          "at": "1:Necessity and proportionality"
+        },
+        {
+          "k": "Risks to individuals",
+          "p": "Harm to the person, not the company",
+          "at": 2
+        },
+        {
+          "k": "Measures",
+          "p": "An owner, a date and evidence",
+          "at": "2:And measures"
+        }
+      ],
+      "chips": [
+        {
+          "text": "The DPO's advice",
+          "at": 4
+        },
+        {
+          "text": "The individuals' views",
+          "at": "4:The views"
+        },
+        {
+          "text": "The builders and suppliers",
+          "at": "4:And the builders"
+        }
+      ],
+      "once": {
+        "text": "Written after launch, the assessment is late",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "Approval and prior consultation",
+      "title": "Five approval stages, <span class=\"grad\">then the last gate</span>",
+      "steps": [
+        {
+          "k": "System owner",
+          "p": "The description is accurate",
+          "at": 1
+        },
+        {
+          "k": "Privacy",
+          "p": "It follows the methodology",
+          "at": "1:Privacy"
+        },
+        {
+          "k": "Security",
+          "p": "Measures exist and are\u00a0validated",
+          "at": "1:Security confirms"
+        },
+        {
+          "k": "Legal",
+          "p": "Legal analysis, contracts and\u00a0transfers",
+          "at": 2
+        },
+        {
+          "k": "Executive",
+          "p": "Accepts the residual risk",
+          "at": "2:And the executive"
+        }
+      ],
+      "note": {
+        "html": "Prior consultation: Corvane's threshold is residual <b>severity 4 or more and likelihood 3 or more</b>.",
+        "at": "5:Corvane writes"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "AI: a worked case",
+      "title": "A worked case: <span class=\"grad\">Corvane's rota-suggestion feature</span>",
+      "rows": [
+        {
+          "k": "Screening",
+          "tag": "Outcome: full DPIA",
+          "tone": "red",
+          "p": "3 answers Yes; a 4th Unknown, counted as Yes",
+          "at": "1:Three answers"
+        },
+        {
+          "k": "Necessity",
+          "tag": "Data reduced",
+          "tone": "green",
+          "p": "Absence reasons removed from the model's inputs: severity lowered",
+          "at": 2
+        },
+        {
+          "k": "Consultation",
+          "tag": "A missed risk",
+          "tone": "violet",
+          "p": "A staff forum: part-time staff kept getting the unpopular shifts",
+          "at": 3
+        },
+        {
+          "k": "Residual risk",
+          "tag": "Score 6, Moderate",
+          "tone": "amber",
+          "p": "The assessment pack went to customers: as controllers, the DPIA duty is theirs",
+          "at": 4
+        },
+        {
+          "k": "Model update",
+          "tag": "Back to screening",
+          "tone": "cyan",
+          "p": "A model update changes the processing",
+          "apart": true,
+          "at": 5
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "The trigger is the processing, not the score",
+          "sub": "Screen first; Partial and Unknown count as Yes",
+          "at": 1
+        },
+        {
+          "text": "A DPIA must be able to change the design",
+          "sub": "Written after launch, it is late",
+          "at": 2
+        },
+        {
+          "text": "The DPO advises, and does not accept risk",
+          "sub": "Prior consultation is the last gate before processing starts",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Build and test a screening questionnaire",
+          "sub": "10 to 20 plain questions, weighted; test on 3 activities",
+          "at": "0:build and test"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Controls and the Statement\u00a0of\u00a0Applicability",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
