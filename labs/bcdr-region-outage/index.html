@@ -198,6 +198,7 @@
             <p>Production runs in one region of the primary cloud: booking, tracking, the customer API and the order feed that passes each booking to the distribution centers. The second cloud holds a warm standby, a smaller copy of the platform whose database is replicated from the primary continuously. The warehouse system runs on its own servers, so the sites can keep working through the orders they already hold. Without the platform they get no new orders, cannot produce the manifest that a carrier's driver signs for a load, and cannot send customers a tracking update.</p>
             <p>The risk appetite says that outages of the platform are not acceptable, and sets the tolerance: restored within 4 hours, with no more than 15 minutes of data lost. Risk R-03 in the register, loss of the primary cloud region, is owned by the CTO and rated within tolerance on the strength of three controls: the standby, a failover test every 12 months, and manual procedures at the sites that are drilled every year.</p>
             <p>The continuity plan lets the crisis lead declare a major incident and invoke the plan, which convenes the crisis management team under Daniel Mercer, the COO. Priya Nair, the CTO, owns the platform. Hannah Lindqvist, the VP of Operations, runs the four distribution centers. Leila Haddad is the head of customer support and owns the status page, and Ilse Brandt is the privacy lead. It is a Monday in peak season, forecast to be the busiest shipping day of the year: about 41,000 consignments are due to leave the sites, nearly three times a normal day. At 09:42 your phone rings.</p>
+            
             <h2>Terms you will use</h2>
             <ul class="lab-rules"><li><b style="color:var(--sx-ink)">Business impact analysis (BIA).</b> The study that works out what each activity is worth to the business over time, and so which services must come back first and how fast.</li><li><b style="color:var(--sx-ink)">Maximum tolerable period of disruption (MTPD).</b> The point after which being without an activity becomes unacceptable to the business; some guides call it maximum tolerable downtime.</li><li><b style="color:var(--sx-ink)">Recovery time objective (RTO).</b> The target time for restoring a service after it fails, set shorter than the MTPD so that there is a margin.</li><li><b style="color:var(--sx-ink)">Recovery point objective (RPO).</b> The most data, measured in time, that the business has agreed it can lose: an RPO of 15 minutes means recovering to a point no more than 15 minutes before the failure.</li><li><b style="color:var(--sx-ink)">Failover and failback.</b> Failover moves a service onto its standby when the primary fails; failback is the planned move home once the primary can be trusted again.</li><li><b style="color:var(--sx-ink)">Manual workaround.</b> A way of keeping a critical activity going by hand, such as paper manifests and phone calls, while the system that normally does it is down.</li><li><b style="color:var(--sx-ink)">Crisis communications.</b> Telling customers, staff, partners and the board what has happened, what to do and when they will hear next, even when nobody knows when it will end.</li><li><b style="color:var(--sx-ink)">Break-glass access.</b> Emergency administrator access kept sealed for a crisis: approved when it is used, logged while in use and reviewed afterwards.</li></ul>
             <h2>Ground rules</h2>
@@ -209,7 +210,7 @@
             <h3>Puts these courses to work</h3>
             <ul><li><a href="../../foundations/grc-management/">GRC Management Fundamentals</a><small>Foundations</small></li><li><a href="../../foundations/security-operations/">Security Operations Fundamentals</a><small>Foundations</small></li><li><a href="../../foundations/information-management/">Information Management Fundamentals</a><small>Foundations</small></li><li><a href="../../foundations/data-privacy/">Data Security and Privacy Fundamentals</a><small>Foundations</small></li></ul>
             <h3>How it runs</h3>
-            <ul><li>9 injects on a scenario clock</li><li>13 decisions that stand once made</li><li>Consequences that carry into later injects</li><li>An after-action report you can print</li></ul>
+            <ul><li>9 injects on a scenario clock</li><li>13 decisions that stand once made, each resolved as a turn</li><li>Consequences that carry into later injects</li><li>An after-action report you can print</li></ul>
           </aside>
         </div>
       </section>
@@ -272,6 +273,7 @@
     <script defer src="../../assets/learn/account.js"></script>
     <script defer src="../../assets/learn/tools.js"></script>
     <script defer src="../../assets/learn/gate.js"></script>
+    <script defer src="../../assets/learn/lab-board.js"></script>
     <script defer src="../../assets/learn/labs.js"></script>
   </body>
 </html>

@@ -83,6 +83,394 @@
       "bad": "high"
     }
   ],
+  "cold_open": {
+    "clock": "Tue 02:14",
+    "title": "Your phone is ringing.",
+    "lines": [
+      "You are Big Venture's on-call incident commander this week.",
+      "The caller is Mei Tanaka, the night analyst at the managed detection provider.",
+      "One alert, on the jump host in front of the warehouse system. It might be patch night. It might not."
+    ],
+    "cta": "Take the call"
+  },
+  "board": {
+    "title": "Big Venture network",
+    "caption": "The board shows what you know, not what is true. It moves when an inject lands and after every decision.",
+    "view": [
+      1000,
+      464
+    ],
+    "zones": [
+      {
+        "label": "Outside",
+        "x": 16,
+        "y": 16,
+        "w": 192,
+        "h": 212
+      },
+      {
+        "label": "Head office data room",
+        "x": 222,
+        "y": 16,
+        "w": 544,
+        "h": 310
+      },
+      {
+        "label": "Warehouse operations",
+        "x": 782,
+        "y": 16,
+        "w": 202,
+        "h": 310
+      },
+      {
+        "label": "Company services",
+        "x": 16,
+        "y": 338,
+        "w": 192,
+        "h": 110
+      },
+      {
+        "label": "Kept apart from the network",
+        "x": 222,
+        "y": 338,
+        "w": 368,
+        "h": 110
+      },
+      {
+        "label": "Cloud",
+        "x": 782,
+        "y": 338,
+        "w": 202,
+        "h": 110
+      }
+    ],
+    "nodes": [
+      {
+        "id": "GW",
+        "label": "Gateway",
+        "sub": "Remote access",
+        "icon": "gateway",
+        "x": 34,
+        "y": 58
+      },
+      {
+        "id": "OUT",
+        "label": "Outside host",
+        "sub": "Unknown address",
+        "icon": "outside",
+        "x": 34,
+        "y": 156
+      },
+      {
+        "id": "JMP-01",
+        "label": "JMP-01",
+        "sub": "Jump host",
+        "icon": "server",
+        "x": 240,
+        "y": 58
+      },
+      {
+        "id": "DIR-02",
+        "label": "DIR-02",
+        "sub": "Directory",
+        "icon": "key",
+        "x": 240,
+        "y": 156
+      },
+      {
+        "id": "PRN-01",
+        "label": "PRN-01",
+        "sub": "Label printing",
+        "icon": "printer",
+        "x": 240,
+        "y": 254
+      },
+      {
+        "id": "OTHERS",
+        "label": "Other servers",
+        "sub": "About 30 more",
+        "icon": "server",
+        "x": 416,
+        "y": 58
+      },
+      {
+        "id": "FS-02",
+        "label": "FS-02",
+        "sub": "HR and finance",
+        "icon": "server",
+        "x": 416,
+        "y": 156
+      },
+      {
+        "id": "BKP-01",
+        "label": "BKP-01",
+        "sub": "Backups",
+        "icon": "backup",
+        "x": 416,
+        "y": 254
+      },
+      {
+        "id": "FS-01",
+        "label": "FS-01",
+        "sub": "File shares",
+        "icon": "server",
+        "x": 592,
+        "y": 58
+      },
+      {
+        "id": "FS-LEG01",
+        "label": "FS-LEG01",
+        "sub": "Legacy manifests",
+        "icon": "server",
+        "x": 592,
+        "y": 254
+      },
+      {
+        "id": "WMS-DB",
+        "label": "WMS-DB",
+        "sub": "Warehouse data",
+        "icon": "db",
+        "x": 804,
+        "y": 58
+      },
+      {
+        "id": "WMS-APP02",
+        "label": "WMS-APP02",
+        "sub": "Warehouse app",
+        "icon": "app",
+        "x": 804,
+        "y": 156
+      },
+      {
+        "id": "SITES",
+        "label": "Four sites",
+        "sub": "Shipping floors",
+        "icon": "site",
+        "x": 804,
+        "y": 254
+      },
+      {
+        "id": "CHAT",
+        "label": "Mail and chat",
+        "sub": "Corporate",
+        "icon": "chat",
+        "x": 34,
+        "y": 376
+      },
+      {
+        "id": "REBUILD",
+        "label": "Rebuild net",
+        "sub": "Isolated",
+        "icon": "laptop",
+        "x": 240,
+        "y": 376
+      },
+      {
+        "id": "SAFE",
+        "label": "Offline safe",
+        "sub": "Saturday's copy",
+        "icon": "safe",
+        "x": 416,
+        "y": 376
+      },
+      {
+        "id": "CLOUD",
+        "label": "Platform",
+        "sub": "Shipments, cloud",
+        "icon": "cloud",
+        "x": 804,
+        "y": 376
+      }
+    ],
+    "links": [
+      {
+        "id": "out-gw",
+        "from": "OUT",
+        "to": "GW"
+      },
+      {
+        "id": "gw-jmp",
+        "from": "GW",
+        "to": "JMP-01"
+      },
+      {
+        "id": "jmp-fs02",
+        "from": "JMP-01",
+        "to": "FS-02"
+      },
+      {
+        "id": "fs02-fs01",
+        "from": "FS-02",
+        "to": "FS-01"
+      },
+      {
+        "id": "fs02-dir",
+        "from": "FS-02",
+        "to": "DIR-02"
+      },
+      {
+        "id": "fs02-bkp",
+        "from": "FS-02",
+        "to": "BKP-01"
+      },
+      {
+        "id": "fs02-leg",
+        "from": "FS-02",
+        "to": "FS-LEG01"
+      },
+      {
+        "id": "fs02-prn",
+        "from": "FS-02",
+        "to": "PRN-01"
+      },
+      {
+        "id": "fs02-wms",
+        "from": "FS-02",
+        "to": "WMS-APP02"
+      },
+      {
+        "id": "wms-db",
+        "from": "WMS-APP02",
+        "to": "WMS-DB"
+      },
+      {
+        "id": "wms-sites",
+        "from": "WMS-APP02",
+        "to": "SITES"
+      },
+      {
+        "id": "sites-cloud",
+        "from": "SITES",
+        "to": "CLOUD"
+      },
+      {
+        "id": "bkp-safe",
+        "from": "BKP-01",
+        "to": "SAFE"
+      }
+    ],
+    "states": {
+      "implant": {
+        "label": "Attacker tool",
+        "tone": "warn"
+      },
+      "blind": {
+        "label": "No visibility",
+        "tone": "blind"
+      },
+      "armed": {
+        "label": "Wipe job set",
+        "tone": "alert"
+      },
+      "hit": {
+        "label": "Encrypting",
+        "tone": "alert"
+      },
+      "lost": {
+        "label": "Encrypted",
+        "tone": "dead"
+      },
+      "taken": {
+        "label": "Copied, locked",
+        "tone": "dead"
+      },
+      "cut": {
+        "label": "Isolated",
+        "tone": "cut"
+      },
+      "off": {
+        "label": "Switched off",
+        "tone": "cut"
+      },
+      "dark": {
+        "label": "Powered off",
+        "tone": "cut"
+      },
+      "safe": {
+        "label": "Protected",
+        "tone": "good"
+      },
+      "wiped": {
+        "label": "Backups wiped",
+        "tone": "dead"
+      },
+      "paper": {
+        "label": "On paper",
+        "tone": "warn"
+      },
+      "slow": {
+        "label": "Running slow",
+        "tone": "warn"
+      },
+      "back": {
+        "label": "Rebuilt",
+        "tone": "live"
+      },
+      "inuse": {
+        "label": "In use",
+        "tone": "live"
+      },
+      "idle": {
+        "label": "Standing by",
+        "tone": "dim"
+      },
+      "watch": {
+        "label": "Attacker reads",
+        "tone": "alert"
+      },
+      "kept": {
+        "label": "Kept off it",
+        "tone": "cut"
+      },
+      "entry": {
+        "label": "The way in",
+        "tone": "warn"
+      },
+      "fixed": {
+        "label": "Fixed",
+        "tone": "good"
+      },
+      "shut": {
+        "label": "Locked out",
+        "tone": "cut"
+      },
+      "aware": {
+        "label": "Knows you read",
+        "tone": "alert"
+      },
+      "retired": {
+        "label": "Retired",
+        "tone": "cut"
+      },
+      "live": {
+        "label": "Back to normal",
+        "tone": "good"
+      }
+    },
+    "link_states": {
+      "attack": {
+        "label": "Attacker's path"
+      },
+      "data": {
+        "label": "Data leaving"
+      },
+      "cut": {
+        "label": "Cut off"
+      },
+      "flow": {
+        "label": "Normal traffic"
+      }
+    },
+    "start": {
+      "nodes": {
+        "REBUILD": "idle"
+      },
+      "links": {
+        "wms-sites": "flow",
+        "sites-cloud": "flow"
+      }
+    }
+  },
   "stages": [
     {
       "id": "s1",
@@ -122,6 +510,15 @@
               ],
               "effects": {
                 "systems": 6
+              },
+              "board": {
+                "set": {
+                  "JMP-01": "cut"
+                },
+                "links": {
+                  "gw-jmp": "cut"
+                },
+                "say": "JMP-01 is off the network. The account behind the alert is still active."
               }
             },
             {
@@ -130,6 +527,16 @@
               "result": "Mei notes the alert and moves to the next one in her queue. At 02:33 the same rule fires on FS-02 and on a directory server, and she calls you back. Nineteen minutes have gone, and the binary is on ten more servers.",
               "effects": {
                 "systems": 10
+              },
+              "board": {
+                "set": {
+                  "FS-02": "implant",
+                  "DIR-02": "implant"
+                },
+                "links": {
+                  "jmp-fs02": "attack"
+                },
+                "say": "Nineteen minutes on, the same alert fires on FS-02 and a directory server."
               }
             },
             {
@@ -141,6 +548,12 @@
               ],
               "effects": {
                 "systems": 6
+              },
+              "board": {
+                "links": {
+                  "jmp-fs02": "attack"
+                },
+                "say": "The session that reached FS-02 was typed by hand. This is a person, not a script."
               }
             },
             {
@@ -149,6 +562,15 @@
               "result": "The account is disabled at 02:18, but the sessions it already has stay open and JMP-01 is still connected. At 02:31 the same rule fires on FS-02 under a different administrator account, and Mei calls you back. The binary is on eight more servers by then.",
               "effects": {
                 "systems": 8
+              },
+              "board": {
+                "set": {
+                  "FS-02": "implant"
+                },
+                "links": {
+                  "jmp-fs02": "attack"
+                },
+                "say": "The account is disabled, but its open sessions carry on: FS-02 alerts under a second account."
               }
             }
           ],
@@ -161,6 +583,76 @@
             {
               "course": "security-operations",
               "lesson": "incident-response"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "JMP-01": "implant"
+          },
+          "links": {
+            "gw-jmp": "attack"
+          },
+          "say": "JMP-01: an administrator account is reading credentials out of memory."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c1-hands",
+          "type": "spot",
+          "comp": "detect",
+          "title": "A script, or a person at a keyboard?",
+          "prompt": "Whatever you asked for first, this is what Mei's pull of JMP-01 shows for tonight. Tap the four lines that say a person is working this session, and not the server team's inventory script.",
+          "source": "Process and sign-in records, JMP-01, Tue 01:58 to 02:13",
+          "lines": [
+            {
+              "text": "02:00:04  scheduled task  inventory script, signed by IT Tools, exit 0",
+              "hit": false,
+              "why": "Signed, scheduled and finished cleanly: the inventory script doing what it does every night."
+            },
+            {
+              "text": "02:01:15  monitoring probe  port check from the monitoring server",
+              "hit": false,
+              "why": "The monitoring server checks this host every few minutes."
+            },
+            {
+              "text": "02:05:11  backup agent  heartbeat to BKP-01, ok",
+              "hit": false,
+              "why": "A routine heartbeat, the same every five minutes."
+            },
+            {
+              "text": "02:11:47  logon  adm-it04 from 10.20.4.31, remote access pool",
+              "hit": true,
+              "why": "The owner of this account last signed in on Friday, from the office. A sign-in from the remote pool at this hour is not theirs to explain."
+            },
+            {
+              "text": "02:12:02  command shell  who am I, then: list the domain administrators",
+              "hit": true,
+              "why": "Asking who you are and who the administrators are is what someone does on arriving somewhere new. A script already knows."
+            },
+            {
+              "text": "02:12:19  command shell  command not recognised, retyped four seconds later",
+              "hit": true,
+              "why": "A mistyped command corrected a few seconds later is a person. Scripts do not make typing mistakes."
+            },
+            {
+              "text": "02:12:30  svchelper  unsigned, written to a public folder at 02:12:28",
+              "hit": true,
+              "why": "An unsigned program, dropped two seconds before it ran, in a folder anyone can write to."
+            },
+            {
+              "text": "02:09:30  endpoint agent  policy update applied",
+              "hit": false,
+              "why": "The security tooling updating itself, on schedule."
+            }
+          ],
+          "debrief": "Analysts tell a script from a person by its rhythm and its mistakes: signed and scheduled against unsigned and just dropped, a known source against a sign-in its owner cannot explain, commands that run clean against commands typed, mistyped and retyped. No single line proves an intrusion. Together they are enough to stop calling this patch night.",
+          "refs": [
+            {
+              "course": "security-operations",
+              "lesson": "soc-foundations"
             }
           ]
         }
@@ -212,7 +704,16 @@
             {
               "text": "The remote access gateway's logs for the last 14 days, to find when and how the session behind 10.20.4.31 first got in.",
               "points": 2,
-              "result": "The gateway shows the session behind 10.20.4.31 first opened nine days ago under adm-it04's name, with no multi-factor prompt recorded. That should not be possible. You know how long they have been inside, but not yet what they hold."
+              "result": "The gateway shows the session behind 10.20.4.31 first opened nine days ago under adm-it04's name, with no multi-factor prompt recorded. That should not be possible. You know how long they have been inside, but not yet what they hold.",
+              "board": {
+                "set": {
+                  "GW": "entry"
+                },
+                "links": {
+                  "out-gw": "attack"
+                },
+                "say": "The gateway let this session in nine days ago, with no second factor recorded."
+              }
             },
             {
               "text": "Directory and identity provider sign-ins for adm-it04 and any account used alongside it: from where, since when, on which servers.",
@@ -220,7 +721,14 @@
               "result": "adm-it04 has come in through the gateway every night for nine days, always between 23:00 and 03:00. A second account, svc-backup, which should only ever run on BKP-01, has interactive sign-ins on five servers since Sunday. You now know which accounts to cut.",
               "flags": [
                 "scoped-identity"
-              ]
+              ],
+              "board": {
+                "links": {
+                  "fs02-fs01": "attack",
+                  "fs02-dir": "attack"
+                },
+                "say": "Two accounts are doing this: adm-it04 and svc-backup, on five servers since Sunday."
+              }
             },
             {
               "text": "A run of the binary in the provider's sandbox, to see what it does on a clean machine and whether it matches a known loader.",
@@ -244,7 +752,16 @@
               "result": "Someone signed in to the backup console as svc-backup at 01:47, deleted the newest restore points for the file servers and created a job named \"maintenance\" set to run at 03:40. Mei cannot open the job from where she is. Monday night's warehouse and directory backups are still listed.",
               "flags": [
                 "backups-checked"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "BKP-01": "armed"
+                },
+                "links": {
+                  "fs02-bkp": "attack"
+                },
+                "say": "BKP-01: the newest restore points are deleted, and a job named maintenance is set for 03:40."
+              }
             },
             {
               "text": "A full forensic disk image of JMP-01, started now before anything else on it changes, so the first host is preserved intact.",
@@ -321,6 +838,30 @@
           ]
         }
       ],
+      "board": [
+        {
+          "set": {
+            "FS-02": "implant",
+            "FS-01": "implant",
+            "BKP-01": "implant",
+            "DIR-02": "implant",
+            "WMS-APP02": "implant",
+            "FS-LEG01": "blind"
+          },
+          "links": {
+            "jmp-fs02": "attack",
+            "fs02-leg": "attack"
+          },
+          "say": "The sweep finds the attacker's tool on six servers. FS-LEG01 has no agent to say either way."
+        },
+        {
+          "unless": "alert-triaged",
+          "set": {
+            "OTHERS": "implant"
+          },
+          "say": "The sweep started late: more servers are on the list, and Mei is still counting."
+        }
+      ],
       "discuss": [
         "Could two different on-call people read tonight's facts against your severity scale and pick different levels?",
         "Who can take your most important system offline, and how would the incident commander reach them at 03:00?",
@@ -382,7 +923,28 @@
               "result": "The servers go dark to the network inside three minutes. Encryption already running on FS-01 and FS-02 finishes locally, but nothing new arrives through them. FS-LEG01 has no agent; Callum pulls its cable by hand at 03:20, after it has been encrypted through its link to FS-02.",
               "flags": [
                 "isolated-early"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "JMP-01": "cut",
+                  "DIR-02": "cut",
+                  "WMS-APP02": "cut",
+                  "BKP-01": "cut",
+                  "FS-01": "lost",
+                  "FS-02": "lost",
+                  "FS-LEG01": "lost"
+                },
+                "links": {
+                  "gw-jmp": "cut",
+                  "jmp-fs02": "cut",
+                  "fs02-dir": "cut",
+                  "fs02-wms": "cut",
+                  "fs02-bkp": "cut",
+                  "fs02-fs01": "cut",
+                  "fs02-leg": "cut"
+                },
+                "say": "Every server carrying the tool is cut off. FS-01 and FS-02 finish encrypting on their own; FS-LEG01 was reached first."
+              }
             },
             {
               "text": "Shut the warehouse system down cleanly and cut the links to all four sites until morning, so the encryptor cannot reach any part of it.",
@@ -391,6 +953,19 @@
               "effects": {
                 "systems": 2,
                 "downtime": 8
+              },
+              "board": {
+                "set": {
+                  "WMS-APP02": "off",
+                  "WMS-DB": "off",
+                  "SITES": "paper"
+                },
+                "links": {
+                  "fs02-wms": "cut",
+                  "wms-sites": "cut",
+                  "wms-db": "off"
+                },
+                "say": "The warehouse system is shut down clean. All four sites will open at 06:00 on paper."
               }
             },
             {
@@ -399,7 +974,19 @@
               "result": "The accounts are disabled and their sessions and tokens revoked by 03:14. The pushes stop mid-list with an access error. Encryption already running on a server carries on, but the attacker cannot start it anywhere else with those accounts.",
               "flags": [
                 "accounts-disabled"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "OUT": "shut"
+                },
+                "links": {
+                  "out-gw": "cut",
+                  "fs02-dir": "cut",
+                  "fs02-wms": "cut",
+                  "fs02-bkp": "cut"
+                },
+                "say": "The attacker's accounts and sessions are revoked. The pushes stop mid-list with an access error."
+              }
             },
             {
               "text": "Have Callum pull power on the head-office data room now, so that nothing in it, infected or healthy, can be encrypted any further.",
@@ -408,6 +995,29 @@
               "effects": {
                 "systems": 2,
                 "downtime": 10
+              },
+              "board": {
+                "set": {
+                  "JMP-01": "dark",
+                  "FS-01": "dark",
+                  "FS-02": "dark",
+                  "DIR-02": "dark",
+                  "BKP-01": "dark",
+                  "PRN-01": "dark",
+                  "OTHERS": "dark",
+                  "FS-LEG01": "dark",
+                  "WMS-DB": "dark",
+                  "SITES": "paper"
+                },
+                "links": {
+                  "wms-db": "cut",
+                  "fs02-fs01": "off",
+                  "fs02-dir": "off",
+                  "fs02-bkp": "off",
+                  "fs02-leg": "off",
+                  "jmp-fs02": "off"
+                },
+                "say": "The data room is dark: healthy servers, the warehouse database and the phones went with it."
               }
             },
             {
@@ -417,6 +1027,13 @@
               "effects": {
                 "systems": 5,
                 "downtime": 5
+              },
+              "board": {
+                "set": {
+                  "DIR-02": "hit",
+                  "OTHERS": "hit"
+                },
+                "say": "The block holds for six minutes. Meanwhile the encryptor reaches five servers that were not on the list."
               }
             },
             {
@@ -425,7 +1042,16 @@
               "result": "BKP-01 is unplugged at 03:12. At the console Callum finds a job set for 03:40 that would have wiped the repository volume, and deletes it. Monday night's warehouse and directory backups are intact, and Saturday's offline set is in the safe.",
               "flags": [
                 "backups-protected"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "BKP-01": "safe"
+                },
+                "links": {
+                  "fs02-bkp": "cut"
+                },
+                "say": "BKP-01 is unplugged and the 03:40 wipe job is deleted. Monday night's backups are intact."
+              }
             }
           ],
           "coach": "With encryption running, containment has three jobs at once: stop the spread, take away the attacker's ability to start it somewhere else, and protect what you will recover from. Host isolation is fast and reversible, and disabling the accounts and revoking their sessions removes the hands doing the work. Backups need someone to look at the server itself, because an attacker who has been in the console may have left something that runs on its own. Shutting everything down also stops encryption, but it takes healthy systems with it and destroys what was in memory.",
@@ -449,7 +1075,17 @@
             {
               "text": "Let him rebuild both now. The endpoint agent and the central log platform already hold a record of what ran, and every hour saved tonight is an hour of recovery gained.",
               "points": 0,
-              "result": "Both servers are wiped by 05:00 and rebuilding. The agent's record shows which processes ran tonight. It does not show what the attacker staged, read or copied on earlier nights, and the gateway's own logs keep rolling over on schedule."
+              "result": "Both servers are wiped by 05:00 and rebuilding. The agent's record shows which processes ran tonight. It does not show what the attacker staged, read or copied on earlier nights, and the gateway's own logs keep rolling over on schedule.",
+              "board": {
+                "set": {
+                  "JMP-01": "back",
+                  "FS-02": "back"
+                },
+                "links": {
+                  "jmp-fs02": "ok"
+                },
+                "say": "JMP-01 and FS-02 are wiped and rebuilding. Whatever they could have told you is gone."
+              }
             },
             {
               "text": "Have him power both servers off exactly as they are and leave them untouched, so the disks can be imaged properly when forensic specialists are on site later today.",
@@ -486,6 +1122,63 @@
             }
           ],
           "coach": "Preserve before you fix. Rebuilding the first two servers destroys the best record of how the attacker got in and what they took, and you will need both answers for the regulator, the insurer and your own eradication plan. Collect in order of volatility, memory before disk, and keep a chain of custody so the evidence can be trusted later. The skill is proportion: image the servers that matter most and release them, instead of freezing recovery to image everything.",
+          "refs": [
+            {
+              "course": "security-operations",
+              "lesson": "incident-response"
+            },
+            {
+              "course": "information-management",
+              "lesson": "records"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "FS-02": "hit",
+            "FS-01": "hit"
+          },
+          "links": {
+            "fs02-fs01": "attack",
+            "fs02-dir": "attack",
+            "fs02-wms": "attack",
+            "fs02-bkp": "attack"
+          },
+          "say": "Encryption has started on FS-02 and FS-01. The pushes come from FS-02, one server after another."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c3-volatile",
+          "type": "order",
+          "comp": "contain",
+          "title": "What disappears first?",
+          "prompt": "Callum's engineer is standing at JMP-01, which is still running. Put the evidence in the order you would secure it: whatever is lost soonest goes first.",
+          "items": [
+            {
+              "text": "Memory of JMP-01 while it is still running",
+              "why": "Gone the moment the server is powered off or rebuilt: the attacker's tools, keys and open connections live only here."
+            },
+            {
+              "text": "Disk images of JMP-01 and FS-02, each with a hash",
+              "why": "They survive a power-off, but not the rebuild Callum wants to start within the hour."
+            },
+            {
+              "text": "The gateway's own logs, which overwrite themselves within days",
+              "why": "Nobody is about to wipe them, but they roll over on a schedule. Freeze them before the week is out."
+            },
+            {
+              "text": "The central log platform's copy of tonight's events, kept for 90 days",
+              "why": "Safe for months. Export what you need, but nothing here is urgent."
+            },
+            {
+              "text": "Saturday's offline backup set in the safe",
+              "why": "It does not change. It will be exactly the same next week."
+            }
+          ],
+          "debrief": "Evidence is collected in order of volatility: what vanishes first is secured first. Memory before disk, disk before anything that survives a rebuild, and each image with a hash and a line in the custody log saying who took it and when. Evidence nobody can vouch for answers no questions later.",
           "refs": [
             {
               "course": "security-operations",
@@ -569,7 +1262,13 @@
               "result": "By 06:15 the responders are on the separate bridge and the phone tree is running on personal mobiles. Two numbers on page 10 are out of date and take ten minutes to replace. The corporate incident channel gets one last message saying work has paused.",
               "flags": [
                 "out-of-band"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CHAT": "kept"
+                },
+                "say": "The response moves to the out-of-band bridge. Nothing about it goes through corporate mail or chat."
+              }
             },
             {
               "text": "Open the attacker's chat link from a clean laptop on a separate connection, read the terms and check the proof files, without typing any reply.",
@@ -577,7 +1276,13 @@
               "result": "The portal loads, shows a countdown already running and marks the conversation as seen. The proof files are real: a payroll export and a page of a manifest. The attacker now knows the note has been read.",
               "flags": [
                 "portal-opened"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "OUT": "aware"
+                },
+                "say": "The attacker's portal marks the conversation as seen. They know someone is reading."
+              }
             },
             {
               "text": "Call the insurer's breach line and outside counsel, so that notice is given under the policy and the forensic firm is engaged through counsel.",
@@ -612,6 +1317,49 @@
               "lesson": "records"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "when": "isolated-early",
+          "set": {
+            "FS-01": "lost",
+            "FS-02": "lost",
+            "FS-LEG01": "lost"
+          },
+          "links": {
+            "fs02-fs01": "cut",
+            "fs02-leg": "cut"
+          },
+          "say": "Three servers are encrypted: both head-office file servers and the legacy one. The rest are isolated and intact."
+        },
+        {
+          "unless": "isolated-early",
+          "set": {
+            "FS-01": "lost",
+            "FS-02": "lost",
+            "FS-LEG01": "lost",
+            "DIR-02": "lost",
+            "PRN-01": "lost",
+            "SITES": "paper"
+          },
+          "links": {
+            "fs02-prn": "attack"
+          },
+          "say": "The encryptor kept going: a directory server and the label print server are gone, and every site feels it."
+        },
+        {
+          "unless": "accounts-disabled",
+          "set": {
+            "CHAT": "watch"
+          },
+          "say": "An attacker session opened corporate chat at 03:31. Anyone in the company can join the incident channel."
+        },
+        {
+          "links": {
+            "out-gw": "data"
+          },
+          "say": "The note claims 38 GB was copied out before anything was encrypted."
         }
       ],
       "discuss": [
@@ -760,6 +1508,85 @@
           ]
         }
       ],
+      "board": [
+        {
+          "set": {
+            "FS-02": "taken",
+            "FS-LEG01": "taken",
+            "GW": "entry"
+          },
+          "links": {
+            "out-gw": "data"
+          },
+          "say": "Flow records confirm it: 38 GB left FS-02 and FS-LEG01 on Sunday night, through the gateway."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c5-whose",
+          "type": "sort",
+          "comp": "comply",
+          "title": "Whose data, whose duty?",
+          "prompt": "Before anyone drafts a notification, sort what was on the two servers by who has to act on it.",
+          "buckets": [
+            {
+              "id": "ctrl",
+              "label": "Big Venture assesses and notifies"
+            },
+            {
+              "id": "proc",
+              "label": "Tell the customer, who decides"
+            },
+            {
+              "id": "none",
+              "label": "No notification duty here"
+            }
+          ],
+          "items": [
+            {
+              "text": "Payroll exports for about 80 employees in the EU",
+              "bucket": "ctrl",
+              "why": "Big Venture is the controller for its own employees' data. The risk assessment and the notification to the authority are its own."
+            },
+            {
+              "text": "Consignee names, addresses and phone numbers in three customers' manifests",
+              "bucket": "proc",
+              "why": "Big Venture holds this for its customers. Its duty is to tell each of them without undue delay; the customer, as controller, assesses and notifies."
+            },
+            {
+              "text": "The cyber insurance policy and its limit, from the finance share",
+              "bucket": "none",
+              "why": "Valuable to the attacker and a problem for the negotiation, but it is not personal data."
+            },
+            {
+              "text": "Onboarding files with identity documents for employees in the United States",
+              "bucket": "ctrl",
+              "why": "Still Big Venture's own data as an employer. Which law applies differs by state, and counsel will say which, but the decision belongs to nobody else."
+            },
+            {
+              "text": "The German retailer's question: was our consignees' data copied, and when did you know?",
+              "bucket": "proc",
+              "why": "A controller asking its processor for what it needs to run its own 72 hours. It is owed an answer today, including what is not yet known."
+            },
+            {
+              "text": "Shipment tracking events on the cloud platform, which the attacker did not reach",
+              "bucket": "none",
+              "why": "The forensic note finds no access to the platform. Record that it was checked. There is nothing to notify."
+            }
+          ],
+          "debrief": "The first question in a breach is whose data it is, because that decides who assesses the risk and who notifies. For your own employees you are the controller, and the clock and the decision are yours. For data you hold on behalf of customers you are the processor: you tell them without undue delay and give them what they need to decide. And not everything stolen is personal data.",
+          "refs": [
+            {
+              "course": "data-privacy",
+              "lesson": "regulations"
+            },
+            {
+              "course": "data-privacy",
+              "lesson": "operations"
+            }
+          ]
+        }
+      ],
       "discuss": [
         "At what exact moment in this scenario would your organization say it became aware of a personal data breach, and who has the authority to decide that?",
         "Big Venture is a processor for the consignee data. What does it owe the three customers, how quickly, and where is that written down?",
@@ -883,6 +1710,18 @@
               ],
               "effects": {
                 "downtime": 8
+              },
+              "board": {
+                "set": {
+                  "DIR-02": "back",
+                  "WMS-DB": "back",
+                  "WMS-APP02": "back"
+                },
+                "links": {
+                  "wms-db": "ok",
+                  "wms-sites": "flow"
+                },
+                "say": "Directory first, then the warehouse system: rebuilt from known-good images in the isolated network."
               }
             },
             {
@@ -892,6 +1731,16 @@
               "effects": {
                 "systems": 6,
                 "downtime": 20
+              },
+              "board": {
+                "set": {
+                  "WMS-APP02": "implant",
+                  "DIR-02": "implant"
+                },
+                "links": {
+                  "wms-sites": "flow"
+                },
+                "say": "The warehouse system is back on its old servers by 16:00. At 02:10 the attacker's tool starts again."
               }
             },
             {
@@ -901,6 +1750,12 @@
               "effects": {
                 "systems": 3,
                 "downtime": 12
+              },
+              "board": {
+                "set": {
+                  "WMS-APP02": "implant"
+                },
+                "say": "The known tool is cleaned off each server. On Thursday a foothold nobody knew about shows itself."
               }
             },
             {
@@ -912,6 +1767,13 @@
               ],
               "effects": {
                 "downtime": 16
+              },
+              "board": {
+                "set": {
+                  "FS-01": "back",
+                  "FS-02": "back"
+                },
+                "say": "The file shares come back first. The warehouse system, which shipping depends on, waits behind them."
               }
             }
           ],
@@ -924,6 +1786,105 @@
             {
               "course": "grc-management",
               "lesson": "governance"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "when": "backups-protected",
+          "set": {
+            "BKP-01": "safe",
+            "REBUILD": "inuse"
+          },
+          "say": "Monday night's backups are intact, and a test restore of the directory has passed in the isolated network."
+        },
+        {
+          "unless": "backups-protected",
+          "set": {
+            "BKP-01": "wiped",
+            "SAFE": "inuse",
+            "REBUILD": "inuse"
+          },
+          "say": "The planted job wiped BKP-01 on Tuesday. Recovery now rests on Saturday's offline set from the safe."
+        },
+        {
+          "unless": "out-of-band",
+          "set": {
+            "CHAT": "watch"
+          },
+          "say": "The attacker quotes yesterday's restore estimate from the incident channel, almost word for word."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c6-crew",
+          "type": "allocate",
+          "comp": "recover",
+          "title": "Nine engineers, one day",
+          "prompt": "Whatever you told Callum, he has nine engineers for the first day of rebuilding and seven jobs asking for them. Place all nine. A job gets done only if it has everyone it takes.",
+          "budget": 9,
+          "unit": "engineers",
+          "tasks": [
+            {
+              "label": "Rebuild the file shares that the most staff are asking for",
+              "need": 4,
+              "value": 1,
+              "done": "The shares are back by evening and the office is relieved. Four engineers were not on anything shipping depends on.",
+              "missed": "The file shares wait. Staff grumble, and shipping does not notice."
+            },
+            {
+              "label": "Rebuild directory services",
+              "need": 2,
+              "value": 3,
+              "done": "Directory services are rebuilt and verified first. Everything else can now sign in to something trustworthy.",
+              "missed": "Nothing else can be trusted to sign in until the directory is rebuilt, so every other rebuild waits on it."
+            },
+            {
+              "label": "Rebuild the warehouse application and database",
+              "need": 3,
+              "value": 3,
+              "done": "The warehouse system comes back overnight, with the sites stopped for a planned window.",
+              "missed": "The warehouse system waits another day, and so do all four sites."
+            },
+            {
+              "label": "Scan the restored data in the isolated network before it is used",
+              "need": 1,
+              "value": 3,
+              "done": "Restored data is scanned before anything trusts it. Two files are quarantined.",
+              "missed": "Nobody checked the restored data. Whether the backup carried the attacker's tool back in is unknown."
+            },
+            {
+              "label": "Rotate privileged and service credentials before anything reconnects",
+              "need": 2,
+              "value": 3,
+              "done": "Every privileged credential is rotated before the first rebuilt server reconnects.",
+              "missed": "The rebuilt servers come up trusting passwords the attacker has held for nine days."
+            },
+            {
+              "label": "Rebuild the label print server",
+              "need": 1,
+              "value": 2,
+              "done": "Labels print again as soon as the warehouse system is up.",
+              "missed": "The warehouse system returns, and the sites still write labels by hand."
+            },
+            {
+              "label": "Refresh the staff laptops that were due for replacement anyway",
+              "need": 2,
+              "value": 0,
+              "done": "Thirty laptops are refreshed. None of them was part of the incident.",
+              "missed": "The laptop refresh waits for a quieter month, as it should."
+            }
+          ],
+          "debrief": "Recovery follows business priority and dependency, not the loudest request: the directory before everything that signs in to it, the warehouse system and its labels before the file shares, and the two safety steps, scanning what was restored and rotating credentials, before anything reconnects. The file shares matter to the most people and to shipping least. A day's crew is a budget, and every engineer on a job that could wait is taken from one that could not.",
+          "refs": [
+            {
+              "course": "security-operations",
+              "lesson": "incident-response"
+            },
+            {
+              "course": "grc-management",
+              "lesson": "risk"
             }
           ]
         }
@@ -1037,6 +1998,105 @@
           ]
         }
       ],
+      "board": [
+        {
+          "when": "isolated-early",
+          "set": {
+            "SITES": "slow"
+          },
+          "say": "The distribution centers are running slowly, but running."
+        },
+        {
+          "unless": "isolated-early",
+          "set": {
+            "SITES": "paper"
+          },
+          "say": "Three of the four distribution centers are still writing labels by hand."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c7-message",
+          "type": "compose",
+          "comp": "communicate",
+          "title": "Write to the three customers",
+          "prompt": "Rosa needs the message to the three customers whose manifests were copied. Choose one line for each part. Outside counsel will read the result.",
+          "to": "To the three customers whose manifests were on FS-LEG01",
+          "slots": [
+            {
+              "label": "What happened",
+              "options": [
+                {
+                  "text": "We experienced a security incident affecting some internal systems.",
+                  "points": 0,
+                  "why": "True, and it tells a controller nothing it can act on."
+                },
+                {
+                  "text": "On Tuesday an attacker encrypted servers at our head office. Before that they copied files, including the archive that holds your consignees' names, addresses and phone numbers.",
+                  "points": 2,
+                  "why": "Plain facts about their data: what it was, where it was, and that it was copied."
+                },
+                {
+                  "text": "An attacker used a flaw in our remote access gateway and two administrator accounts, demanded a ransom set from our insurance limit, and encrypted three servers.",
+                  "points": 1,
+                  "why": "Accurate, but it is the story of the attack. A customer needs to know what happened to their data."
+                }
+              ]
+            },
+            {
+              "label": "What is not yet known",
+              "options": [
+                {
+                  "text": "We do not yet know exactly how many records were in the archive. The forensic firm is counting, and we will give you figures as ranges as soon as we have them.",
+                  "points": 2,
+                  "why": "It names the unknown and says when it will narrow. A controller can plan around that."
+                },
+                {
+                  "text": "We have no evidence that your data has been misused.",
+                  "points": 0,
+                  "why": "A day after a confirmed theft, the absence of evidence reassures nobody, and it ages badly."
+                },
+                {
+                  "text": "The investigation is continuing and we cannot say more at this stage.",
+                  "points": 1,
+                  "why": "Honest about the limit, but silent on what is unknown and when that will change."
+                }
+              ]
+            },
+            {
+              "label": "What happens next",
+              "options": [
+                {
+                  "text": "No action is needed from you at this time.",
+                  "points": 0,
+                  "why": "They are the controller, and their own 72 hours may be running. Action is exactly what is needed."
+                },
+                {
+                  "text": "We will write again when the investigation is complete.",
+                  "points": 1,
+                  "why": "A promise with no date on it. The next update needs a time."
+                },
+                {
+                  "text": "You are the controller for this data. Today we can give you the file list and timeline for your own assessment and a named contact. The next update is at 10:00 tomorrow.",
+                  "points": 2,
+                  "why": "It says what they must do, gives them what they need to do it, and puts a time on the next update."
+                }
+              ]
+            }
+          ],
+          "debrief": "Every audience gets the same facts at the level of detail it needs: what happened to their data, what is still unknown and when that will change, what they should do, and when they will hear next. The people with most at stake hear first and directly, and nothing in the message has to be taken back later.",
+          "refs": [
+            {
+              "course": "data-privacy",
+              "lesson": "operations"
+            },
+            {
+              "course": "security-operations",
+              "lesson": "incident-response"
+            }
+          ]
+        }
+      ],
       "discuss": [
         "Who approves an external statement during an incident in your organization, and how long does that approval take at 17:00 on a Wednesday?",
         "What is the difference between \"we have no evidence that data was misused\" and \"we know data was copied and do not know what happens next\"? Which would you want to receive?",
@@ -1119,6 +2179,16 @@
                 "systems": 6,
                 "downtime": 18,
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "WMS-APP02": "implant",
+                  "SITES": "paper"
+                },
+                "links": {
+                  "wms-sites": "cut"
+                },
+                "say": "Sunday 01:30: a scheduled task nobody cleaned calls out, and the isolations start again."
               }
             },
             {
@@ -1128,6 +2198,12 @@
               "effects": {
                 "systems": 3,
                 "downtime": 10
+              },
+              "board": {
+                "set": {
+                  "WMS-APP02": "implant"
+                },
+                "say": "Monday's note adds a third account and a saved credential that stayed live all weekend."
               }
             },
             {
@@ -1139,6 +2215,16 @@
               ],
               "effects": {
                 "downtime": 3
+              },
+              "board": {
+                "set": {
+                  "GW": "fixed",
+                  "SITES": "live"
+                },
+                "links": {
+                  "wms-sites": "flow"
+                },
+                "say": "Every open item closed in one pass and the gateway fix verified. One site moves first, then the rest."
               }
             },
             {
@@ -1150,6 +2236,12 @@
               ],
               "effects": {
                 "downtime": 20
+              },
+              "board": {
+                "set": {
+                  "SITES": "slow"
+                },
+                "say": "Nothing is reconnected. The sites work the weekend peak as they are, and the backlog grows."
               }
             }
           ],
@@ -1164,6 +2256,28 @@
               "lesson": "vulnerability-management"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "GW": "off",
+            "DIR-02": "back",
+            "WMS-APP02": "back",
+            "WMS-DB": "back",
+            "PRN-01": "back",
+            "JMP-01": "back"
+          },
+          "links": {
+            "gw-jmp": "cut",
+            "out-gw": "cut",
+            "jmp-fs02": "ok",
+            "fs02-dir": "ok",
+            "fs02-wms": "ok",
+            "fs02-prn": "ok",
+            "fs02-bkp": "ok"
+          },
+          "say": "The rebuilt warehouse environment has passed its tests. The gateway has been off since Tuesday, and is still unfixed."
         }
       ],
       "discuss": [
@@ -1269,6 +2383,49 @@
               "lesson": "incident-response"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "FS-01": "back",
+            "FS-02": "back",
+            "FS-LEG01": "retired",
+            "SITES": "live",
+            "GW": "fixed",
+            "WMS-APP02": "back",
+            "WMS-DB": "back",
+            "DIR-02": "back",
+            "PRN-01": "back",
+            "JMP-01": "back",
+            "BKP-01": "back",
+            "SAFE": "ok",
+            "CHAT": "ok",
+            "OUT": "shut",
+            "REBUILD": "idle",
+            "OTHERS": "ok"
+          },
+          "links": {
+            "gw-jmp": "ok",
+            "out-gw": "cut",
+            "jmp-fs02": "ok",
+            "fs02-fs01": "ok",
+            "fs02-dir": "ok",
+            "fs02-bkp": "ok",
+            "fs02-prn": "ok",
+            "fs02-wms": "ok",
+            "fs02-leg": "off",
+            "wms-db": "ok",
+            "wms-sites": "flow"
+          },
+          "say": "Day 14: operations are normal. The file shares are back. The legacy file server is not coming back."
+        },
+        {
+          "unless": "eradication-verified",
+          "set": {
+            "SITES": "live"
+          },
+          "say": "The return to service did not hold the first time, and both committees will ask why."
         }
       ],
       "discuss": [
