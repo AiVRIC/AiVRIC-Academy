@@ -1,0 +1,273 @@
+{
+  "_note": "What is on screen for each numbered section of 06-integrations-api-mcp.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. No other vendor's product is named or shown; the lesson's figure, which names some, is left to the written lesson. This is the last lesson of the course, and the Platform school continues, so the final card names the next course. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 6 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "CloudSignals \u00b7 Lesson 6",
+      "title": "Integrations, the API and the MCP\u00a0server",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "A critical finding, waiting in a\u00a0tab",
+          "sub": "Until someone notices",
+          "at": 0
+        },
+        {
+          "text": "It only helps where people act on\u00a0it",
+          "sub": "A ticket, a message, a SIEM event",
+          "at": 1
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 6",
+      "title": "Integrations, the API and the MCP\u00a0server",
+      "items": [
+        {
+          "text": "Route findings to the tools your team runs",
+          "at": "1:route findings"
+        },
+        {
+          "text": "Publish reports through the Distribution Center",
+          "at": "1:publish reports"
+        },
+        {
+          "text": "Handle an API key safely",
+          "at": "1:handle an API key"
+        },
+        {
+          "text": "The MCP server: read-only by default",
+          "at": "1:Then the MCP server"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Integrations",
+      "title": "Getting findings <span class=\"grad\">where work happens</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Ticketing",
+          "p": "A finding becomes tracked work, in the system engineers already\u00a0use",
+          "tone": "cyan",
+          "at": "1:Ticketing"
+        },
+        {
+          "k": "Chat",
+          "p": "Alerts where the team is already\u00a0talking",
+          "tone": "green",
+          "at": "1:Chat"
+        },
+        {
+          "k": "SIEM and security tools",
+          "p": "Findings alongside everything else a SOC\u00a0correlates",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "Storage",
+          "p": "For exporting results",
+          "tone": "amber",
+          "at": "2:And storage"
+        }
+      ],
+      "note": {
+        "html": "Start with <b>one well-chosen route</b> for your most urgent findings; confirm the state of the integration you\u00a0need.",
+        "at": 4
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "The Distribution Center",
+      "title": "The Distribution <span class=\"grad\">Center</span>",
+      "left": {
+        "tag": "Integrations",
+        "k": "Push individual findings",
+        "tone": "cyan",
+        "at": "0:Where integrations",
+        "items": [
+          {
+            "text": "A ticket, a message or a SIEM\u00a0event",
+            "at": "0:Where integrations"
+          },
+          {
+            "text": "To the tools a team already runs",
+            "at": "0:Where integrations"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Distribution Center",
+        "k": "Publishes reports and evidence",
+        "tone": "green",
+        "at": "0:the Distribution Center publishes",
+        "items": [
+          {
+            "text": "To where people read them",
+            "at": "0:to where people"
+          },
+          {
+            "text": "Retries on failure",
+            "at": 1
+          },
+          {
+            "text": "No exporting and uploading each\u00a0time",
+            "at": "2:without a person"
+          }
+        ]
+      },
+      "note": {
+        "html": "A transient outage does not <b>silently drop</b> the report leadership expects.",
+        "at": "2:each time"
+      }
+    },
+    "5": {
+      "template": "checklist",
+      "chapter": "The API",
+      "title": "The <span class=\"grad\">API</span>",
+      "items": [
+        {
+          "text": "A REST API, authenticated with API keys you create under Settings",
+          "at": "0:CloudSignals exposes"
+        },
+        {
+          "text": "The same findings and scores the interface shows",
+          "at": 3
+        },
+        {
+          "text": "A key carries the access of whoever created it",
+          "at": "4:A key carries"
+        },
+        {
+          "text": "One key per integration, out of source control and shared documents",
+          "at": 5
+        },
+        {
+          "text": "Rotate on a schedule, so a leaked key has a short life",
+          "at": 6
+        }
+      ]
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "The MCP server",
+      "title": "The MCP <span class=\"grad\">server</span>",
+      "cols": [
+        {
+          "k": "By default",
+          "q": "Read-only tools",
+          "p": "List findings, read compliance status, look up documentation.",
+          "tone": "cyan",
+          "at": "1:read-only"
+        },
+        {
+          "k": "An engineer",
+          "q": "In a coding assistant",
+          "p": "Would this change create a\u00a0finding?",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "A leader",
+          "q": "In a desktop assistant",
+          "p": "The state of a framework, without logging\u00a0in.",
+          "tone": "violet",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Read-only default",
+        "html": "The safe default for MCP: an assistant can <b>read but not change</b>.",
+        "at": 4
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Writing over MCP",
+      "title": "Writing over MCP: <span class=\"grad\">gated on purpose</span>",
+      "rows": [
+        {
+          "k": "Writing",
+          "tag": "Off by default",
+          "tone": "cyan",
+          "p": "Gated behind explicit opt-in",
+          "at": 1
+        },
+        {
+          "k": "Governance mode",
+          "tag": "Separate",
+          "tone": "violet",
+          "p": "A small set of decision tools: exception and treatment requests",
+          "at": "1:A separate governance"
+        },
+        {
+          "k": "Write flags",
+          "tag": "One by one",
+          "tone": "green",
+          "p": "Scan or credential writes each need their own flag turned on",
+          "at": 2
+        },
+        {
+          "k": "Watch out",
+          "tag": "Governance writeback",
+          "tone": "amber",
+          "p": "A real grant of authority, not a convenience toggle",
+          "at": 5
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Send findings where people already work",
+          "sub": "One well-chosen route first",
+          "at": 1
+        },
+        {
+          "text": "An API key is a credential",
+          "sub": "Scope it, store it safely, rotate it",
+          "at": 2
+        },
+        {
+          "text": "Over MCP, read-only is the safe default",
+          "sub": "Governance writeback is a real grant of authority",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Wire it up",
+          "sub": "About 40 minutes in a demo or test workspace",
+          "at": "0:then spend"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; answers count toward the certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Next course: RiskOps: Risk\u00a0Operations",
+        "at": "2:the next course"
+      }
+    }
+  }
+}
