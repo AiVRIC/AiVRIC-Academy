@@ -1,0 +1,297 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-im-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 2 uses the intro template, because this is the first video of the course. Segment 5 uses the lesson's own figure, the information lifecycle. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Information Management · Lesson 1",
+      "title": "What information management is",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A finance team would never accept this",
+          "sub": "“We're not sure how many trucks we own, or where they are.”",
+          "at": 0
+        },
+        {
+          "text": "What information do we hold?",
+          "sub": "Which copy is the authoritative one?",
+          "at": 1
+        },
+        {
+          "text": "Who may use it? When may it be deleted?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "Information as an asset: value, cost and risk",
+          "at": "2:why information is an asset"
+        },
+        {
+          "text": "Data, information and records",
+          "at": "2:how data"
+        },
+        {
+          "text": "The lifecycle, why it fails, and who owns what",
+          "at": "2:how the lifecycle works"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 3
+      }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Information as an asset",
+      "title": "Information as <span class=\"grad\">an asset</span>",
+      "cols": [
+        {
+          "k": "Value",
+          "q": "What does it let us do?",
+          "p": "Serve customers, make decisions, prove what happened",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Cost",
+          "q": "What does it take to keep?",
+          "p": "Storage, backups, and staff time spent\u00a0searching",
+          "tone": "amber",
+          "at": 3
+        },
+        {
+          "k": "Risk",
+          "q": "What could it cost us?",
+          "p": "Exposure in a breach, discovery in litigation, wrong decisions made on\u00a0bad\u00a0data",
+          "tone": "red",
+          "at": 4
+        }
+      ],
+      "def": {
+        "k": "Information management",
+        "html": "The discipline of governing information across its whole life, so the organization knows what it holds, can find and trust it, uses it appropriately, keeps what it must, and <b>disposes of the rest on purpose</b>.",
+        "at": "5:Information management is"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Data, information and records",
+      "title": "Data, information <span class=\"grad\">and records</span>",
+      "rows": [
+        {
+          "k": "Data",
+          "tag": "Facts in raw form",
+          "tone": "cyan",
+          "p": "A row in the shipments table: a weight, a postal code and a timestamp",
+          "at": 1
+        },
+        {
+          "k": "Information",
+          "tag": "Context and meaning",
+          "tone": "green",
+          "p": "The weekly report showing late deliveries by depot",
+          "at": 2
+        },
+        {
+          "k": "Records",
+          "tag": "Kept as evidence",
+          "tone": "amber",
+          "p": "The signed customer contract, the approved invoice",
+          "at": 3
+        },
+        {
+          "k": "The test for a record",
+          "tag": "Purpose, not format",
+          "tone": "violet",
+          "p": "A price change agreed in chat is a record; a draft contract is usually not",
+          "apart": true,
+          "at": 4
+        }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The information lifecycle",
+      "title": "The information lifecycle: <span class=\"grad\">six stages</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:six stages"
+      },
+      "notes": [
+        {
+          "text": "Capture: a name, basic metadata and an owner, at the start",
+          "at": "1:give it a name"
+        },
+        {
+          "text": "Approved repositories have known owners and controls",
+          "at": "2:Approved repositories"
+        },
+        {
+          "text": "Dispose: the decision is documented",
+          "at": "4:the decision is documented"
+        },
+        {
+          "text": "The first 3 stages: managed. The\u00a0last\u00a02:\u00a0neglected",
+          "at": 5
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Why it fails",
+      "title": "Why it fails: <span class=\"grad\">keep everything everywhere</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Sprawl",
+          "p": "The same information copied everywhere; no one sure which copy is current",
+          "tone": "cyan",
+          "at": "1:sprawl"
+        },
+        {
+          "k": "ROT",
+          "p": "Redundant, obsolete and trivial: still searchable in a lawsuit or a breach",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Shadow repositories",
+          "p": "Business information outside any\u00a0governed\u00a0system",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "SaaS and collaboration sprawl",
+          "p": "Every application and chat workspace: a new place where information is created",
+          "tone": "cyan",
+          "at": "3:And with SaaS"
+        },
+        {
+          "k": "No owner",
+          "p": "Nobody accountable for what it is, who may use it and when it should go",
+          "tone": "red",
+          "at": 4
+        },
+        {
+          "k": "Big Venture: 11 copies",
+          "p": "Of one signed 2021 agreement. 2 weeks to establish which one was signed",
+          "tone": "green",
+          "at": "5:legal found"
+        }
+      ],
+      "note": {
+        "html": "Not a technology problem at root: sprawl comes from <b>the absence of decisions</b>.",
+        "at": 7
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Who owns what",
+      "title": "Who owns what: <span class=\"grad\">a shared discipline</span>",
+      "head": [
+        "Role",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Executive sponsor",
+            "A CIO or CDO: sets direction and funds the program"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Records manager",
+            "Owns the records policy, retention schedule, legal hold process and disposition"
+          ],
+          "at": "1:The records manager"
+        },
+        {
+          "cells": [
+            "Data owner",
+            "A business leader accountable for an information domain"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Data steward",
+            "Definitions, quality and correct use day to day, on the owner's behalf"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Custodian",
+            "Runs the systems that hold the information"
+          ],
+          "at": "3:And the custodian"
+        }
+      ],
+      "note": {
+        "html": "The roles can sit in different departments, but they need <b>one governance forum</b>.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Information is an asset",
+          "sub": "Something with value, cost and risk, which someone owns",
+          "at": 1
+        },
+        {
+          "text": "A record is defined by purpose, not format",
+          "sub": "It is evidence of what was done or decided",
+          "at": 2
+        },
+        {
+          "text": "Sprawl comes from the absence of decisions",
+          "sub": "No agreed repositories, no retention rules, no owner",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Take stock of one team's information",
+          "sub": "Where it lives, which items are its records, who the owners are",
+          "at": "0:take stock"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Data governance: decisions, owners and stewards",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
