@@ -65,7 +65,9 @@ Each script is one Markdown file, `content/video/<course>/<nn>-<lesson>.md`, wit
 
 ## How a video is produced
 
-**Format: AiVA's voice over animated lesson visuals.** AiVA's portrait sits in a corner of the frame with a ring that moves with the voice. AiVA is never shown speaking words AiVA did not record on camera, so there is no faked lip movement. A course may open with a short on-camera clip of AiVA, rendered separately.
+**Format: AiVA's voice over animated lesson visuals.** In a lesson video, AiVA's portrait sits in a corner of the frame with a ring that moves with the voice, and the portrait itself does not move.
+
+**Lab briefings are the exception: there AiVA is animated.** She is on camera for the opening and the closing, and her face moves in the corner for the rest. Her movement, lips included, is generated from the narration (`tools/video/animate.mjs`), one clip per paragraph. Because that is generated, the label matters more, not less: "AI presenter" stays beside her in the corner and appears top right whenever she is on camera, and the briefing opens with "I'm AiVA, AiVRIC's AI guide". No video shows AiVA as a person, and none puts words in the mouth of a real one.
 
 - **Voice.** ElevenLabs, the library voice "Ava - Eager, Helpful and Understanding". The voice id and model are set in each lesson's scenes file. It is a shared library voice: its owner can withdraw it, with 730 days' notice on its current listing. Speech is generated per paragraph with character timings, so on-screen items appear on the word they belong to and captions are exact.
 - **Visuals.** `tools/video/stage.html` draws every frame from the scenes file: the lesson's own figures, its definitions and lists, in the site's dark palette.

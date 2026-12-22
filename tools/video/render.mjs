@@ -23,6 +23,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
+import { AIVA_DEFAULTS, slotOf, aivaKey, onCamera } from './aiva.mjs';
 
 const here = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 const repo = join(here, '..', '..');
@@ -70,6 +71,7 @@ function speak(text) {
     process.stdout.write('+');
   } else process.stdout.write('.');
   const j = JSON.parse(readFileSync(f, 'utf8')), mp3 = join(work, `${key}.mp3`), wav = join(work, `${key}.wav`);
+  speak.key = key;
   writeFileSync(mp3, Buffer.from(j.audio_base64, 'base64'));
   run('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', '48000', wav]);
   const a = j.alignment || j.normalized_alignment || {};
@@ -80,15 +82,18 @@ const silence = (sec, f) => { run('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi',
 if (!SILENT && !VOICE) { console.error('No voice: pass --voice <id>, set "voice" in the scenes file, or use --silent.'); process.exit(2); }
 process.stdout.write(SILENT ? 'timing (silent) ' : `narration (${MODEL}) `);
 const LEAD = 0.8, GAP = 0.34, HOLD = 0.3, BETWEEN = 0.25, TAIL = 1.4;
+// An animated AiVA ("aiva" in the scenes file, clips made by animate.mjs): each paragraph gets a slot of whole seconds,
+// because a clip is whole seconds long, and the clips then play back to back. Not in a silent render, which has no narration.
+const AIVA = scenes.aiva && !SILENT && !flag('no-aiva') ? { ...AIVA_DEFAULTS, ...scenes.aiva } : null;
 let t = LEAD; const audio = [[null, LEAD]], segments = [];
 for (const s of sections) {
   const seg = { n: s.n, title: s.title, chapter: scenes.segments[s.n].chapter || '', start: t, paras: [] };
   s.paras.forEach((text, i) => {
     const tts = spoken(text);
     const v = SILENT ? { dur: Math.max(1.1, tts.split(/\s+/).length / 2.5), chars: '', starts: [], ends: [] } : speak(tts);
-    seg.paras.push({ text, tts, start: t, end: t + v.dur, chars: v.chars, starts: v.starts, ends: v.ends });
+    seg.paras.push({ text, tts, start: t, end: t + v.dur, chars: v.chars, starts: v.starts, ends: v.ends, id: `s${s.n}p${i}`, key: SILENT ? '' : speak.key, slot: slotOf(v.dur), camera: onCamera(scenes.segments[s.n], i) });
     audio.push([v.wav || null, v.dur]); t += v.dur;
-    const gap = i < s.paras.length - 1 ? GAP : HOLD + BETWEEN; audio.push([null, gap]); t += gap;
+    const gap = AIVA ? slotOf(v.dur) - v.dur : i < s.paras.length - 1 ? GAP : HOLD + BETWEEN; audio.push([null, gap]); t += gap;
   });
   seg.end = t - BETWEEN; segments.push(seg);
 }
@@ -193,6 +198,40 @@ if (scenes.lab) {
     .join('\n').replace(/var\(--sx-ui\)/g, 'var(--ui)').replace(/animation:[^;}]*;?/g, '').replace(/min-width:[^;}]*;?/g, '');
   boardKit = `<style>${css}</style><script>${readFileSync(join(repo, 'assets/learn/lab-board.js'), 'utf8').replace(/<\/script/g, '<\\/script')}</script>`;
 }
+/* ---------------- an animated AiVA: her clips as one picture per frame ---------------- */
+if (AIVA) {
+  const imagePath = join(here, 'assets', `${AIVA.image}.jpg`), imageHash = createHash('sha1').update(readFileSync(imagePath)).digest('hex').slice(0, 12);
+  const clips = [], missing = [];
+  for (const seg of segments) for (const p of seg.paras) {
+    const size = p.camera ? AIVA.camera_size : AIVA.corner_size;
+    const key = aivaKey({ imageHash, audioKey: p.key, slot: p.slot, size, prompt: AIVA.prompt, negative: AIVA.negative, take: AIVA.takes?.[p.id] || 0 });
+    const file = join(cache, 'aiva', `${key}.mp4`), dir = join(work, 'aiva', key);
+    let n = 0;
+    if (existsSync(file)) {
+      n = p.slot * FPS;
+      if (!existsSync(join(dir, `${String(n).padStart(5, '0')}.jpg`))) {   // not unpacked yet for this frame rate
+        rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+        run('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf', `fps=${FPS},scale=${p.camera ? '1920:1080' : '1280:720'}`, '-frames:v', String(n), '-q:v', '3', join(dir, '%05d.jpg')]);
+        while (n > 0 && !existsSync(join(dir, `${String(n).padStart(5, '0')}.jpg`))) n--;   // a clip a frame or two short ends on its last picture
+      }
+    } else missing.push(p.id);
+    clips.push({ start: +p.start.toFixed(3), end: +(p.start + p.slot).toFixed(3), n, dir: `aiva/${key}` });
+  }
+  if (missing.length) console.warn(`  no AiVA clip yet for ${missing.join(', ')}: her still picture stands in (run tools/video/animate.mjs)`);
+  // when she is on camera: a whole segment, or a segment's first paragraphs; neighbouring stretches join up
+  const cam = [];
+  for (const seg of segments) {
+    const c = scenes.segments[seg.n].camera; if (c !== true && typeof c !== 'number') continue;
+    const to = c === true ? seg.end : (seg.paras[c] || seg.paras[seg.paras.length - 1]).start;
+    if (c !== true) seg.camUntil = +to.toFixed(3);
+    const from = seg === segments[0] ? 0 : seg.start - 0.3, last = cam[cam.length - 1];
+    if (last && from - last.to < 0.6) last.to = +to.toFixed(3); else cam.push({ from: +from.toFixed(3), to: +to.toFixed(3) });
+  }
+  if (cam.length && segments[segments.length - 1].end - cam[cam.length - 1].to < 0.3) cam[cam.length - 1].to = DURATION + 1;   // on camera to the last frame
+  DATA.aiva = { still: dataUri(imagePath, 'image/jpeg'), head: AIVA.head, clips, cam };
+  DATA.segments.forEach((d, i) => { if (segments[i].camUntil != null) d.camUntil = segments[i].camUntil; });
+}
+
 const stagePath = join(work, 'stage.html');
 writeFileSync(stagePath, readFileSync(join(here, 'stage.html'), 'utf8').replace('<!--DATA-->', () => `${boardKit}<script>window.DATA = ${JSON.stringify(DATA).replace(/</g, '\\u003c')};</script>`));
 
