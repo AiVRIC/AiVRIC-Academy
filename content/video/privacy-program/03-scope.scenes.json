@@ -1,0 +1,295 @@
+{
+  "_note": "What is on screen for each numbered section of 03-scope.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one, CISO as \"see-so\". Segment 5 uses the lesson's own figure, Corvane's PIMS boundary and its interfaces. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 10",
+  "say": [
+    [
+      "CISO",
+      "see-so"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 3",
+      "title": "Context, scope and the controller or\u00a0processor\u00a0question",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Benchmark reports, from every customer's data",
+          "sub": "A sales lead's proposal: build them, and sell them",
+          "at": 0
+        },
+        {
+          "text": "The role table says: processor",
+          "sub": "For all customer appointment data",
+          "at": 1
+        },
+        {
+          "text": "Whose purpose would the reports serve?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 10",
+      "title": "Context, scope and the controller or\u00a0processor\u00a0question",
+      "items": [
+        {
+          "text": "The issues and interested parties that shape a PIMS",
+          "at": "1:record the issues"
+        },
+        {
+          "text": "The role for each processing activity",
+          "at": "1:decide the role"
+        },
+        {
+          "text": "A scope statement, with justified exclusions",
+          "at": "1:write a scope statement"
+        },
+        {
+          "text": "Locations, described by jurisdiction",
+          "at": "1:describe locations"
+        }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Context and interested parties",
+      "title": "Context comes <span class=\"grad\">before the boundary</span>",
+      "left": {
+        "tag": "First",
+        "k": "Context: the issues",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Facts inside or outside the organization",
+            "at": "1:facts inside"
+          },
+          {
+            "text": "That affect whether the PIMS can do its job",
+            "at": "1:that affect"
+          },
+          {
+            "text": "Keep only issues that change a decision",
+            "at": "1:Keep only"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Then",
+        "k": "Interested parties",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "The list begins with the people the data is about",
+            "at": "2:it begins"
+          },
+          {
+            "text": "List them in their own right, by group",
+            "at": 3
+          },
+          {
+            "text": "Trace each requirement to something later in the set",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "Drawn before the context is understood, a boundary follows <b>the organization chart</b>, not the personal data.",
+        "at": "5:Drawn before"
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "Controller or processor",
+      "title": "Decide the role <span class=\"grad\">for each processing activity</span>",
+      "cols": [
+        {
+          "k": "Question 1",
+          "q": "Whose purpose is served?",
+          "p": "The service the customer bought, or\u00a0your\u00a0own\u00a0goals",
+          "tone": "cyan",
+          "at": "2:Whose purpose"
+        },
+        {
+          "k": "Question 2",
+          "q": "Who decides what\u00a0is\u00a0collected?",
+          "p": "And how long it is kept. A customer configuring appointment types and retention is exercising\u00a0control",
+          "tone": "violet",
+          "at": "2:Who decides"
+        },
+        {
+          "k": "Question 3",
+          "q": "Could the customer tell you to stop?",
+          "p": "If the honest answer is no, you are probably not acting on instruction",
+          "tone": "amber",
+          "at": "2:could the customer"
+        }
+      ],
+      "def": {
+        "k": "Role determination",
+        "html": "The documented decision, <b>for each processing activity</b>, of whether the organization acts as controller, joint controller or processor, with the reasoning and <b>the instrument that evidences it</b>.",
+        "at": "3:Role determination"
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The scope statement",
+      "title": "The scope statement: <span class=\"grad\">boundaries, exclusions and interfaces</span>",
+      "figure": {
+        "index": 0,
+        "at": 1
+      },
+      "notes": [
+        {
+          "text": "By function, by technology and by process",
+          "at": "1:by function"
+        },
+        {
+          "text": "Every exclusion carries its own justification",
+          "at": 2
+        },
+        {
+          "text": "Each interface needs an\u00a0owner\u00a0and\u00a0an\u00a0agreement",
+          "at": "4:Each needs"
+        },
+        {
+          "text": "Corvane's AI feature: exclusion removed",
+          "at": "5:removed the exclusion"
+        }
+      ]
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Hosting and transfers",
+      "title": "Hosting and transfers <span class=\"grad\">by jurisdiction</span>",
+      "rows": [
+        {
+          "k": "By jurisdiction",
+          "tag": "Not by region name",
+          "tone": "cyan",
+          "p": "Each country where in-scope data is stored or can be reached, and the legal mechanism",
+          "at": 1
+        },
+        {
+          "k": "Remote access",
+          "tag": "A transfer",
+          "tone": "amber",
+          "p": "From another country, by a sub-processor or an overseas affiliate",
+          "at": "3:remote access"
+        },
+        {
+          "k": "Own staff abroad",
+          "tag": "Not a transfer",
+          "tone": "green",
+          "p": "Still processing in that country; its risks must be assessed",
+          "at": 4
+        },
+        {
+          "k": "Test copies",
+          "tag": "A transfer too",
+          "tone": "amber",
+          "p": "Production data copied into a test environment in another country",
+          "at": 5
+        },
+        {
+          "k": "Build the list",
+          "tag": "From access records",
+          "tone": "violet",
+          "apart": true,
+          "p": "Not from the architecture diagram",
+          "at": "5:build the list"
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "PIMS and ISMS boundaries",
+      "title": "The PIMS boundary and <span class=\"grad\">the ISMS boundary</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Same boundary",
+          "p": "The simplest case to explain and audit",
+          "tone": "green",
+          "at": 1
+        },
+        {
+          "k": "PIMS narrower",
+          "p": "Fine, if the security controls for that subset are all inside the ISMS",
+          "tone": "cyan",
+          "at": "1:A narrower PIMS"
+        },
+        {
+          "k": "PIMS wider",
+          "p": "Common: HR and marketing systems sat outside a product-focused ISMS",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Closing a gap",
+          "p": "Extend the ISMS scope, or operate equivalent security controls",
+          "tone": "violet",
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "State the boundary <b>once</b>, in the scope statement.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Context comes before the boundary",
+          "sub": "Interested parties begin with the people the data is about",
+          "at": 1
+        },
+        {
+          "text": "The role follows the facts",
+          "sub": "Decided for each processing activity",
+          "at": 2
+        },
+        {
+          "text": "Describe the edges as carefully as the middle",
+          "sub": "Justify every exclusion; list every country of access",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Draft the role table and test the boundary",
+          "sub": "6 steps: list the activities, decide each role, check the instruments",
+          "at": "0:draft the role table"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "The record of processing: the hub of the program",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

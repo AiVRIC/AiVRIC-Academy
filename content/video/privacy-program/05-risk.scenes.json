@@ -1,0 +1,305 @@
+{
+  "_note": "What is on screen for each numbered section of 05-risk.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 6 uses the lesson's own figure, the residual rule on the five by five matrix. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 5 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 5",
+      "title": "Privacy risk: scoring harm to the individual",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A clinic patient's appointment history",
+          "sub": "Sent to the wrong person",
+          "at": 0
+        },
+        {
+          "text": "One record, no outage",
+          "sub": "The security scale rates it minor",
+          "at": 1
+        },
+        {
+          "text": "For the patient, it cannot be undone",
+          "sub": "A relative or an employer may now know about a health condition",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 10",
+      "title": "Privacy risk: scoring harm to the individual",
+      "items": [
+        {
+          "text": "Why privacy risk is rated as harm to the individual",
+          "at": "1:why privacy risk"
+        },
+        {
+          "text": "Severity and likelihood, each on 5 levels",
+          "at": "1:how to rate"
+        },
+        {
+          "text": "The residual rule: what a treatment can lower",
+          "at": "1:how the residual rule"
+        },
+        {
+          "text": "Who may accept which risk, and for how long",
+          "at": "1:who may accept"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Harm to the individual",
+      "title": "Privacy risk is not <span class=\"grad\">security risk with a new label</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Corvane's security scale",
+          "p": "Consequence to Corvane: lost revenue, downtime, contract penalties",
+          "tone": "amber",
+          "at": "0:the security impact scale"
+        },
+        {
+          "k": "A privacy risk",
+          "p": "The chance that processing personal data harms the individual it describes",
+          "tone": "green",
+          "at": "1:A privacy risk"
+        },
+        {
+          "k": "Scored once",
+          "p": "A condition with a security and a privacy side goes on the privacy scale",
+          "tone": "cyan",
+          "at": "4:A condition with both"
+        },
+        {
+          "k": "9 harm categories",
+          "p": "A privacy risk statement says who is harmed and how",
+          "tone": "violet",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "<b>Name the harm</b> before you score it.",
+        "at": "5:So name the harm"
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "Severity and floors",
+      "title": "Severity: <span class=\"grad\">five levels, floors and modifiers</span>",
+      "cols": [
+        {
+          "k": "Children",
+          "q": "At least 4",
+          "p": "Any risk to the data of minors",
+          "tone": "violet",
+          "at": "2:Any risk to the data"
+        },
+        {
+          "k": "Sensitive data",
+          "q": "At least 4",
+          "p": "Disclosure of special category, health or biometric data",
+          "tone": "amber",
+          "at": "2:So is disclosure"
+        },
+        {
+          "k": "Physical safety",
+          "q": "Always 5",
+          "p": "A credible threat to someone's safety",
+          "tone": "red",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Above the floor: 5 modifiers",
+        "html": "Volume of people, how identifiable they are, whether the harm can be reversed, how vulnerable the population is, how easily the data links to other data: <b>prompts for judgment</b>, not arithmetic.",
+        "at": 4
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "Likelihood on evidence",
+      "title": "Likelihood: <span class=\"grad\">anchored on evidence</span>",
+      "head": [
+        "Level",
+        "Evidence that supports it"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "1 · Rare",
+            "No realistic pathway to the harm; controls tested this cycle"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "2 · Unlikely",
+            "A pathway exists in principle; the control has been validated"
+          ],
+          "at": "1:Level two"
+        },
+        {
+          "cells": [
+            "3 · Possible",
+            "The control is designed but not evidenced, or is partial or manual"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "4 · Likely",
+            "The control is absent, failing or unvalidated"
+          ],
+          "at": "2:Level four"
+        },
+        {
+          "cells": [
+            "5 · Almost certain",
+            "The harm is already occurring, not just possible"
+          ],
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "A control that has not been validated is <b>scored as absent</b>.",
+        "at": 4
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "The residual rule",
+      "title": "Score, bands and <span class=\"grad\">the residual rule</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:The score is"
+      },
+      "notes": [
+        {
+          "text": "4 bands, each with a deadline to\u00a0start\u00a0treatment",
+          "at": "0:Four bands"
+        },
+        {
+          "text": "Reduce the data: collect less, delete it, shorten retention, de-identify it, remove\u00a0a\u00a0recipient",
+          "at": "2:Severity moves"
+        },
+        {
+          "text": "Corvane: clinic exports in a folder every employee can open",
+          "at": 3
+        },
+        {
+          "text": "Left: security controls. Down: only a change to the data",
+          "at": 6
+        }
+      ]
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Treatment and acceptance",
+      "title": "Treatment, and <span class=\"grad\">who may accept what</span>",
+      "left": {
+        "tag": "Treatment",
+        "k": "4 options",
+        "tone": "cyan",
+        "at": "0:There are four options",
+        "items": [
+          {
+            "text": "Mitigate",
+            "at": "0:mitigate"
+          },
+          {
+            "text": "Avoid",
+            "at": "0:avoid"
+          },
+          {
+            "text": "Transfer or share",
+            "at": "0:transfer or share"
+          },
+          {
+            "text": "Accept",
+            "at": "0:or accept"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Acceptance: written and time-limited",
+        "k": "Who may accept, by residual band",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "Low: the process owner, for 12 months",
+            "at": 2
+          },
+          {
+            "text": "Moderate: the process owner, after the DPO's sign-off, for\u00a012\u00a0months",
+            "at": "2:Moderate"
+          },
+          {
+            "text": "High: the executive sponsor, in writing, after the DPO's sign-off, for\u00a06\u00a0months",
+            "at": 3
+          },
+          {
+            "text": "Critical: nobody. Treat it, or stop the processing",
+            "at": "3:Critical"
+          }
+        ]
+      },
+      "note": {
+        "html": "Corvane's DPO <b>never accepts risk</b>: the sign-off records an independent view.",
+        "at": "4:DPO never accepts"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Privacy risk is harm to the individual",
+          "sub": "Name the harm, then score it once, on the privacy scale",
+          "at": 1
+        },
+        {
+          "text": "Score on evidence",
+          "sub": "A control that has not been validated is scored as absent",
+          "at": 2
+        },
+        {
+          "text": "The residual rule",
+          "sub": "Security controls lower likelihood only; only less data lowers severity",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Rescore 3 risks as harm to the individual",
+          "sub": "From your own register; take the differences to your DPO",
+          "at": "0:rescore three risks"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Impact assessments: screening, running and approving a DPIA",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

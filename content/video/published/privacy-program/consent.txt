@@ -1,0 +1,113 @@
+Cold open
+
+At Corvane, the company this course follows, a tester withdraws newsletter consent in the preference center. The email platform suppresses the address within a minute.
+
+Eleven days later, the same address receives a product update, sent from the billing system.
+
+The preference center worked. Did the withdrawal?
+
+Finding that out is what this lesson is about.
+
+
+Introduction
+
+Welcome back. The last lesson covered rights requests. This one is about consent, withdrawal and objection.
+
+You'll plan two assessments with the service as the unit, ask three sets of questions, test whether a withdrawal takes effect downstream, and turn every gap into a tracked action.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Two assessments, one unit
+
+Start with the rule. Where consent is the lawful basis, you must be able to prove it, and withdrawing must be as easy as giving it. Two assessments find out whether it holds.
+
+The consent capture assessment asks whether a record exists. For each place consent is collected, can you show who agreed, when, to what wording, under which notice, and how?
+
+The withdrawal and objection assessment asks whether it works end to end. When a person withdraws or objects, does the processing actually stop, in every system and at every processor, within a set time?
+
+The unit for both is the service: one product, site, app or channel through which people's choices are collected or acted on. One inventory row per service, per legal entity.
+
+So assess by service, not by department. Marketing will say, truthfully, that it honors unsubscribes. The question is whether the newsletter form, the webinar sign-up page and the in-app analytics toggle each do.
+
+
+Three sets of questions
+
+Next, the questions. A workable session walks the same three question sets for every service.
+
+Business: is consent really the basis? Can a person decline and still use the service?
+
+Technical: what does the record hold? A timestamp, the notice version, the exact wording shown and the source? Is history kept when a choice changes?
+
+Operational: what happens afterwards? How fast does a withdrawal take effect, and how are downstream systems and vendors told?
+
+No single person can answer for a service. So put the service owner, an engineer who knows the data store, counsel, security and the privacy manager in one room.
+
+The first business question regularly empties rows. A service that asks for consent to processing it needs in order to deliver a contract is not relying on consent.
+
+The finding is a mislabeled basis to correct in the record of processing, not a consent record to build.
+
+
+Evidence and the inventory
+
+Now the evidence. Answers in a workshop are assertions. Each needs an artifact behind it, filed with a reference in the row. The useful evidence falls into four kinds.
+
+What the person saw: dated screenshots of the form, banner or dialog, and the notice version linked from it.
+
+What was stored: the schema of the consent store, and sample records with identifiers masked, showing the fields are really populated.
+
+What happened over time: logs showing a choice being captured, changed and withdrawn, with the earlier state preserved.
+
+And what was tested: the script and result of a test capture and a test withdrawal.
+
+The results go into a consent inventory with a fixed column dictionary, so that rows can be compared. Each record field is marked yes or no, which turns "we log consent" into testable facts.
+
+
+Testing a withdrawal
+
+Next, withdrawal and objection. The second assessment tests effectiveness, not existence. Nearly every service has an unsubscribe link.
+
+What fails is the part the person never sees: the address copied to a second system, or the audience list already uploaded to a vendor.
+
+So withdraw once, then check every destination, and record what each one did. The list of destinations comes from the record of processing.
+
+Back to that product update. The email platform stopped. But the billing system kept its own copy of the marketing flag, and was never synced. The row was rated Partial.
+
+An effectiveness review then checks user experience, workflow integration, governance and monitoring.
+
+Monitoring means a few numbers per service. Without them, a service can only show that it worked on the day of the test.
+
+The withdrawal control is only as good as its slowest downstream system.
+
+
+Rating and tracking
+
+Last, rating the result. Each row gets one status from a short, defined scale. Two assessors must reach the same rating from the same evidence, so define each label.
+
+Implemented: every required element is in place, with evidence on file for each. Improvement Needed: the mechanism works, but the effectiveness review found a weakness.
+
+Partial: at least one required element is missing, or fails in a downstream system. Gap: the control is needed for this service, and is absent.
+
+A row is audit-ready when three things are true: it's rated Implemented, the effectiveness review has passed, and at least one real or test request has been traced end to end.
+
+Every Partial, Gap and Improvement Needed row becomes an entry in the plan of action and milestones, with an owner, a due date and the evidence that will close it.
+
+And close a row by re-testing, not by a ticket status.
+
+
+Recap
+
+Three things to take with you.
+
+Assess by service, not by department: one inventory row per service, per legal entity.
+
+A workshop answer is an assertion. Put an artifact behind every one.
+
+And test the effect, not the existence. Withdraw once, check every destination, and close by re-testing.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then trace one withdrawal. List the destinations, capture as a test user, withdraw and time it, check every destination, and rate the row.
+
+Then take the knowledge check. The next lesson is Measuring, auditing and certifying the PIMS. I'll see you there.

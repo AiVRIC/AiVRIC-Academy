@@ -1,0 +1,299 @@
+{
+  "_note": "What is on screen for each numbered section of 07-soa.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 7 uses the lesson's own figure, the consistency test. \"SoA\" and \"POA&M\" appear on screen only; AiVA says both in full. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 7 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 7",
+      "title": "Controls and the Statement of Applicability",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "The statement: retention, Fully implemented",
+          "sub": "A draft Statement of Applicability",
+          "at": 0
+        },
+        {
+          "text": "The risk register: a High risk",
+          "sub": "Recruiting records are kept indefinitely",
+          "at": 1
+        },
+        {
+          "text": "Both cannot be true",
+          "sub": "And an auditor reads the two side by side",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 7 of 10",
+      "title": "Controls and the Statement of Applicability",
+      "items": [
+        {
+          "text": "Where controls come from: risks and obligations",
+          "at": "1:where controls come from"
+        },
+        {
+          "text": "The statement: status, justification and evidence",
+          "at": "1:how to lay out"
+        },
+        {
+          "text": "Controls beyond Annex A, and maintained restraints",
+          "at": "1:how to record"
+        },
+        {
+          "text": "The consistency test, before an audit",
+          "at": "1:how to test"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Where controls come from",
+      "title": "Where controls <span class=\"grad\">come from</span>",
+      "cols": [
+        {
+          "k": "Reason one",
+          "q": "A risk needs it",
+          "p": "A risk in the register",
+          "tone": "amber",
+          "at": "0:a risk in the register"
+        },
+        {
+          "k": "Reason two",
+          "q": "An obligation demands it",
+          "p": "Law, customer contracts and the organization's own notices",
+          "tone": "violet",
+          "at": "0:or an obligation"
+        },
+        {
+          "k": "Annex A",
+          "q": "A completeness check",
+          "p": "Not a shopping list: compare, so that nothing necessary is overlooked",
+          "tone": "cyan",
+          "at": 2
+        }
+      ],
+      "def": {
+        "k": "Statement of Applicability (SoA)",
+        "html": "The record of the organization's position on <b>every control</b>: whether it applies, why, whether it is implemented, and where the evidence is.",
+        "at": "3:The Statement of Applicability"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Laying out the statement",
+      "title": "Laying out the statement: <span class=\"grad\">one row per control</span>",
+      "rows": [
+        {
+          "k": "Applicability",
+          "tag": "Applicable or Excluded",
+          "tone": "cyan",
+          "p": "\"Excluded\" never means \"not done yet\"",
+          "at": 1
+        },
+        {
+          "k": "Status",
+          "tag": "A defined scale",
+          "tone": "green",
+          "p": "Fully, Largely, Partially or Not implemented, each with a definition",
+          "at": 2
+        },
+        {
+          "k": "Fully implemented",
+          "tag": "Validated this cycle",
+          "tone": "green",
+          "p": "Every lower rating carries a POA&M reference, with an owner and a date",
+          "at": "3:A control not validated"
+        },
+        {
+          "k": "Justification",
+          "tag": "3 things",
+          "tone": "amber",
+          "p": "Why it is necessary here, which risk or obligation, and where it falls short",
+          "at": 5
+        },
+        {
+          "k": "Notes and evidence",
+          "tag": "3 blocks",
+          "tone": "violet",
+          "p": "Governance reference, evidence list, mapped controls",
+          "at": 6
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Controls beyond Annex A",
+      "title": "Beyond Annex A: <span class=\"grad\">maintained restraints</span>",
+      "left": {
+        "tag": "Corvane holds 3",
+        "k": "Maintained restraints",
+        "tone": "violet",
+        "at": "1:A maintained restraint",
+        "items": [
+          {
+            "text": "No biometric identification of staff or attendees",
+            "at": "2:No biometric"
+          },
+          {
+            "text": "No significant decision made solely by the rota feature",
+            "at": "2:No decision"
+          },
+          {
+            "text": "No training on one customer's data for the benefit of another",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "tag": "To count as a control",
+        "k": "A restraint needs",
+        "tone": "green",
+        "at": 5,
+        "items": [
+          {
+            "text": "An owner",
+            "at": "5:an owner"
+          },
+          {
+            "text": "A gate that would stop a violation",
+            "at": "5:a gate"
+          },
+          {
+            "text": "A detection test that would find one",
+            "at": "5:a detection test"
+          },
+          {
+            "text": "A validation date",
+            "at": "5:a validation date"
+          }
+        ]
+      },
+      "note": {
+        "html": "Restraints fail quietly: <b>change the status that day</b>, and open a risk.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Mapping to laws and frameworks",
+      "title": "Mapping to laws <span class=\"grad\">and other frameworks</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Domain mapping",
+          "p": "Each program domain names its primary legal\u00a0provision",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Row to catalog",
+          "p": "Each SoA row lists the catalog controls that deliver it",
+          "tone": "green",
+          "at": "1:Row to catalog"
+        },
+        {
+          "k": "Procedure annex",
+          "p": "Each procedure ends with a small table",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "Regime table",
+          "p": "The scope statement lists each law and whether it applies",
+          "tone": "amber",
+          "at": "2:A regime table"
+        },
+        {
+          "k": "Most protective baseline",
+          "p": "Built to the strictest applicable requirement",
+          "tone": "cyan",
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "A mapping claims that a control <b>addresses a topic</b>, and nothing more.",
+        "at": 4
+      }
+    },
+    "7": {
+      "template": "figure",
+      "chapter": "The consistency test",
+      "title": "The consistency test: <span class=\"grad\">four records, one answer</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:The Statement of Applicability"
+      },
+      "notes": [
+        {
+          "text": "An auditor reads the 4 records side\u00a0by\u00a0side",
+          "at": "0:an auditor reads"
+        },
+        {
+          "text": "A lower rating: an open item must exist",
+          "at": 3
+        },
+        {
+          "text": "Corvane: retention lowered to Partially, linked to the risk, a POA&M item opened",
+          "at": 5
+        },
+        {
+          "text": "Then the completion check, before the certification body",
+          "at": 6
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Controls come from risks and obligations",
+          "sub": "Annex A is a completeness check, not a shopping list",
+          "at": 1
+        },
+        {
+          "text": "A status needs a test",
+          "sub": "Not validated this cycle means not Fully implemented",
+          "at": 2
+        },
+        {
+          "text": "The four records must agree",
+          "sub": "If they disagree, one of them is wrong",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Reconcile 10 rows",
+          "sub": "Find the validation; correct the record that is wrong",
+          "at": "0:reconcile ten rows"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Rights requests: the process, the clocks and identity verification",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+Cold open
+
+A new feature monitors employees.
+
+The engineering lead says it needs no DPIA: encryption and access controls bring its risk score down to low.
+
+But encrypting a system that monitors employees does not stop it being a system that monitors employees.
+
+So what should trigger one? That's this lesson.
+
+
+Introduction
+
+Welcome back. The last lesson covered privacy risk: scoring harm to the individual. This one is about impact assessments: screening, running and approving a DPIA.
+
+You'll learn what triggers a DPIA, how to screen for one, what it contains and who is consulted, and how approval and prior consultation work.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Trigger: processing, not score
+
+Start with the trigger. Article thirty-five of the GDPR requires a DPIA where processing is likely to result in a high risk to people.
+
+It's tempting to run one when the risk score lands in the high band. But the score is an output of analysis that has not happened yet, so someone has to guess it.
+
+And a score can be argued down with controls, while the legal test looks at what the processing is: who it concerns, what it does to them, and at what scale.
+
+So the trigger is DPIA screening: a short, recorded test of the nature of a processing activity, asked before any risk is scored.
+
+It decides whether a full impact assessment, a limited one or none is required. Risk scoring happens inside the DPIA, once screening says one is needed.
+
+
+The screening questionnaire
+
+Next, the screening questionnaire. The European data protection authorities list nine criteria that point to likely high risk. Processing that meets two or more usually needs a DPIA.
+
+A questionnaire turns those criteria into plain questions a product manager can answer without a lawyer in the room.
+
+It runs whenever a record of processing entry is created or materially changed. At Corvane, the company this course follows, each question is weighted high or moderate.
+
+One rule keeps it honest: partial and unknown count as yes. Without it, the easiest way to avoid a DPIA is not to find out.
+
+Three outcomes follow. Any high trigger, or two or more moderate ones: a full DPIA. Exactly one moderate trigger: a limited assessment. No triggers: no DPIA, recorded.
+
+A full DPIA goes on to approval. Every screening ends in a record, even when no assessment is needed.
+
+
+What a DPIA contains
+
+Now, what a DPIA contains. Article thirty-five sets a minimum content of four parts.
+
+A description of the processing, pulled from the record of processing entry. Necessity and proportionality: could the purpose be met with less data, or a less intrusive method?
+
+Risks to individuals, scored as harm to the person, not the company. And measures: the safeguards that address each risk, with an owner, a date and evidence.
+
+A DPIA written by one person mostly records that person's assumptions. So record three kinds of input.
+
+The DPO's advice, which the GDPR requires the controller to seek. The views of the individuals affected, where appropriate. And the builders and suppliers, who know what the system really does.
+
+A DPIA written after launch is a description of a decision already made. If the necessity section cannot change the design, the assessment is late.
+
+
+Approval and prior consultation
+
+Next, approval and prior consultation. Approval is staged, so each reviewer signs for what they are competent to judge. Corvane uses five stages.
+
+The system owner confirms the description is accurate. Privacy, a reviewer who did not prepare the DPIA, confirms it follows the methodology. Security confirms the security measures exist and have been validated.
+
+Legal confirms the legal analysis, contracts and transfer position. And the executive sponsor accepts the residual risk.
+
+The DPO sits beside this chain, not inside it. The DPO advises and records a sign-off or an objection, but does not accept risk.
+
+Prior consultation is the last gate. Under Article thirty-six of the GDPR, a controller must consult the supervisory authority before starting, where the DPIA shows a high risk that its measures do not reduce.
+
+The law gives no number, so choose one. Corvane writes a prior-consultation determination whenever a residual risk has severity of four or more and likelihood of three or more.
+
+
+AI: a worked case
+
+Last, AI and automated decisions. AI features tend to trip several screening questions at once: they evaluate people, they are new, and their output often shapes a decision.
+
+Corvane screened its rota-suggestion feature, which proposes weekly staff schedules. Three answers were yes. A fourth was unknown: nobody could say whether absence reasons included health information. It counted as yes: a full DPIA.
+
+The necessity analysis found that absence reasons added nothing the model needed. Removing them lowered severity, because the data itself was reduced.
+
+A staff forum at one clinic customer raised a risk the team had missed: part-time staff kept getting the unpopular shifts. Corvane added a fairness check and a real manager review.
+
+Residual risk came out at a score of six, moderate. Corvane is the processor here, so its assessment pack went to customers. As controllers, the DPIA duty is theirs.
+
+And a model update changes the processing. So it goes back through screening.
+
+
+Recap
+
+Three things to take with you.
+
+The trigger is the processing, not the score. Screen first, and count partial and unknown as yes.
+
+A DPIA must be able to change the design. Written after launch, it's late.
+
+And the DPO advises, but does not accept risk. Prior consultation is the last gate before processing starts.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then build and test a screening questionnaire. Draft ten to twenty plain questions, weight them, and test them on three activities.
+
+Then take the knowledge check. The next lesson is Controls and the Statement of Applicability. I'll see you there.
