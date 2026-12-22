@@ -1,0 +1,111 @@
+Cold open
+
+A clinic patient's appointment history is sent to the wrong person.
+
+One record, no outage. The security scale rates it minor.
+
+For the patient, it may have told a relative or an employer about a health condition. That cannot be undone.
+
+This lesson is about scoring that harm.
+
+
+Introduction
+
+Welcome back. The last lesson covered the record of processing, the hub of the program. This one is about privacy risk: scoring harm to the individual.
+
+You'll learn why privacy risk is rated as harm to the individual, how to rate severity and likelihood, how the residual rule works, and who may accept what.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Harm to the individual
+
+Start with why privacy risk is not security risk with a new label. At Corvane, the company this course follows, the security impact scale measures consequence to Corvane: lost revenue, downtime, contract penalties.
+
+Here's the definition to keep. A privacy risk is the chance that processing personal data harms the individual it describes.
+
+It's rated by how likely the harm is and how severe it would be for that person, whatever the cost to the organization.
+
+ISO/IEC 27701 requires a privacy risk assessment, but does not prescribe a scale. So what follows is Corvane's design, not the standard's requirement.
+
+Corvane kept its security method and changed one thing: the impact axis became severity of harm to the individual. A condition with both a security and a privacy side is scored once, on the privacy scale.
+
+A privacy risk statement says who is harmed and how. Corvane's assessors pick from nine harm categories. So name the harm before you score it.
+
+
+Severity and floors
+
+Next, severity. Corvane uses five levels, from negligible to critical. Each is defined by what the person experiences, so two assessors reach the same number.
+
+A severity floor is a minimum that judgment cannot argue below. Floors exist because assessors under delivery pressure talk numbers down.
+
+Corvane sets three. Any risk to the data of minors is rated at least four. So is disclosure of special category, health or biometric data, which covers clinic appointment data.
+
+And a credible threat to someone's safety is always five.
+
+Above the floor, five modifiers guide the choice between adjacent levels: volume of people, how identifiable they are, whether the harm can be reversed, how vulnerable the population is, and how easily the data links to other data.
+
+They're prompts for judgment, recorded in a sentence. Not arithmetic that adds points.
+
+
+Likelihood on evidence
+
+Now likelihood. Likelihood scales fail when they ask how confident the team feels. Corvane's scale asks what evidence exists.
+
+Level one, rare: no realistic pathway to the harm, and controls tested this cycle. Level two, unlikely: a pathway exists in principle, and the control has been validated.
+
+Level three, possible: the control is designed but not evidenced, or is partial or manual. Level four, likely: the control is absent, failing or unvalidated.
+
+Level five, almost certain: the harm is already occurring. Processing with no lawful basis, or outside a customer's documented instructions, is a five.
+
+And a control that has not been validated is scored as absent. "We have a policy for that" earns a three at best. If nobody has tested the control this cycle, the honest rating is four.
+
+
+The residual rule
+
+Then the score, and the residual rule. The score is likelihood multiplied by severity. Four bands turn it into action, each with a deadline to start treatment.
+
+The residual score is what remains after treatment. Under the residual rule, security controls make an event less likely, so they lower likelihood only.
+
+If the event still happens, the person is hurt just as badly. Severity moves only when the data itself is reduced: collect less, delete it, shorten retention, de-identify it or remove a recipient.
+
+At Corvane, support engineers copy clinic appointment exports into a shared folder every employee can open. Severity is four by the floor and likelihood is four, so the inherent score is sixteen: high.
+
+Restricting the folder and adding automatic deletion, both tested, brings likelihood to two. Eight: moderate. Severity is still four.
+
+Later, exports replace patient names with tokens and drop the appointment type. The data is reduced, so severity moves to three, and the score is six.
+
+Security controls move a risk left. Only a change to the data itself moves it down.
+
+
+Treatment and acceptance
+
+Last, treatment, and who may accept what. There are four options: mitigate, avoid, transfer or share, or accept.
+
+Acceptance is a written, time-limited decision by the authorized role to carry a residual risk. Corvane ties authority and expiry to the residual band.
+
+Low: the process owner, for twelve months. Moderate: the process owner, after the DPO's sign-off, for twelve months.
+
+High: the executive sponsor, in writing, after the DPO's sign-off, for six months. Critical: nobody. It must be treated, or the processing stopped.
+
+An acceptance that passes its expiry date reverts to untreated. And Corvane's DPO never accepts risk: the sign-off records an independent view.
+
+The results go in the privacy risk register. Auditors use its validation date most: it shows whether a likelihood of two was earned.
+
+
+Recap
+
+Three things to take with you.
+
+Privacy risk is harm to the individual. Name the harm, then score it once, on the privacy scale.
+
+Score on evidence. A control that has not been validated is scored as absent.
+
+And the residual rule: security controls lower likelihood only. Severity falls only when the data itself is reduced.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then rescore three risks as harm to the individual. Pick three entries from your risk register, and take the differences to your DPO.
+
+Then take the knowledge check. The next lesson is Impact assessments: screening, running and approving a DPIA. I'll see you there.

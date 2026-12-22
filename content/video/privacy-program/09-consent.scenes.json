@@ -1,0 +1,285 @@
+{
+  "_note": "What is on screen for each numbered section of 09-consent.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 6 uses the lesson's own figure, one withdrawal traced to every destination. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 9 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 9",
+      "title": "Consent, withdrawal and objection: assessing what really works",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Newsletter consent, withdrawn",
+          "sub": "The email platform stops within a minute",
+          "at": 0
+        },
+        {
+          "text": "11 days later: a product update arrives",
+          "sub": "Sent from the billing system",
+          "at": 1
+        },
+        {
+          "text": "The preference center worked. Did the withdrawal?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 9 of 10",
+      "title": "Consent, withdrawal and objection: assessing what really works",
+      "items": [
+        {
+          "text": "Two assessments, with the service as the unit",
+          "at": "1:plan two assessments"
+        },
+        {
+          "text": "Three sets of questions, and the evidence behind each answer",
+          "at": "1:ask three sets"
+        },
+        {
+          "text": "Whether a withdrawal takes effect downstream",
+          "at": "1:test whether"
+        },
+        {
+          "text": "Every gap rated, and turned into a tracked action",
+          "at": "1:turn every gap"
+        }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Two assessments, one unit",
+      "title": "Two assessments, <span class=\"grad\">one unit: the service</span>",
+      "left": {
+        "tag": "Does a record exist?",
+        "k": "Consent capture assessment",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "For each place consent is collected",
+            "at": "1:For each place"
+          },
+          {
+            "text": "Who agreed, when, to what wording",
+            "at": "1:who agreed"
+          },
+          {
+            "text": "Under which notice, and how",
+            "at": "1:under which notice"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Does it work end to end?",
+        "k": "Withdrawal and objection assessment",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "When a person withdraws or objects",
+            "at": "2:When a person"
+          },
+          {
+            "text": "Does the processing actually stop?",
+            "at": "2:does the processing"
+          },
+          {
+            "text": "In every system, at every processor, within a set time",
+            "at": "2:in every system"
+          }
+        ]
+      },
+      "note": {
+        "html": "<b>A service</b>: one product, site, app or channel. One inventory row per service, per legal entity.",
+        "at": 3
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "Three sets of questions",
+      "title": "Three sets of questions, <span class=\"grad\">for every service</span>",
+      "cols": [
+        {
+          "k": "Business",
+          "q": "Is consent really the basis?",
+          "p": "Can a person decline and still use the\u00a0service?",
+          "tone": "amber",
+          "at": 1
+        },
+        {
+          "k": "Technical",
+          "q": "What does the record hold?",
+          "p": "Timestamp, notice version, exact wording, source, history",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Operational",
+          "q": "What happens afterwards?",
+          "p": "How fast a withdrawal takes effect; how downstream systems and vendors are told",
+          "tone": "green",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "The first business question",
+        "html": "\"Consent\" to processing a service needs in order to deliver a contract is <b>not consent</b>. The finding is a <b>mislabeled basis</b> to correct in the record of processing, not a consent record to build.",
+        "at": 5
+      }
+    },
+    "5": {
+      "template": "checklist",
+      "chapter": "Evidence and the inventory",
+      "title": "Every answer needs <span class=\"grad\">an artifact behind it</span>",
+      "items": [
+        {
+          "text": "What the person saw: dated screenshots and the notice version",
+          "at": 1
+        },
+        {
+          "text": "What was stored: the schema, and sample records with identifiers masked",
+          "at": 2
+        },
+        {
+          "text": "What happened over time: logs of a choice captured, changed and withdrawn",
+          "at": 3
+        },
+        {
+          "text": "What was tested: a test capture and a test withdrawal",
+          "at": 4
+        },
+        {
+          "text": "A consent inventory: fixed columns, and Yes or No for each record field",
+          "at": 5
+        }
+      ]
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Testing a withdrawal",
+      "title": "Withdrawal and objection: <span class=\"grad\">testing effect</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:What fails"
+      },
+      "notes": [
+        {
+          "text": "Tests effectiveness, not\u00a0existence",
+          "at": "0:tests effectiveness"
+        },
+        {
+          "text": "Billing kept its own flag: rated\u00a0Partial",
+          "at": "3:the billing system"
+        },
+        {
+          "text": "The review: user experience, workflow, governance, monitoring",
+          "at": 4
+        },
+        {
+          "text": "Only as good as the slowest downstream\u00a0system",
+          "at": 6
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Rating and tracking",
+      "title": "Rate the row, <span class=\"grad\">then track the gap</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Implemented",
+          "p": "Every required element in place, with evidence on file for\u00a0each",
+          "tone": "green",
+          "at": "1:Implemented"
+        },
+        {
+          "k": "Improvement Needed",
+          "p": "The mechanism works, but the review found a\u00a0weakness",
+          "tone": "cyan",
+          "at": "1:Improvement Needed"
+        },
+        {
+          "k": "Partial",
+          "p": "A required element is missing, or fails in a downstream\u00a0system",
+          "tone": "amber",
+          "at": "2:Partial"
+        },
+        {
+          "k": "Gap",
+          "p": "The control is needed for this service and is\u00a0absent",
+          "tone": "red",
+          "at": "2:Gap"
+        },
+        {
+          "k": "Audit-ready",
+          "p": "Implemented, review passed, one request traced end to end with evidence\u00a0filed",
+          "tone": "violet",
+          "at": "3:audit-ready"
+        },
+        {
+          "k": "Every gap tracked",
+          "p": "A plan of action entry: an owner, a due date, the closing\u00a0evidence",
+          "tone": "violet",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Close a row <b>by re-testing</b>, not by a ticket status.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Assess by service, not by department",
+          "sub": "One inventory row per service, per legal entity",
+          "at": 1
+        },
+        {
+          "text": "Put an artifact behind every answer",
+          "sub": "A workshop answer is an assertion",
+          "at": 2
+        },
+        {
+          "text": "Test the effect, not the existence",
+          "sub": "Withdraw once, check every destination, close by re-testing",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Trace one withdrawal",
+          "sub": "List, capture, withdraw, check, rate, open the action",
+          "at": "0:trace one withdrawal"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Measuring, auditing and certifying the\u00a0PIMS",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "_note": "What is on screen for each numbered section of 08-rights.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 3 uses the lesson's own figure, the six phases of a rights request. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 8 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 8",
+      "title": "Rights requests: the process, the clocks and identity verification",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A prospect, on a call",
+          "sub": "\"Take me off everything and delete what you have on me\"",
+          "at": 0
+        },
+        {
+          "text": "9 days later: nothing logged",
+          "sub": "Mentioned in a weekly meeting",
+          "at": 1
+        },
+        {
+          "text": "When did the clock start?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 8 of 10",
+      "title": "Rights requests: the process, the clocks and identity verification",
+      "items": [
+        {
+          "text": "Six phases, from intake to closure, appeal and records",
+          "at": "1:run a request"
+        },
+        {
+          "text": "Triage by right, role and governing clock",
+          "at": "1:classify it"
+        },
+        {
+          "text": "The processor referral path, and a search led by the RoPA",
+          "at": "1:apply the processor"
+        },
+        {
+          "text": "Identity verification in proportion",
+          "at": "1:set identity verification"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "A procedure, not a mailbox",
+      "title": "A procedure, <span class=\"grad\">not a mailbox</span>",
+      "figure": {
+        "index": 0,
+        "at": "1:borrows its shape"
+      },
+      "notes": [
+        {
+          "text": "One branch: processor data goes to the\u00a0controller",
+          "at": 3
+        },
+        {
+          "text": "One clock, through every\u00a0phase",
+          "at": 4
+        },
+        {
+          "text": "The standard does not say\u00a0how",
+          "at": "5:It does not say how"
+        },
+        {
+          "text": "A rights request: any words, any\u00a0channel",
+          "at": "6:any communication"
+        }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Intake and triage",
+      "title": "Intake and triage: <span class=\"grad\">any channel, four questions</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Any channel, one log",
+          "p": "A form, a ticket, a call, or a remark to any\u00a0employee",
+          "tone": "cyan",
+          "at": "0:however it arrives"
+        },
+        {
+          "k": "The receipt date",
+          "p": "The day it reached the organization, by any\u00a0route",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Is it a rights request?",
+          "p": "No statute needs to be\u00a0cited",
+          "tone": "amber",
+          "at": "3:Is it a rights request"
+        },
+        {
+          "k": "Which rights?",
+          "p": "One message often holds\u00a0several",
+          "tone": "amber",
+          "at": "3:Which rights"
+        },
+        {
+          "k": "Controller or processor?",
+          "p": "Decided per dataset, from the scope statement and the\u00a0RoPA",
+          "tone": "amber",
+          "at": 4
+        },
+        {
+          "k": "Which clock?",
+          "p": "The law that applies to this person and this data sets\u00a0it",
+          "tone": "amber",
+          "at": "4:And which clock"
+        }
+      ],
+      "note": {
+        "html": "Keep the person's own words: <b>a reviewer should be able to check the triage</b>.",
+        "at": 5
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "The clock that governs",
+      "title": "Legal time limits, <span class=\"grad\">kept apart from internal targets</span>",
+      "head": [
+        "Law",
+        "Time limit",
+        "Extension"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "GDPR",
+            "One month",
+            "Two further months, if complex or numerous"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "CCPA: know, delete, correct",
+            "45 calendar days",
+            "Once, by a further 45 days"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "HIPAA right of access",
+            "30 days",
+            "One further 30 days"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "FERPA education records",
+            "Within 45 days",
+            "Check the current rule"
+          ],
+          "at": "3:FERPA"
+        }
+      ],
+      "note": {
+        "html": "The shortest clock, with no pause for verification: <b>Corvane's policy, not a universal legal rule</b>.",
+        "at": "6:the shortest clock"
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Processor referral and search",
+      "title": "The role decides <span class=\"grad\">who answers</span>",
+      "left": {
+        "tag": "Processor data",
+        "k": "Log, stop, refer",
+        "tone": "violet",
+        "at": "0:Corvane is a processor",
+        "items": [
+          {
+            "text": "The customer is the controller: the decision is theirs",
+            "at": "0:Its customer"
+          },
+          {
+            "text": "No verification, no search, no confirming or denying",
+            "at": "1:Log and stop"
+          },
+          {
+            "text": "Notify the controller; tell the requester who decides",
+            "at": 2
+          },
+          {
+            "text": "Assist only on written instruction",
+            "at": "2:assist only"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Controller cases",
+        "k": "Search from the RoPA",
+        "tone": "cyan",
+        "at": 3,
+        "items": [
+          {
+            "text": "The scope is read from the RoPA, not from memory",
+            "at": "3:the search scope"
+          },
+          {
+            "text": "A search schedule: each system, each data steward",
+            "at": "3:A search schedule"
+          },
+          {
+            "text": "\"Nothing found\" is recorded: a nil return",
+            "at": "4:Nothing found"
+          },
+          {
+            "text": "Withhold item by item, with reasons and legal approval",
+            "at": "5:Grounds for withholding"
+          }
+        ]
+      },
+      "note": {
+        "html": "Withholding one item <b>never justifies withholding the whole response</b>.",
+        "at": "5:one item never"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Identity verification",
+      "title": "Identity verification, <span class=\"grad\">in proportion</span>",
+      "rows": [
+        {
+          "k": "Tier 1",
+          "tag": "Account-based",
+          "tone": "green",
+          "p": "Opt-outs, withdrawal of consent: a signed-in session, or a reply from that address",
+          "at": 1
+        },
+        {
+          "k": "Tier 2",
+          "tag": "Matched attributes",
+          "tone": "cyan",
+          "p": "Access, portability, correction",
+          "at": 2
+        },
+        {
+          "k": "Tier 3",
+          "tag": "Documentary",
+          "tone": "amber",
+          "p": "Deletion, restriction, sensitive data",
+          "at": "2:Tier three"
+        },
+        {
+          "k": "Tier 4",
+          "tag": "Heightened",
+          "tone": "violet",
+          "p": "Agents, guardians, earlier impersonation, a safety concern",
+          "at": 3
+        }
+      ],
+      "asks": [
+        {
+          "text": "Fails open: for an impostor",
+          "at": "4:It fails open"
+        },
+        {
+          "text": "Fails closed: real people give up",
+          "at": 5
+        },
+        {
+          "text": "No more than the response would disclose",
+          "at": "7:ask for no more"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Any channel counts, from the receipt date",
+          "sub": "The day the request reached the organization",
+          "at": 1
+        },
+        {
+          "text": "The role decides the path",
+          "sub": "Processor data: log, stop, refer. Controller data: search from the RoPA",
+          "at": 2
+        },
+        {
+          "text": "Verify identity in proportion",
+          "sub": "Ask for no more than the response would disclose",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Walk one request through your process",
+          "sub": "5 closed requests: receipt date, triage, clocks, search, evidence, referral",
+          "at": "0:walk one request"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Consent, withdrawal and objection: assessing what really\u00a0works",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}
