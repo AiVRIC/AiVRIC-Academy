@@ -1,0 +1,110 @@
+{
+  "_note": "What is on screen for each numbered section of 02-connect-and-scan.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds two say entries, so that IAM is read as letters (not \"I am\") and kubeconfig as two words. Segment 3 uses the lesson's own figure (index 0, the only <svg> in connect-and-scan.html). The lesson's section 3 is split across segments 5 and 6. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "say": [["IAM", "I A M"], ["kubeconfig", "kube config"]],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "CloudSignals · Lesson 2",
+      "title": "Connecting clouds and running scans",
+      "title_at": 3,
+      "lines": [
+        { "text": "A first cloud account to connect", "sub": "Harbor Group: one AWS account", "at": 0 },
+        { "text": "Asked for write or admin access?", "at": 1 },
+        { "text": "Stop. A posture scanner needs read-only", "sub": "Over-granting widens your blast radius", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "Connecting clouds and running scans",
+      "items": [
+        { "text": "Connect an account with read-only access", "at": "1:connect an account" },
+        { "text": "Match each provider to its credential", "at": "1:match each provider" },
+        { "text": "Choose how scans start", "at": "1:choose how" },
+        { "text": "Read the ThreatScore as a trend", "at": "1:read the ThreatScore" }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "Connecting a cloud account",
+      "title": "Connect, test, <span class=\"grad\">then scan</span>",
+      "figure": { "index": 0, "at": "1:a short wizard" },
+      "notes": [
+        { "text": "A wizard on the Cloud Providers page", "at": "1:Cloud Providers" },
+        { "text": "Read-only: to look, never to act", "at": "2:read-only access" },
+        { "text": "The test: a valid credential that can read", "at": 5 },
+        { "text": "A clean test is the real start", "at": "7:a clean test" }
+      ]
+    },
+    "4": {
+      "template": "table",
+      "chapter": "The providers",
+      "title": "The providers, and <span class=\"grad\">what each needs</span>",
+      "head": ["Provider", "How CloudSignals connects"],
+      "rows": [
+        { "cells": ["Amazon Web Services", "A read-only IAM role, with an external ID"], "at": "1:For Amazon Web Services" },
+        { "cells": ["Microsoft Azure", "A service principal: reader or security-auditor"], "at": "2:For Microsoft Azure" },
+        { "cells": ["Google Cloud", "A service account key: security-reviewer, viewer"], "at": "2:For Google Cloud" },
+        { "cells": ["Kubernetes", "A kubeconfig and cluster context, read-only"], "at": "3:For Kubernetes" }
+      ],
+      "note": { "html": "Create the read-only identity <b>specifically for CloudSignals</b>: easy to audit, easy to revoke.", "at": "4:Create the read-only identity" }
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "Three ways a scan starts",
+      "title": "Three ways a scan <span class=\"grad\">starts</span>",
+      "cols": [
+        { "k": "Single-run", "q": "Fires when you connect an account", "p": "Posture the same day, without waiting", "tone": "cyan", "at": 1 },
+        { "k": "On-demand", "q": "Whenever you need fresh results", "p": "After a fix, or before a review", "tone": "green", "at": 2 },
+        { "k": "Scheduled", "q": "A recurring scan, commonly daily", "p": "Posture stays current without anyone pressing the button", "tone": "violet", "at": 3 }
+      ],
+      "def": { "k": "Every scan", "html": "Runs as an <b>isolated job</b>, sized for its account, so one large account's scan does not starve another's.", "at": "4:isolated job" }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Choosing a cadence",
+      "title": "Choosing a <span class=\"grad\">cadence</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Too infrequent", "p": "Posture drifts; a risky change sits undetected for days", "tone": "amber", "at": 1 },
+        { "k": "Too frequent", "p": "Effort and cost for little new information", "tone": "amber", "at": 2 },
+        { "k": "A sensible default", "p": "A daily scan, plus on-demand after a change", "tone": "green", "at": 3 },
+        { "k": "By hand or on a schedule", "p": "Scan activity shows which, when a result jumps", "tone": "cyan", "at": 4 }
+      ],
+      "note": { "html": "The point of a schedule: posture that <b>maintains itself</b>.", "at": 5 }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Overview and ThreatScore",
+      "title": "Overview and the <span class=\"grad\">ThreatScore</span>",
+      "rows": [
+        { "k": "ThreatScore", "tag": "Read on Overview", "tone": "cyan", "p": "CloudSignals' severity-weighted posture score for a connected estate", "at": "1:Its headline" },
+        { "k": "Severity-weighted", "tag": "One number", "tone": "amber", "p": "A handful of critical issues are not hidden behind passing checks", "at": 2 },
+        { "k": "A trend", "tag": "Not a grade", "tone": "green", "p": "A drop after a deployment: open the findings and see what changed", "at": 3 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Read-only in", "sub": "The least access needed to look; test before you trust a scan", "at": 1 },
+        { "text": "Scans start three ways", "sub": "At connection, on demand, on a schedule", "at": 2 },
+        { "text": "The ThreatScore is a trend", "sub": "A drop is a prompt to open the findings", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Connect and scan", "sub": "In a demo or test workspace: wizard, scan, schedule, score", "at": "0:then connect" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Findings, assets and the attack\u00a0surface", "at": "1:The next lesson" }
+    }
+  }
+}
