@@ -41,6 +41,24 @@
   #progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--green)); }
   #progress i { position: absolute; top: 0; width: 2px; height: 5px; background: rgba(5,12,24,.9); }
 
+  /* an animated AiVA (render.mjs gives her frames in DATA.aiva): on camera behind the scene, or as the face in her corner */
+  #cam { position: absolute; inset: 0; opacity: 0; }
+  #cam img { position: absolute; left: 0; top: 0; display: block; width: 1920px; height: 1080px; object-fit: cover; }
+  #cam img.was, #face img.was { opacity: 0; }
+  #cam i { position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgba(5,12,24,.97) 0%, rgba(5,12,24,.9) 30%, rgba(5,12,24,.45) 50%, rgba(5,12,24,0) 66%),
+    linear-gradient(180deg, rgba(5,12,24,.78) 0, rgba(5,12,24,0) 210px), linear-gradient(0deg, rgba(5,12,24,.85) 0, rgba(5,12,24,0) 300px); }
+  /* on camera the corner card is away, so her name and what she is sit top right, where the course label was */
+  #camtag { position: absolute; right: 72px; top: 50px; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 14px; border-radius: 999px; opacity: 0; font: 600 20px/1 var(--display); color: #fff; background: rgba(3,8,18,.72); box-shadow: 0 0 0 1px rgba(175,178,206,.22); }
+  #camtag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  #camtag small { font: 600 12px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ink2); }
+  #face { display: none; position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--bg); box-sizing: content-box; }
+  #face img { position: absolute; max-width: none; }
+  #ring.has-face > img { display: none; } #ring.has-face #face { display: block; }
+  .scene.on-camera { padding-right: 880px; }
+  .scene.on-camera .o-title { right: 880px; text-align: left; }
+  .scene.on-camera .hook-lines p { font-size: 58px; } .scene.on-camera .stmt { padding: 44px 48px; } .scene.on-camera .stmt p { font-size: 46px; }
+
   /* scenes */
   .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; padding: 190px 130px 250px; display: flex; flex-direction: column; justify-content: center; }
   .scene.center { align-items: center; text-align: center; }
@@ -198,9 +216,10 @@
 <body>
 <div id="stage">
   <div id="g1" class="glow"></div><div id="g2" class="glow"></div><div id="grid"></div>
+  <div id="cam"><img alt="" /><img class="was" alt="" /><i></i></div>
   <div id="scenes"></div>
-  <div id="brand"></div><div id="label"></div><div id="chapter"></div>
-  <div id="presenter"><div id="ring"><img alt="" /></div><div id="who"><b>AiVA</b><small>AI presenter</small><div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div id="brand"></div><div id="label"></div><div id="camtag">AiVA <small>AI presenter</small></div><div id="chapter"></div>
+  <div id="presenter"><div id="ring"><img alt="" /><span id="face"><img alt="" /><img class="was" alt="" /></span></div><div id="who"><b>AiVA</b><small>AI presenter</small><div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
   <div id="caption"></div>
   <div id="progress"><span></span></div>
 </div>
@@ -465,11 +484,35 @@
   D.segments.forEach(function (seg) {
     if (!seg.scene || !B[seg.scene.template]) return;
     var node = B[seg.scene.template](seg.scene, seg); node.style.opacity = 0; host.appendChild(node);
+    if (seg.scene.camera === true) node.classList.add('on-camera');
     scenes.push({ node: node, seg: seg });
   });
   D.segments.forEach(function (seg) { if (seg.chapter) { var i = document.createElement('i'); i.style.left = (100 * seg.start / D.duration) + '%'; $('#progress').appendChild(i); } });
   Array.prototype.forEach.call(document.querySelectorAll('svg path'), function (p) { try { p._len = p.getTotalLength(); } catch (e) { p._len = 0; } });
   var bars = document.querySelectorAll('#bars i'), BW = [0.55, 0.8, 1, 0.7, 0.95, 0.6, 0.4];
+  // An animated AiVA: one picture per frame, shown full size while she is on camera and cropped to her head in the corner.
+  var A = D.aiva || null, camImg = $('#cam img'), faceImg = $('#face img'), camWas = $('#cam img.was'), faceWas = $('#face img.was');
+  if (A) {
+    $('#ring').classList.add('has-face');
+    var fh = 120 / A.head.size, fw = fh * 16 / 9;
+    [faceImg, faceWas].forEach(function (im) { im.style.width = fw + 'px'; im.style.height = fh + 'px'; im.style.left = (60 - A.head.cx * fw) + 'px'; im.style.top = (60 - A.head.cy * fh) + 'px'; });
+    [faceImg, camImg, faceWas, camWas].forEach(function (im) { im.src = A.still; });
+  }
+  // Her picture at time t, and for the first moments of a clip the picture the one before ended on, to dissolve from:
+  // each clip ends close to the pose the next begins in, and the dissolve takes up what is left.
+  var JOIN = 0.2, pic = function (c, k) { return c.n ? c.dir + '/' + ('0000' + Math.min(c.n, k)).slice(-5) + '.jpg' : A.still; };
+  function aivaFrame(t) {
+    for (var i = 0; i < A.clips.length; i++) { var c = A.clips[i];
+      if (t >= c.start && t < c.end) return { src: pic(c, Math.floor((t - c.start) * D.fps + 1e-6) + 1), was: i && t - c.start < JOIN ? pic(A.clips[i - 1], 1e9) : null, mix: i ? clamp((t - c.start) / JOIN) : 1 }; }
+    var last = A.clips[A.clips.length - 1];
+    return last && t >= last.end ? { src: A.still, was: t - last.end < JOIN ? pic(last, 1e9) : null, mix: clamp((t - last.end) / JOIN) } : { src: A.still, was: null, mix: 1 };
+  }
+  function onCamera(t) {
+    var a = 0;
+    for (var i = 0; A && i < A.cam.length; i++) { var c = A.cam[i]; a = Math.max(a, (c.from <= 0.3 ? ease((t - 0.15) / 0.7) : ease((t - c.from) / 0.5)) * (1 - ease((t - c.to) / 0.5))); }
+    return a;
+  }
+  var shown = function (im, src) { if (im.getAttribute('src') !== src) im.src = src; return im.decode ? im.decode().catch(function () {}) : null; };
 
   /* ---------------- one frame ---------------- */
   window.seek = function (t) {
@@ -481,6 +524,7 @@
     scenes.forEach(function (s) {
       var a = ease((t - (s.seg.start - 0.3)) / 0.5) * (1 - ease((t - (s.seg.end - 0.05)) / 0.4));
       if (s.seg.last) a = ease((t - (s.seg.start - 0.3)) / 0.5);
+      if (s.seg.camUntil != null) a *= ease((t - s.seg.camUntil) / 0.5);   // its first words are spoken on camera: the scene comes in after them
       s.node.style.opacity = a; s.node.style.visibility = a > 0.001 ? 'visible' : 'hidden';
       if (t >= s.seg.start - 0.3 && t < s.seg.end + 0.35) cur = s.seg;
     });
@@ -504,6 +548,9 @@
     var f = Math.min(D.level.length - 1, Math.max(0, Math.round(t * D.fps))), v = D.level[f] || 0;
     var v2 = (v + (D.level[f - 1] || 0) + (D.level[f + 1] || 0)) / 3;
     var hide = cur && cur.scene && cur.scene.template === 'intro' ? ease((t - cur.start) / 0.4) * (1 - ease((t - (cur.end - 0.4)) / 0.4)) : 0;
+    var camA = onCamera(t); if (camA > hide) hide = camA;
+    if (A && A.cam.length && A.cam[0].from <= 0.3 && t < A.cam[0].to) hide = 1;   // a video that opens on camera never shows the corner card fading in first
+    $('#cam').style.opacity = camA; $('#camtag').style.opacity = camA; $('#label').style.opacity = 1 - camA;
     var pr = $('#presenter'); pr.style.opacity = ease((t - 0.2) / 0.6) * (1 - hide);
     $('#ring').style.setProperty('--halo', (0.15 + 0.85 * v2).toFixed(3)); $('#ring').style.setProperty('--halo-s', (1 + 0.07 * v2).toFixed(3));
     for (var b = 0; b < bars.length; b++) bars[b].style.height = (4 + 18 * v2 * BW[b] * (0.65 + 0.35 * Math.sin(t * 9 + b * 1.7))) + 'px';
@@ -513,8 +560,15 @@
     var cp = $('#caption'); if (!D.burnCaptions) cap = '';
     if (cp._t !== cap) { cp.innerHTML = cap ? '<span>' + esc(cap) + '</span>' : ''; cp._t = cap; }
     $('#progress span').style.width = (100 * t / D.duration) + '%';
+    // the frame is ready once AiVA's picture for this moment has been decoded
+    if (!A) return null;
+    var f = aivaFrame(t), waits = [shown(faceImg, f.src)], fade = f.was ? 1 - f.mix : 0;
+    if (f.was) waits.push(shown(faceWas, f.was)); faceWas.style.opacity = fade;
+    if (camA > 0.001) { waits.push(shown(camImg, f.src)); if (f.was) waits.push(shown(camWas, f.was)); }
+    camWas.style.opacity = fade;
+    return Promise.all(waits);
   };
-  window.ready = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : null; }))).then(function () { window.seek(0); return true; });
+  window.ready = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : null; }))).then(function () { return window.seek(0); }).then(function () { return true; });
 })();
 </script>
 </body>

@@ -5,10 +5,12 @@
 | | |
 |---|---|
 | Lab | `content/labs/bcdr-region-outage/lab.json` |
-| Target length | 2½ to 2¾ minutes |
+| Target length | about 3 minutes |
 | Spoken words | about 390 |
 | Chapters | Your role · The situation board · How the lab runs · A strong run |
 | Bridge | None. Labs name no product |
+
+**AiVA is animated in this video.** She is on camera for the cold open, for her first words in section 2 and for the closing, and her face moves in the corner for the rest (`"aiva"` and `"camera"` in the scenes file; clips made by `tools/video/animate.mjs`). No paragraph may run past 14.7 seconds.
 
 **Pronunciation.** AiVA and AiVRIC are set in `_course.json`. API, CTO and VP are left as written; the voice reads them as letters. Numbers and times are written as words (nine forty-two, forty-one thousand, six hundred, four hours, fifteen minutes).
 
@@ -22,7 +24,7 @@ Only the **AiVA** lines are spoken. **On screen** describes what the viewer sees
 
 ## 1. Cold open (0:00)
 
-**On screen.** Dark stage, no title yet. Three large lines, one per paragraph: "Monday, peak season" with "About 41,000 consignments due to leave today"; "09:42. Your phone rings" with "Something started failing four minutes ago"; "You are the crisis lead on call". They clear for the title card: "The region goes dark".
+**On screen.** AiVA on camera, speaking, with "AiVA · AI presenter" top right. No title yet. Three large lines on the left, one per paragraph: "Monday, peak season" with "About 41,000 consignments due to leave today"; "09:42. Your phone rings" with "Something started failing four minutes ago"; "You are the crisis lead on call". They clear for the title card: "The region goes dark".
 
 **AiVA.**
 It's Monday in peak season, forecast to be the busiest shipping day of the year. About forty-one thousand consignments are due to leave the sites.
@@ -33,7 +35,7 @@ You're the crisis lead on call. What you do next is this lab.
 
 ## 2. Your role (0:20)
 
-**On screen.** Six cards in two rows, each as AiVA reaches it. Top row, the company: "Big Venture", "The platform", "Four distribution centers". Bottom row, the learner: "You", then in green "Yours to decide: declaring a major incident, invoking the plan", then in amber "Owned by others: the platform, the CTO; the sites, the VP of Operations".
+**On screen.** AiVA stays on camera for her first paragraph, then moves to her corner as the scene comes in. Six cards in two rows, each as AiVA reaches it. Top row, the company: "Big Venture", "The platform", "Four distribution centers". Bottom row, the learner: "You", then in green "Yours to decide: declaring a major incident, invoking the plan", then in amber "Owned by others: the platform, the CTO; the sites, the VP of Operations".
 
 **AiVA.**
 I'm AiVA, AiVRIC's AI guide. Here's your briefing before you take that call.
@@ -91,7 +93,7 @@ At the end, an after-action report sets your run against the strongest one, turn
 
 ## 6. Take the call (2:36)
 
-**On screen.** One statement: "Your phone is ringing. Take the call." with "Start the exercise below this video" beneath it.
+**On screen.** AiVA on camera again. One statement on the left: "Your phone is ringing. Take the call." with "Start the exercise below this video" beneath it.
 
 **AiVA.**
 It's nine forty-two, and your phone is ringing.

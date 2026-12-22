@@ -5,10 +5,12 @@
 | | |
 |---|---|
 | Lab | `content/labs/ir-ransomware/lab.json` |
-| Target length | 2¼ to 2½ minutes |
+| Target length | about 2½ minutes |
 | Spoken words | about 350 |
 | Chapters | Your role · The situation board · How the lab runs · A strong run |
 | Bridge | None. Labs name no product |
+
+**AiVA is animated in this video.** She is on camera for the cold open, for her first words in section 2 and for the closing, and her face moves in the corner for the rest (`"aiva"` and `"camera"` in the scenes file; clips made by `tools/video/animate.mjs`). No paragraph may run past 14.7 seconds.
 
 **Pronunciation.** AiVA and AiVRIC are set in `_course.json`. Server names (JMP-01, FS-02, BKP-01) appear on the board and are never spoken: the script says "the jump host", "the file server for HR and finance", "a legacy file server" and "the backup server". Numbers and times are written as words (two fourteen, six hundred, forty).
 
@@ -22,7 +24,7 @@ Only the **AiVA** lines are spoken. **On screen** describes what the viewer sees
 
 ## 1. Cold open (0:00)
 
-**On screen.** Dark stage, no title yet. Three large lines, one per paragraph: "Tuesday, 02:14" with "Your phone is ringing"; "One alert, on one server" with "Routine patching, or the first minutes of an attack?"; "You are the incident commander on call". They clear for the title card: "Ransomware at 02:14".
+**On screen.** AiVA on camera, speaking, with "AiVA · AI presenter" top right. No title yet. Three large lines on the left, one per paragraph: "Tuesday, 02:14" with "Your phone is ringing"; "One alert, on one server" with "Routine patching, or the first minutes of an attack?"; "You are the incident commander on call". They clear for the title card: "Ransomware at 02:14".
 
 **AiVA.**
 It's Tuesday, two fourteen in the morning, and your phone is ringing.
@@ -33,7 +35,7 @@ You're the incident commander on call. What you do next is this lab.
 
 ## 2. Your role (0:17)
 
-**On screen.** Six cards in two rows, each as AiVA reaches it. Top row, the company: "Big Venture", "The platform", "Four distribution centers". Bottom row, the learner: "You", then in green "Yours to decide: isolating a single server", then in amber "Needs the VP of Operations: taking the warehouse system offline".
+**On screen.** AiVA stays on camera for her first paragraph, then moves to her corner as the scene comes in. Six cards in two rows, each as AiVA reaches it. Top row, the company: "Big Venture", "The platform", "Four distribution centers". Bottom row, the learner: "You", then in green "Yours to decide: isolating a single server", then in amber "Needs the VP of Operations: taking the warehouse system offline".
 
 **AiVA.**
 I'm AiVA, AiVRIC's AI guide. Here's your briefing before you take that call.
@@ -51,7 +53,9 @@ Taking the warehouse system offline is not your call. That needs the VP of Opera
 **AiVA.**
 This is your situation board. It shows what you know, not what is true, and it changes after every decision you make.
 
-Administrators reach the warehouse system through one jump host. Around it sit about forty servers. Among them: the file server for HR and finance, a legacy file server kept running under an exception, and the backup server.
+Administrators reach the warehouse system through one jump host. Around it sit about forty servers.
+
+Among them: the file server for HR and finance, a legacy file server kept running under an exception, and the backup server.
 
 One copy of the backups goes offline to a safe, every Saturday night.
 
@@ -87,7 +91,7 @@ At the end, an after-action report sets your run against the strongest one, turn
 
 ## 6. Take the call (2:16)
 
-**On screen.** One statement: "Your phone is still ringing. Take the call." with "Start the exercise below this video" beneath it.
+**On screen.** AiVA on camera again. One statement on the left: "Your phone is still ringing. Take the call." with "Start the exercise below this video" beneath it.
 
 **AiVA.**
 Your phone is still ringing.

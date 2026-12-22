@@ -78,6 +78,33 @@ Server names stay on the board: the script says "the jump host", not "JMP-01". A
 
 Publish with `--course labs` (files named `<nn>-<lab slug>.mp4` become `labs/<lab slug>` in `published.json`), then build.
 
+## An animated AiVA
+
+A video can show AiVA moving instead of her still portrait. Lab briefings do. Ask for it in the scenes file:
+
+```json
+"aiva": { "image": "aiva-cover-1" }
+```
+
+and say where she is on camera with `camera` on a segment: `"camera": true` for the whole segment, or `"camera": 1` for the paragraphs before paragraph 1 (her first words there are spoken on camera, then the scene comes in and she moves to her corner). On camera her picture fills the frame, the scene's text keeps to the left half, and "AiVA · AI presenter" shows top right. Everywhere else her face moves in the corner.
+
+```
+node tools/video/render.mjs content/video/<course>/<nn>-<name>.md --stills     # narrate first: the clips are driven by the narration
+node tools/video/animate.mjs content/video/<course>/<nn>-<name>.md --dry       # the clips and what they would cost
+node tools/video/animate.mjs content/video/<course>/<nn>-<name>.md             # make them (paid)
+node tools/video/render.mjs content/video/<course>/<nn>-<name>.md              # the video, with AiVA animated
+```
+
+How it works, and what follows from it:
+
+- `animate.mjs` makes **one clip per paragraph** with Higgsfield (`wan/v2.7/image-to-video`): her picture is the first and the last frame, and the paragraph's narration drives her. It costs about $0.11 a second on camera (1080p) and $0.075 in the corner (720p). The Higgsfield key is a network secret for `api.higgsfield.ai`; the tool never reads it.
+- A clip is whole seconds long, from 2 to 15. So in an animated video each paragraph gets a **slot** of its length plus a breath, rounded up to a whole second, and the clips play back to back. Pauses between paragraphs are therefore 0.3 to 1.3 seconds, a little longer than in other videos. A paragraph longer than 14.7 seconds must be split in the script.
+- Every clip ends close to the pose the next begins in, and a fifth-of-a-second dissolve takes up the rest.
+- Clips are kept in `.video-cache/aiva/` by picture, narration, length, size and prompt. Change a paragraph's words and only that clip is made again.
+- A bad take: `animate.mjs <script> --retake s3p1` makes that paragraph again. To keep the retake, record it in the scenes file, as the tool tells you: `"aiva": { "takes": { "s3p1": 1 } }`.
+- `render.mjs --no-aiva` renders with the still portrait and the usual timing. A paragraph without a clip yet shows her still picture, with a warning.
+- `"head"` in `aiva` says where her head is in the picture (`cx`, `cy` as fractions of width and height, `size` as a fraction of the height), for the corner. The default fits `aiva-cover-1`.
+
 ## Checking a render
 
 - Look at the `--stills` frames for every segment: nothing clipped, nothing overlapping the captions or the chapter label.
