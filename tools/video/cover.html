@@ -83,7 +83,7 @@
   document.getElementById('sub').innerHTML = D.sub || '';
   // the title: the part after a colon (or the last words) carries the gradient; then shrink until it fits its space
   const t = document.getElementById('title'), esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const i = D.title.indexOf(':');
+  const i = D.title.search(/:\s/);   // a colon inside a time (02:14) is not a break
   t.innerHTML = i > 0 ? `${esc(D.title.slice(0, i + 1))} <em>${esc(D.title.slice(i + 1).trim())}</em>` : esc(D.title);
   // shrink a long title until it fits, and give a title of three lines or more the space the line under it would take:
   // the lower third stays clear at every size, because the player draws its play control there

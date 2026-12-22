@@ -118,6 +118,771 @@
       "bad": "high"
     }
   ],
+  "cold_open": {
+    "clock": "Mon 09:42",
+    "title": "Peak day. Your phone rings.",
+    "lines": [
+      "You are Big Venture's business continuity manager, and this week's on-call crisis lead.",
+      "It is forecast to be the busiest shipping day of the year: about 41,000 consignments are due to leave the four sites.",
+      "The caller is Tomasz Nowak, the platform engineer on call. Something started failing four minutes ago."
+    ],
+    "cta": "Take the call"
+  },
+  "board": {
+    "title": "Big Venture on peak day",
+    "caption": "The board shows what the crisis lead knows at that moment. It moves when an inject lands and after a decision.",
+    "view": [
+      1000,
+      486
+    ],
+    "zones": [
+      {
+        "label": "Plan and decisions",
+        "x": 12,
+        "y": 16,
+        "w": 379,
+        "h": 112
+      },
+      {
+        "label": "Distribution centers",
+        "x": 597,
+        "y": 16,
+        "w": 379,
+        "h": 334
+      },
+      {
+        "label": "Customers",
+        "x": 12,
+        "y": 140,
+        "w": 379,
+        "h": 210
+      },
+      {
+        "label": "Second cloud",
+        "x": 402,
+        "y": 140,
+        "w": 184,
+        "h": 210
+      },
+      {
+        "label": "Primary region",
+        "x": 12,
+        "y": 362,
+        "w": 964,
+        "h": 112
+      }
+    ],
+    "nodes": [
+      {
+        "id": "CRISIS",
+        "label": "Crisis team",
+        "sub": "Chair: the COO",
+        "icon": "chat",
+        "x": 26,
+        "y": 58
+      },
+      {
+        "id": "R03",
+        "label": "Risk R-03",
+        "sub": "Loss of the region",
+        "icon": "page",
+        "x": 221,
+        "y": 58
+      },
+      {
+        "id": "CREWS",
+        "label": "Dock crews",
+        "sub": "Shifts at 4 sites",
+        "icon": "people",
+        "x": 611,
+        "y": 58
+      },
+      {
+        "id": "SUPPORT",
+        "label": "Support",
+        "sub": "Leila's team",
+        "icon": "phone",
+        "x": 26,
+        "y": 182
+      },
+      {
+        "id": "ENT",
+        "label": "Enterprise",
+        "sub": "12 contracts",
+        "icon": "page",
+        "x": 221,
+        "y": 182
+      },
+      {
+        "id": "ADMIN",
+        "label": "Admin access",
+        "sub": "Second cloud",
+        "icon": "key",
+        "x": 416,
+        "y": 182
+      },
+      {
+        "id": "PAPER",
+        "label": "Manifests",
+        "sub": "Paper, MP-2",
+        "icon": "printer",
+        "x": 611,
+        "y": 182
+      },
+      {
+        "id": "CARRIERS",
+        "label": "Carriers",
+        "sub": "Collections",
+        "icon": "truck",
+        "x": 806,
+        "y": 182
+      },
+      {
+        "id": "STATUS",
+        "label": "Status page",
+        "sub": "Hosted elsewhere",
+        "icon": "globe",
+        "x": 26,
+        "y": 280
+      },
+      {
+        "id": "CUST",
+        "label": "Customers",
+        "sub": "Book and track",
+        "icon": "people",
+        "x": 221,
+        "y": 280
+      },
+      {
+        "id": "STBY",
+        "label": "Standby",
+        "sub": "Smaller copy",
+        "icon": "cloud",
+        "x": 416,
+        "y": 280
+      },
+      {
+        "id": "SITES",
+        "label": "Four sites",
+        "sub": "Shipping floors",
+        "icon": "site",
+        "x": 611,
+        "y": 280
+      },
+      {
+        "id": "CRIT",
+        "label": "Time-critical",
+        "sub": "By contract",
+        "icon": "backup",
+        "x": 806,
+        "y": 280
+      },
+      {
+        "id": "API",
+        "label": "Customer API",
+        "sub": "Linked systems",
+        "icon": "server",
+        "x": 26,
+        "y": 404
+      },
+      {
+        "id": "BOOK",
+        "label": "Booking",
+        "sub": "and tracking",
+        "icon": "app",
+        "x": 221,
+        "y": 404
+      },
+      {
+        "id": "PDB",
+        "label": "Database",
+        "sub": "Bookings, status",
+        "icon": "db",
+        "x": 416,
+        "y": 404
+      },
+      {
+        "id": "FEED",
+        "label": "Order feed",
+        "sub": "Bookings to sites",
+        "icon": "gateway",
+        "x": 611,
+        "y": 404
+      },
+      {
+        "id": "PROV",
+        "label": "Provider",
+        "sub": "Region updates",
+        "icon": "outside",
+        "x": 806,
+        "y": 404
+      }
+    ],
+    "links": [
+      {
+        "id": "book-cust",
+        "from": "BOOK",
+        "to": "CUST"
+      },
+      {
+        "id": "api-cust",
+        "from": "API",
+        "to": "CUST"
+      },
+      {
+        "id": "stby-cust",
+        "from": "STBY",
+        "to": "CUST"
+      },
+      {
+        "id": "feed-sites",
+        "from": "FEED",
+        "to": "SITES"
+      },
+      {
+        "id": "stby-sites",
+        "from": "STBY",
+        "to": "SITES"
+      },
+      {
+        "id": "repl",
+        "from": "PDB",
+        "to": "STBY"
+      },
+      {
+        "id": "sites-carriers",
+        "from": "SITES",
+        "to": "CARRIERS"
+      },
+      {
+        "id": "crit-carriers",
+        "from": "CRIT",
+        "to": "CARRIERS"
+      },
+      {
+        "id": "status-cust",
+        "from": "STATUS",
+        "to": "CUST"
+      },
+      {
+        "id": "support-cust",
+        "from": "SUPPORT",
+        "to": "CUST"
+      },
+      {
+        "id": "ent-cust",
+        "from": "ENT",
+        "to": "CUST"
+      },
+      {
+        "id": "admin-stby",
+        "from": "ADMIN",
+        "to": "STBY"
+      },
+      {
+        "id": "paper-sites",
+        "from": "PAPER",
+        "to": "SITES"
+      },
+      {
+        "id": "api-book",
+        "from": "API",
+        "to": "BOOK"
+      },
+      {
+        "id": "book-pdb",
+        "from": "BOOK",
+        "to": "PDB"
+      },
+      {
+        "id": "pdb-feed",
+        "from": "PDB",
+        "to": "FEED"
+      }
+    ],
+    "states": {
+      "half": {
+        "label": "Half failing",
+        "tone": "alert"
+      },
+      "noanswer": {
+        "label": "No answer",
+        "tone": "alert"
+      },
+      "stuck": {
+        "label": "Rollback stuck",
+        "tone": "alert"
+      },
+      "down": {
+        "label": "Down",
+        "tone": "dead"
+      },
+      "trapped": {
+        "label": "22 min trapped",
+        "tone": "dead"
+      },
+      "notinuse": {
+        "label": "Not in use",
+        "tone": "dim"
+      },
+      "serving": {
+        "label": "Serving",
+        "tone": "live"
+      },
+      "stranded": {
+        "label": "1,900 stranded",
+        "tone": "warn"
+      },
+      "isstandby": {
+        "label": "Is the standby",
+        "tone": "good"
+      },
+      "investigating": {
+        "label": "Investigating",
+        "tone": "warn"
+      },
+      "regionfault": {
+        "label": "Region fault",
+        "tone": "alert"
+      },
+      "noeta": {
+        "label": "No estimate",
+        "tone": "warn"
+      },
+      "hall": {
+        "label": "Data hall down",
+        "tone": "warn"
+      },
+      "evening": {
+        "label": "Late evening",
+        "tone": "warn"
+      },
+      "unsteady": {
+        "label": "Back, unsteady",
+        "tone": "warn"
+      },
+      "faltered": {
+        "label": "Faltered again",
+        "tone": "alert"
+      },
+      "report": {
+        "label": "Report in",
+        "tone": "ok"
+      },
+      "credit": {
+        "label": "Credit only",
+        "tone": "warn"
+      },
+      "idle": {
+        "label": "Standing by",
+        "tone": "dim"
+      },
+      "healthy": {
+        "label": "Healthy, idle",
+        "tone": "ok"
+      },
+      "behind": {
+        "label": "Copy is behind",
+        "tone": "warn"
+      },
+      "at0916": {
+        "label": "Stops at 09:16",
+        "tone": "warn"
+      },
+      "failing": {
+        "label": "Failing over",
+        "tone": "warn"
+      },
+      "nosignin": {
+        "label": "No sign-in",
+        "tone": "alert"
+      },
+      "fwoff": {
+        "label": "Firewall off",
+        "tone": "alert"
+      },
+      "nologs": {
+        "label": "Audit log off",
+        "tone": "warn"
+      },
+      "sole": {
+        "label": "Nothing behind",
+        "tone": "warn"
+      },
+      "exposed": {
+        "label": "No standby",
+        "tone": "alert"
+      },
+      "backed": {
+        "label": "Live, backed",
+        "tone": "live"
+      },
+      "norehearsal": {
+        "label": "No rehearsal",
+        "tone": "warn"
+      },
+      "broker": {
+        "label": "Broker is down",
+        "tone": "warn"
+      },
+      "ready": {
+        "label": "Request ready",
+        "tone": "ok"
+      },
+      "blocked": {
+        "label": "No way in",
+        "tone": "alert"
+      },
+      "shared": {
+        "label": "Shared login",
+        "tone": "alert"
+      },
+      "owner": {
+        "label": "Owner account",
+        "tone": "warn"
+      },
+      "glass": {
+        "label": "Break-glass",
+        "tone": "good"
+      },
+      "rebuilt": {
+        "label": "Broker rebuilt",
+        "tone": "good"
+      },
+      "onrecord": {
+        "label": "On record",
+        "tone": "good"
+      },
+      "norecord": {
+        "label": "No record",
+        "tone": "dead"
+      },
+      "queue": {
+        "label": "Queue draining",
+        "tone": "warn"
+      },
+      "warned": {
+        "label": "Warned early",
+        "tone": "good"
+      },
+      "unwarned": {
+        "label": "Not warned",
+        "tone": "alert"
+      },
+      "paper": {
+        "label": "On paper",
+        "tone": "warn"
+      },
+      "paperlate": {
+        "label": "On paper, late",
+        "tone": "warn"
+      },
+      "held": {
+        "label": "Loads held",
+        "tone": "alert"
+      },
+      "unbooked": {
+        "label": "Unbooked picks",
+        "tone": "warn"
+      },
+      "onsystem": {
+        "label": "On the system",
+        "tone": "live"
+      },
+      "stuck2": {
+        "label": "Freight stuck",
+        "tone": "warn"
+      },
+      "cabinet": {
+        "label": "In the cabinet",
+        "tone": "dim"
+      },
+      "out": {
+        "label": "Folders out",
+        "tone": "ok"
+      },
+      "short": {
+        "label": "Pads short",
+        "tone": "warn"
+      },
+      "numbered": {
+        "label": "All numbered",
+        "tone": "good"
+      },
+      "counted": {
+        "label": "1,412 issued",
+        "tone": "good"
+      },
+      "loose": {
+        "label": "Unnumbered",
+        "tone": "warn"
+      },
+      "reconciled": {
+        "label": "Reconciled",
+        "tone": "good"
+      },
+      "shredded": {
+        "label": "Shredded",
+        "tone": "dead"
+      },
+      "keyedonce": {
+        "label": "Keyed once",
+        "tone": "warn"
+      },
+      "since5": {
+        "label": "On since 05:00",
+        "tone": "warn"
+      },
+      "nearmiss": {
+        "label": "Near miss",
+        "tone": "alert"
+      },
+      "fresh": {
+        "label": "Fresh shift in",
+        "tone": "good"
+      },
+      "over": {
+        "label": "Past shift end",
+        "tone": "warn"
+      },
+      "absent": {
+        "label": "Absence up",
+        "tone": "warn"
+      },
+      "listed": {
+        "label": "212 listed",
+        "tone": "ok"
+      },
+      "nolist": {
+        "label": "No list",
+        "tone": "warn"
+      },
+      "made": {
+        "label": "On the 15:30",
+        "tone": "good"
+      },
+      "missed": {
+        "label": "Missed 15:30",
+        "tone": "alert"
+      },
+      "halfmissed": {
+        "label": "Half missed",
+        "tone": "alert"
+      },
+      "three": {
+        "label": "3 of 4 sites",
+        "tone": "warn"
+      },
+      "cutoff": {
+        "label": "Express 15:30",
+        "tone": "ok"
+      },
+      "phoned": {
+        "label": "Depots phoned",
+        "tone": "good"
+      },
+      "recorded": {
+        "label": "Calls recorded",
+        "tone": "good"
+      },
+      "untraced": {
+        "label": "Loads untraced",
+        "tone": "warn"
+      },
+      "agree": {
+        "label": "Receipts agree",
+        "tone": "good"
+      },
+      "wasted": {
+        "label": "Wasted trips",
+        "tone": "warn"
+      },
+      "errors": {
+        "label": "Error pages",
+        "tone": "alert"
+      },
+      "cantsignin": {
+        "label": "Cannot sign in",
+        "tone": "alert"
+      },
+      "signedin": {
+        "label": "Signing in",
+        "tone": "live"
+      },
+      "down3": {
+        "label": "Down 3 hours",
+        "tone": "alert"
+      },
+      "audit": {
+        "label": "Asked to audit",
+        "tone": "warn"
+      },
+      "gaps": {
+        "label": "Gaps reported",
+        "tone": "warn"
+      },
+      "nonotice": {
+        "label": "No notice yet",
+        "tone": "warn"
+      },
+      "notice": {
+        "label": "Notice posted",
+        "tone": "live"
+      },
+      "vague": {
+        "label": "Says little",
+        "tone": "warn"
+      },
+      "clear": {
+        "label": "Clear, on time",
+        "tone": "good"
+      },
+      "broken": {
+        "label": "Promise broken",
+        "tone": "alert"
+      },
+      "long": {
+        "label": "Long account",
+        "tone": "warn"
+      },
+      "notool": {
+        "label": "No ticket tool",
+        "tone": "warn"
+      },
+      "w90": {
+        "label": "90 waiting",
+        "tone": "warn"
+      },
+      "phones": {
+        "label": "Phone bookings",
+        "tone": "warn"
+      },
+      "w340": {
+        "label": "340 waiting",
+        "tone": "alert"
+      },
+      "climbing": {
+        "label": "Calls climbing",
+        "tone": "alert"
+      },
+      "falling": {
+        "label": "Calls falling",
+        "tone": "good"
+      },
+      "due": {
+        "label": "Due by 15:38",
+        "tone": "warn"
+      },
+      "sent": {
+        "label": "Notices sent",
+        "tone": "good"
+      },
+      "missed1538": {
+        "label": "Missed 15:38",
+        "tone": "dead"
+      },
+      "complaints": {
+        "label": "Two complaints",
+        "tone": "dead"
+      },
+      "notconvened": {
+        "label": "Not convened",
+        "tone": "dim"
+      },
+      "bridge": {
+        "label": "On the bridge",
+        "tone": "live"
+      },
+      "at11": {
+        "label": "Convenes 11:00",
+        "tone": "warn"
+      },
+      "justconvened": {
+        "label": "Just convened",
+        "tone": "warn"
+      },
+      "notowned": {
+        "label": "Loss not owned",
+        "tone": "alert"
+      },
+      "accepted": {
+        "label": "Loss accepted",
+        "tone": "good"
+      },
+      "actions": {
+        "label": "14 actions set",
+        "tone": "good"
+      },
+      "engonly": {
+        "label": "Engineers only",
+        "tone": "warn"
+      },
+      "blame": {
+        "label": "Names taken",
+        "tone": "dead"
+      },
+      "filed": {
+        "label": "Report filed",
+        "tone": "warn"
+      },
+      "intol": {
+        "label": "In tolerance",
+        "tone": "ok"
+      },
+      "overdue": {
+        "label": "Test overdue",
+        "tone": "warn"
+      },
+      "breached": {
+        "label": "Limits missed",
+        "tone": "alert"
+      },
+      "rerated": {
+        "label": "Re-rated to 12",
+        "tone": "good"
+      },
+      "still8": {
+        "label": "Still rated 8",
+        "tone": "dead"
+      },
+      "notrated": {
+        "label": "Not re-rated",
+        "tone": "warn"
+      }
+    },
+    "link_states": {
+      "flow": {
+        "label": "Flowing"
+      },
+      "data": {
+        "label": "Replication"
+      },
+      "cut": {
+        "label": "Cut off"
+      },
+      "off": {
+        "label": "Not in use"
+      }
+    },
+    "start": {
+      "nodes": {
+        "STBY": "idle",
+        "PAPER": "cabinet",
+        "CRISIS": "notconvened",
+        "R03": "intol"
+      },
+      "links": {
+        "book-cust": "flow",
+        "api-cust": "flow",
+        "feed-sites": "flow",
+        "sites-carriers": "flow",
+        "repl": "data",
+        "stby-cust": "off",
+        "stby-sites": "off",
+        "paper-sites": "off"
+      }
+    }
+  },
   "stages": [
     {
       "id": "s1",
@@ -155,6 +920,12 @@
               "result": "The rollback starts at 09:46 and stalls: the deployment pipeline runs in the same region and cannot reach its own build store. Tomasz works on it until 10:04, when the provider's next update makes the release irrelevant. Twenty minutes have gone on a theory.",
               "effects": {
                 "downtime": 1
+              },
+              "board": {
+                "set": {
+                  "BOOK": "stuck"
+                },
+                "say": "The rollback stalls: the deployment pipeline runs in the same region and cannot reach its own build store."
               }
             },
             {
@@ -172,12 +943,25 @@
               "result": "By 09:52 the picture is clear. Outside checks fail from every city, the provider's management interface for the region returns errors, and everything Big Venture runs in the second cloud is healthy. The release only touched invoice exports. This is the region, not the release, and Tomasz has opened a top-priority case with the provider.",
               "flags": [
                 "triaged"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "PROV": "regionfault",
+                  "STBY": "healthy"
+                },
+                "say": "It is the region, not the release: the provider's own interface returns errors, and the second cloud is healthy."
+              }
             },
             {
               "text": "Have Tomasz phone the provider's support line and hold until an engineer confirms whether the region is at fault, while a colleague keeps examining the release.",
               "points": 2,
-              "result": "Tomasz reaches the provider's support desk at 09:49 and waits in a queue that is longer than usual. At 10:01 an engineer confirms a problem in the region and will not say more. You have your answer from the one party that knows, seventeen minutes after you asked for it."
+              "result": "Tomasz reaches the provider's support desk at 09:49 and waits in a queue that is longer than usual. At 10:01 an engineer confirms a problem in the region and will not say more. You have your answer from the one party that knows, seventeen minutes after you asked for it.",
+              "board": {
+                "set": {
+                  "PROV": "regionfault"
+                },
+                "say": "10:01: the provider's engineer confirms a problem in the region, and will not say more."
+              }
             }
           ],
           "coach": "The first question in any outage is whose it is, because the answer decides whether you fix, roll back or recover somewhere else. Strong crisis leads make it a short, bounded test: check from outside, check the provider's own management interface, and compare what is failing with what is healthy elsewhere. A recent release is a fair suspect, but rolling it back is an action, not a test, and here the pipeline shares the failure. A provider's status page is written carefully and late, so treat it as one input and never as the trigger.",
@@ -189,6 +973,96 @@
             {
               "course": "grc-management",
               "lesson": "beyond"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "BOOK": "half",
+            "API": "half",
+            "FEED": "noanswer",
+            "CUST": "errors"
+          },
+          "links": {
+            "feed-sites": "cut",
+            "repl": "cut"
+          },
+          "say": "Since 09:38 about half of all requests fail. The order feed and the replication link to the standby have dropped."
+        },
+        {
+          "set": {
+            "PROV": "investigating",
+            "SUPPORT": "notool"
+          },
+          "say": "The provider's status page says \"investigating\". Support's ticketing tool, which is not Big Venture's, will not load."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c1-whose",
+          "type": "spot",
+          "comp": "assess",
+          "title": "Release, or region?",
+          "prompt": "Whatever you asked Tomasz for, the first evidence was already on the screen. Tap the four lines that show something failing which a fix to invoice exports could not have broken.",
+          "source": "Platform monitoring and Tomasz's call, 09:15 to 09:42",
+          "lines": [
+            {
+              "text": "09:15:02  deploy  invoice-export 4.18.2 to production: complete",
+              "hit": false,
+              "why": "This is the suspect itself, not evidence. It finished cleanly, 23 minutes before the first error."
+            },
+            {
+              "text": "09:36:40  api     error rate normal, median response 180 ms",
+              "hit": false,
+              "why": "Nothing is failing in this line. It is still worth reading: the platform ran normally for 21 minutes after the release."
+            },
+            {
+              "text": "09:38:11  api     errors rising: timeouts on booking and tracking",
+              "hit": false,
+              "why": "The platform's own symptoms. A bad release and a failing region would both look like this."
+            },
+            {
+              "text": "09:38:30  data    replication link to the standby (second cloud): disconnected",
+              "hit": true,
+              "why": "A fix to invoice exports cannot drop a link between two clouds. It went 19 seconds after the first errors."
+            },
+            {
+              "text": "09:39:05  feed    order feed to the sites: no answer from the platform",
+              "hit": false,
+              "why": "The same symptom seen from the sites' side: the feed asks the platform, and the platform does not answer."
+            },
+            {
+              "text": "09:39:50  scale   request for more booking servers: failed, none returned",
+              "hit": true,
+              "why": "Handing out servers is the provider's job. When it cannot return a single one, the fault is on its side of the line."
+            },
+            {
+              "text": "09:40:15  ALERT CRITICAL  platform availability below threshold for 2 minutes",
+              "hit": false,
+              "why": "It says how bad things are, not whose fault they are."
+            },
+            {
+              "text": "09:41:00  status  provider: \"Investigating increased error rates for some customers.\"",
+              "hit": true,
+              "why": "The provider reporting errors of its own. It is carefully worded and three minutes late, so count it as one input and no more."
+            },
+            {
+              "text": "09:42     call    Tomasz: support's hosted ticketing tool will not load either",
+              "hit": true,
+              "why": "Another company's service, failing at the same moment. Big Venture's release cannot have touched it."
+            }
+          ],
+          "debrief": "Strong responders separate symptoms from evidence of cause. Timeouts, a silent order feed and a critical alert say that the platform is failing, and a bad release would produce every one of them. What tells your fault from the provider's is whatever fails beyond the reach of your own change: a link between two clouds, the provider's service for handing out servers, another company's tool. Reading for those lines takes a minute, and it comes before any rollback.",
+          "refs": [
+            {
+              "course": "security-operations",
+              "lesson": "cloud-operations"
+            },
+            {
+              "course": "security-operations",
+              "lesson": "incident-response"
             }
           ]
         }
@@ -248,7 +1122,16 @@
               "result": "Daniel opens the crisis bridge at 10:10 with Priya, Hannah and Leila on it. By 10:15 Hannah's site managers know that the queue will run dry, and start getting out the manual procedure folders. Leila posts a first notice on the status page at 10:12. The crisis team wants your assessment at 11:15.",
               "flags": [
                 "declared-early"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CRISIS": "bridge",
+                  "STATUS": "notice",
+                  "SITES": "warned",
+                  "PAPER": "out"
+                },
+                "say": "The plan is invoked. The crisis bridge opens at 10:10, a notice is up at 10:12, and the sites are warned by 10:15."
+              }
             },
             {
               "text": "Declare a major incident for the platform team and brief Daniel by message, but hold the plan and the crisis team back until 11:00 in case the provider recovers first.",
@@ -256,6 +1139,13 @@
               "result": "Engineering gets a bridge and a second pair of hands. Daniel reads your message at 10:25 between meetings and replies \"keep me posted\". At 11:00 nothing has recovered and you invoke the plan. The sites find out that the order feed is down from their own screens.",
               "effects": {
                 "late": 1
+              },
+              "board": {
+                "set": {
+                  "CRISIS": "at11",
+                  "SITES": "unwarned"
+                },
+                "say": "Engineering has a bridge; the plan waits until 11:00. The sites learn that the order feed is down from their own screens."
               }
             },
             {
@@ -265,6 +1155,12 @@
               "effects": {
                 "late": 3,
                 "downtime": 1
+              },
+              "board": {
+                "set": {
+                  "SITES": "unwarned"
+                },
+                "say": "Nothing is declared. At 10:50 Hannah phones: two sites have had no new orders for an hour and want to know why."
               }
             },
             {
@@ -273,6 +1169,13 @@
               "result": "The CEO is with a customer and rings back at 10:55. The answer is the one the plan already gives: it is your call, so make it. You invoke the plan at 11:00, nearly an hour later than you could have, and the people who can act hear about the outage after the one person who cannot.",
               "effects": {
                 "late": 1
+              },
+              "board": {
+                "set": {
+                  "CRISIS": "at11",
+                  "SITES": "unwarned"
+                },
+                "say": "The CEO rings back at 10:55: it is your call. The plan is invoked at 11:00, and the sites have had no warning."
               }
             }
           ],
@@ -287,6 +1190,39 @@
               "lesson": "governance"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "PROV": "noeta",
+            "BOOK": "down",
+            "API": "down",
+            "FEED": "down",
+            "PDB": "down"
+          },
+          "links": {
+            "book-cust": "cut",
+            "api-cust": "cut",
+            "api-book": "off",
+            "book-pdb": "off",
+            "pdb-feed": "off"
+          },
+          "say": "10:02: the provider reports power and connectivity problems and gives no estimate. The platform is down."
+        },
+        {
+          "set": {
+            "STBY": "healthy",
+            "SITES": "queue"
+          },
+          "say": "The standby is healthy and idle. The sites are working through the orders they held at 09:38."
+        },
+        {
+          "set": {
+            "SUPPORT": "w90",
+            "STATUS": "nonotice"
+          },
+          "say": "Support has 90 calls waiting and no ticketing tool. Nothing has gone on the status page."
         }
       ],
       "discuss": [
@@ -352,7 +1288,14 @@
               "result": "On an average weekday the 8-hour MTPD holds. Today the sites run dry at 12:15 and the express collections leave at 15:30, so the day becomes unacceptable at about 15:30: under six hours, not eight. Hannah's planners also list the 212 loads that customers' contracts class as time-critical, most of them hospital supplies.",
               "flags": [
                 "bia-applied"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CRIT": "listed",
+                  "CARRIERS": "cutoff"
+                },
+                "say": "Today's limit is about 15:30, when the express collections leave: under six hours, not eight. 212 loads are time-critical."
+              }
             },
             {
               "text": "List everything Big Venture runs in the failed region, all sixty-odd services with their owners, so that the crisis team sees the whole picture at once.",
@@ -368,12 +1311,25 @@
               "result": "Forty minutes, three findings. The standby is allowed 40 servers, and production is running 112. Its secrets were last copied across by hand, at the last test. And engineers raise their access through a broker that now runs in the failed region. Tomasz asks for more capacity in the second cloud at 10:58, and the other two go on the plan with a name against each.",
               "flags": [
                 "runbook-checked"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "ADMIN": "broker"
+                },
+                "say": "Three gaps found: the standby is capped at 40 servers of 112, its secrets are stale, and the access broker is down."
+              }
             },
             {
               "text": "Have Tomasz establish exactly where the standby's data stops, so that you can state what a failover would lose, in minutes and in bookings, before anyone decides.",
               "points": 2,
-              "result": "The standby last applied a change at 09:16. Replication had been falling behind since 08:50 under peak load, and the region failed at 09:38: 22 minutes of bookings and status updates exist only in the failed region, against an RPO of 15. You have the number early, and it is outside tolerance."
+              "result": "The standby last applied a change at 09:16. Replication had been falling behind since 08:50 under peak load, and the region failed at 09:38: 22 minutes of bookings and status updates exist only in the failed region, against an RPO of 15. You have the number early, and it is outside tolerance.",
+              "board": {
+                "set": {
+                  "STBY": "at0916",
+                  "PDB": "trapped"
+                },
+                "say": "The standby stops at 09:16. Twenty-two minutes of bookings exist only in the failed region, against an RPO of 15."
+              }
             },
             {
               "text": "Phone each of the four site managers yourself to hear how much work is in the queue and how the floors are coping, so that your assessment is first-hand.",
@@ -393,6 +1349,86 @@
             {
               "course": "grc-management",
               "lesson": "governance"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "R03": "overdue"
+          },
+          "say": "The register shows the yearly failover test as in place. The runbook's cover page puts the last one 19 months ago."
+        },
+        {
+          "set": {
+            "STBY": "behind"
+          },
+          "say": "The standby is healthy, but its copy of the database stops somewhere before 09:38. Nobody yet knows how far."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c3-clocks",
+          "type": "sort",
+          "comp": "assess",
+          "title": "Which clock is it?",
+          "prompt": "The crisis team will hear numbers from several people. Sort each one by the question it answers: when the loss becomes unacceptable (MTPD), how fast the service must be back (RTO), or how much data can be lost (RPO).",
+          "buckets": [
+            {
+              "id": "mtpd",
+              "label": "MTPD: when it is unacceptable"
+            },
+            {
+              "id": "rto",
+              "label": "RTO: the target for restoring"
+            },
+            {
+              "id": "rpo",
+              "label": "RPO: the data that can be lost"
+            }
+          ],
+          "items": [
+            {
+              "text": "The BIA: being without booking and the order feed is unacceptable after 8 hours.",
+              "bucket": "mtpd",
+              "why": "A limit on the business, not a target for engineering. Every other time on the bridge is worked back from it."
+            },
+            {
+              "text": "The risk appetite: the platform restored within 4 hours.",
+              "bucket": "rto",
+              "why": "The target for getting the service back. It sits well inside the 8 hours, so that there is a margin."
+            },
+            {
+              "text": "The risk appetite: no more than 15 minutes of data lost.",
+              "bucket": "rpo",
+              "why": "The loss of data the business agreed to in advance, measured in time."
+            },
+            {
+              "text": "The standby's copy of the database stops somewhere before 09:38.",
+              "bucket": "rpo",
+              "why": "How far before 09:38 it stops is the recovery point a failover would really give. Set it against the 15 minutes."
+            },
+            {
+              "text": "The runbook: the last full failover took 2 hours 10 minutes, against a target of 90 minutes.",
+              "bucket": "rto",
+              "why": "Time to restore. Add the time it takes to decide, and ask whether the total still fits inside 4 hours."
+            },
+            {
+              "text": "The BIA's basis: an average weekday of 14,000 consignments. Today is about 41,000.",
+              "bucket": "mtpd",
+              "why": "Volume moves the point where the loss becomes unacceptable. This is the figure to restate for the day you are having."
+            }
+          ],
+          "debrief": "Strong continuity leads keep the three measures apart, because each answers a different question for the crisis team. The MTPD is the business's limit, and it has to be restated for the day you are having. The RTO must fit inside it, with time left for deciding as well as doing. The RPO stops being a number on paper the moment you know where the standby's data ends.",
+          "refs": [
+            {
+              "course": "grc-management",
+              "lesson": "governance"
+            },
+            {
+              "course": "grc-management",
+              "lesson": "risk"
             }
           ]
         }
@@ -475,6 +1511,13 @@
                 "downtime": 6,
                 "late": 2,
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "STBY": "failing",
+                  "CRISIS": "notowned"
+                },
+                "say": "The failover starts at 11:28 on your word. Nobody with the authority has accepted the loss of 22 minutes."
               }
             },
             {
@@ -488,6 +1531,13 @@
               "effects": {
                 "downtime": 6,
                 "late": 2
+              },
+              "board": {
+                "set": {
+                  "STBY": "failing",
+                  "CRISIS": "accepted"
+                },
+                "say": "Daniel decides at 11:28: fail over, with the 22-minute loss accepted on the record. Priya starts at 11:30."
               }
             },
             {
@@ -500,6 +1550,13 @@
               "effects": {
                 "downtime": 7,
                 "late": 4
+              },
+              "board": {
+                "set": {
+                  "STBY": "failing",
+                  "CRISIS": "accepted"
+                },
+                "say": "The written trigger is reached at 12:15 with no news. The failover starts at 12:17, the loss accepted on the record."
               }
             },
             {
@@ -512,6 +1569,14 @@
               "effects": {
                 "downtime": 8,
                 "late": 6
+              },
+              "board": {
+                "set": {
+                  "PROV": "evening",
+                  "STBY": "failing",
+                  "CRISIS": "accepted"
+                },
+                "say": "12:30: the provider says late this evening at the earliest. The failover is ordered at 12:35, the loss accepted."
               }
             }
           ],
@@ -526,6 +1591,28 @@
               "lesson": "risk"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "PROV": "hall"
+          },
+          "say": "11:05: a cooling failure shut down power to part of one data hall. Recovery is under way, with no estimated time."
+        },
+        {
+          "set": {
+            "STBY": "at0916",
+            "PDB": "trapped"
+          },
+          "say": "The standby's data stops at 09:16. About 1,900 bookings from the next 22 minutes exist only in the failed region."
+        },
+        {
+          "unless": "declared-early",
+          "set": {
+            "CRISIS": "justconvened"
+          },
+          "say": "The crisis team has only just come together. The first ten minutes went on bringing everyone up to date."
         }
       ],
       "discuss": [
@@ -607,7 +1694,13 @@
               "result": "Numbering the photocopies by hand takes one clerk at each site out of the line for the afternoon. In exchange, every sheet that leaves a pad is in the log, and every load that leaves a dock has a signed manifest with a number that someone can ask for later.",
               "flags": [
                 "paper-controlled"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "PAPER": "numbered"
+                },
+                "say": "Every sheet is issued against the pad log, and photocopies get a number first. It takes one clerk at each site."
+              }
             },
             {
               "text": "Accept the forty volunteers from head office and put them on the docks and the manifest desks, to raise how much each site can handle while it is on paper.",
@@ -615,6 +1708,12 @@
               "result": "The volunteers arrive at 14:00 needing safety boots, a site induction and a supervisor each. Those who can write manifests help a little. The rest cannot work on a dock, and at 15:10 one of them steps into the path of a reach truck, which stops in time. Hannah sends them back to the office.",
               "effects": {
                 "late": 1
+              },
+              "board": {
+                "set": {
+                  "CREWS": "nearmiss"
+                },
+                "say": "Forty volunteers reach the docks at 14:00. At 15:10 one steps in front of a reach truck, and Hannah sends them back."
               }
             },
             {
@@ -623,7 +1722,13 @@
               "result": "The calls add four minutes to a load and take two people off each floor. Drivers load because their depots have told them to, and customers hear from a person that their freight has left, with a name and a time on the manifest that can be checked against the carrier's own receipt.",
               "flags": [
                 "loads-confirmed"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CARRIERS": "phoned"
+                },
+                "say": "For each load the carrier's depot is phoned before and the customer after, and both calls go on the manifest."
+              }
             },
             {
               "text": "Hold every load that has no system order behind it until the platform returns, so that only freight with a proper record leaves the sites today and re-keying stays small.",
@@ -631,6 +1736,15 @@
               "result": "Everything booked by phone and email since 09:38 waits. By 14:00 the outbound lanes at all four sites are full of freight that is ready and going nowhere. Re-keying will be light. About 10,000 consignments that could have travelled tonight on paper will not.",
               "effects": {
                 "late": 10
+              },
+              "board": {
+                "set": {
+                  "CARRIERS": "held"
+                },
+                "links": {
+                  "sites-carriers": "cut"
+                },
+                "say": "Everything booked by phone and email waits. By 14:00 the outbound lanes are full of freight going nowhere."
               }
             },
             {
@@ -639,7 +1753,13 @@
               "result": "Daniel approves the overtime in one line. The evening shift is in by 14:00, and the people who started at 05:00 leave at 15:00 as rostered, some of them unwillingly. Each floor gets ten minutes on what changes when the scanners are no longer checking the load. It costs money, and a slow half hour at handover.",
               "flags": [
                 "staff-rested"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CREWS": "fresh"
+                },
+                "say": "The evening shift is in by 14:00, the 05:00 starters leave at 15:00, and each floor gets a safety briefing."
+              }
             },
             {
               "text": "Keep all four sites picking at full speed from the lists that customers are emailing in, so that freight is staged and ready the moment the platform is back.",
@@ -647,6 +1767,12 @@
               "result": "The floors stay busy and the staging areas fill. When orders start to flow again, what was picked from emailed lists does not match what the platform sends: some lines were picked twice, and some were never booked. Two sites spend the evening unpicking pallets.",
               "effects": {
                 "late": 2
+              },
+              "board": {
+                "set": {
+                  "SITES": "unbooked"
+                },
+                "say": "The floors keep picking from emailed lists. Nothing ties those picks to a booking the platform will recognize."
               }
             }
           ],
@@ -675,6 +1801,15 @@
               "effects": {
                 "late": 3,
                 "trust": 2
+              },
+              "board": {
+                "set": {
+                  "CRIT": "missed"
+                },
+                "links": {
+                  "crit-carriers": "cut"
+                },
+                "say": "The retailer's parcels fill the 15:30 trucks. Fourteen pallets of hospital supplies at two sites do not make them."
               }
             },
             {
@@ -684,6 +1819,15 @@
               "effects": {
                 "late": 4,
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "CRIT": "halfmissed"
+                },
+                "links": {
+                  "crit-carriers": "cut"
+                },
+                "say": "First booked, first out: about half of the time-critical loads miss the express collections."
               }
             },
             {
@@ -693,6 +1837,12 @@
               "effects": {
                 "late": 3,
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "CRIT": "three"
+                },
+                "say": "Three sites put the hospital loads first. The fourth loads the retailer, whose account manager is standing at the dock."
               }
             },
             {
@@ -704,6 +1854,15 @@
               ],
               "effects": {
                 "late": 3
+              },
+              "board": {
+                "set": {
+                  "CRIT": "made"
+                },
+                "links": {
+                  "crit-carriers": "flow"
+                },
+                "say": "Time-critical loads leave on the 15:30 from all four sites. About 3,000 standard consignments roll to Tuesday."
               }
             }
           ],
@@ -716,6 +1875,124 @@
             {
               "course": "grc-management",
               "lesson": "governance"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "when": "declared-early",
+          "set": {
+            "SITES": "paper",
+            "SUPPORT": "phones"
+          },
+          "links": {
+            "paper-sites": "ok"
+          },
+          "say": "The sites ran out of system orders at 12:15. With two hours' warning, paper working began without the docks stopping."
+        },
+        {
+          "unless": "declared-early",
+          "set": {
+            "SITES": "paperlate",
+            "SUPPORT": "phones"
+          },
+          "links": {
+            "paper-sites": "ok"
+          },
+          "say": "The sites ran out of system orders at 12:15. Two of them stopped their docks for forty minutes, hunting for MP-2."
+        },
+        {
+          "unless": "declared-early",
+          "set": {
+            "STATUS": "notice"
+          },
+          "say": "A first notice reached the status page only after 11:00."
+        },
+        {
+          "set": {
+            "PAPER": "short",
+            "CREWS": "since5"
+          },
+          "say": "The largest site has 300 manifest sheets and needs 900. The day shift has been on since 05:00."
+        },
+        {
+          "unless": "bia-applied",
+          "set": {
+            "CRIT": "nolist"
+          },
+          "say": "Nobody has a list of the time-critical loads. Finding them means going through four floors by hand."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c5-paper",
+          "type": "allocate",
+          "comp": "continue",
+          "title": "Eight workers off the floor",
+          "prompt": "Whatever Hannah set in motion, paper working needs people who are not picking. Say one site can spare eight workers for the afternoon. Place all eight. A job gets done only if it has everyone it takes.",
+          "budget": 8,
+          "unit": "workers",
+          "tasks": [
+            {
+              "label": "Write the manifests at the dock desks and get each driver's signature",
+              "need": 3,
+              "value": 3,
+              "done": "Every load that leaves has a signed manifest, the one thing MP-2 will not let a dock go without.",
+              "missed": "MP-2 says nothing leaves a dock without a signed manifest. With nobody writing them, freight stops at the door."
+            },
+            {
+              "label": "Keep picking from the lists that customers are emailing in",
+              "need": 3,
+              "value": 0,
+              "done": "Freight is staged with no booking behind it. It will not match what the platform sends when orders flow again.",
+              "missed": "Emailed lists wait until they are bookings. Nothing is picked that the platform does not know about."
+            },
+            {
+              "label": "Keep the pad log: issue every sheet against it, and number photocopies before use",
+              "need": 1,
+              "value": 3,
+              "done": "Every sheet has a number and a line in the log. Later, that is how a site shows that nothing is missing.",
+              "missed": "Sheets go out unnumbered and unlogged. Afterwards nobody can say how many there should be."
+            },
+            {
+              "label": "Type each manifest into a spreadsheet as it is written, to get ahead on re-keying",
+              "need": 2,
+              "value": 1,
+              "done": "A spreadsheet fills up. It still has to be keyed into the platform and checked, so little is saved.",
+              "missed": "Re-keying waits for the platform, where it has to be done and checked anyway."
+            },
+            {
+              "label": "Phone the carrier's depot before each load, and the customer's dispatch contact after",
+              "need": 2,
+              "value": 3,
+              "done": "Drivers load because their depot has told them to, and the customer hears from a person that the freight has left.",
+              "missed": "Drivers whose depots have not been phoned are told not to load, and customers hear nothing."
+            },
+            {
+              "label": "Induct and supervise ten volunteers from head office on the docks",
+              "need": 2,
+              "value": 0,
+              "done": "Two supervisors spend the afternoon on people who are not trained to work a dock.",
+              "missed": "The volunteers stay at head office, and two supervisors stay on the work they know."
+            },
+            {
+              "label": "Cover breaks at the desks, the log and the phones, so nobody works them past the end of a shift",
+              "need": 2,
+              "value": 3,
+              "done": "The checks that stand in for the scanners are run by people who are fresh enough to run them.",
+              "missed": "The desks and the phones are worked by people ten hours into a shift. Tired people skip steps."
+            }
+          ],
+          "debrief": "A manual workaround is a set of controls, and each one needs people: someone to write and sign, someone to keep the numbers, someone to make the calls the system used to make, and cover so that those people can stop. Strong continuity leads staff the controls first and accept that less freight moves. Untrained extra hands, and picking that no booking stands behind, look like capacity and cost more than they give.",
+          "refs": [
+            {
+              "course": "grc-management",
+              "lesson": "controls"
+            },
+            {
+              "course": "information-management",
+              "lesson": "records"
             }
           ]
         }
@@ -790,6 +2067,12 @@
               "result": "The update is accurate and tells nobody anything. Calls to support climb through the afternoon, because the only way to learn what works, what does not and what to do about tomorrow's freight is to ask a person.",
               "effects": {
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "SUPPORT": "climbing"
+                },
+                "say": "The update is accurate and tells nobody anything. Calls to support climb through the afternoon."
               }
             },
             {
@@ -798,7 +2081,17 @@
               "result": "The update goes up at 13:45 and by email to every account. It gives the cause in one sentence: a failure at Big Venture's cloud provider. Calls to support fall within the hour, the phone desk fills with urgent bookings, and the 14:15 update appears at 14:15.",
               "flags": [
                 "customers-informed"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "STATUS": "clear",
+                  "SUPPORT": "falling"
+                },
+                "links": {
+                  "status-cust": "flow"
+                },
+                "say": "13:45: what is down, what works, how to book by phone, no restoration time, and the next update. Calls fall."
+              }
             },
             {
               "text": "Draft 2: give customers a time to plan around. The runbook puts a failover at ninety minutes, and a firm time will calm customers more than any explanation would.",
@@ -806,6 +2099,12 @@
               "result": "Customers plan around 15:00: they hold freight back, re-book drivers and tell their own customers. At 15:00 the platform is not back. The 15:05 update withdraws the time without offering another, and several customers quote the 13:45 promise in their complaints.",
               "effects": {
                 "trust": 2
+              },
+              "board": {
+                "set": {
+                  "STATUS": "broken"
+                },
+                "say": "The page promises 15:00 and customers plan around it. At 15:00 the platform is not back, and the time is withdrawn."
               }
             },
             {
@@ -814,6 +2113,12 @@
               "result": "The account is honest and long. Customers' technical staff read it closely, and the people trying to ship freight cannot find what to do. The provider corrects two details about the data hall that evening, and one customer replies to ask why a failure in one building could stop Big Venture at all.",
               "effects": {
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "STATUS": "long"
+                },
+                "say": "The full account goes up. The people trying to ship freight cannot find what to do in it."
               }
             }
           ],
@@ -846,7 +2151,13 @@
               "result": "The head of legal checks the wording against the contracts in twenty minutes, and the twelve notices are sent by 14:40, each from a named person. Account managers reach the hospital supplier and the other time-critical customers by phone. Two of the contacts named in the contracts turn out to have left, and their successors are found.",
               "flags": [
                 "notices-sent"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "ENT": "sent"
+                },
+                "say": "All twelve notices are sent by 14:40, each to a named contact. Two contacts had left, and their successors are found."
+              }
             },
             {
               "text": "A statement to the trade press before they ask: the failure lies with the cloud provider, Big Venture's own systems behaved as designed, and service is being restored.",
@@ -880,6 +2191,104 @@
             {
               "course": "data-privacy",
               "lesson": "operations"
+            },
+            {
+              "course": "grc-management",
+              "lesson": "beyond"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "SUPPORT": "w340",
+            "STATUS": "vague"
+          },
+          "say": "Support has 340 calls waiting. The status page is where every customer is looking, and so far it says very little."
+        },
+        {
+          "set": {
+            "ENT": "due"
+          },
+          "say": "Twelve enterprise contracts require written notice within six hours of the start: by 15:38. Nobody has started."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c6-phones",
+          "type": "compose",
+          "comp": "communicate",
+          "title": "Three lines for the phone desk",
+          "prompt": "Whatever went on the status page, Leila's agents are answering calls right now, and every caller asks the same three things. Choose one line for each part of what an agent says.",
+          "to": "For Leila's agents, to say to a customer who phones in",
+          "slots": [
+            {
+              "label": "What has happened",
+              "options": [
+                {
+                  "text": "We are experiencing a service disruption and are working to resolve it.",
+                  "points": 0,
+                  "why": "Accurate, and the caller knows no more than before they rang."
+                },
+                {
+                  "text": "Booking, tracking and the customer API are down after a failure at our cloud provider. Our sites, our phones and our email are working.",
+                  "points": 2,
+                  "why": "What is down and what still works, with the cause in a few words. The caller can see where they stand."
+                },
+                {
+                  "text": "A cooling failure shut down power to part of a data hall at our cloud provider, and the network systems for the region were in it.",
+                  "points": 1,
+                  "why": "True, and it is the provider's story. The caller wants to know what it means for their freight."
+                }
+              ]
+            },
+            {
+              "label": "What the caller can do",
+              "options": [
+                {
+                  "text": "Please email your account manager, who will pass your request to the right team.",
+                  "points": 1,
+                  "why": "It gives the caller something to do, but adds a hand-off when the person on the phone could take the booking."
+                },
+                {
+                  "text": "Please keep trying the website. It could come back at any moment.",
+                  "points": 0,
+                  "why": "It sends the caller back to an error page, and hints at a recovery nobody can promise."
+                },
+                {
+                  "text": "If your freight is urgent, I can take the booking now, by phone. Anything else can wait, or you can email us the details.",
+                  "points": 2,
+                  "why": "Something the caller can act on in this call, and it puts urgent freight first."
+                }
+              ]
+            },
+            {
+              "label": "When it will be back",
+              "options": [
+                {
+                  "text": "We do not have a time yet, and I will not guess at one. As soon as we have one, it will go on the status page.",
+                  "points": 2,
+                  "why": "It says plainly what is not known, and where the answer will appear. Nothing in it has to be taken back."
+                },
+                {
+                  "text": "It should be back by 15:00.",
+                  "points": 0,
+                  "why": "A promise that nobody at Big Venture controls. If 15:00 passes, the caller remembers who said it."
+                },
+                {
+                  "text": "Our engineers are working as fast as they can to restore service.",
+                  "points": 1,
+                  "why": "Honest, and it answers a different question from the one the caller asked."
+                }
+              ]
+            }
+          ],
+          "debrief": "Every audience needs the same three answers: what has happened, what should I do, and when will I hear more. An agent on the phone can give all three without an end time: what is down and what still works, one thing the caller can do now, and a plain statement that there is no time yet. A promised time that Big Venture does not control turns an outage into a broken promise.",
+          "refs": [
+            {
+              "course": "security-operations",
+              "lesson": "incident-response"
             },
             {
               "course": "grc-management",
@@ -950,6 +2359,17 @@
               "result": "Customers are signing in by 15:50. Four engineers have made changes under one account, and the second cloud's own record cannot say which of them did what. The firewall stays off until Wednesday, because Tuesday is busy too. Two enterprise customers' security teams later ask who had administrator access on Monday, as their contracts allow.",
               "effects": {
                 "trust": 2
+              },
+              "board": {
+                "set": {
+                  "ADMIN": "shared",
+                  "STBY": "fwoff",
+                  "CUST": "signedin"
+                },
+                "links": {
+                  "stby-cust": "flow"
+                },
+                "say": "Customers sign in from 15:50. Four engineers share one password, and the firewall and the audit log forwarder are off."
               }
             },
             {
@@ -962,6 +2382,17 @@
               "effects": {
                 "downtime": 3,
                 "late": 2
+              },
+              "board": {
+                "set": {
+                  "ADMIN": "rebuilt",
+                  "STBY": "serving",
+                  "CUST": "signedin"
+                },
+                "links": {
+                  "stby-cust": "flow"
+                },
+                "say": "The broker is rebuilt by 18:30 and customers sign in at 19:05. The evening collections get no new bookings."
               }
             },
             {
@@ -973,6 +2404,17 @@
               ],
               "effects": {
                 "downtime": 1
+              },
+              "board": {
+                "set": {
+                  "ADMIN": "glass",
+                  "STBY": "serving",
+                  "CUST": "signedin"
+                },
+                "links": {
+                  "stby-cust": "flow"
+                },
+                "say": "Two named engineers, two sealed accounts, every action logged. Customers sign in from 16:25 with the firewall on."
               }
             },
             {
@@ -982,6 +2424,17 @@
               "effects": {
                 "downtime": 2,
                 "late": 1
+              },
+              "board": {
+                "set": {
+                  "ADMIN": "owner",
+                  "STBY": "nologs",
+                  "CUST": "signedin"
+                },
+                "links": {
+                  "stby-cust": "flow"
+                },
+                "say": "Priya works alone on the owner account. Customers sign in from 17:10, and the audit log forwarder is stopped."
               }
             }
           ],
@@ -994,6 +2447,103 @@
             {
               "course": "grc-management",
               "lesson": "controls"
+            }
+          ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "STBY": "nosignin",
+            "CUST": "cantsignin"
+          },
+          "links": {
+            "stby-cust": "cut"
+          },
+          "say": "The platform is running in the second cloud, but customers cannot sign in: its keys and passwords are 19 months old."
+        },
+        {
+          "when": "failover-prompt",
+          "set": {
+            "SITES": "onsystem"
+          },
+          "links": {
+            "stby-sites": "flow",
+            "sites-carriers": "flow"
+          },
+          "say": "The order feed came back at 14:10, in time to build most of the express collections from live orders."
+        },
+        {
+          "unless": "failover-prompt",
+          "set": {
+            "SITES": "onsystem"
+          },
+          "links": {
+            "stby-sites": "flow",
+            "sites-carriers": "flow"
+          },
+          "say": "The order feed did not come back until 15:05. Most of the express collections were built from paper alone."
+        },
+        {
+          "when": "runbook-checked",
+          "set": {
+            "ADMIN": "ready"
+          },
+          "say": "No surprises: the standby is at full peak size, and Kofi has had the break-glass request drafted since the walk-through."
+        },
+        {
+          "unless": "runbook-checked",
+          "set": {
+            "ADMIN": "blocked"
+          },
+          "say": "Each gap is found the hard way. The access broker runs in the failed region, and nobody had planned for that."
+        },
+        {
+          "unless": "staff-rested",
+          "set": {
+            "CREWS": "over"
+          },
+          "say": "At some sites the 05:00 starters are still on the docks, past the end of their shift."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "c7-glass",
+          "type": "order",
+          "comp": "recover",
+          "title": "Break-glass, in order",
+          "prompt": "Whatever you approved at 15:25, this is the route the plan provides for emergency access. Put the five steps in the order they happen.",
+          "items": [
+            {
+              "text": "The security engineer on call approves the request and records the approval, with the time",
+              "why": "Approval comes first, from someone with the authority. The plan names the CISO or the security engineer on call."
+            },
+            {
+              "text": "Two named engineers each open one sealed account, for an hour at a time",
+              "why": "Named people and a time limit, so that afterwards every action belongs to one person."
+            },
+            {
+              "text": "The two engineers make the changes, and each action is logged as it is made",
+              "why": "Logged while in use: the record is made at the time, not written up from memory."
+            },
+            {
+              "text": "The next day, both passwords are changed and the accounts are sealed again",
+              "why": "The emergency route is closed once it is no longer needed, so the passwords used under pressure stop working."
+            },
+            {
+              "text": "With the accounts sealed again, every logged action is checked against the change record",
+              "why": "Reviewed afterwards: the check that the access was used for what it was approved for, and for nothing else."
+            }
+          ],
+          "debrief": "Break-glass access is fast because it is prepared in advance: sealed accounts, a named approver and a rule for what happens afterwards. Strong responders keep the order: approval first, named people and a time limit, a log made as the work is done, then the accounts closed and the log reviewed. Each step is part of being able to say tomorrow who changed what, which is exactly what a shared password gives away.",
+          "refs": [
+            {
+              "course": "grc-management",
+              "lesson": "controls"
+            },
+            {
+              "course": "security-operations",
+              "lesson": "cloud-operations"
             }
           ]
         }
@@ -1066,6 +2616,14 @@
               "effects": {
                 "downtime": 3,
                 "late": 2
+              },
+              "board": {
+                "set": {
+                  "PROV": "faltered",
+                  "CUST": "down3",
+                  "PDB": "notinuse"
+                },
+                "say": "The move starts at 10:30. At 11:10 the region's storage falters, and Tomasz goes back to the second cloud."
               }
             },
             {
@@ -1074,12 +2632,37 @@
               "result": "Replication catches up at 01:40. The failback starts at 02:00 from notes that Tomasz wrote in the afternoon, and takes three hours where one was planned, because a step turns out to be missing. It holds. The stranded bookings have not been reconciled, so that merge is done afterwards, on the live primary.",
               "effects": {
                 "downtime": 1
+              },
+              "board": {
+                "set": {
+                  "BOOK": "serving",
+                  "API": "serving",
+                  "FEED": "serving",
+                  "PDB": "serving",
+                  "STBY": "ok"
+                },
+                "links": {
+                  "book-cust": "flow",
+                  "api-cust": "flow",
+                  "feed-sites": "flow",
+                  "stby-cust": "off",
+                  "stby-sites": "off",
+                  "repl": "ok"
+                },
+                "say": "The failback goes at 02:00 from Tomasz's notes, takes three hours and holds. The stranded bookings are still unmerged."
               }
             },
             {
               "text": "Not at all, for now. The second cloud is carrying peak load, moving again is a second risk with no gain for customers, and the question can be reopened in the new year.",
               "points": 1,
-              "result": "The platform stays where it is. Nobody is asked to build a standby behind it, the temporary capacity allowance lapses and is renewed twice, and the bill doubles. In January the risk that started all this is unchanged, with the two clouds swapped, and nobody with the authority to choose a primary cloud has been asked to choose one."
+              "result": "The platform stays where it is. Nobody is asked to build a standby behind it, the temporary capacity allowance lapses and is renewed twice, and the bill doubles. In January the risk that started all this is unchanged, with the two clouds swapped, and nobody with the authority to choose a primary cloud has been asked to choose one.",
+              "board": {
+                "set": {
+                  "STBY": "exposed",
+                  "PDB": "notinuse"
+                },
+                "say": "The platform stays in the second cloud. Nobody is asked to build a standby behind it, and the bill doubles."
+              }
             },
             {
               "text": "Not yet. Make the primary the standby and reconcile the gap first, then fail back in Sunday's quiet window with a rehearsed runbook, a way back and notice to customers.",
@@ -1087,7 +2670,17 @@
               "result": "Replication back to the primary is running by Tuesday noon and has caught up by Wednesday, so the platform has a standby again. Tomasz writes the failback steps and rehearses them twice against a copy. On Sunday at 02:00, announced since Thursday, the move takes 35 minutes with a tested way back. Priya decides, Daniel agrees, and both are in the log.",
               "flags": [
                 "failback-planned"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "PDB": "isstandby",
+                  "STBY": "backed"
+                },
+                "links": {
+                  "repl": "ok"
+                },
+                "say": "Replication back to the primary runs from Tuesday noon. By Wednesday the live platform has a standby again."
+              }
             }
           ],
           "coach": "Failback is a second migration, and this time you choose when. A region that has just recovered can be unsteady for a day or two, and a move in working hours without a runbook repeats Monday's risks by choice. The urgent problem on Tuesday is not where the platform runs but that it has no standby, so restore that first: replicate back and treat the primary as the standby. Then reconcile, rehearse, pick a quiet window with the business, tell customers, and get the decision from the person the plan names. Staying put can be right too, but that decision needs an owner.",
@@ -1114,7 +2707,14 @@
               "result": "It takes until Friday. Of the 1,900 stranded bookings, 840 match a re-entry and are closed as duplicates, and 1,060 are merged. The paper is keyed in pairs, who catch 37 slips. Totals are set against the carriers' receipts until no difference is left unexplained. Hannah signs the reconciliation, and the manifests are filed under the retention period for shipment records.",
               "flags": [
                 "records-reconciled"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "PAPER": "reconciled",
+                  "CARRIERS": "agree"
+                },
+                "say": "By Friday: 840 duplicates closed, 1,060 bookings merged, the paper keyed in pairs, totals agreed with the carriers."
+              }
             },
             {
               "text": "Load the stranded bookings straight into the live platform, have temporary staff key the paper as fast as they can, and shred each sheet once keyed, since it carries consignees' details.",
@@ -1122,6 +2722,13 @@
               "result": "The backlog is cleared by Wednesday night. About 840 of the loaded bookings had already been re-entered on Monday, so drivers are sent to collect freight that has gone and customers are invoiced twice. Three weeks later a customer disputes a Monday delivery, and the signed manifest that would have settled it was shredded on Wednesday.",
               "effects": {
                 "trust": 2
+              },
+              "board": {
+                "set": {
+                  "PAPER": "shredded",
+                  "CARRIERS": "wasted"
+                },
+                "say": "The paper is keyed fast and shredded. About 840 bookings are now in twice: wasted collections and double invoices."
               }
             },
             {
@@ -1131,6 +2738,13 @@
               "effects": {
                 "late": 1,
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "PAPER": "keyedonce",
+                  "SITES": "stuck2"
+                },
+                "say": "The 22 minutes are discarded. About a thousand bookings cease to exist, and their freight waits on the docks."
               }
             },
             {
@@ -1139,6 +2753,12 @@
               "result": "About a third of customers reply, and what they send back is useful: missing bookings, duplicates, wrong addresses. The others are silent, and silence is not agreement. Big Venture has asked its customers to audit its records, and still cannot say on its own evidence that Monday is complete.",
               "effects": {
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "CUST": "audit"
+                },
+                "say": "A third of customers reply with corrections. The rest are silent, and silence is not agreement."
               }
             }
           ],
@@ -1153,6 +2773,77 @@
               "lesson": "quality"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "PROV": "unsteady",
+            "PDB": "stranded",
+            "BOOK": "notinuse",
+            "API": "notinuse",
+            "FEED": "notinuse"
+          },
+          "links": {
+            "book-cust": "off",
+            "api-cust": "off",
+            "feed-sites": "off",
+            "api-book": "ok",
+            "book-pdb": "ok",
+            "pdb-feed": "ok"
+          },
+          "say": "The provider declared the region recovered at 23:40. The primary database is intact, with 1,900 bookings the live platform lacks."
+        },
+        {
+          "set": {
+            "STBY": "sole",
+            "CUST": "ok",
+            "SUPPORT": "ok",
+            "STATUS": "ok",
+            "CRISIS": "bridge",
+            "CREWS": "ok",
+            "CRIT": "ok"
+          },
+          "links": {
+            "crit-carriers": "ok",
+            "status-cust": "ok"
+          },
+          "say": "The second cloud is now production, at the limit of its capacity allowance, and nothing stands behind it."
+        },
+        {
+          "when": "paper-controlled",
+          "set": {
+            "PAPER": "counted"
+          },
+          "say": "Every manifest sheet carries a number: 1,412 issued, 1,371 used, 41 returned blank or voided."
+        },
+        {
+          "unless": "paper-controlled",
+          "set": {
+            "PAPER": "loose"
+          },
+          "say": "Monday's manifests are on pad sheets, unnumbered photocopies and the backs of pick lists. Nobody knows how many."
+        },
+        {
+          "when": "loads-confirmed",
+          "set": {
+            "CARRIERS": "recorded"
+          },
+          "say": "Each manifest carries the two phone calls made for its load, with a name and a time the depot can confirm."
+        },
+        {
+          "unless": "loads-confirmed",
+          "set": {
+            "CARRIERS": "untraced"
+          },
+          "say": "Loads left on the drivers' say-so. Two carriers' receipts list loads that no manifest at the sites accounts for."
+        },
+        {
+          "unless": "notices-sent",
+          "set": {
+            "ENT": "missed1538"
+          },
+          "say": "The written notices that twelve contracts required by 15:38 on Monday were not sent."
         }
       ],
       "discuss": [
@@ -1237,7 +2928,13 @@
             {
               "text": "Hold a technical retrospective with platform engineering, and put its fixes, the secrets, the capacity allowance, the broker and a failback section, into next quarter's backlog.",
               "points": 2,
-              "result": "The retrospective is frank, and the runbook is better for it by February. Nobody from the sites, support or privacy was in the room, so the BIA still describes an average weekday, the pad cabinets are still a third full, and no one outside engineering can see whether the next test happens."
+              "result": "The retrospective is frank, and the runbook is better for it by February. Nobody from the sites, support or privacy was in the room, so the BIA still describes an average weekday, the pad cabinets are still a third full, and no one outside engineering can see whether the next test happens.",
+              "board": {
+                "set": {
+                  "CRISIS": "engonly"
+                },
+                "say": "The runbook is better by February. Nobody from the sites, support or privacy was in the room."
+              }
             },
             {
               "text": "Establish who postponed the two failover tests and who reported C-15 as green, and give Daniel the names, so that accountability for the gap in the register is clear.",
@@ -1245,6 +2942,12 @@
               "result": "Two names go to Daniel, and engineering knows them by the afternoon. At the review session the following week people answer what they are asked. Nobody volunteers that the replication delay had been visible on a dashboard for months, or that the pad cabinets were short.",
               "effects": {
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "CRISIS": "blame"
+                },
+                "say": "Two names go to Daniel. At the review, people answer what they are asked and volunteer nothing."
               }
             },
             {
@@ -1253,12 +2956,24 @@
               "result": "The review takes half a day and produces fourteen actions, each with a name and a date. The BIA gains a peak-season column, and the runbook a failback section and a decision deadline. A full failover test is booked for March, with a walk-through each quarter and an MP-2 drill at every site, and the committee's calendar shows a test as done only once it has been run.",
               "flags": [
                 "review-owned"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "CRISIS": "actions"
+                },
+                "say": "Fourteen actions, each with a name and a date: a BIA for peak, a failback section, a full failover test in March."
+              }
             },
             {
               "text": "Circulate the provider's post-incident report with a covering note: the cause lay with the provider, the failover worked, and each team should take its own lessons into planning.",
               "points": 1,
-              "result": "The report is read and filed. It explains the provider's cooling failure well, and says nothing about Big Venture's runbook, its BIA or its pad cabinets, because those are not the provider's to explain. In March the failover test is postponed for a product launch."
+              "result": "The report is read and filed. It explains the provider's cooling failure well, and says nothing about Big Venture's runbook, its BIA or its pad cabinets, because those are not the provider's to explain. In March the failover test is postponed for a product launch.",
+              "board": {
+                "set": {
+                  "CRISIS": "filed"
+                },
+                "say": "The provider's report is read and filed. In March the failover test is postponed for a product launch."
+              }
             }
           ],
           "coach": "An after-action review is held soon, kept blameless, and judged by what changes. A continuity plan is only as current as its last exercise, so the most valuable output is a test calendar that someone outside the owning team can see slipping: a full failover on a fixed cycle, walk-throughs in between, and drills of the manual procedure at every site. The BIA is redone for the days that matter most, and the RTO has to allow time for deciding as well as doing. The provider's report explains the provider's failure. What made it Big Venture's bad day is in Big Venture's own findings.",
@@ -1282,7 +2997,14 @@
             {
               "text": "The provider: ask the committee to back a demand for compensation beyond the service credit, a contractual recovery time for the region, and a formal review of the whole relationship.",
               "points": 1,
-              "result": "The provider's account manager is sympathetic and points to the agreement: service credits are the remedy, and resilience across regions is the customer's to design. Two months of correspondence produce a slightly larger credit. R-03 is unchanged, and so is everything that made Monday worse than it had to be."
+              "result": "The provider's account manager is sympathetic and points to the agreement: service credits are the remedy, and resilience across regions is the customer's to design. Two months of correspondence produce a slightly larger credit. R-03 is unchanged, and so is everything that made Monday worse than it had to be.",
+              "board": {
+                "set": {
+                  "PROV": "credit",
+                  "R03": "still8"
+                },
+                "say": "Two months of letters produce a slightly larger service credit. R-03 is unchanged."
+              }
             },
             {
               "text": "Re-rate R-03 with C-15 and C-16 marked as not operating, which puts it above tolerance, and add the suppliers sharing the region. Ask the committee to fund the treatment or escalate.",
@@ -1290,7 +3012,13 @@
               "result": "With credit removed for controls that had not been run, R-03's residual rating goes from 8 to 12, above the tolerance of 9. The committee funds alerts on replication delay and a full failover test in March, has every critical supplier asked where it runs, and sends the remaining exposure to the executive risk committee, which accepts it until that test.",
               "flags": [
                 "risk-rerated"
-              ]
+              ],
+              "board": {
+                "set": {
+                  "R03": "rerated"
+                },
+                "say": "R-03 goes from 8 to 12, above the tolerance of 9. The committee funds replication alerts and a failover test."
+              }
             },
             {
               "text": "Leave R-03 as rated. The standby did what it was there for and the platform was recovered the same day, so the controls worked. Report the outage in the quarterly summary.",
@@ -1298,12 +3026,24 @@
               "result": "The quarterly summary records an outage, recovered. R-03 still shows 8, within tolerance, with three green controls. The audit and risk committee asks how a risk within tolerance produced a day outside it on both measures, and the question is passed back down to the steering committee.",
               "effects": {
                 "trust": 1
+              },
+              "board": {
+                "set": {
+                  "R03": "still8"
+                },
+                "say": "R-03 still shows 8, within tolerance, with three green controls. The audit and risk committee asks how."
               }
             },
             {
               "text": "A proposal to run the platform fully in both clouds at once, so that no single region or provider can ever stop it again, with a request for the design budget this quarter.",
               "points": 2,
-              "result": "The committee reads a design and a large number, and asks what the risk is rated now and what else would bring it within tolerance. Nobody has re-rated it, and the proposal goes to next year's planning round. It may yet be the right answer, but it would not have fixed an untested runbook or a BIA written for an average weekday."
+              "result": "The committee reads a design and a large number, and asks what the risk is rated now and what else would bring it within tolerance. Nobody has re-rated it, and the proposal goes to next year's planning round. It may yet be the right answer, but it would not have fixed an untested runbook or a BIA written for an average weekday.",
+              "board": {
+                "set": {
+                  "R03": "notrated"
+                },
+                "say": "The committee asks what the risk is rated now. Nobody has re-rated it, and the design waits for next year."
+              }
             }
           ],
           "coach": "A risk register is a set of claims, and Monday tested one of them. R-03 took credit for a failover test and a drill that had not been run, so its residual rating was never really 8. Re-rate it on the controls that operate, and take a rating above tolerance to the people with the authority to fund the treatment or accept the exposure for a limited time. The outage also showed concentration: suppliers shared the region, and nobody had asked. The provider agreement promises a credit, not a recovery: a contract can move money, and the accountability stays where it was. A bigger design may be the right treatment, but it comes after the rating.",
@@ -1317,6 +3057,78 @@
               "lesson": "beyond"
             }
           ]
+        }
+      ],
+      "board": [
+        {
+          "set": {
+            "PROV": "report",
+            "R03": "breached",
+            "CRISIS": "ok",
+            "CUST": "ok"
+          },
+          "say": "Both committees ask the same thing: R-03 was rated within tolerance, and the day was outside it on both measures."
+        },
+        {
+          "when": "failback-planned",
+          "set": {
+            "BOOK": "serving",
+            "API": "serving",
+            "FEED": "serving",
+            "PDB": "ok",
+            "STBY": "idle"
+          },
+          "links": {
+            "book-cust": "flow",
+            "api-cust": "flow",
+            "feed-sites": "flow",
+            "stby-cust": "off",
+            "stby-sites": "off",
+            "repl": "data"
+          },
+          "say": "The platform went home on Sunday in a 35-minute window. It has had a standby behind it since Wednesday."
+        },
+        {
+          "unless": "failback-planned",
+          "set": {
+            "STBY": "norehearsal"
+          },
+          "say": "Where the platform runs, and what stands behind it, was settled after the outage without a plan or a rehearsal."
+        },
+        {
+          "when": "controls-kept",
+          "set": {
+            "ADMIN": "onrecord"
+          },
+          "say": "Monday's emergency changes are on record: who made each one, and under whose approval."
+        },
+        {
+          "unless": "controls-kept",
+          "set": {
+            "ADMIN": "norecord"
+          },
+          "say": "Monday's emergency changes were made outside break-glass. The logs cannot show what was changed, or by whom."
+        },
+        {
+          "unless": "notices-sent",
+          "set": {
+            "ENT": "complaints"
+          },
+          "say": "Two enterprise customers have written formally: the notice their contracts required did not come."
+        },
+        {
+          "unless": "staff-rested",
+          "set": {
+            "CREWS": "absent"
+          },
+          "say": "At two sites the 05:00 starters worked until after 22:00. Absence there ran at three times its usual level."
+        },
+        {
+          "unless": "records-reconciled",
+          "set": {
+            "CUST": "gaps"
+          },
+          "say": "Customers are still reporting Monday bookings that vanished or doubled. Nobody can say the list is complete."
         }
       ],
       "discuss": [

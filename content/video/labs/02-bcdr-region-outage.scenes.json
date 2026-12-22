@@ -1,0 +1,59 @@
+{
+  "_note": "What is on screen for each numbered section of 02-bcdr-region-outage.md, and when. \"lab\" names the lab whose situation board the board template draws. In the board segment, steps change the board, views move the camera (nodes are framed with \"pad\" board units around them) and spots ring systems while AiVA talks about them. The step is the first of the lab's own stage 1 entry steps.",
+  "lab": "bcdr-region-outage",
+  "lessonLabel": "Business continuity tabletop",
+  "segments": {
+    "1": { "template": "hook", "kicker": "Lab briefing · Business continuity tabletop", "title": "The region goes dark", "title_at": "2:What you do next",
+      "lines": [
+        { "text": "Monday, peak season", "sub": "About 41,000 consignments due to leave today", "at": 0 },
+        { "text": "09:42. Your phone rings", "sub": "Something started failing four minutes ago", "at": 1 },
+        { "text": "You are the crisis lead on call", "at": 2 }
+      ] },
+    "2": { "template": "cards", "chapter": "Your role", "title": "Big Venture, and <span class=\"grad\">your place in it</span>", "cols": 3,
+      "cards": [
+        { "k": "Big Venture", "p": "Freight software, about 600 people", "tone": "cyan", "at": 1 },
+        { "k": "The platform", "p": "Customers book and track shipments", "tone": "cyan", "at": "1:Customers book" },
+        { "k": "Four distribution centers", "p": "Ship what customers book", "tone": "cyan", "at": "1:four distribution" },
+        { "k": "You", "p": "Continuity manager and crisis lead", "tone": "violet", "at": 2 },
+        { "k": "Yours to decide", "p": "Declaring a major incident, invoking the plan", "tone": "green", "at": "2:You may declare" },
+        { "k": "Owned by others", "p": "Platform: the CTO · Sites: the VP of Operations", "tone": "amber", "at": 3 }
+      ] },
+    "3": { "template": "board", "chapter": "The situation board", "clock": "Mon 09:42",
+      "views": [
+        { "at": 1, "box": [0, 150, 1000, 336] },
+        { "at": 2, "nodes": ["STBY", "ADMIN", "PDB"], "pad": 40 },
+        { "at": 3, "nodes": ["SITES", "PAPER", "CARRIERS", "CRIT"], "pad": 36 },
+        { "at": 4, "nodes": ["CRISIS", "R03"], "pad": 60 },
+        { "at": 5, "nodes": ["API", "BOOK", "PDB", "FEED", "CUST", "SITES"], "pad": 30 }
+      ],
+      "spots": [
+        { "at": "1:the customer API", "until": "1:booking and tracking", "nodes": ["API"] },
+        { "at": "1:booking and tracking", "until": "1:the database", "nodes": ["BOOK"] },
+        { "at": "1:the database", "until": "1:and the order feed", "nodes": ["PDB"] },
+        { "at": "1:and the order feed", "until": 2, "nodes": ["FEED"] },
+        { "at": "2:a warm standby", "until": 3, "nodes": ["STBY"] },
+        { "at": "3:The four sites", "until": "3:Without the platform", "nodes": ["SITES"] },
+        { "at": "3:no manifest", "until": 4, "nodes": ["PAPER"] },
+        { "at": "4:back within four hours", "until": 5, "nodes": ["R03"] }
+      ],
+      "steps": [
+        { "at": "5:about half", "set": { "BOOK": "half", "API": "half", "FEED": "noanswer", "CUST": "errors" }, "links": { "feed-sites": "cut", "repl": "cut" }, "say": "Since 09:38 about half of all requests fail. The order feed and the replication link to the standby have dropped." }
+      ] },
+    "4": { "template": "steps", "chapter": "How the lab runs", "title": "How the lab <span class=\"grad\">runs</span>",
+      "steps": [
+        { "k": "Decide", "p": "Every decision is a turn", "at": "0:Every decision" },
+        { "k": "Watch", "p": "The board shows what changed", "at": "0:the board shows" },
+        { "k": "Work the problem", "p": "Hands-on drills between turns", "at": 1 },
+        { "k": "Count the cost", "p": "Shipments, downtime, trust", "at": 2 }
+      ],
+      "note": { "text": "Nobody has attacked Big Venture: this is a failure at a supplier.", "at": 3 } },
+    "5": { "template": "cards", "chapter": "A strong run", "title": "A strong run: <span class=\"grad\">three habits</span>", "cols": 3,
+      "cards": [
+        { "k": "Count the loss, and by when", "p": "What the business loses, hour by hour", "tone": "cyan", "at": 1 },
+        { "k": "Keep the critical work moving", "p": "By hand, most time-critical freight first", "tone": "green", "at": 2 },
+        { "k": "Tell people on a rhythm", "p": "Even when you can't say when it ends", "tone": "violet", "at": 3 }
+      ],
+      "note": { "html": "Then: an <b>after-action report</b> against the strongest run, turn by turn", "at": 4 } },
+    "6": { "template": "statement", "kicker": "Monday, 09:42", "html": "Your phone is ringing. <b>Take the call.</b>", "sub": { "text": "Start the exercise below this video", "at": 1 } }
+  }
+}

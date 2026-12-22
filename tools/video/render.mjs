@@ -182,8 +182,19 @@ const DATA = {
   segments: segments.map((s) => ({ n: s.n, chapter: s.chapter, start: +s.start.toFixed(3), end: +s.end.toFixed(3), last: !!s.last, scene: s.scene })),
   captions, level,
 };
+// A lab's video names its lab ("lab" in the scenes file): the board template draws that lab's situation board with the
+// lab's own code and styles, so the video and the lab cannot drift apart.
+let boardKit = '';
+if (scenes.lab) {
+  const labFile = join(repo, 'content/labs', scenes.lab, 'lab.json');
+  if (!existsSync(labFile)) { console.error(`No lab at content/labs/${scenes.lab}/lab.json`); process.exit(2); }
+  DATA.board = JSON.parse(readFileSync(labFile, 'utf8')).board || null;
+  const css = readFileSync(join(repo, 'assets/learn/labs.css'), 'utf8').split('\n').filter((l) => /^\.lb[\s.{-]/.test(l))
+    .join('\n').replace(/var\(--sx-ui\)/g, 'var(--ui)').replace(/animation:[^;}]*;?/g, '').replace(/min-width:[^;}]*;?/g, '');
+  boardKit = `<style>${css}</style><script>${readFileSync(join(repo, 'assets/learn/lab-board.js'), 'utf8').replace(/<\/script/g, '<\\/script')}</script>`;
+}
 const stagePath = join(work, 'stage.html');
-writeFileSync(stagePath, readFileSync(join(here, 'stage.html'), 'utf8').replace('<!--DATA-->', `<script>window.DATA = ${JSON.stringify(DATA).replace(/</g, '\\u003c')};</script>`));
+writeFileSync(stagePath, readFileSync(join(here, 'stage.html'), 'utf8').replace('<!--DATA-->', () => `${boardKit}<script>window.DATA = ${JSON.stringify(DATA).replace(/</g, '\\u003c')};</script>`));
 
 /* ---------------- frames ---------------- */
 const { chromium } = createRequire(import.meta.url)('playwright');

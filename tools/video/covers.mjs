@@ -7,6 +7,7 @@
 // For each video in content/video/published.json this draws tools/video/cover.html with the lesson's own words
 // and saves assets/learn/video/<course>/<lesson>.jpg. For each course with at least one video it also draws the
 // course's cover, assets/learn/video/<course>/cover.jpg, which the course page shows in its featured player.
+// A lab's briefing video (key "labs/<lab>") gets assets/learn/video/labs/<lab>.jpg, drawn from the lab's own title.
 // Every live Foundations course also gets a card picture, assets/learn/video/<course>/card.jpg, for its course card.
 // AiVA's picture comes from tools/video/assets/aiva-cover-*.jpg; lessons take them in turn so neighbours differ.
 // Free and local: it needs Playwright, nothing else. tools/video/publish.mjs runs it for you.
@@ -33,6 +34,14 @@ const coursePhoto = (slug) => { const list = ((catalog.schools || []).find((x) =
 const jobs = [];
 const courses = [...new Set(Object.keys(manifest.videos || {}).map((k) => k.split('/')[0]))].filter((c) => !only || c === only);
 for (const slug of courses) {
+  if (slug === 'labs') {   // lab briefing videos: one cover each, in the lab's own words (content/labs/<lab>/lab.json)
+    Object.keys(manifest.videos).filter((k) => k.startsWith('labs/')).sort().forEach((k, i) => {
+      const lab = json(`content/labs/${k.slice(5)}/lab.json`);
+      jobs.push({ out: `assets/learn/video/labs/${lab.slug}.jpg`, photo: photos[(i + 1) % photos.length], eyebrow: lab.eyebrow, badge: 'Lab briefing', title: lab.title,
+        sub: 'AiVA briefs you before you start: your role, the situation board and how the lab runs.' });
+    });
+    continue;
+  }
   const school = (catalog.courses[slug] || {}).school; if (!school) { console.error(`${slug}: not in content/catalog.json`); process.exit(1); }
   const course = json(`content/${school}/${slug}/course.json`), lessons = course.lessons || [];
   const withVideo = lessons.filter((l) => manifest.videos[`${slug}/${l.slug}`]);

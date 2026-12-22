@@ -5,7 +5,7 @@
 // content/<school>/<course>/course.json   a course: summary, outcomes, lessons, assessment
 // content/<school>/<course>/<lesson>.html + .json   a written lesson (sections) and its objectives, checks and product bridge
 // A lesson listed in course.json without its .html is shown as "in writing" and not linked.
-// content/labs/<slug>/lab.json   a lab: a tabletop exercise played by assets/learn/labs.js (check with tools/review-labs.mjs)
+// content/labs/<slug>/lab.json   a lab: a simulation played by assets/learn/labs.js, with a situation board drawn by lab-board.js (check with tools/review-labs.mjs)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
@@ -66,13 +66,44 @@ const LABS = (catalog.labs || []).filter((k) => existsSync(join(repo, `content/l
   lab.url = `labs/${k}/`;
   lab.nDecisions = lab.stages.reduce((n, st) => n + st.decisions.length, 0);
   // a reference to a lesson becomes the title and URL the player links to
-  for (const st of lab.stages) for (const d of st.decisions) d.refs = (d.refs || []).filter((r) => bySlug[r.course]).map((r) => {
+  lab.nDrills = lab.stages.reduce((n, st) => n + (st.challenges || []).length, 0);
+  for (const st of lab.stages) for (const d of [...st.decisions, ...(st.challenges || [])]) d.refs = (d.refs || []).filter((r) => bySlug[r.course]).map((r) => {
     const c = bySlug[r.course], l = c.lessons.find((x) => x.slug === r.lesson);
     return { title: `${c.short || c.title}: ${l ? l.title : r.lesson}`, url: `${c.url}${r.lesson}/` };
   });
   return lab;
 });
-const labChips = (lab) => `<span class="lx-chip"><b>${esc(lab.level)}</b></span><span class="lx-chip">About ${lab.minutes} min</span><span class="lx-chip">${lab.nDecisions} decisions</span><span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>`;
+// the situation board of a lab, as it stands before the first inject (assets/learn/lab-board.js draws it; labs.js keeps it moving)
+const BOARD = createRequire(import.meta.url)('../assets/learn/lab-board.js');
+const labBoard = (lab, uid) => !lab.board ? '' : `<figure class="lab-board lx-island">
+              <figcaption><span>Situation board</span>${esc(lab.board.title || '')}<small>Before the first inject</small></figcaption>
+              <div class="lab-board-scroll" tabindex="0" role="group" aria-label="Situation board: scroll sideways to see all of it">${BOARD.svg(lab.board, BOARD.start(lab.board), { uid })}</div>
+              ${lab.board.caption ? `<p class="lab-legend">${esc(lab.board.caption)}</p>` : ''}
+            </figure>`;
+// a drill for the facilitator: what is asked, and the answer
+const allocBest = (c) => {
+  let best = { value: -1, need: 0, set: [] };
+  for (let mask = 0; mask < (1 << c.tasks.length); mask++) {
+    const set = c.tasks.map((t, i) => i).filter((i) => mask & (1 << i)), need = set.reduce((n, i) => n + c.tasks[i].need, 0), value = set.reduce((n, i) => n + c.tasks[i].value, 0);
+    if (need <= c.budget && (value > best.value || (value === best.value && need < best.need))) best = { value, need, set };
+  }
+  return best;
+};
+const DRILL = { spot: 'Find the lines that matter', order: 'Put it in order', sort: 'Sort it', allocate: 'Place the team', compose: 'Build the message' };
+const drillGuide = (c) => {
+  const row = (top, mark, text, note) => `<li${top ? ' class="is-top"' : ''}><b>${mark}</b><span>${esc(text)}${note ? ` <i>${esc(note)}</i>` : ''}</span></li>`;
+  let rows = '';
+  if (c.type === 'spot') rows = c.lines.map((l) => row(l.hit, l.hit ? '✓' : '·', l.text, l.why)).join('');
+  else if (c.type === 'order') rows = c.items.map((it, i) => row(true, i + 1, it.text, it.why)).join('');
+  else if (c.type === 'sort') rows = c.items.map((it) => row(false, '→', `${it.text} (${(c.buckets.find((b) => b.id === it.bucket) || {}).label})`, it.why)).join('');
+  else if (c.type === 'allocate') { const best = allocBest(c); rows = c.tasks.map((t, i) => row(best.set.includes(i), t.need, t.label, best.set.includes(i) ? t.done : t.missed)).join(''); }
+  else if (c.type === 'compose') rows = c.slots.map((sl) => { const top = Math.max(...sl.options.map((o) => o.points)); return sl.options.map((o) => row(o.points === top, o.points, `${sl.label}: ${o.text}`, o.why)).join(''); }).join('');
+  return `<h4>Hands-on (${DRILL[c.type]}): ${esc(c.title)}</h4>
+          <p>${esc(c.prompt)}${c.type === 'allocate' ? ` <i>${c.budget} ${esc(c.unit)} to place; the number beside each task is how many it takes, and the strongest split is marked.</i>` : ''}</p>
+          <ol class="lab-g-opts">${rows}</ol>
+          <p><b>What to draw out.</b> ${esc(c.debrief)}</p>`;
+};
+const labChips = (lab) => `<span class="lx-chip"><b>${esc(lab.level)}</b></span><span class="lx-chip">About ${lab.minutes} min</span><span class="lx-chip">${lab.nDecisions} decisions</span>${lab.nDrills ? `<span class="lx-chip">${lab.nDrills} hands-on drills</span>` : ''}<span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>`;
 const labCard = (lab, root) => `<a class="lab-card sx-card" href="${root}${lab.url}" data-reveal data-lab-card="${lab.slug}">
             <p class="sx-eyebrow">${esc(lab.eyebrow)}</p>
             <h3>${esc(lab.title)}</h3>
@@ -425,7 +456,7 @@ ${LABS.length ? `      <section class="sx-section" aria-labelledby="lx-labs-h">
           <div class="sx-head" data-reveal>
             <p class="sx-eyebrow" style="color:var(--lx-amber-ink)">Labs</p>
             <h2 class="sx-h" id="lx-labs-h">Know it. <span class="sx-grad">Then run it under pressure.</span></h2>
-            <p class="sx-lede">Tabletop exercises and simulations that put several courses to work at once. Make the calls, watch the consequences carry forward, and leave with an after-action report.</p>
+            <p class="sx-lede">Simulations that put several courses to work at once. Make the calls one turn at a time, watch the situation board move, work the evidence hands-on, and leave with an after-action report.</p>
           </div>
           <div class="lab-feature" data-reveal>
             <div>
@@ -529,15 +560,29 @@ for (const lab of LABS) {
   const sch = catalog.schools.find((s) => s.key === 'labs') || { name: 'Labs', tone: '#ffc46b' };
   const courses = (lab.draws_on || []).map((k) => bySlug[k]).filter((c) => c && c.status === 'live');
   const KIND = { log: 'Log', email: 'Email', chat: 'Chat', ticket: 'Ticket', note: 'Note' };
-  const { url, nDecisions, terms, ...playable } = lab;
+  const { url, nDecisions, nDrills, terms, ...playable } = lab;
+  // AiVA's briefing video, when one is published for this lab (content/video/labs/, key "labs/<slug>"): it leads the
+  // written briefing, with its chapters and its transcript. The gate treats it as a video like any other.
+  const bvid = videoFor('labs', lab.slug), bmin = bvid ? Math.max(1, Math.round(bvid.duration / 60)) : 0;
+  const btxt = bvid && existsSync(join(repo, `content/video/published/labs/${lab.slug}.txt`)) ? read(`content/video/published/labs/${lab.slug}.txt`) : '';
+  const btranscript = btxt.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
+    .map((b) => (!/[.?!"”:]$/.test(b) && b.length < 60 ? `<h3>${esc(b.replace(/\s*\(.*\)$/, ''))}</h3>` : `<p>${esc(b)}</p>`)).join('');
+  const briefing = bvid ? `
+            <section class="lx-video is-brief" id="briefing-video" aria-label="Briefing video, ${bmin} minutes" data-lx-video data-key="labs/${lab.slug}">
+              ${videoFrame(bvid, `${root}assets/learn/video/labs/${lab.slug}.jpg`, `Play the briefing video: ${lab.title} (${bmin} minutes)`, 'The briefing is written out below.')}
+              <ol class="lx-video-chapters" aria-label="Chapters">${[{ start: 0, title: 'The call' }, ...bvid.chapters].map((ch) => `<li><button type="button" data-t="${ch.start}"><span>${clock(ch.start)}</span>${esc(ch.title)}</button></li>`).join('')}</ol>
+              ${btranscript ? `<details class="lx-video-tr"><summary>Read the transcript</summary><div class="lx-video-tr-body">${btranscript}</div></details>` : ''}
+            </section>` : '';
   // the exercise: the briefing as plain HTML, then assets/learn/labs.js runs it in place
   page({
     path: `${lab.url}index.html`,
     title: `${lab.title} — ${lab.eyebrow} | AiVRIC Learning`,
-    desc: lab.summary, css: ['labs'], js: ['gate', 'labs'],
+    desc: lab.summary, css: bvid ? ['labs', 'video'] : ['labs'], js: bvid ? ['gate', 'lab-board', 'video', 'labs'] : ['gate', 'lab-board', 'labs'],
     data: { lab: playable, root },
     crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url]],
-    ld: [{ '@type': 'LearningResource', name: lab.title, description: lab.summary, url: SITE + lab.url, isAccessibleForFree: true, timeRequired: `PT${lab.minutes}M`, learningResourceType: 'Simulation', educationalLevel: lab.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
+    ld: [...(bvid ? [{ '@type': 'VideoObject', name: `${lab.title}: briefing`, description: `AiVA's briefing for the lab "${lab.title}": your role, the situation board and how the exercise runs.`, thumbnailUrl: `${SITE}assets/learn/video/labs/${lab.slug}.jpg`, uploadDate: bvid.published,
+      duration: `PT${Math.floor(bvid.duration / 60)}M${Math.round(bvid.duration % 60)}S`, embedUrl: `${SITE}${lab.url}#briefing-video`, isAccessibleForFree: true, inLanguage: 'en' }] : []),
+      { '@type': 'LearningResource', name: lab.title, description: lab.summary, url: SITE + lab.url, isAccessibleForFree: true, timeRequired: `PT${lab.minutes}M`, learningResourceType: 'Simulation', educationalLevel: lab.level, provider: { '@type': 'Organization', name: 'AiVRIC', sameAs: 'https://aivric.com/' } }],
     body: `
       <div id="lab-brief">
       <section class="sx-hero" aria-labelledby="lx-h1">
@@ -560,10 +605,11 @@ for (const lab of LABS) {
       </section>
       <section class="sx-section" style="padding-top:0">
         <div class="sx-wrap lab-brief-grid">
-          <div class="lab-brief-body">
+          <div class="lab-brief-body">${briefing}
             <p class="lab-role"><b>Your role</b>${esc(lab.role)}</p>
             <h2>The situation</h2>
             ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
+            ${labBoard(lab, 'brief')}
 ${(lab.terms || []).length ? `            <h2>Terms you will use</h2>
             <ul class="lab-rules">${lab.terms.map((t) => `<li><b style="color:var(--sx-ink)">${esc(t.term)}.</b> ${esc(t.text)}</li>`).join('')}</ul>
 ` : ''}            <h2>Ground rules</h2>
@@ -575,7 +621,7 @@ ${(lab.terms || []).length ? `            <h2>Terms you will use</h2>
             <h3>Puts these courses to work</h3>
             <ul>${courses.map((c) => `<li><a href="${root}${c.url}">${esc(c.title)}</a><small>${esc(schoolOf(c).name)}</small></li>`).join('')}</ul>
             <h3>How it runs</h3>
-            <ul><li>${lab.stages.length} injects on a scenario clock</li><li>${lab.nDecisions} decisions that stand once made</li><li>Consequences that carry into later injects</li><li>An after-action report you can print</li></ul>
+            <ul>${bvid ? `<li>A ${bmin}-minute briefing video from AiVA</li>` : ''}<li>${lab.stages.length} injects on a scenario clock</li><li>${lab.nDecisions} decisions that stand once made, each resolved as a turn</li>${lab.board ? '<li>A situation board that moves with every turn</li>' : ''}${lab.nDrills ? `<li>${lab.nDrills} hands-on drills: evidence to read, steps to order, people to place</li>` : ''}<li>Consequences that carry into later injects</li><li>An after-action report you can print</li></ul>
           </aside>
         </div>
       </section>
@@ -614,6 +660,7 @@ ${(lab.terms || []).length ? `            <h2>Terms you will use</h2>
         <h2>The situation</h2>
         <p><b>The role.</b> ${esc(lab.role)}</p>
         ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
+        ${labBoard(lab, 'guide')}
 ${(lab.terms || []).length ? `        <h2>Terms the group will need</h2>
         <ul>${lab.terms.map((t) => `<li><b>${esc(t.term)}.</b> ${esc(t.text)}</li>`).join('')}</ul>
 ` : ''}        <h2>The injects</h2>
@@ -621,13 +668,14 @@ ${(lab.terms || []).length ? `        <h2>Terms the group will need</h2>
           <p class="lab-clock"><span>${esc(st.clock)}</span>${esc(st.phase)} · Inject ${si + 1} of ${lab.stages.length}</p>
           <h3>${esc(st.title)}</h3>
           ${st.inject.map((p) => `<p>${esc(p)}</p>`).join('')}
-          ${(st.variants || []).map((v) => `<p class="lab-g-if"><b>${v.when ? `If "${esc(v.when)}" happened earlier` : `Unless "${esc(v.unless)}" happened earlier`}:</b> ${v.text.map(esc).join(' ')}</p>`).join('')}
+          ${(st.variants || []).map((v) => `<p class="lab-g-if"><b>${[v.when ? `If "${esc([].concat(v.when).join('" and "'))}" happened earlier` : '', v.unless ? `${v.when ? 'and' : 'Unless'} "${esc([].concat(v.unless).join('" or "'))}" ${v.when ? 'did not' : 'happened earlier'}` : ''].filter(Boolean).join(' ')}:</b> ${v.text.map(esc).join(' ')}</p>`).join('')}
           ${(st.artifacts || []).map((a) => `<figure class="lab-art lx-island" data-kind="${esc(a.kind)}"><figcaption><span>${KIND[a.kind] || 'Note'}</span>${esc(a.title)}${a.from ? `<small>${esc(a.from)}</small>` : ''}</figcaption><pre>${esc(a.body)}</pre></figure>`).join('')}
           <h4>Ask the group</h4>
           <ul class="lab-g-q">${(st.discuss || []).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
           ${st.decisions.map((d) => `<h4>Decision: ${esc(d.prompt)}${d.pick > 1 ? ` (choose ${d.pick})` : ''}</h4>
           <ol class="lab-g-opts">${d.options.map((o, oi) => `<li${o.points === 3 ? ' class="is-top"' : ''}><b>${letter(oi)} · ${o.points}</b><span>${esc(o.text)} <i>${esc(o.result)}</i>${(o.flags || []).length ? ` <small>(sets "${o.flags.map(esc).join('", "')}")</small>` : ''}</span></li>`).join('')}</ol>
           <p><b>What strong teams do.</b> ${esc(d.coach)}</p>`).join('\n          ')}
+          ${(st.challenges || []).map(drillGuide).join('\n          ')}
         </div>`).join('\n        ')}
         <h2>The debrief</h2>
         <ul>${lab.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
