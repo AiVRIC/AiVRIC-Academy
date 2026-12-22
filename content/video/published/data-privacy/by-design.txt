@@ -1,0 +1,119 @@
+Cold open
+
+A form asks for a date of birth nobody needs. A log records full request bodies. An analytics pipeline keeps raw identifiers forever.
+
+Each was a choice someone made, without noticing it was a privacy decision.
+
+This lesson is about making those decisions on purpose, and holding third parties to them.
+
+
+Introduction
+
+Welcome back to the last lesson of Data Security and Privacy Fundamentals.
+
+You'll turn privacy by design into requirements, find privacy threats with LINDDUN, put processor contracts in place, and manage transfers and vendors, AI services included.
+
+The full lesson is on this page. This video is the map.
+
+
+By design and by default
+
+First, privacy by design. Most privacy failures are designed in. Privacy by design moves those decisions to the start, when they're cheap to change.
+
+Article twenty-five of the GDPR turned it into law. By design: build in measures, such as pseudonymization and minimization, that put the data protection principles into effect.
+
+By default: process only the data each purpose needs, and don't make personal data public.
+
+Big Venture's tracking page once showed the full delivery address to anyone with the link. Now it shows the town and delivery window, and the full address only to the logged-in recipient.
+
+Principles become real as requirements a reviewer can test. Minimize: collect an age range, not a date of birth. Expire: delete raw location thirty days after delivery.
+
+Put these questions into gates you already have, like the architecture review. A privacy review outside the delivery process gets skipped when deadlines tighten.
+
+Make the most private setting the starting point.
+
+
+Privacy threat modeling
+
+Next, privacy threat modeling. It asks how a system could harm people while working exactly as designed, not only how an attacker could break it.
+
+LINDDUN is the most widely used method. It walks a data flow diagram through seven threat types.
+
+Linking separate data about a person to learn more, and identifying someone from data meant to be anonymous or pseudonymous.
+
+Non-repudiation, when people can't deny an action and deniability matters. And detecting that someone used a service, from side effects alone.
+
+Data disclosure beyond what the purpose needs. Unawareness, when people don't know or can't intervene. And non-compliance with law, policy or your own promises.
+
+Run it alongside the DPIA from lesson five. The DPIA asks whether processing is justified; the threat model finds the design flaws.
+
+Look for harm in the design itself, not only in attacks.
+
+
+Processor contracts
+
+Now the third parties. A controller stays accountable for personal data it hands to a processor.
+
+Under Article twenty-eight of the GDPR, the relationship must be governed by a contract, usually called a data processing agreement, or DPA.
+
+The processor acts only on documented instructions, binds its staff to confidentiality, and applies the required security.
+
+It uses sub-processors only with the controller's authorization, under the same terms. And at the end, it deletes or returns all the personal data.
+
+US laws have their own versions. California requires specific terms with service providers, and HIPAA requires a business associate agreement before a vendor handles protected health information.
+
+Each link in the chain carries the same duties. A gap anywhere is the controller's problem.
+
+
+International transfers
+
+Next, international transfers. The GDPR restricts transfers outside the European Economic Area unless one of a set of mechanisms applies.
+
+Adequacy decisions: the European Commission has found certain countries' protection adequate. For the US, the Data Privacy Framework, adopted in July twenty twenty-three, covers only organizations that self-certify to it.
+
+The EU General Court rejected a challenge to it in twenty twenty-five. Further appeals are possible, so keep a fallback ready.
+
+Standard contractual clauses are signed between exporter and importer. Since the Schrems Two judgment in twenty twenty, they must be backed by a transfer impact assessment.
+
+Binding corporate rules cover transfers within a group: strong, but slow to obtain. Derogations are narrow exceptions, not a basis for routine flows.
+
+Whichever route you take, the protection has to travel with the data.
+
+
+Vendors and AI services
+
+Last, vendors, including AI services. Third-party privacy risk is managed across the vendor's whole life, not only at signing.
+
+Before contract, assess its security, the data it will get, where it's processed, and its sub-processors. At contract, put the DPA and transfer terms in place.
+
+During the relationship, review sub-processor changes and reassess on a cycle set by its risk. At exit, get written confirmation the data was deleted or returned.
+
+AI services need extra questions, because what they receive can be retained, used for training, or exposed through outputs.
+
+Are prompts and files used for training, and can that be switched off by contract? How long are inputs kept, and where are they processed? Which classification levels may be sent?
+
+Settle those data questions first. They decide whether personal data may go to the service at all.
+
+
+Recap
+
+Three things to take with you.
+
+Build privacy in from the start, as testable requirements, with the most private setting as the default.
+
+Model privacy threats, not just attacks. A system working as designed can still harm people.
+
+And hold every third party to the same duties, from the contract to the transfer to the AI questions.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then review one feature and one vendor. Check the fields and defaults, the vendor's DPA and transfers, and the AI answers.
+
+Then take the knowledge check. Complete all six lessons, score eighty percent across the knowledge checks, and sign in to claim your certificate.
+
+After your certificate, the next Foundations course is Building a Privacy Program: ISO/IEC 27701 and the PIMS.
+
+This course began with two questions: is the data protected, and should it be collected, used and kept at all? Keep asking both.
+
+Thank you for learning with me.
