@@ -1,0 +1,299 @@
+{
+  "_note": "What is on screen for each numbered section of 02-governance.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 uses the lesson's own figure, Big Venture's hybrid operating model. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Information Management · Lesson 2",
+      "title": "Data governance: decisions, owners\u00a0and\u00a0stewards",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Sales and finance report different counts",
+          "sub": "Of active customers, to the board",
+          "at": 0
+        },
+        {
+          "text": "What does “active customer” mean?",
+          "sub": "And which system holds the authoritative list?",
+          "at": 1
+        },
+        {
+          "text": "Who decides, and by what rules?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 7",
+      "title": "Data governance: decisions, owners\u00a0and\u00a0stewards",
+      "items": [
+        {
+          "text": "How governance differs from management",
+          "at": "1:how governance differs"
+        },
+        {
+          "text": "Choosing an operating model",
+          "at": "1:how to choose"
+        },
+        {
+          "text": "A council, with decision rights",
+          "at": "1:how to set up"
+        },
+        {
+          "text": "Showing that governance is working",
+          "at": "1:how to show"
+        }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Governance, not management",
+      "title": "What data governance is, <span class=\"grad\">and is not</span>",
+      "left": {
+        "tag": "Decides",
+        "k": "Data governance",
+        "tone": "cyan",
+        "at": "0:It is the exercise",
+        "items": [
+          {
+            "text": "Who makes which decisions",
+            "at": "1:Who makes"
+          },
+          {
+            "text": "By what rules",
+            "at": "1:by what rules"
+          },
+          {
+            "text": "How anyone knows the rules are being followed",
+            "at": "1:how anyone knows"
+          },
+          {
+            "text": "Decides what the work should achieve, and holds people to account for it",
+            "at": 3
+          }
+        ]
+      },
+      "right": {
+        "tag": "Does the work",
+        "k": "Data management",
+        "tone": "amber",
+        "at": 2,
+        "items": [
+          {
+            "text": "Building pipelines",
+            "at": "2:building pipelines"
+          },
+          {
+            "text": "Fixing records",
+            "at": "2:fixing records"
+          },
+          {
+            "text": "Running repositories",
+            "at": "2:running repositories"
+          }
+        ]
+      },
+      "note": {
+        "html": "The test: a contested question is settled by <b>a named person, through a known process</b>.",
+        "at": 6
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The operating model",
+      "title": "The operating model: <span class=\"grad\">where decisions are made</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:Here is"
+      },
+      "notes": [
+        {
+          "text": "Hybrid: central rules, local ownership",
+          "at": 3
+        },
+        {
+          "text": "Centralized: one team decides and does",
+          "at": 4
+        },
+        {
+          "text": "Federated: domains decide within\u00a0shared\u00a0rules",
+          "at": 5
+        },
+        {
+          "text": "Decentralize the work, and the need for common rules rises",
+          "at": 6
+        }
+      ]
+    },
+    "5": {
+      "template": "steps",
+      "chapter": "Council, policies, decision rights",
+      "title": "The council, <span class=\"grad\">and what it approves</span>",
+      "steps": [
+        {
+          "k": "The council",
+          "p": "A sponsor in the chair",
+          "at": "0:a data governance council"
+        },
+        {
+          "k": "Policy",
+          "p": "Principles and\u00a0accountability",
+          "at": "3:An information management policy"
+        },
+        {
+          "k": "Standards",
+          "p": "Specific, testable rules",
+          "at": "3:Standards"
+        },
+        {
+          "k": "Retention schedule",
+          "p": "Approved periods for each record class",
+          "at": 4
+        },
+        {
+          "k": "Procedures",
+          "p": "Owned by the teams that do the work",
+          "at": "4:And procedures"
+        }
+      ],
+      "note": {
+        "html": "<b>Decision rights</b>: a short RACI settles who gets to decide.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Owners, stewards and custodians",
+      "title": "Owners, stewards <span class=\"grad\">and custodians</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Data owner",
+          "p": "A senior business leader, accountable for a domain",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Business steward",
+          "p": "Maintains definitions, writes quality rules, triages issues",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Technical steward",
+          "p": "Knows how the data is stored, moved and transformed",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Custodian",
+          "p": "Operates the system, as the owner directs",
+          "tone": "amber",
+          "at": "3:And the custodian"
+        }
+      ],
+      "note": {
+        "html": "<b>Active customer</b>: an account with at least one billed shipment in the last 12 months.",
+        "at": "5:an account with"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "DAMA-DMBOK and the evidence",
+      "title": "A map of the field, <span class=\"grad\">and the evidence</span>",
+      "rows": [
+        {
+          "k": "DAMA-DMBOK",
+          "tag": "The map of the field",
+          "tone": "violet",
+          "p": "Data governance at the center of a wheel of knowledge areas",
+          "apart": true,
+          "at": "0:The DAMA-DMBOK"
+        },
+        {
+          "k": "Coverage",
+          "tag": "Critical data elements",
+          "tone": "cyan",
+          "p": "The share with an owner, a steward and an approved definition",
+          "at": 3
+        },
+        {
+          "k": "Activity",
+          "tag": "Issues, decisions, disputes",
+          "tone": "amber",
+          "p": "Issues raised and resolved; council decisions; time to settle a definition dispute",
+          "at": 4
+        },
+        {
+          "k": "Outcome",
+          "tag": "Quality and reconciliation",
+          "tone": "green",
+          "p": "Quality scores on critical data; reports reconciled without manual adjustment",
+          "at": 5
+        }
+      ],
+      "asks": [
+        {
+          "text": "To the council: every month",
+          "at": "6:to the council"
+        },
+        {
+          "text": "To the executive sponsor: every quarter",
+          "at": "6:to the executive sponsor"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Governance decides; management does the work",
+          "sub": "Governance holds people to account for what the work achieves",
+          "at": 1
+        },
+        {
+          "text": "The test: a named person, a known process",
+          "sub": "That is how a contested question gets settled",
+          "at": 2
+        },
+        {
+          "text": "The owner holds the authority",
+          "sub": "A steward does the drafting; the decision is recorded and published",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Settle one contested definition",
+          "sub": "A term two teams report differently: find the owner, draft with a steward",
+          "at": "0:settle one"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Knowing what you hold",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
