@@ -1,0 +1,291 @@
+{
+  "_note": "What is on screen for each numbered section of 01-pims.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 7 uses the lesson's own figure, the document set. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 10",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Building a Privacy Program · Lesson 1",
+      "title": "What a PIMS is and what ISO/IEC 27701 asks for",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A policy. A notice. Someone who answers requests.",
+          "sub": "A privacy program of some kind",
+          "at": 0
+        },
+        {
+          "text": "A large customer asks for ISO/IEC 27701",
+          "at": 1
+        },
+        {
+          "text": "What keeps it working when things change?",
+          "sub": "The product changes, or a key person leaves",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "What turns a privacy program into a management system",
+          "at": "1:what turns a privacy program"
+        },
+        {
+          "text": "How ISO/IEC 27701 is built: clauses and controls",
+          "at": "1:is built"
+        },
+        {
+          "text": "What you can reuse from your security program",
+          "at": "1:what you can reuse"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Program or management system",
+      "title": "A program versus a <span class=\"grad\">management system</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "A stated boundary",
+          "p": "A scope that says what is covered, and what is not",
+          "tone": "cyan",
+          "at": "2:A stated boundary"
+        },
+        {
+          "k": "Decisions driven by risk",
+          "p": "Controls chosen for a reason, with the reasoning written down",
+          "tone": "amber",
+          "at": "2:Decisions driven by risk"
+        },
+        {
+          "k": "Named authority",
+          "p": "Top management authorizes, assigns the roles and reviews",
+          "tone": "violet",
+          "at": "3:Named authority"
+        },
+        {
+          "k": "A feedback loop",
+          "p": "Monitoring, audit, review and corrective action",
+          "tone": "green",
+          "at": "3:a feedback loop"
+        }
+      ],
+      "note": {
+        "html": "<b>PIMS</b>: the policies, roles, processes, records and reviews that direct, control and evidence the processing of personal data.",
+        "at": "4:A privacy information management system"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "The 2025 edition",
+      "title": "The 2025 edition: <span class=\"grad\">a standalone standard</span>",
+      "rows": [
+        {
+          "k": "Its own requirements",
+          "tag": "Clauses 4 to 10",
+          "tone": "cyan",
+          "p": "A full set of management system requirements, written for privacy",
+          "at": "1:It has its own requirements"
+        },
+        {
+          "k": "Controls reorganized",
+          "tag": "Annex A and Annex B",
+          "tone": "green",
+          "p": "Three tables of controls in Annex A; implementation guidance in Annex B",
+          "at": 2
+        },
+        {
+          "k": "Identifiers changed",
+          "tag": "Build a crosswalk",
+          "tone": "amber",
+          "p": "A control's 2019 number is not its 2025 number. Pick the edition",
+          "at": 3
+        },
+        {
+          "k": "The certificate",
+          "tag": "Not a legal finding",
+          "tone": "violet",
+          "p": "Certifies the management system, not compliance with the GDPR or any law",
+          "apart": true,
+          "at": 5
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Clauses and Annex A",
+      "title": "Two halves: <span class=\"grad\">requirements and controls</span>",
+      "left": {
+        "tag": "Requirements",
+        "k": "Clauses 4 to 10",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "Every one applies",
+            "at": "1:Every one applies"
+          },
+          {
+            "text": "None can be excluded",
+            "at": "1:none can be excluded"
+          },
+          {
+            "text": "Not paperwork: a risk process, internal audit, management review",
+            "at": "2:Good controls"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Controls",
+        "k": "Annex A",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Only where your role, risks and obligations call for it",
+            "at": "3:A control applies"
+          },
+          {
+            "text": "Controller controls: what do we owe people directly?",
+            "at": "4:Controller controls"
+          },
+          {
+            "text": "Processor controls: what do we owe our customers?",
+            "at": "4:Processor controls"
+          },
+          {
+            "text": "Shared security controls: how is the data protected?",
+            "at": "4:shared security controls"
+          }
+        ]
+      },
+      "note": {
+        "html": "The role is decided <b>for each processing activity</b>, not once for the company.",
+        "at": 6
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Relying on the ISMS",
+      "title": "From the ISMS: <span class=\"grad\">what carries over, and what does not</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Reuse: the machinery",
+          "p": "Document control, internal audit, management review, corrective action",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Reuse: security evidence",
+          "p": "Existing ISMS controls, linked in the Statement of Applicability",
+          "tone": "green",
+          "at": 3
+        },
+        {
+          "k": "New: the risk question",
+          "p": "What could happen to the person, not to the organization",
+          "tone": "amber",
+          "at": "4:The risk question"
+        },
+        {
+          "k": "New: the privacy work",
+          "p": "Lawful basis, notices, consent, rights requests, impact assessments",
+          "tone": "violet",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Systems outside the ISMS boundary: <b>an open gap, with an owner and a date</b>.",
+        "at": "6:open gap"
+      }
+    },
+    "7": {
+      "template": "figure",
+      "chapter": "The document set",
+      "title": "The document set, <span class=\"grad\">seen as one system</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:a recognizable set"
+      },
+      "notes": [
+        {
+          "text": "The chain runs from authority to evidence",
+          "at": "1:The chain runs"
+        },
+        {
+          "text": "The RoPA is the hub: the others read from it",
+          "at": "3:It's the hub"
+        },
+        {
+          "text": "Wrong or stale: every document inherits the error",
+          "at": 4
+        },
+        {
+          "text": "Give each fact one home",
+          "at": "5:Give each fact"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "A management system adds four things",
+          "sub": "Boundary, risk-driven decisions, authority, feedback loop",
+          "at": 1
+        },
+        {
+          "text": "Clauses all apply; controls apply by role",
+          "sub": "The role is decided for each processing activity",
+          "at": 2
+        },
+        {
+          "text": "The record of processing is the hub",
+          "sub": "If it's stale, every document that reads from it is wrong",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Map what you already have",
+          "sub": "9 documents: present, partial or missing; trace one activity",
+          "at": "0:map what you already have"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Governance: the charter, the DPO and who decides",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
