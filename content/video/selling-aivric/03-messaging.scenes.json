@@ -1,0 +1,131 @@
+{
+  "_note": "What is on screen for each numbered section of 03-messaging.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 7 uses the lesson's own figure (index 0, the only <svg> in messaging.html). The lesson's sections 3 and 4 share segment 5. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Selling AiVRIC · Lesson 3",
+      "title": "Messaging by persona, and what not to claim",
+      "title_at": 3,
+      "lines": [
+        { "text": "“Keeps all your clients compliant and audit-ready”", "sub": "First draft, to a practice with about 40 clients.", "at": "0:First draft" },
+        { "text": "A promise owed to 40 clients", "sub": "And to their auditors.", "at": 1 },
+        { "text": "A problem. What the product does. Proof.", "sub": "The second draft.", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Messaging by persona, and what not to claim",
+      "items": [
+        { "text": "Problem, platform, proof", "at": "1:three parts" },
+        { "text": "A message for each persona", "at": "1:five personas" },
+        { "text": "Outcomes that aren't yours to promise", "at": "2:outcomes" },
+        { "text": "Capabilities that aren't shipped", "at": "2:capabilities" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Problem, platform, proof",
+      "title": "Problem, platform, <span class=\"grad\">proof</span>",
+      "cols": [
+        { "k": "Problem", "q": "What is hard for this person today?", "p": "Something from their own week, in their own words.", "tone": "amber", "at": 1 },
+        { "k": "Platform", "q": "What does AiVRIC do about it today?", "p": "One or two things an operator can do in the product now.", "tone": "cyan", "at": 2 },
+        { "k": "Proof", "q": "What can you put on screen?", "p": "A page, record or report. If you cannot show it, cut the sentence before it.", "tone": "green", "at": 3 }
+      ],
+      "def": { "k": "Persona message", "html": "A short statement for one kind of buyer that names <b>their problem</b>, says <b>what the platform does about it today</b>, and points to <b>proof they can see on screen</b>.", "at": 4 }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Security leader, GRC manager",
+      "title": "The security leader and the <span class=\"grad\">GRC manager</span>",
+      "left": {
+        "tag": "Security leader",
+        "k": "Answers for the program",
+        "tone": "cyan",
+        "at": "0:The security leader",
+        "items": [
+          { "text": "Every tool gives a different number", "at": "1:every tool" },
+          { "text": "One formula for the posture score", "at": "2:one formula" },
+          { "text": "Proof: the Posture page, one decision", "at": "2:Show the Posture" },
+          { "text": "A trend to explain, not a grade", "at": "3:a trend" }
+        ]
+      },
+      "right": {
+        "tag": "GRC manager",
+        "k": "Does the work of proving it",
+        "tone": "green",
+        "at": "0:The GRC manager",
+        "items": [
+          { "text": "The same control, once per framework", "at": "4:evidences" },
+          { "text": "Control Baseline: each control once", "at": "4:The Control Baseline" },
+          { "text": "Proof: one control and its frameworks", "at": 5 },
+          { "text": "Show the status “Not Reviewed”", "at": "5:the status called" }
+        ]
+      },
+      "note": { "html": "<b>“Nobody has looked”</b> is not <b>“it is not there”</b>.", "at": "5:A product that" }
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Provider, cloud team, executive",
+      "title": "The provider, the cloud team, <span class=\"grad\">the executive</span>",
+      "rows": [
+        { "k": "Provider", "tag": "Client Vision", "tone": "violet", "p": "A real program for every client, sealed, under the provider's brand.", "at": "0:The service provider" },
+        { "k": "Cloud team", "tag": "CloudSignals", "tone": "cyan", "p": "Will ask what access you need before anything else.", "at": 2 },
+        { "k": "Executive", "tag": "The ROAR and the GROC", "tone": "green", "p": "Technical detail with no verdict. Is the program being run?", "at": 3 }
+      ],
+      "asks": [
+        { "text": "Provider Console: every client on one screen", "at": "1:The Provider Console" },
+        { "text": "A read-only identity; one Critical finding", "at": "2:Show the connection" },
+        { "text": "The report itself, in three sentences", "at": 4 }
+      ]
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Outcomes not yours to promise",
+      "title": "Outcomes that are <span class=\"grad\">not yours to promise</span>",
+      "head": ["Do not say", "Why", "Say instead"],
+      "rows": [
+        { "cells": ["“Makes you SOC 2 compliant”", "A CPA firm examines, and issues the report", "Maps one control set to the frameworks in scope"], "at": 1 },
+        { "cells": ["“Get certified”", "A certification body certifies", "Shows which technical requirements you meet today"], "at": 2 },
+        { "cells": ["“You will pass your audit”", "The auditor's conclusion is independent", "Evidence is dated and attributable"], "at": 3 },
+        { "cells": ["“Eliminates risk”", "An accepted risk is still carried", "Tracks each gap to closure"], "at": "3:eliminates risk" }
+      ],
+      "note": { "html": "<b>Implied claims count</b>: a headline, a badge, or silence.", "at": 4 }
+    },
+    "7": {
+      "template": "figure",
+      "chapter": "Capabilities not shipped",
+      "title": "Four checks for <span class=\"grad\">any sentence</span>",
+      "figure": { "index": 0, "at": "0:four checks" },
+      "notes": [
+        { "text": "Status travels with the name", "at": 1 },
+        { "text": "No fix promised from memory", "at": 2 },
+        { "text": "Check before saying yes", "at": "3:Check the one" },
+        { "text": "Demo or live data: say which", "at": "3:demo or live" }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Problem, platform, proof", "sub": "What the platform does today, and proof on screen", "at": 1 },
+        { "text": "Outcomes aren't yours to promise", "sub": "The customer does the work; an auditor or regulator judges it", "at": 2 },
+        { "text": "The today test", "sub": "In build, behind a flag, enabled per client: remove it or label it", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Write a claims sheet for one account", "sub": "Each persona's problem, the platform line, the proof", "at": "0:then write" },
+        { "text": "Take the knowledge check", "sub": "Five questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "From discovery to demo", "at": "1:The next lesson" }
+    }
+  }
+}
