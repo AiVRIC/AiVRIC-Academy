@@ -1,0 +1,138 @@
+{
+  "_note": "What is on screen for each numbered section of 04-quantification.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 shows the lesson's own figure (the first and only <svg> in quantification.html). \"POA&M\" appears on screen only (the next lesson's title); AiVA says it in full. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 4 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 4",
+      "title": "Quantification and portfolio analytics",
+      "title_at": 2,
+      "lines": [
+        { "text": "This risk is High.", "sub": "A five-by-five rating", "at": 0 },
+        { "text": "A bad week, or a bankrupt quarter?", "sub": "The rating does not say", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "Quantification and portfolio analytics",
+      "items": [
+        { "text": "Why money beats a rating alone", "at": "1:why a risk in money" },
+        { "text": "Model a risk in the Quantification Studio", "at": "1:model one" },
+        { "text": "Read a loss distribution, and test a control", "at": "1:read a loss" },
+        { "text": "Where exposure concentrates", "at": "1:see how Portfolio" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Why put a number on a risk",
+      "title": "Why put a number <span class=\"grad\">on a risk</span>",
+      "cols": [
+        { "k": "Compare", "q": "Two risks, both in money", "p": "They can be compared honestly.", "tone": "cyan", "at": "0:Once two risks" },
+        { "k": "Weigh", "q": "A control's known cost", "p": "Against the loss it is expected to prevent.", "tone": "green", "at": 1 },
+        { "k": "Avoid", "q": "False precision", "p": "A single confident number.", "tone": "amber", "at": 2 }
+      ],
+      "def": {
+        "k": "Risk quantification",
+        "html": "Expresses a risk as <b>a range of financial loss and a frequency</b>, so risks and controls can be compared in one currency.",
+        "at": "5:Risk quantification"
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The Quantification Studio",
+      "title": "The Quantification <span class=\"grad\">Studio</span>",
+      "figure": { "index": 0, "at": "0:This is where" },
+      "notes": [
+        { "text": "Frequency: how often, in a year", "at": 2 },
+        { "text": "Magnitude: what it costs when it happens", "at": 3 },
+        { "text": "Each entered as a range", "at": 4 },
+        { "text": "A distribution, not a single number", "at": "5:not a single number" }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Reading the distribution",
+      "title": "Reading <span class=\"grad\">the distribution</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Most years", "p": "This costs us around here", "tone": "cyan", "at": "0:most years" },
+        { "k": "A bad year", "p": "It could reach there", "tone": "amber", "at": "0:but in a bad year" },
+        { "k": "The tail", "p": "Cheap in the typical year, ruinous in the rare one", "tone": "red", "at": 2 },
+        { "k": "A concrete question", "p": "Comfortable with a 1-in-20 chance of a loss of this size?", "tone": "green", "at": "6:one-in-twenty" }
+      ],
+      "note": {
+        "html": "The tail is often <b>where the real decision lives</b>.",
+        "at": "6:a loss of a particular size"
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Deciding with the output",
+      "title": "Deciding <span class=\"grad\">with the output</span>",
+      "left": {
+        "tag": "First",
+        "k": "Compare risks",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "Rank by expected loss", "at": "1:rank them" },
+          { "text": "And by worst-case tail", "at": "1:and by their" },
+          { "text": "Better than High and Medium labels", "at": "1:That's a far better" }
+        ]
+      },
+      "right": {
+        "tag": "Second",
+        "k": "Justify a control",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          { "text": "A known cost per year", "at": "2:costs a known amount" },
+          { "text": "Cuts the loss by more: the case makes itself", "at": "2:and is expected" },
+          { "text": "If not, you avoided spending money to save less", "at": 3 }
+        ]
+      },
+      "note": {
+        "html": "Treat the number as <b>an argument, not a verdict</b>.",
+        "at": "4:an argument"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Portfolio Analytics",
+      "title": "Portfolio <span class=\"grad\">Analytics</span>",
+      "rows": [
+        { "k": "The whole register", "tag": "Reads across", "tone": "cyan", "p": "Where exposure concentrates, and which few risks dominate the total", "at": 1 },
+        { "k": "The handful", "tag": "Of 100 risks", "tone": "green", "p": "A few almost always carry most of the exposure", "at": 2 },
+        { "k": "The trend", "tag": "Direction", "tone": "violet", "p": "Tells a board whether the program is winning or losing ground", "at": 3 },
+        { "k": "Watch out", "tag": "Guessed inputs", "tone": "amber", "p": "Only as honest as the assessments beneath it. Label the rough ones as rough", "at": 4 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Put the risk in money, as ranges", "sub": "Risks and controls compared in one currency", "at": 1 },
+        { "text": "Read the distribution, and its tail", "sub": "Often where the real decision lives", "at": 2 },
+        { "text": "An argument, not a verdict", "sub": "Then find the handful that carry most of the exposure", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Quantify and prioritize", "sub": "About 40 minutes in a RiskOps workspace", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions; answers count toward the certificate", "at": 2 }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Risk operations: projects, POA&M and the Request Hub",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}

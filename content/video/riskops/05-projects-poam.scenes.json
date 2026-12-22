@@ -1,0 +1,133 @@
+{
+  "_note": "What is on screen for each numbered section of 05-projects-poam.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 5 shows the lesson's own figure (the first and only <svg> in projects-poam.html). \"POA&M\" appears on screen only; AiVA says \"plan of action and milestones\" in full. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 5 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 5",
+      "title": "Risk operations: projects, POA&M and the Request Hub",
+      "title_at": 2,
+      "lines": [
+        { "text": "A decision to mitigate is a promise", "at": 0 },
+        { "text": "A promise with no tracking is a wish", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 6",
+      "title": "Risk operations: projects, POA&M and the Request Hub",
+      "items": [
+        { "text": "A mitigate decision into owned work", "at": "1:turn a mitigate" },
+        { "text": "A lifecycle and a loop that make closed mean something", "at": "1:and see how" },
+        { "text": "SLA policies, so stalled work surfaces", "at": 2 },
+        { "text": "The Request Hub and recurring templates", "at": "2:And the Request Hub" }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "From a decision to tracked work",
+      "title": "From a decision <span class=\"grad\">to tracked work</span>",
+      "left": {
+        "tag": "Risk Governance",
+        "k": "What have we decided?",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "The registers and treatments", "at": "1:the registers" },
+          { "text": "What do we know, and what have we decided?", "at": "1:what do we know" }
+        ]
+      },
+      "right": {
+        "tag": "Risk Operations",
+        "k": "What are we doing about it?",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          { "text": "Actually doing, right now", "at": "2:right now" },
+          { "text": "A project or a POA&M item", "at": "4:it turns into" }
+        ]
+      },
+      "note": {
+        "html": "<b>A POA&amp;M item</b> is an owned unit of remediation with a reference, a due date and a lifecycle state.",
+        "at": "5:an owned unit"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Projects and the POA&M",
+      "title": "Projects and <span class=\"grad\">the POA&amp;M</span>",
+      "rows": [
+        { "k": "Project", "tag": "Milestones", "tone": "cyan", "p": "A larger piece of work, with milestones", "at": 1 },
+        { "k": "POA&M item", "tag": "A single fix", "tone": "green", "p": "Carries its class and inherent risk; repeat detections roll up under one item", "at": "1:A single fix" },
+        { "k": "Lifecycle", "tag": "Never a guess", "tone": "violet", "p": "Raised, assigned, in progress, validated, closed", "at": 3 },
+        { "k": "Closed states", "tag": "Why it closed", "tone": "amber", "p": "Remediated, descoped, in error, or information for audit", "at": 4 },
+        { "k": "Remediation loop", "tag": "Proof on record", "tone": "green", "p": "A job to AIRE Agentic Mesh, re-tested by independent validation", "at": 5 }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "SLA policies",
+      "title": "SLA policies: <span class=\"grad\">making dates bite</span>",
+      "figure": { "index": 0, "at": "1:SLA policies set" },
+      "notes": [
+        { "text": "How long work of a given severity may stay open", "at": "1:how long" },
+        { "text": "Every item tracked against its policy", "at": "1:The system tracks" },
+        { "text": "A critical item has a short clock", "at": "2:The policy says" },
+        { "text": "Overdue is visible to everyone", "at": 3 }
+      ]
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "The Request Hub",
+      "title": "The Request <span class=\"grad\">Hub</span>",
+      "cols": [
+        { "k": "The front door", "q": "Structured intake", "p": "Requests arrive with the information needed to act.", "tone": "cyan", "at": 1 },
+        { "k": "Beyond platform users", "q": "An external request portal", "p": "A colleague without a RiskOps account raises a request, and tracks it.", "tone": "green", "at": 2 },
+        { "k": "One hub", "q": "Nothing lost or forgotten", "p": "Every request is a tracked item from the moment it is made.", "tone": "violet", "at": 4 }
+      ],
+      "def": {
+        "k": "Seeing demand",
+        "html": "A Request Hub full of the same kind of ask is a signal to build <b>a self-service answer or a standing control</b>.",
+        "at": "5:A Request Hub full"
+      }
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "Recurring work and templates",
+      "title": "Recurring work <span class=\"grad\">and task templates</span>",
+      "items": [
+        { "text": "The same work on a cadence: quarterly, monthly, annual", "at": "0:the same work" },
+        { "text": "Defined once, generated on schedule", "at": 1 },
+        { "text": "Everyone runs the same steps: reliable, and easier to evidence", "at": 2 },
+        { "text": "An improved template reaches every future run at once", "at": 3 },
+        { "text": "A person still completes the task; an SLA policy still applies", "at": 4 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "A mitigate decision becomes owned work", "sub": "An owner, a due date and a state", "at": 1 },
+        { "text": "Closed rests on a re-test", "sub": "Not on someone's word", "at": 2 },
+        { "text": "Nothing depends on someone remembering", "sub": "SLA policies, the Request Hub, templates", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Run the work", "sub": "About 45 minutes in a RiskOps workspace", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions; answers count toward the certificate", "at": 2 }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Third-party risk, and how the signals arrive",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}
