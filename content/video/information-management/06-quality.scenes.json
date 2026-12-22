@@ -1,0 +1,307 @@
+{
+  "_note": "What is on screen for each numbered section of 06-quality.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure: segment 4 sets its table of six dimensions as cards, and segment 6 sets its five-step loop as a table. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 6 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Information Management · Lesson 6",
+      "title": "Data quality and master data",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Hundreds of invoices corrected, every month",
+          "sub": "Big Venture's billing team",
+          "at": 0
+        },
+        {
+          "text": "The reason: a missing weight",
+          "at": 1
+        },
+        {
+          "text": "The symptom is fixed. The cause keeps running.",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 7",
+      "title": "Data quality and master data",
+      "items": [
+        {
+          "text": "Quality as fitness for use, in 6 dimensions",
+          "at": "1:define data quality"
+        },
+        {
+          "text": "Testable rules, with thresholds the owner approves",
+          "at": "1:write testable rules"
+        },
+        {
+          "text": "Fixing problems at their root cause",
+          "at": "1:fix problems"
+        },
+        {
+          "text": "Master and reference data, and ISO 8000",
+          "at": "1:and explain master"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Quality means fit for purpose",
+      "title": "Quality means <span class=\"grad\">fit for purpose</span>",
+      "cols": [
+        {
+          "k": "What it is",
+          "q": "Fit for use, not perfection",
+          "p": "The degree to which data is fit for the use someone wants to make of it",
+          "tone": "cyan",
+          "at": "0:Data quality is not"
+        },
+        {
+          "k": "Who defines it",
+          "q": "The people who rely on it, against a use",
+          "p": "A delivery address can suit a sales report and be useless for routing a truck",
+          "tone": "amber",
+          "at": "1:So quality"
+        },
+        {
+          "k": "How it shows",
+          "q": "Rework, not a single failure",
+          "p": "Spread across many teams, so no single budget owner sees the costs",
+          "tone": "violet",
+          "at": "2:It shows up as rework"
+        }
+      ],
+      "def": {
+        "k": "Data quality",
+        "html": "The degree to which data meets the requirements of its <b>intended use</b>, measured against defined <b>dimensions and rules</b>.",
+        "at": "4:Data quality is the degree"
+      }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "The dimensions of quality",
+      "title": "Six dimensions, <span class=\"grad\">each asking a question</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Accuracy",
+          "p": "Does the data correctly describe the real-world thing?",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Completeness",
+          "p": "Is everything required present?",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Consistency",
+          "p": "Does the data agree across systems and records?",
+          "tone": "violet",
+          "at": "2:Consistency"
+        },
+        {
+          "k": "Timeliness",
+          "p": "Is it available and current when needed?",
+          "tone": "amber",
+          "at": "2:Timeliness"
+        },
+        {
+          "k": "Validity",
+          "p": "Does it conform to the defined format, type and range?",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Uniqueness",
+          "p": "Is each thing recorded once?",
+          "tone": "green",
+          "at": "3:And uniqueness"
+        }
+      ],
+      "note": {
+        "html": "Start with the dimensions you can <b>measure cheaply</b>, on the data that matters most.",
+        "at": 5
+      }
+    },
+    "5": {
+      "template": "steps",
+      "chapter": "Rules, thresholds and monitoring",
+      "title": "Rules, thresholds <span class=\"grad\">and monitoring</span>",
+      "steps": [
+        {
+          "k": "Profile first",
+          "p": "Shows where the real problems\u00a0are",
+          "at": 2
+        },
+        {
+          "k": "Write rules",
+          "p": "With the steward: testable and\u00a0owned",
+          "at": 3
+        },
+        {
+          "k": "Set thresholds",
+          "p": "By use. Owners decide, not the\u00a0engineers",
+          "at": 4
+        },
+        {
+          "k": "Monitor",
+          "p": "A scorecard, and an alert to the\u00a0steward",
+          "at": 5
+        }
+      ],
+      "note": {
+        "html": "Every monitored rule needs <b>a named steward</b> and a route for fixing what it finds.",
+        "at": "6:Every monitored rule"
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Fixing problems at the source",
+      "title": "Fix at the source, <span class=\"grad\">not downstream</span>",
+      "head": [
+        "Step",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "1 · Detect",
+            "The defect: through a rule, a user report or an incident"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "2 · Assess impact",
+            "Which processes, reports, customers or models are affected"
+          ],
+          "at": "1:Assess the impact"
+        },
+        {
+          "cells": [
+            "3 · Find the root cause",
+            "A missing validation, or an integration that drops a field"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "4 · Fix at the source",
+            "New data arrives correct; then correct the records that matter"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "5 · Prevent recurrence",
+            "A rule that will catch the problem if it returns"
+          ],
+          "at": "3:And prevent recurrence"
+        }
+      ],
+      "note": {
+        "html": "Big Venture changed one integration: <b>the manual corrections stopped within a billing cycle</b>.",
+        "at": "5:The manual corrections"
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Master and reference data",
+      "title": "Master data <span class=\"grad\">and reference data</span>",
+      "rows": [
+        {
+          "k": "Master data",
+          "tag": "Core business entities",
+          "tone": "cyan",
+          "p": "At Big Venture: customer accounts, carriers, distribution centers, service lanes",
+          "at": 1
+        },
+        {
+          "k": "Golden record",
+          "tag": "Master data management",
+          "tone": "green",
+          "p": "Match records, merge them under survivorship rules, distribute the result",
+          "at": 2
+        },
+        {
+          "k": "Reference data",
+          "tag": "Controlled code sets",
+          "tone": "violet",
+          "p": "One managed list per code set, with an owner and a change process",
+          "at": 3
+        },
+        {
+          "k": "The hard decisions",
+          "tag": "Ownership and definitions",
+          "tone": "amber",
+          "p": "Who may create a customer, what makes two records the same, whose address wins",
+          "at": "4:The hard decisions"
+        }
+      ],
+      "asks": [
+        {
+          "text": "Governance settles these before any tool",
+          "at": 5
+        },
+        {
+          "text": "ISO 8000: a reference to borrow from",
+          "at": 6
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Quality means fit for use",
+          "sub": "The owner sets the threshold; every monitored rule has a named steward",
+          "at": 1
+        },
+        {
+          "text": "Fix problems at the source",
+          "sub": "Cleaning downstream leaves the cause running",
+          "at": 2
+        },
+        {
+          "text": "Master data: governance first",
+          "sub": "Settle ownership and definitions before any tool",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Put one critical data element under quality control",
+          "sub": "Profile it, write 3 rules, route breaches, trace 1 defect, estimate the cost",
+          "at": "0:then put one"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Running the program, AI\u00a0included",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

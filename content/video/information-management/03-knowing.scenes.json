@@ -1,0 +1,301 @@
+{
+  "_note": "What is on screen for each numbered section of 03-knowing.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 6 uses the lesson's own figure, the lineage of the on-time delivery figure. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Information Management · Lesson 3",
+      "title": "Knowing what you hold",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A repository nobody has listed",
+          "sub": "Retention cannot be applied to it",
+          "at": 0
+        },
+        {
+          "text": "A table nobody can define",
+          "sub": "Quality cannot be measured on it",
+          "at": 1
+        },
+        {
+          "text": "A chat workspace the IT team does not know exists",
+          "sub": "A legal hold cannot reach it",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 7",
+      "title": "Knowing what you hold",
+      "items": [
+        {
+          "text": "A register and an inventory that stay current",
+          "at": "1:how to keep"
+        },
+        {
+          "text": "The catalog, the glossary and metadata",
+          "at": "1:how a catalog"
+        },
+        {
+          "text": "Lineage: tracing a figure",
+          "at": "1:how lineage"
+        },
+        {
+          "text": "Organizing unstructured information",
+          "at": "1:how to organize"
+        }
+      ]
+    },
+    "3": {
+      "template": "table",
+      "chapter": "The register and the inventory",
+      "title": "The register: <span class=\"grad\">one row per asset</span>",
+      "head": [
+        "Field",
+        "One row of the register"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Asset",
+            "Shipment and delivery records"
+          ],
+          "at": "2:The asset"
+        },
+        {
+          "cells": [
+            "Owner / steward",
+            "VP of Operations / operations data steward"
+          ],
+          "at": "2:The owner"
+        },
+        {
+          "cells": [
+            "Systems and locations",
+            "Shipment platform database, warehouse management system, analytics warehouse"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Classification",
+            "Confidential; contains personal data"
+          ],
+          "at": "3:The classification"
+        },
+        {
+          "cells": [
+            "Criticality",
+            "High: core service and billing depend on it"
+          ],
+          "at": "3:The criticality"
+        }
+      ],
+      "note": {
+        "html": "The register is <b>part of the change process</b>, not a yearly survey.",
+        "at": "5:The register should"
+      }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "The catalog and the glossary",
+      "title": "The catalog <span class=\"grad\">and the business glossary</span>",
+      "left": {
+        "tag": "A searchable index",
+        "k": "Data catalog",
+        "tone": "cyan",
+        "at": "0:A data catalog",
+        "items": [
+          {
+            "text": "Built by scanning systems for technical metadata",
+            "at": "1:built largely"
+          },
+          {
+            "text": "Enriched by people: descriptions, ratings, ownership",
+            "at": "1:then enriched"
+          },
+          {
+            "text": "Does a dataset exist? Can it be trusted?",
+            "at": "1:where an analyst"
+          },
+          {
+            "text": "Entry: the column that implements the term",
+            "at": "3:The catalog entry"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Agreed meaning",
+        "k": "Business glossary",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Business terms, independent of any system",
+            "at": "2:independent of any system"
+          },
+          {
+            "text": "Each term: a definition, an owner, a steward, the\u00a0fields that\u00a0carry\u00a0it",
+            "at": "2:Each term"
+          },
+          {
+            "text": "Term: on-time delivery. Owner: VP of Operations",
+            "at": "3:the glossary term"
+          }
+        ]
+      },
+      "note": {
+        "html": "Start with the <b>critical data elements</b> the business argues about and relies on most.",
+        "at": "4:Start with"
+      }
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "Metadata",
+      "title": "Metadata: <span class=\"grad\">data about data</span>",
+      "cols": [
+        {
+          "k": "Descriptive",
+          "q": "What is it about?",
+          "p": "Title, subject, author, keywords: to find and identify information",
+          "tone": "cyan",
+          "at": "1:Descriptive"
+        },
+        {
+          "k": "Structural",
+          "q": "How is it put together?",
+          "p": "The pages of a file, the tables and keys in a schema, the attachments to an email",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "Administrative",
+          "q": "How is it managed?",
+          "p": "Owner, classification, record class, retention, creation and change dates",
+          "tone": "amber",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Administrative metadata matters most",
+        "html": "A retention rule can only be applied automatically if <b>every item carries a record class</b>.",
+        "at": 4
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Data lineage",
+      "title": "Data lineage: <span class=\"grad\">from source to consumer</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:Lineage traces"
+      },
+      "notes": [
+        {
+          "text": "Back from any consumer: find\u00a0the\u00a0source",
+          "at": 3
+        },
+        {
+          "text": "Forward from any source: find\u00a0what\u00a0breaks",
+          "at": "3:Trace forward"
+        },
+        {
+          "text": "A pipeline update started excluding shipments with missing timestamps",
+          "at": "4:a pipeline update"
+        },
+        {
+          "text": "Rule restored; the figure restated, with a note to the board",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Unstructured information",
+      "title": "Unstructured information: <span class=\"grad\">found, then organized</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Discovery",
+          "p": "Interviews with owners, plus automated scanning",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "What the scans answer",
+          "p": "How much is ROT, which repositories are orphaned, which hold records",
+          "tone": "amber",
+          "at": "1:the scans answer"
+        },
+        {
+          "k": "Taxonomy",
+          "p": "A controlled, usually hierarchical set of terms",
+          "tone": "green",
+          "at": "2:A taxonomy"
+        },
+        {
+          "k": "Functional file plan",
+          "p": "Organized by what the organization does, not by department",
+          "tone": "violet",
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "Every node maps to a record class: <b>one choice instead of two</b>.",
+        "at": "4:If every node"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "One inventory, kept current",
+          "sub": "You cannot manage what you cannot find",
+          "at": 1
+        },
+        {
+          "text": "Glossary, catalog, lineage",
+          "sub": "The agreed meaning, the data that carries it, the link to the systems",
+          "at": 2
+        },
+        {
+          "text": "Administrative metadata, at capture",
+          "sub": "It lets a retention rule be applied automatically",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Register one information asset end to end",
+          "sub": "The register row, 3 critical terms, lineage for one figure",
+          "at": "0:register one"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Classification and handling",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

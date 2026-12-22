@@ -1,0 +1,318 @@
+{
+  "_note": "What is on screen for each numbered section of 04-classification.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. The lesson has no figure; segment 5 is the lesson's own handling matrix, abridged to four of its seven rows. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "say": [["HR", "human resources"]],
+  "lessonLabel": "Lesson 4 of 7",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Information Management · Lesson 4",
+      "title": "Classification and handling",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Weekly lane volumes, to 3 carrier partners",
+          "sub": "Big Venture shares them to plan capacity",
+          "at": 0
+        },
+        {
+          "text": "One carrier kept 4 years of files",
+          "sub": "And passed some to a broker",
+          "at": 1
+        },
+        {
+          "text": "No agreement existed",
+          "sub": "The carrier was not bound by Big Venture's policy",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 7",
+      "title": "Classification and handling",
+      "items": [
+        {
+          "text": "A classification scheme as a set of handling instructions",
+          "at": "1:use a classification scheme"
+        },
+        {
+          "text": "A handling matrix, from storage to disposal",
+          "at": "1:write a handling matrix"
+        },
+        {
+          "text": "Labels and defaults, so classification travels with information",
+          "at": "1:apply labels"
+        },
+        {
+          "text": "The terms of a sharing agreement",
+          "at": "1:set the terms"
+        }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Classification as a tool",
+      "title": "Classification as <span class=\"grad\">handling instructions</span>",
+      "left": {
+        "tag": "A short name",
+        "k": "\"Confidential\"",
+        "tone": "cyan",
+        "at": 3,
+        "items": [
+          {
+            "text": "Where can I save this?",
+            "at": "4:Where can I save"
+          },
+          {
+            "text": "Who can I send it to?",
+            "at": "4:Who can I send"
+          },
+          {
+            "text": "Can I print it?",
+            "at": "4:Can I print"
+          },
+          {
+            "text": "How do I get rid of it?",
+            "at": "4:how do I get rid"
+          }
+        ]
+      },
+      "right": {
+        "tag": "ISO/IEC 27001:2022",
+        "k": "Annex A controls",
+        "tone": "violet",
+        "at": 5,
+        "items": [
+          {
+            "text": "5.12 Classification of information",
+            "at": "5:classification"
+          },
+          {
+            "text": "5.13 Labelling of information",
+            "at": "5:labelling"
+          },
+          {
+            "text": "5.14 Information transfer",
+            "at": "5:information transfer"
+          },
+          {
+            "text": "Rules must exist and be followed; their content is the organization's to decide",
+            "at": "5:It requires"
+          }
+        ]
+      },
+      "note": {
+        "html": "A <b>handling rule</b>: a specific instruction, tied to a classification level.",
+        "at": "6:A handling rule"
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "One scheme, many attributes",
+      "title": "One scheme across <span class=\"grad\">security, privacy and records</span>",
+      "cols": [
+        {
+          "k": "Big Venture's scheme",
+          "q": "4 levels",
+          "p": "Public, internal, confidential and restricted",
+          "tone": "cyan",
+          "at": "0:Big Venture uses"
+        },
+        {
+          "k": "Principle 1",
+          "q": "One scheme, many attributes",
+          "p": "The level describes sensitivity. Record class, retention period and personal data are recorded alongside it.",
+          "tone": "violet",
+          "at": 1
+        },
+        {
+          "k": "Principle 2",
+          "q": "Classification changes over\u00a0time",
+          "p": "Owners set review points, and downgrade when sensitivity ends.",
+          "tone": "green",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Watch out: over-classification",
+        "html": "It looks safe but is not. If most documents are marked confidential, people stop reading the label, and <b>the restricted material that matters gets no more care than the rest</b>.",
+        "at": 5
+      }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "Handling rules per level",
+      "title": "The handling matrix: <span class=\"grad\">rules per level</span>",
+      "head": [
+        "Activity",
+        "Internal",
+        "Confidential",
+        "Restricted"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Storage",
+            "Any approved company\u00a0repository",
+            "Approved repositories for the information\u00a0type",
+            "Named systems only, listed in the asset\u00a0register"
+          ],
+          "at": "1:Storage"
+        },
+        {
+          "cells": [
+            "Sharing externally",
+            "With a business reason",
+            "Under contract or a sharing agreement",
+            "Owner approval each time; agreement\u00a0required"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "Retention",
+            "As the retention schedule sets",
+            "As the schedule sets",
+            "As the schedule sets"
+          ],
+          "at": 3
+        },
+        {
+          "cells": [
+            "Disposal",
+            "Delete normally; paper\u00a0in\u00a0recycling",
+            "Secure deletion; paper shredded",
+            "Sanitized media, with a destruction record"
+          ],
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Public: <b>nothing becomes public without approval from its owner</b>.",
+        "at": "6:nothing becomes public"
+      }
+    },
+    "6": {
+      "template": "checklist",
+      "chapter": "Labels people actually see",
+      "title": "Labeling that <span class=\"grad\">people actually see</span>",
+      "items": [
+        {
+          "text": "Default by repository: most information is covered without anyone choosing",
+          "at": 1
+        },
+        {
+          "text": "Visible markings on confidential and restricted material",
+          "at": 2
+        },
+        {
+          "text": "Labels on exports: they inherit the highest level of their sources",
+          "at": 3
+        },
+        {
+          "text": "Unlabeled means internal: a missing label is never read as \"public\"",
+          "at": 4
+        }
+      ]
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Information sharing agreements",
+      "title": "Information <span class=\"grad\">sharing agreements</span>",
+      "rows": [
+        {
+          "k": "Purpose and scope",
+          "tag": "Part 1",
+          "tone": "cyan",
+          "p": "Why it is shared, exactly which fields or documents, and what it may be used for",
+          "at": "2:Purpose and scope"
+        },
+        {
+          "k": "Handling and security",
+          "tag": "Part 2",
+          "tone": "violet",
+          "p": "How it is transmitted and stored, who may access it, onward sharing limits",
+          "at": 3
+        },
+        {
+          "k": "Quality and changes",
+          "tag": "Part 3",
+          "tone": "amber",
+          "p": "Format, frequency, and how errors are corrected",
+          "at": 4
+        },
+        {
+          "k": "Retention and return",
+          "tag": "Part 4",
+          "tone": "green",
+          "p": "How long the recipient keeps it, and evidence of deletion or return",
+          "at": "4:Retention and return"
+        }
+      ],
+      "asks": [
+        {
+          "text": "Big Venture's agreement: capacity planning only",
+          "at": "5:limits use"
+        },
+        {
+          "text": "No onward sharing",
+          "at": "5:bars onward"
+        },
+        {
+          "text": "Files older than a rolling 12 months deleted",
+          "at": "5:requires deletion"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "A scheme is a set of handling instructions",
+          "sub": "Set out in a handling matrix",
+          "at": 1
+        },
+        {
+          "text": "Labels travel with information",
+          "sub": "Exports inherit the highest level of their sources; unlabeled means internal",
+          "at": 2
+        },
+        {
+          "text": "A sharing agreement binds the other party",
+          "sub": "It turns your handling rules into obligations they accept",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Test the handling rules on a real day",
+          "sub": "One confidential type, through a normal week: storage, sharing, labels, disposal",
+          "at": "0:test the handling rules"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "It counts toward the course certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Records management and\u00a0retention",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}
