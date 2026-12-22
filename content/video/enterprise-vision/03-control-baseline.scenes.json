@@ -1,0 +1,127 @@
+{
+  "_note": "What is on screen for each numbered section of 03-control-baseline.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (the first <svg> in control-baseline.html). The lesson's status table has seven rows; segment 6 shows six as cards and the seventh (Not Applicable) as the line beneath. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision \u00b7 Lesson 3",
+      "title": "The control baseline and the\u00a0crosswalk",
+      "title_at": 3,
+      "lines": [
+        { "text": "You run SOC 2. Now: ISO 27001", "sub": "Asked for by a large customer", "at": 0 },
+        { "text": "You don't start over", "sub": "Most of the work is already mapped", "at": 1 },
+        { "text": "The crosswalk shows what's left", "sub": "Only the requirements that still need a control", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "The control baseline and the\u00a0crosswalk",
+      "items": [
+        { "text": "Getting a baseline in", "at": "1:get a baseline in" },
+        { "text": "The crosswalk: one control, many frameworks", "at": "1:follow the crosswalk" },
+        { "text": "An honest status, an owner and evidence", "at": "2:honest status" },
+        { "text": "What publishing to RiskOps changes", "at": "2:publishing to RiskOps" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "One control set",
+      "title": "One control set, <span class=\"grad\">not one per framework</span>",
+      "cols": [
+        { "k": "One catalog", "q": "The controls the organization relies on", "p": "On a Secure Controls Framework structure", "tone": "cyan", "at": "1:single catalog" },
+        { "k": "Once", "q": "Each control owned, assessed and evidenced once", "p": "And crosswalked to every framework it helps\u00a0satisfy", "tone": "green", "at": "1:Each one" },
+        { "k": "Many frameworks", "q": "The same control and the same evidence", "p": "SOC 2, ISO 27001, HIPAA: one piece of work answers all\u00a0three", "tone": "violet", "at": 2 }
+      ],
+      "def": { "k": "The control baseline", "html": "The organization's <b>single, owned set of controls</b>, <b>assessed once</b> and <b>crosswalked</b> to the frameworks it answers.", "at": "4:The control baseline is" }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "Getting a baseline in",
+      "title": "Getting a <span class=\"grad\">baseline in</span>",
+      "left": {
+        "tag": "You already run a control set",
+        "k": "Import a catalog",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "Import it as a workbook", "at": "1:import it" },
+          { "text": "The catalog, its mappings, the overlays", "at": "1:The catalog" },
+          { "text": "The same route exports it for an auditor", "at": "1:The same route" }
+        ]
+      },
+      "right": {
+        "tag": "Starting from nothing",
+        "k": "The starter baseline",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          { "text": "Guided questions, SB-01 to SB-23", "at": "2:short sequence" },
+          { "text": "A sensible first control set", "at": "2:sensible first" },
+          { "text": "Which you then refine", "at": "2:you then refine" }
+        ]
+      },
+      "note": { "html": "Then <b>prune</b>: out of scope, with a reason. A true picture, not a generic\u00a0checklist.", "at": "4:Then prune" }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The crosswalk",
+      "title": "Map once, <span class=\"grad\">answer many</span>",
+      "figure": { "index": 0, "at": "0:the mapping" },
+      "notes": [
+        { "text": "One control, five frameworks", "at": "1:five frameworks" },
+        { "text": "Points at the control and its\u00a0evidence", "at": "3:points straight" },
+        { "text": "The second framework reuses what's\u00a0mapped", "at": "4:The second" },
+        { "text": "Mapping gaps, not rebuilding", "at": "5:mapping gaps" }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Status, owner and evidence",
+      "title": "Status, ownership and <span class=\"grad\">evidence</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "Fully Implemented", "p": "In place and operating as\u00a0described", "tone": "green", "at": "2:Fully Implemented" },
+        { "k": "Largely Implemented", "p": "Mostly in place, with a known\u00a0gap", "tone": "green", "at": "2:Largely Implemented" },
+        { "k": "Partially Implemented", "p": "Started, with substantial work\u00a0left", "tone": "amber", "at": "2:Partially Implemented" },
+        { "k": "In-Review", "p": "Being assessed now", "tone": "cyan", "at": "2:In-Review" },
+        { "k": "Not Reviewed", "p": "No assessment yet: nobody has\u00a0looked", "tone": "violet", "at": "3:Not Reviewed" },
+        { "k": "Not Implemented", "p": "Not in place: someone looked", "tone": "red", "at": "3:Not Implemented" }
+      ],
+      "note": { "html": "<b>Not Applicable</b>: out of scope, with a reason.", "at": "4:Not Applicable" }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "Publishing to RiskOps",
+      "title": "Publishing controls to <span class=\"grad\">RiskOps</span>",
+      "steps": [
+        { "k": "Build and assess", "p": "The baseline, in Enterprise Vision", "at": 1 },
+        { "k": "Publish", "p": "Controls, evidence links, control set", "at": "1:is published" },
+        { "k": "RiskOps holds", "p": "The authoritative control status", "at": 3 }
+      ],
+      "note": { "html": "Self-managed: the baseline <b>lives locally</b> until that link is made.", "at": 4 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "One control set, many frameworks", "sub": "Assessed once, answered through the crosswalk", "at": 1 },
+        { "text": "An honest status, an owner, evidence", "sub": "Without an owner and evidence, a status is a claim", "at": 2 },
+        { "text": "Linked to RiskOps: published to it", "sub": "RiskOps then holds the authoritative status", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Stand up a baseline", "sub": "A start, one crosswalk, three statuses", "at": "0:then stand up" },
+        { "text": "Take the knowledge check", "sub": "Five questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Decisions, risk appetite and the\u00a0POA&M", "at": "1:The next lesson" }
+    }
+  }
+}
