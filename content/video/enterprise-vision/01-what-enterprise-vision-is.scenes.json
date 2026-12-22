@@ -1,0 +1,114 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-enterprise-vision-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (the first <svg> in what-enterprise-vision-is.html). Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision \u00b7 Lesson 1",
+      "title": "What Enterprise Vision is, and how it fits the\u00a0platform",
+      "title_at": 3,
+      "lines": [
+        { "text": "The accept button isn't there", "sub": "An analyst, about to accept a risk", "at": 0 },
+        { "text": "Open in RiskOps", "sub": "A link in its place. The page isn't broken", "at": 1 },
+        { "text": "Governed by RiskOps", "sub": "The decision is made there", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "Where Enterprise Vision sits in the platform", "at": "1:where Enterprise Vision sits" },
+        { "text": "The two modes it runs in", "at": "1:the two modes" },
+        { "text": "Scopes, and the honesty rules on screen", "at": "1:how to read scopes" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "What Enterprise Vision is",
+      "title": "What <span class=\"grad\">Enterprise Vision</span> is",
+      "cols": 2,
+      "cards": [
+        { "k": "The workspace", "p": "A company's own security, risk and compliance\u00a0program", "tone": "cyan", "at": "0:the workspace" },
+        { "k": "Built for", "p": "The CISO, the head of risk or the GRC lead, and their\u00a0analysts", "tone": "cyan", "at": 1 },
+        { "k": "What it doesn't do", "p": "Scan clouds, or run the risk register of\u00a0record", "tone": "amber", "at": "2:doesn't scan" },
+        { "k": "What it does", "p": "Reads the platform, gives a place to work, reports to\u00a0leadership", "tone": "green", "at": 3 }
+      ],
+      "note": { "html": "The <b>self-run edition</b> of the AiVRIC workspace: one enterprise, its own program, its own\u00a0data.", "at": "4:self-run edition" }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Signal, Decide, Act, Show",
+      "title": "Signal, Decide, Act, <span class=\"grad\">Show</span>",
+      "figure": { "index": 0, "at": "0:four stages" },
+      "notes": [
+        { "text": "Signal: detect and publish", "at": 1 },
+        { "text": "Decide: the system of record for\u00a0risk", "at": 2 },
+        { "text": "Act: remediation, on the record", "at": 3 },
+        { "text": "Show: presents the whole program", "at": 4 }
+      ]
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "Two modes",
+      "title": "Vision reports; it owns <span class=\"grad\">no domain object</span>",
+      "cols": [
+        { "k": "RiskOps owns", "q": "Risks, controls, POA&M items, exceptions, evidence, approvals", "p": "The authoritative copy: one answer to every question", "tone": "violet", "at": 1 },
+        { "k": "Self-managed", "q": "The workspace keeps its own local registers", "p": "You decide here. This is how a company\u00a0starts", "tone": "cyan", "at": 3 },
+        { "k": "Governed by RiskOps", "q": "The registers become a read-through view", "p": "An Open in RiskOps link. Writes are refused here", "tone": "green", "at": 4 }
+      ],
+      "def": { "k": "Check the mode", "html": "Before you teach someone to accept a risk, <b>check which mode</b> the workspace is in. It changes what the buttons do.", "at": "5:check the mode" }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Scopes",
+      "title": "Scopes: one organization, <span class=\"grad\">many views</span>",
+      "head": ["Scope kind", "At Harbor Group"],
+      "rows": [
+        { "cells": ["Organization", "Harbor Group as a whole: the root"], "at": "1:the organization is" },
+        { "cells": ["Business unit", "Freight Platform, Logistics Services"], "at": "2:business units" },
+        { "cells": ["Subsidiary", "An acquired company, its own entity"], "at": "2:A subsidiary" },
+        { "cells": ["Region", "North America, EU: residency and law differ"], "at": 3 },
+        { "cells": ["Environment", "Production, staging: cloud accounts bound"], "at": "3:Environments" }
+      ],
+      "note": { "html": "An unattached cloud account counts at the <b>root</b>.", "at": "5:One left unattached" }
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "Honest about missing data",
+      "title": "Honest about what it <span class=\"grad\">does not know</span>",
+      "items": [
+        { "text": "A missing input shows a word, never a 0 or a dash", "at": 1 },
+        { "text": "A severity carries its word: High reads as High", "at": 2 },
+        { "text": "Every figure carries an as-of time", "at": "2:every figure" },
+        { "text": "A provenance chip says where the data came from", "at": 3 },
+        { "text": "The chip reads Demo, Sample estate, Synced or Live", "at": "4:Live is" }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Enterprise Vision is the Show stage", "sub": "It reports on what Signal, Decide and Act produce", "at": 1 },
+        { "text": "It owns no domain object", "sub": "Self-managed: decide here. Governed: decide in RiskOps", "at": 2 },
+        { "text": "Read the scope, the as-of time and the chip", "sub": "A word in place of a number: a missing input", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Place your program", "sub": "30 minutes: the four stages, your mode, your scope tree", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "Five questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "The estate: posture, assets, landscape and threats", "at": "1:The next lesson" }
+    }
+  }
+}
