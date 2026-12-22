@@ -1,0 +1,113 @@
+Cold open
+
+At Big Venture, the company this course follows, the billing team was correcting hundreds of invoices a month.
+
+All for the same reason: a missing weight.
+
+Correcting them by hand fixes the symptom, and leaves the cause running.
+
+So where should the fix go? That's this lesson.
+
+
+Introduction
+
+Welcome back. The last lesson covered records management and retention. This one is about data quality and master data.
+
+You'll define data quality as fitness for an intended use, write testable rules and monitor them, fix problems at their root cause, and explain master and reference data, and the role of ISO 8000.
+
+The full lesson is on this page. Think of this video as the map.
+
+
+Quality means fit for purpose
+
+Start with what quality means. Data quality is not perfection. It is the degree to which data is fit for the use someone wants to make of it.
+
+A delivery address that is good enough for a monthly regional sales report may be useless for routing a truck. So quality must be defined against a use, by the people who rely on it.
+
+Poor quality is rarely visible as a single failure. It shows up as rework, spread across many teams, so no single budget owner sees the costs.
+
+Part of the information manager's job is to make them visible.
+
+Here's the definition to keep. Data quality is the degree to which data meets the requirements of its intended use, measured against defined dimensions and rules.
+
+
+The dimensions of quality
+
+Next, the dimensions of quality. Lists vary between frameworks, but six appear almost everywhere. Each one asks a question.
+
+Accuracy: does the data correctly describe the real-world thing? At Big Venture, a failure is a postal code that is valid, but belongs to a different town.
+
+Completeness: is everything required present? Consistency: does the data agree across systems and records? Timeliness: is it available and current when needed?
+
+Validity: does it conform to the defined format, type and range? And uniqueness: is each thing recorded once? One failure: the same customer exists as three accounts, with slightly different names.
+
+Accuracy is the hardest to measure, because it needs a trusted reference or a check against reality. Validity, completeness and uniqueness can be tested automatically on every load.
+
+So start with the dimensions you can measure cheaply, on the data that matters most.
+
+
+Rules, thresholds and monitoring
+
+Now, rules. Quality becomes manageable when it is expressed as rules that can be tested.
+
+A data quality rule states a condition that data must meet, the dimension it measures, and a threshold that separates acceptable from not.
+
+Profile first. Profiling shows where the real problems are, which are often not where people assume.
+
+Write rules with the steward. Here's one: every shipment must have a declared weight greater than zero before it is dispatched. It's testable, owned, and tied to a business consequence.
+
+Set thresholds by use. Billing may need near-perfect completeness on weight. A trend report can tolerate gaps. Owners decide the threshold, not the engineers.
+
+Monitor continuously. Publish results on a scorecard, and alert the steward when a threshold is breached.
+
+A dashboard full of quality scores that nobody acts on is a cost, not a control. Every monitored rule needs a named steward, and a route for fixing what it finds.
+
+
+Fixing problems at the source
+
+Next, fixing problems. The natural response to bad data is to clean it downstream, in the warehouse or the report. Durable improvement follows a short loop.
+
+Detect the defect, through a rule, a user report or an incident. Assess the impact: which processes, reports, customers or models are affected.
+
+Find the root cause: a missing validation in an entry screen, or an integration that drops a field.
+
+Fix at the source, so new data arrives correct, then correct the existing records that matter. And prevent recurrence, with a rule that will catch the problem if it returns.
+
+Back to those invoices. Profiling showed almost all came from one customer integration that treated weight as optional.
+
+The integration was changed to reject bookings without a weight, and the customer was notified. The manual corrections stopped within a billing cycle.
+
+
+Master and reference data
+
+Last, the data that almost every process shares. When each system keeps its own version, quality problems multiply.
+
+Master data is the core business entities that transactions refer to. At Big Venture: customer accounts, carriers, distribution centers and service lanes.
+
+Master data management creates a trusted, shared version of each entity, often called the golden record. It matches records, merges them under survivorship rules, and distributes the result.
+
+Reference data is controlled code sets used to categorize other data, such as country codes and status codes. Keep one managed list per code set, with an owner and a change process, and map local variations to it.
+
+Master data programs fail when treated as technology projects. The hard decisions are about ownership and definitions: who may create a new customer, what makes two records the same customer, and whose address wins.
+
+Governance has to settle these before any tool can apply them.
+
+And ISO 8000 is the international series on data quality. For most organizations, it's a reference to borrow from, rather than a target to implement in full.
+
+
+Recap
+
+Three things to take with you.
+
+Quality means fit for use. The owner sets the threshold, and every monitored rule has a named steward.
+
+Fix problems at the source. Cleaning downstream leaves the cause running.
+
+And master data is a governance question first. Settle ownership and definitions before any tool.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then put one critical data element under quality control. Profile it, write three rules with the steward, and trace one defect to its root cause.
+
+Then take the knowledge check. The next lesson is Running the program, AI included. I'll see you there.
