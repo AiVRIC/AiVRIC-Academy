@@ -60,8 +60,23 @@ The content area is about 1660 by 640 pixels. The limits below are what fits; te
 | `recap` | `kicker`, `title`, `items: [{ text, sub?, at }]` | Exactly three. |
 | `handoff` | `title`, `steps: [{ text, sub?, at }]` (three), `next: { k, title, at }` | What to do on the page now, and the next lesson. |
 | `still` | `kicker`, `title`, `text`, `image`, `caption` | A product still from `assets/learn/stills/` (`image` without `.jpg`). The optional bridge at the end. |
+| `board` | `title?`, `clock?`, `say?`, `view?`, `steps: [{ at, set, links, say?, clock? }]`, `views: [{ at, nodes: [..], pad? }]`, `spots: [{ at, until, nodes: [..] }]` | A lab's own situation board, filling the scene. Lab briefing videos only: see below. |
 
 `note` is `{ text, at }` or `{ html, at }`: one line under the scene that lands the point.
+
+## Lab briefing videos
+
+A lab has one briefing video, which its page shows above the written briefing. The script lives in `content/video/labs/<nn>-<lab slug>.md`, and its scenes file names the lab: `"lab": "<lab slug>"`. With that, the `board` template draws the lab's situation board from `content/labs/<slug>/lab.json` with the lab's own code (`assets/learn/lab-board.js`) and styles, so the video and the lab cannot drift apart.
+
+In a `board` segment:
+
+- `steps` change the board. Each is a board step as in the lab (`set` for systems, `links` for connections, both using the lab's state names) with an `at` cue; `say` puts a line in the strip under the board and `clock` changes the time top right. A system that changes glows briefly.
+- `views` move the camera: `{ "at": cue, "nodes": ["GW", "JMP-01"], "pad": 40 }` frames those systems with that much room around them (in board units), `{ "at": cue, "all": true }` the whole board, `{ "at": cue, "box": [x, y, w, h] }` a region. `view` is the framing the scene opens on (the whole board when left out). A move takes about a second and a quarter, so leave at least two seconds between views.
+- `spots` ring systems while AiVA talks about them, from `at` until `until`.
+
+Server names stay on the board: the script says "the jump host", not "JMP-01". A briefing stops where the lab starts, and gives away no later inject, decision or drill answer.
+
+Publish with `--course labs` (files named `<nn>-<lab slug>.mp4` become `labs/<lab slug>` in `published.json`), then build.
 
 ## Checking a render
 

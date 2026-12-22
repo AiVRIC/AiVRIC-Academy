@@ -20,7 +20,24 @@
   try { data = JSON.parse(document.getElementById('lx-data').textContent); } catch (e) { return; }
   var lab = data.lab, app = document.getElementById('lab-app'), brief = document.getElementById('lab-brief');
   var KEY = 'aivric.labs.v1', store = { labs: {} };
-  try { var s0 = JSON.parse(localStorage.getItem(KEY)); if (s0 && s0.labs) store = s0; } catch (e) {}
+  // What is kept for one lab, read back defensively: a damaged or hand-edited save must never stop the page, and its
+  // numbers are made numbers before anything prints them.
+  function tidy(m) {
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return { runs: 0, best: null, run: null };
+    var b = m.best && typeof m.best === 'object' ? m.best : null, pct = b ? Math.round(+b.pct) : NaN;
+    m.runs = Math.max(0, Math.floor(+m.runs) || 0);
+    m.best = pct >= 0 && pct <= 100 ? { pct: pct, t: +b.t || 0, label: typeof b.label === 'string' ? b.label : undefined } : null;
+    if (!m.run || typeof m.run !== 'object' || Array.isArray(m.run)) m.run = null;
+    return m;
+  }
+  function readStore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.labs && typeof s.labs === 'object' && !Array.isArray(s.labs)) { Object.keys(s.labs).forEach(function (k) { s.labs[k] = tidy(s.labs[k]); }); return s; }
+    } catch (e) {}
+    return null;
+  }
+  store = readStore() || store;
   // on the catalog, a lab the learner has finished shows their best result
   Array.prototype.forEach.call(document.querySelectorAll('[data-lab-card]'), function (card) {
     var r = store.labs[card.getAttribute('data-lab-card')], meta = card.querySelector('.lx-meta');
@@ -32,8 +49,8 @@
   var mine = store.labs[lab.slug] || (store.labs[lab.slug] = { runs: 0, best: null, run: null });
   // take in results saved since this page loaded (another tab, or the account): the best score and the most runs win
   function absorb() {
-    var cur = null; try { cur = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!cur || !cur.labs) return;
+    var cur = readStore();
+    if (!cur) return;
     Object.keys(cur.labs).forEach(function (k) {
       var a = cur.labs[k], m = store.labs[k];
       if (!m) { store.labs[k] = a; return; }
@@ -48,6 +65,12 @@
   var f1 = function (n) { return Math.round(n * 10) / 10; };
   var B = window.AivricLabBoard, board = B && lab.board ? lab.board : null;
   var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // One status line for screen readers that outlives every redraw: a drill is redrawn on each press, so a live region
+  // inside it would be a new one each time and would not be read reliably.
+  var live = document.createElement('p'); live.className = 'lab-sr'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+  app.parentNode.insertBefore(live, app.nextSibling);
+  var say = function (t) { live.textContent = t; };
 
   /* ---------------- the exercise as a list of events ---------------- */
   var events = [], all = [], turns = [], enterIdx = [];   // everything in play order; the decisions; decisions and drills; where each stage starts
@@ -156,6 +179,42 @@
   var isDone = function (t) { return t.t === 'd' ? !!run.picks[t.d.id] : run.ch[t.c.id] != null || !!(run.skip && run.skip[t.c.id]); };
   var turnNo = function (t) { return turns.indexOf(t) + 1; };
 
+  /* A saved run, checked against the lab as it is now. An answer that no longer fits (the lab was edited, or the save
+     was damaged) ends the run there: it and everything after it are dropped, and the learner picks up from that turn. */
+  function validAnswer(e, a) {
+    var idx = function (v, n) { return typeof v === 'number' && v % 1 === 0 && v >= 0 && v < n; };
+    var uniq = function (x) { return x.every(function (v, i) { return x.indexOf(v) === i; }); };
+    if (!Array.isArray(a)) return false;
+    if (e.t === 'd') return a.length === (e.d.pick || 1) && uniq(a) && a.every(function (v) { return idx(v, e.d.options.length); });
+    var c = e.c;
+    if (c.type === 'spot') return a.length === hitsOf(c) && uniq(a) && a.every(function (v) { return idx(v, c.lines.length); });
+    if (c.type === 'order') return a.length === c.items.length && uniq(a) && a.every(function (v) { return idx(v, c.items.length); });
+    if (c.type === 'sort') return a.length === c.items.length && a.every(function (v) { return c.buckets.some(function (b) { return b.id === v; }); });
+    if (c.type === 'allocate') return a.length === c.tasks.length && a.every(function (v) { return typeof v === 'number' && v % 1 === 0 && v >= 0; }) && sum(a) === c.budget;
+    if (c.type === 'compose') return a.length === c.slots.length && a.every(function (v, i) { return idx(v, c.slots[i].options.length); });
+    return false;
+  }
+  function fit(r) {
+    var picks = r.picks && typeof r.picks === 'object' ? r.picks : {}, ch = r.ch && typeof r.ch === 'object' ? r.ch : null;
+    var skip = r.skip && typeof r.skip === 'object' ? r.skip : null, keepP = {}, keepC = {}, open = -1;
+    for (var i = 0; i < turns.length; i++) {
+      var e = turns[i], a = e.t === 'd' ? picks[e.d.id] : ch ? ch[e.c.id] : null;
+      if (a == null) {                                  // not answered: a drill the run never met, or the first open turn
+        if (e.t === 'c' && (!ch || (skip && skip[e.c.id]))) continue;
+        if (open < 0) open = i;
+        continue;
+      }
+      if (open >= 0) break;                             // an answer after an open turn: the run ends at the open turn
+      if (!validAnswer(e, a)) { open = i; break; }      // an answer that does not fit: the run ends here
+      if (e.t === 'd') keepP[e.d.id] = a; else keepC[e.c.id] = a;
+    }
+    var last = open >= 0 ? turns[open].si : lab.stages.length - 1;
+    r.picks = keepP; if (ch) { r.ch = keepC; if (skip) r.skip = skip; else delete r.skip; } else { delete r.ch; delete r.skip; }
+    r.stage = Math.max(0, Math.min(typeof r.stage === 'number' && r.stage % 1 === 0 ? r.stage : last, last));
+    r.team = !!r.team; r.t0 = +r.t0 || Date.now(); delete r.done;
+    return r;
+  }
+
   /* ---------------- briefing ---------------- */
   function briefing() {
     app.hidden = true; if (brief) brief.hidden = false;
@@ -174,15 +233,22 @@
   function begin(resume) {
     var team = document.querySelector('[data-lab-team]'), fresh = !(resume && mine.run && !mine.run.done);
     if (!fresh) {
-      run = mine.run;
+      run = fit(mine.run);
       if (!run.ch) {            // a run started before labs had drills: the drills of the stages already passed are not asked now
         run.ch = {}; run.skip = {};
         turns.forEach(function (t) { if (t.t === 'c' && t.si < (run.stage || 0)) run.skip[t.c.id] = 1; });
       }
     } else { run = mine.run = { picks: {}, ch: {}, stage: 0, team: !!(team && team.checked), t0: Date.now() }; track('lab_start', { mode: run.team ? 'team' : 'solo' }); }
     cur = Math.min(run.stage || 0, lab.stages.length - 1); sel = []; draft = {}; prevMeters = null; save();
-    if (brief) brief.hidden = true; app.hidden = false;
-    if (fresh && lab.cold_open) coldOpen(); else play(true, fresh ? 'stage' : null);
+    if (brief) { brief.hidden = true; var bv = brief.querySelector('video'); if (bv && !bv.paused) bv.pause(); }   // the briefing video stops with the briefing
+    app.hidden = false;
+    try { if (fresh && lab.cold_open) coldOpen(); else play(true, fresh ? 'stage' : null); }
+    catch (err) {                                       // never a blank page: drop the run and bring the briefing back
+      mine.run = null; run = null; app.innerHTML = ''; save(); briefing();
+      var slot = document.querySelector('[data-lab-status]');
+      if (slot) slot.insertAdjacentHTML('beforeend', '<p class="lab-gate-note" role="alert">' + (fresh ? 'The exercise could not be started. Reload the page and try again.' : 'Your saved run could not be opened, so the exercise will start from the beginning.') + '</p>');
+      if (window.console && console.error) console.error(err);
+    }
   }
   // the first moments of the scenario, before the first inject
   function coldOpen() {
@@ -290,6 +356,7 @@
       c.type === 'allocate' ? c.tasks.map(function () { return 0; }) : c.slots.map(none));
   }
   var hitsOf = function (c) { return c.lines.filter(function (l) { return l.hit; }).length; };
+  var bucketLabel = function (c, id) { return (c.buckets.filter(function (b) { return b.id === id; })[0] || { label: '' }).label; };
   var units = function (n, unit) { return n + ' ' + (n === 1 ? unit.replace(/s$/, '') : unit); };   // "1 engineer", "2 engineers"
   function readyOf(c, a) {
     if (c.type === 'spot') return a.length === hitsOf(c);
@@ -303,16 +370,16 @@
         c.lines.map(function (l, i) {
           var on = a.indexOf(i) >= 0, cls = done ? (l.hit ? (on ? ' is-right' : ' is-missed') : on ? ' is-wrong' : '') : on ? ' is-on' : '';
           return '<button type="button" class="lab-line' + cls + '" data-line="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (done ? ' disabled' : '') + '><span>' + esc(l.text) + '</span>' +
-            (done && (l.hit || on) && l.why ? '<small><b>' + (l.hit ? on ? 'Found.' : 'Missed.' : 'Not this one.') + '</b> ' + esc(l.why) + '</small>' : '') + '</button>';
-        }).join('') + '</div>' + (done ? '' : '<p class="lab-ch-count" aria-live="polite">' + a.length + ' of ' + hitsOf(c) + ' selected</p>');
+            (done && (l.hit || on) ? '<small><b>' + (l.hit ? on ? 'Found.' : 'Missed.' : 'Not this one.') + '</b>' + (l.why ? ' ' + esc(l.why) : '') + '</small>' : '') + '</button>';
+        }).join('') + '</div>' + (done ? '' : '<p class="lab-ch-count">' + a.length + ' of ' + hitsOf(c) + ' selected</p>');
     },
     order: function (c, a, done) {
       return '<ol class="lab-order">' + a.map(function (idx, pos) {
         var ok = idx === pos;
         return '<li class="' + (done ? ok ? 'is-right' : 'is-wrong' : '') + '"><span class="lab-order-n">' + (pos + 1) + '</span><span class="lab-order-t">' + esc(c.items[idx].text) +
-          (done && !ok ? '<small>Belongs at ' + (idx + 1) + '.</small>' : '') + '</span>' +
-          (done ? '' : '<span class="lab-order-b"><button type="button" data-mv="-1" data-pos="' + pos + '" aria-label="Move up"' + (pos === 0 ? ' disabled' : '') + '>↑</button>' +
-            '<button type="button" data-mv="1" data-pos="' + pos + '" aria-label="Move down"' + (pos === a.length - 1 ? ' disabled' : '') + '>↓</button></span>') + '</li>';
+          (done ? ok ? '<span class="lab-sr"> In the right place.</span>' : '<small>Belongs at ' + (idx + 1) + '.</small>' : '') + '</span>' +
+          (done ? '' : '<span class="lab-order-b"><button type="button" data-mv="-1" data-pos="' + pos + '" aria-label="Move up, from step ' + (pos + 1) + ': ' + esc(c.items[idx].text) + '"' + (pos === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button type="button" data-mv="1" data-pos="' + pos + '" aria-label="Move down, from step ' + (pos + 1) + ': ' + esc(c.items[idx].text) + '"' + (pos === a.length - 1 ? ' disabled' : '') + '>↓</button></span>') + '</li>';
       }).join('') + '</ol>' +
         (done ? '<div class="lab-ch-key"><p class="lab-k"><span>The order, and why</span></p><ol>' + c.items.map(function (it) { return '<li><b>' + esc(it.text) + '</b>' + (it.why ? ' ' + esc(it.why) : '') + '</li>'; }).join('') + '</ol></div>' : '');
     },
@@ -322,20 +389,24 @@
           c.buckets.map(function (b) {
             var on = a[i] === b.id;
             return '<button type="button" class="lab-chip' + (on ? ' is-on' : '') + (done && b.id === it.bucket ? ' is-key' : '') + '" data-bk="' + esc(b.id) + '" data-item="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (done ? ' disabled' : '') + '>' + esc(b.label) + '</button>';
-          }).join('') + '</div>' + (done && it.why ? '<small>' + esc(it.why) + '</small>' : '') + '</li>';
+          }).join('') + '</div>' + (done ? '<small><b>' + (a[i] === it.bucket ? 'Right.' : 'Belongs in: ' + esc(bucketLabel(c, it.bucket)) + '.') + '</b>' + (it.why ? ' ' + esc(it.why) : '') + '</small>' : '') + '</li>';
       }).join('') + '</ul>';
     },
     allocate: function (c, a, done) {
-      var left = c.budget - sum(a), best = done ? allocBest(c) : null;
-      return '<div class="lab-alloc">' + (done ? '' : '<p class="lab-alloc-left" aria-live="polite"><b>' + left + '</b> of ' + c.budget + ' ' + esc(c.unit) + ' still to place</p>') + '<ul>' +
+      var left = c.budget - sum(a), best = done ? allocBest(c) : null, same = false;
+      if (done) {                                       // a different split worth just as much is marked as right, not against the one the lab lists
+        var staffedNow = c.tasks.map(function (t, i) { return a[i] >= t.need ? i : -1; }).filter(function (i) { return i >= 0; });
+        if (sum(staffedNow.map(function (i) { return c.tasks[i].value; })) === best.value && staffedNow.join() !== best.set.join()) { best = { set: staffedNow, value: best.value }; same = true; }
+      }
+      return '<div class="lab-alloc">' + (done ? '' : '<p class="lab-alloc-left"><b>' + left + '</b> of ' + (+c.budget) + ' ' + esc(c.unit) + ' still to place</p>') + '<ul>' +
         c.tasks.map(function (t, i) {
           var staffed = a[i] >= t.need, inBest = done && best.set.indexOf(i) >= 0;
           return '<li class="' + (done ? staffed ? inBest ? 'is-right' : 'is-meh' : inBest ? 'is-wrong' : 'is-skip' : '') + '"><div><p>' + esc(t.label) + '</p><small>Takes ' + esc(units(t.need, c.unit)) + '</small>' +
             (done ? '<small class="lab-alloc-o">' + esc(staffed ? t.done : t.missed) + '</small>' : '') + '</div>' +
-            '<div class="lab-stepper"><button type="button" data-st="-1" data-task="' + i + '" aria-label="One fewer on: ' + esc(t.label) + '"' + (done || !a[i] ? ' disabled' : '') + '>−</button><b>' + a[i] + '</b>' +
-            '<button type="button" data-st="1" data-task="' + i + '" aria-label="One more on: ' + esc(t.label) + '"' + (done || left <= 0 ? ' disabled' : '') + '>+</button></div></li>';
+            '<div class="lab-stepper"><button type="button" data-st="-1" data-task="' + i + '" aria-label="One fewer on: ' + esc(t.label) + ' (now ' + (+a[i] || 0) + ')"' + (done || !a[i] ? ' disabled' : '') + '>−</button><b>' + (+a[i] || 0) + '</b>' +
+            '<button type="button" data-st="1" data-task="' + i + '" aria-label="One more on: ' + esc(t.label) + ' (now ' + (+a[i] || 0) + ')"' + (done || left <= 0 ? ' disabled' : '') + '>+</button></div></li>';
         }).join('') + '</ul>' +
-        (done ? '<p class="lab-ch-note"><b>The strongest split staffs:</b> ' + best.set.map(function (i) { return esc(c.tasks[i].label); }).join(' · ') + '.</p>' : '') + '</div>';
+        (done ? '<p class="lab-ch-note"><b>' + (same ? 'Your split is as strong as any. It staffs:' : 'The strongest split staffs:') + '</b> ' + best.set.map(function (i) { return esc(c.tasks[i].label); }).join(' · ') + '.</p>' : '') + '</div>';
     },
     compose: function (c, a, done) {
       var msg = c.slots.map(function (s, i) { return a[i] == null ? '<span class="lab-msg-gap">' + esc(s.label) + '</span>' : esc(s.options[a[i]].text); }).join(' ');
@@ -345,9 +416,9 @@
           var on = a[si] === oi, cls = on ? ' is-on' : '';
           if (done) cls += on ? ' is-p' + (o.points === top ? 3 : o.points > 0 ? 1 : 0) : o.points === top ? ' is-key' : '';
           return '<button type="button" class="lab-pick' + cls + '" data-slot="' + si + '" data-opt="' + oi + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (done ? ' disabled' : '') + '><span>' + esc(o.text) + '</span>' +
-            (done && (on || o.points === top) && o.why ? '<small><b>' + (o.points === top ? 'Strongest.' : o.points > 0 ? 'Workable.' : 'Weak.') + '</b> ' + esc(o.why) + '</small>' : '') + '</button>';
+            (done && (on || o.points === top) ? '<small><b>' + (o.points === top ? 'Strongest.' : o.points > 0 ? 'Workable.' : 'Weak.') + '</b>' + (o.why ? ' ' + esc(o.why) : '') + '</small>' : '') + '</button>';
         }).join('') + '</fieldset>';
-      }).join('') + '</div><figure class="lab-msg lx-island"><figcaption><span>Draft</span>' + esc(c.to || 'Your message') + '</figcaption><p aria-live="polite">' + msg + '</p></figure></div>';
+      }).join('') + '</div><figure class="lab-msg lx-island"><figcaption><span>Draft</span>' + esc(c.to || 'Your message') + '</figcaption><p>' + msg + '</p></figure></div>';
     },
   };
   var SUBMIT = { spot: 'Lock in your picks', order: 'Lock in the order', sort: 'Lock in the sort', allocate: 'Commit the team', compose: 'Send the draft for review' };
@@ -373,25 +444,26 @@
     }
     if ((b = t.closest('[data-line]'))) {
       var i = +b.getAttribute('data-line'), at = a.indexOf(i);
-      if (at >= 0) a.splice(at, 1); else if (a.length < hitsOf(c)) a.push(i); else return true;
-      focus = '[data-line="' + i + '"]';
+      if (at >= 0) a.splice(at, 1); else if (a.length < hitsOf(c)) a.push(i); else { say('You have picked ' + hitsOf(c) + '. Let one go to pick another.'); return true; }
+      focus = '[data-line="' + i + '"]'; say(a.length + ' of ' + hitsOf(c) + ' selected');
     } else if ((b = t.closest('[data-mv]'))) {
       var pos = +b.getAttribute('data-pos'), to = pos + (+b.getAttribute('data-mv'));
       if (to < 0 || to >= a.length) return true;
       var tmp = a[pos]; a[pos] = a[to]; a[to] = tmp;
-      focus = '[data-pos="' + to + '"][data-mv="' + b.getAttribute('data-mv') + '"]';
+      focus = '[data-pos="' + to + '"][data-mv="' + b.getAttribute('data-mv') + '"]'; say('Now step ' + (to + 1) + ' of ' + a.length + ': ' + c.items[a[to]].text);
     } else if ((b = t.closest('[data-bk]'))) {
       var item = +b.getAttribute('data-item'), bk = b.getAttribute('data-bk');
       a[item] = a[item] === bk ? null : bk;
-      focus = '[data-item="' + item + '"][data-bk="' + bk + '"]';
+      focus = '[data-item="' + item + '"][data-bk="' + bk + '"]'; say(a[item] ? 'Placed in: ' + bucketLabel(c, bk) : 'No place chosen');
     } else if ((b = t.closest('[data-st]'))) {
       var task = +b.getAttribute('data-task'), dir = +b.getAttribute('data-st');
       if (dir > 0 && sum(a) >= c.budget) return true;
       a[task] = Math.max(0, a[task] + dir);
-      focus = '[data-task="' + task + '"][data-st="' + dir + '"]';
+      focus = '[data-task="' + task + '"][data-st="' + dir + '"]'; say(c.tasks[task].label + ': ' + a[task] + '. ' + (c.budget - sum(a)) + ' of ' + c.budget + ' ' + c.unit + ' still to place');
     } else if ((b = t.closest('[data-slot]'))) {
       a[+b.getAttribute('data-slot')] = +b.getAttribute('data-opt');
       focus = '[data-slot="' + b.getAttribute('data-slot') + '"][data-opt="' + b.getAttribute('data-opt') + '"]';
+      say('Draft: ' + c.slots.map(function (sl, k) { return a[k] == null ? '(' + sl.label + ')' : sl.options[a[k]].text; }).join(' '));
     } else return false;
     sec.insertAdjacentHTML('afterend', challengeHtml(e, false));
     var fresh = sec.nextElementSibling; sec.parentNode.removeChild(sec);

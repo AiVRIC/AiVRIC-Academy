@@ -11,6 +11,8 @@
 //     course's first lesson with a video is in the folder (tools/video/teaser.mjs)
 //   - copies the transcript to content/video/published/<course>/<lesson>.txt
 //   - records the video in content/video/published.json: its file name in storage, length, size and chapters
+// Lab briefing videos are published the same way with --course labs: files named <nn>-<lab slug>.mp4 become
+// "labs/<lab slug>", and the lab's page shows the player above its written briefing.
 // The lesson page shows a player for a lesson once it is in published.json and "base" there is set (the public
 // address of the bucket). Run node tools/build.mjs afterwards.
 //

@@ -175,6 +175,24 @@
   .tbl td:last-child { border-right: 1px solid var(--line); border-radius: 0 16px 16px 0; }
   .foot-note { margin-top: 26px; font: 500 26px/1.4 var(--ui); color: var(--ink2); }
   .foot-note b { color: var(--cyan); font-weight: 600; }
+  /* a lab's situation board (assets/learn/lab-board.js draws it; render.mjs adds its styles from assets/learn/labs.css).
+     Nothing here animates by itself: the frame time sets --t, --ph and --flash, so every frame is repeatable. */
+  .board-scene { padding: 178px 130px 236px; }
+  .vboard { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; margin: 0; border-radius: 26px; overflow: hidden; background: radial-gradient(90% 120% at 50% 0%, #0d1d3a, #060d1b 72%); box-shadow: inset 0 0 0 1.5px rgba(175,178,206,.24), 0 50px 100px -50px rgba(0,0,0,.9); }
+  .vboard figcaption { display: flex; align-items: center; gap: 18px; padding: 15px 26px; font: 600 25px/1.2 var(--display); color: #eef2f8; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(175,178,206,.14); }
+  .vboard figcaption span { padding: 7px 12px; border-radius: 8px; font: 600 14px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: #04101f; background: #7ce8ff; }
+  .vboard figcaption small { margin-left: auto; font: 500 23px/1 var(--mono); color: var(--amber); }
+  .vboard-area { flex: 1; min-height: 0; padding: 8px 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+  .vboard-area svg { display: block; width: 100%; height: 100%; min-width: 0; }
+  .vboard-say { position: absolute; left: 0; right: 0; bottom: 0; min-height: 64px; display: flex; align-items: center; padding: 0 26px; border-top: 1px solid rgba(175,178,206,.2); font: 500 25px/1.3 var(--ui); color: #eef2f8; background: rgba(8,16,32,.94); }
+  .vboard-say span { display: flex; align-items: center; gap: 14px; }
+  .vboard-say span::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); }
+  .vboard .lb-link.is-attack > path { stroke-dashoffset: calc(var(--t, 0) * -29px); }
+  .vboard .lb-link.is-data > path { stroke-dashoffset: calc(var(--t, 0) * -24px); }
+  .vboard .lb-link.is-flow > path { stroke-dashoffset: calc(var(--t, 0) * -14px); }
+  .vboard .lb-node.is-alert .lb-pulse { opacity: calc(.9 * (1 - var(--ph, 0))); transform: scale(calc(1 + .07 * var(--ph, 0))); }
+  .vboard .lb-node.is-changed { filter: drop-shadow(0 0 calc(16px * var(--flash, 0)) rgba(255,255,255,calc(.9 * var(--flash, 0)))); }
+  .vb-spot { fill: rgba(0,209,255,.07); stroke: #00d1ff; stroke-width: 2.4; }
 </style>
 </head>
 <body>
@@ -350,6 +368,58 @@
     row.appendChild(rev(el('figure', 'fig', D.figures[s.figure.index || 0] + (s.figure.caption ? '<figcaption>' + esc(s.figure.caption) + '</figcaption>' : '')), s.figure.at != null ? s.figure.at : s.at + 0.3, 'scale', 0.9));
     if (notes.length) { var c = el('div', 'fnotes'); notes.forEach(function (x) { c.appendChild(rev(el('div', 'fnote', esc(x.text)), x.at, 'left', 0.55)); }); row.appendChild(c); }
     n.appendChild(row); return n;
+  };
+  // A lab's situation board. `steps` change it ({ at, set, links, say, clock }), `views` move the camera
+  // ({ at, nodes: [...] } frames those systems, { at, all: true } the whole board, { at, box: [x, y, w, h] } a region) and
+  // `spots` ring systems while they are being talked about ({ at, until, nodes: [...] }).
+  B.board = function (s, seg) {
+    var LB = window.AivricLabBoard, board = D.board, n = el('div', 'scene board-scene');
+    if (!LB || !board) { n.appendChild(el('h2', '', 'This script names no lab, so there is no board to show.')); return n; }
+    var fig = el('figure', 'vboard', '<figcaption><span>Situation board</span><b>' + esc(s.title || board.title) + '</b><small></small></figcaption><div class="vboard-area"></div><p class="vboard-say"><span></span></p>');
+    n.appendChild(rev(fig, s.at, 'scale', 0.7));
+    var area = fig.querySelector('.vboard-area'), clockEl = fig.querySelector('small'), sayEl = fig.querySelector('.vboard-say span');
+    var byId = {}; board.nodes.forEach(function (x) { byId[x.id] = x; });
+    var steps = (s.steps || []).slice().sort(function (a, b) { return a.at - b.at; }), states = [LB.start(board)];
+    steps.forEach(function (st) { states.push(LB.apply(LB.copy(states[states.length - 1]), st)); });
+    // what the strip under the board and the clock say once step k has happened: the latest step that set one
+    var says = [s.say || ''], clocks = [s.clock || ''];
+    steps.forEach(function (st) { says.push(st.say || says[says.length - 1]); clocks.push(st.clock || clocks[clocks.length - 1]); });
+    var full = [0, 0, board.view[0], board.view[1]];
+    function frame(v) {
+      if (!v || v.all) return full; if (v.box) return v.box;
+      var pad = v.pad == null ? 30 : v.pad, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      (v.nodes || []).forEach(function (id) { var d = byId[id]; if (!d) return; x0 = Math.min(x0, d.x); y0 = Math.min(y0, d.y - 12); x1 = Math.max(x1, d.x + (d.w || LB.W)); y1 = Math.max(y1, d.y + LB.H); });
+      return x1 < x0 ? full : [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad];
+    }
+    var views = [{ at: -1e9, r: frame(s.view) }].concat((s.views || []).map(function (v) { return { at: v.at, r: frame(v) }; }).sort(function (a, b) { return a.at - b.at; }));
+    var spots = s.spots || [], shown = null, svg = null, rings = [], MOVE = 1.3, FLASH = 1.9;
+    var smooth = function (p) { p = clamp(p); return p * p * (3 - 2 * p); };
+    TICK.push(function (t) {
+      if (t < seg.start - 0.8 || t > seg.end + 0.8) return;
+      var k = 0; while (k < steps.length && t >= steps[k].at) k++;
+      var age = k ? t - steps[k - 1].at : 99, flash = age < FLASH, key = k + (flash ? 'f' : '');
+      if (key !== shown) {
+        shown = key;
+        area.innerHTML = LB.svg(board, states[k], { uid: 'v' + seg.n, changed: flash ? LB.diff(states[k - 1], states[k]) : null });
+        svg = area.firstChild; rings = [];
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        spots.forEach(function (sp) { (sp.nodes || []).forEach(function (id) { var d = byId[id]; if (!d) return;
+          var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          r.setAttribute('class', 'vb-spot'); r.setAttribute('x', d.x - 7); r.setAttribute('y', d.y - 7); r.setAttribute('width', (d.w || LB.W) + 14); r.setAttribute('height', LB.H + 14); r.setAttribute('rx', 18);
+          g.appendChild(r); rings.push({ n: r, sp: sp }); }); });
+        svg.appendChild(g);
+        clockEl.textContent = clocks[k]; sayEl.textContent = says[k];
+      }
+      var first = 0; while (first < says.length && !says[first]) first++;
+      sayEl.parentNode.style.opacity = !says[k] ? 0 : k === first && k ? ease(age / 0.45) : 1;
+      sayEl.style.opacity = k && steps[k - 1].say ? ease(age / 0.45) : 1;
+      rings.forEach(function (x) { x.n.style.opacity = ease((t - x.sp.at) / 0.35) * (1 - ease((t - (x.sp.until == null ? 1e9 : x.sp.until)) / 0.35)); });
+      var c = 0; while (c + 1 < views.length && t >= views[c + 1].at) c++;
+      var to = views[c].r, from = c ? views[c - 1].r : to, p = c ? smooth((t - views[c].at) / MOVE) : 1;
+      svg.setAttribute('viewBox', [0, 1, 2, 3].map(function (i) { return (from[i] + (to[i] - from[i]) * p).toFixed(2); }).join(' '));
+      fig.style.setProperty('--t', t.toFixed(3)); fig.style.setProperty('--ph', ((t % 1.5) / 1.5).toFixed(3)); fig.style.setProperty('--flash', flash ? (1 - ease(age / FLASH)).toFixed(3) : '0');
+    });
+    return n;
   };
   B.steps = function (s) {
     var n = el('div', 'scene'), r = el('div', 'stepsrow'); r.style.gridTemplateColumns = 'repeat(' + s.steps.length + ', 1fr)';

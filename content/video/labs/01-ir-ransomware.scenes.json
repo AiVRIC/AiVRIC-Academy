@@ -1,0 +1,57 @@
+{
+  "_note": "What is on screen for each numbered section of 01-ir-ransomware.md, and when. \"lab\" names the lab whose situation board the board template draws. In the board segment, steps change the board, views move the camera (nodes are framed with \"pad\" board units around them) and spots ring systems while AiVA talks about them. The step is the lab's own stage 1 entry step.",
+  "lab": "ir-ransomware",
+  "lessonLabel": "Incident response tabletop",
+  "segments": {
+    "1": { "template": "hook", "kicker": "Lab briefing · Incident response tabletop", "title": "Ransomware at 02:14", "title_at": "2:What you do next",
+      "lines": [
+        { "text": "Tuesday, 02:14", "sub": "Your phone is ringing", "at": 0 },
+        { "text": "One alert, on one server", "sub": "Routine patching, or the first minutes of an attack?", "at": 1 },
+        { "text": "You are the incident commander on call", "at": 2 }
+      ] },
+    "2": { "template": "cards", "chapter": "Your role", "title": "Big Venture, and <span class=\"grad\">your place in it</span>", "cols": 3,
+      "cards": [
+        { "k": "Big Venture", "p": "Freight software, about 600 people", "tone": "cyan", "at": 1 },
+        { "k": "The platform", "p": "Customers book and track shipments", "tone": "cyan", "at": "1:Customers book" },
+        { "k": "Four distribution centers", "p": "Run on an older warehouse system", "tone": "cyan", "at": "1:four distribution" },
+        { "k": "You", "p": "Security lead and incident commander", "tone": "violet", "at": 2 },
+        { "k": "Yours to decide", "p": "Isolating a single server", "tone": "green", "at": "2:You may isolate" },
+        { "k": "Needs the VP of Operations", "p": "Taking the warehouse system offline", "tone": "amber", "at": 3 }
+      ] },
+    "3": { "template": "board", "chapter": "The situation board", "clock": "Tue 02:14",
+      "views": [
+        { "at": "0:It shows", "box": [0, 2, 1000, 336] },
+        { "at": 1, "nodes": ["GW", "JMP-01"], "pad": 70 },
+        { "at": "1:Around it", "nodes": ["JMP-01", "DIR-02", "PRN-01", "OTHERS", "FS-02", "BKP-01", "FS-01", "FS-LEG01"], "pad": 26 },
+        { "at": 2, "nodes": ["FS-02", "BKP-01", "SAFE", "REBUILD"], "pad": 26 },
+        { "at": 3, "nodes": ["GW", "JMP-01", "FS-02", "OUT"], "pad": 40 }
+      ],
+      "spots": [
+        { "at": "1:one jump host", "until": "1:Around it", "nodes": ["JMP-01"] },
+        { "at": "1:about forty servers", "until": "1:Among them", "nodes": ["OTHERS"] },
+        { "at": "1:the file server for HR", "until": "1:a legacy file server", "nodes": ["FS-02"] },
+        { "at": "1:a legacy file server", "until": "1:and the backup server", "nodes": ["FS-LEG01"] },
+        { "at": "1:and the backup server", "until": "2:to a safe", "nodes": ["BKP-01"] },
+        { "at": "2:to a safe", "until": 3, "nodes": ["SAFE"] }
+      ],
+      "steps": [
+        { "at": "3:reading credentials", "set": { "JMP-01": "implant" }, "links": { "gw-jmp": "attack" }, "say": "JMP-01: an administrator account is reading credentials out of memory." }
+      ] },
+    "4": { "template": "steps", "chapter": "How the lab runs", "title": "How the lab <span class=\"grad\">runs</span>",
+      "steps": [
+        { "k": "Decide", "p": "Every decision is a turn", "at": "0:Every decision" },
+        { "k": "Watch", "p": "The board shows what changed", "at": "0:the board shows" },
+        { "k": "Work the evidence", "p": "Hands-on drills between turns", "at": 1 },
+        { "k": "Count the cost", "p": "Servers, shipping hours, trust", "at": 2 }
+      ],
+      "note": { "text": "No perfect answers: every option costs something.", "at": 3 } },
+    "5": { "template": "cards", "chapter": "A strong run", "title": "A strong run: <span class=\"grad\">three habits</span>", "cols": 3,
+      "cards": [
+        { "k": "Scope first", "p": "How far has it gone?", "tone": "cyan", "at": 1 },
+        { "k": "Contain, and keep the evidence", "p": "At the lowest cost that works", "tone": "green", "at": 2 },
+        { "k": "Tell people yourself", "p": "Before they hear it from someone else", "tone": "violet", "at": 3 }
+      ],
+      "note": { "html": "Then: an <b>after-action report</b> against the strongest run, turn by turn", "at": 4 } },
+    "6": { "template": "statement", "kicker": "Tuesday, 02:14", "html": "Your phone is still ringing. <b>Take the call.</b>", "sub": { "text": "Start the exercise below this video", "at": 1 } }
+  }
+}

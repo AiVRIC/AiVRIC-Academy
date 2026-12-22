@@ -94,26 +94,31 @@
   function svg(board, st, opt) {
     opt = opt || {}; st = st || start(board);
     var uid = 'lb' + (opt.uid || ++seq), view = board.view || [1000, 560], changed = opt.changed || { nodes: [], links: [] };
-    var byId = {}; (board.nodes || []).forEach(function (n) { byId[n.id] = n; });
+    // Every coordinate is made a number before it is written: the board is data, and nothing in it may reach the markup as text.
+    var num = function (v) { return +v || 0; };
+    var nodes = (board.nodes || []).map(function (n) { return { id: n.id, label: n.label, sub: n.sub, icon: n.icon, x: num(n.x), y: num(n.y), w: num(n.w) || W }; });
+    view = [num(view[0]) || 1000, num(view[1]) || 560];
+    var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
     var h = '<svg xmlns="http://www.w3.org/2000/svg" class="lb" viewBox="0 0 ' + view[0] + ' ' + view[1] + '" role="img" aria-label="' + esc(describe(board, st)) + '">' +
       '<defs>' + ['attack', 'data', 'flow'].map(function (k) {
-        return '<marker id="' + uid + k + '" class="lb-arrow is-' + k + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5Z"/></marker>';
+        return '<marker id="' + uid + k + '" class="lb-arrow is-' + k + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5 9 5 1 8.5Z"/></marker>';
       }).join('') + '</defs>';
     (board.zones || []).forEach(function (z) {
-      h += '<g class="lb-zone"><rect x="' + z.x + '" y="' + z.y + '" width="' + z.w + '" height="' + z.h + '" rx="18"/><text x="' + (z.x + 16) + '" y="' + (z.y + 23) + '">' + esc(z.label) + '</text></g>';
+      h += '<g class="lb-zone"><rect x="' + num(z.x) + '" y="' + num(z.y) + '" width="' + num(z.w) + '" height="' + num(z.h) + '" rx="18"/><text x="' + (num(z.x) + 16) + '" y="' + (num(z.y) + 23) + '">' + esc(z.label) + '</text></g>';
     });
     (board.links || []).forEach(function (l) {
       var a = byId[l.from], b = byId[l.to]; if (!a || !b) return;
+      var via = l.via && l.via.length === 2 ? [num(l.via[0]), num(l.via[1])] : null;
       var ac = [a.x + (a.w || W) / 2, a.y + H / 2], bc = [b.x + (b.w || W) / 2, b.y + H / 2], key = st.links[l.id] || 'ok';
-      var p1 = edge(a, l.via ? l.via[0] : bc[0], l.via ? l.via[1] : bc[1], 3), p2 = edge(b, l.via ? l.via[0] : ac[0], l.via ? l.via[1] : ac[1], 7);
-      var d = 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + (l.via ? ' Q' + l.via[0] + ' ' + l.via[1] + ' ' : ' L') + f1(p2[0]) + ' ' + f1(p2[1]);
-      var mid = l.via ? [(p1[0] + 2 * l.via[0] + p2[0]) / 4, (p1[1] + 2 * l.via[1] + p2[1]) / 4] : [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+      var p1 = edge(a, via ? via[0] : bc[0], via ? via[1] : bc[1], 3), p2 = edge(b, via ? via[0] : ac[0], via ? via[1] : ac[1], 7);
+      var d = 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + (via ? ' Q' + via[0] + ' ' + via[1] + ' ' : ' L') + f1(p2[0]) + ' ' + f1(p2[1]);
+      var mid = via ? [(p1[0] + 2 * via[0] + p2[0]) / 4, (p1[1] + 2 * via[1] + p2[1]) / 4] : [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
       h += '<g class="lb-link is-' + esc(key) + (changed.links.indexOf(l.id) >= 0 ? ' is-changed' : '') + '"><path d="' + d + '"' +
         (key === 'attack' || key === 'data' || key === 'flow' ? ' marker-end="url(#' + uid + key + ')"' : '') + '/>' +
         (key === 'cut' ? '<g transform="translate(' + f1(mid[0]) + ' ' + f1(mid[1]) + ')"><circle r="8.5"/><path d="M-3.5 -3.5 3.5 3.5M3.5 -3.5 -3.5 3.5"/></g>' : '') + '</g>';
     });
-    (board.nodes || []).forEach(function (n) {
-      var key = st.nodes[n.id] || 'ok', s = stateOf(board, key), w = n.w || W, pw = s.label ? Math.round(s.label.length * 6.9 + 16) : 0;
+    nodes.forEach(function (n) {
+      var key = st.nodes[n.id] || 'ok', s = stateOf(board, key), w = n.w, pw = s.label ? Math.round(s.label.length * 6.9 + 16) : 0;
       h += '<g class="lb-node is-' + esc(s.tone || 'ok') + (changed.nodes.indexOf(n.id) >= 0 ? ' is-changed' : '') + '" transform="translate(' + n.x + ' ' + n.y + ')">' +
         (s.tone === 'alert' ? '<rect class="lb-pulse" x="-5" y="-5" width="' + (w + 10) + '" height="' + (H + 10) + '" rx="17"/>' : '') +
         '<rect class="lb-box" width="' + w + '" height="' + H + '" rx="13"/>' +

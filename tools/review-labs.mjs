@@ -43,31 +43,39 @@ for (const slug of slugs) {
     if (!Object.keys(st.set || {}).length && !Object.keys(st.links || {}).length) issues.push(`${where}: a board step that changes nothing`);
     if (!st.say) issues.push(`${where}: a board step needs "say", a line on what changed`); else if (st.say.length > 130) issues.push(`${where}: "say" is ${st.say.length} characters (130 at most)`);
   };
-  const drillIds = new Set();
+  // decisions and drills answer into the same run, so their ids share one namespace
+  const drillIds = new Set(), turnIds = new Set();
+  const turnId = (id, where) => { if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(id)) issues.push(`${where}: the id must be lower-case letters, digits and hyphens`); else if (turnIds.has(id)) issues.push(`${where}: the id is used twice (decisions and drills share ids)`); turnIds.add(id); };
+  const isText = (v) => typeof v === 'string' && v.trim() !== '';
   const drill = (c, where) => {
     const cw = `${where} ${c.id || '?'}`;
     need(c, ['id', 'type', 'comp', 'title', 'prompt', 'debrief'], cw);
-    if (drillIds.has(c.id)) issues.push(`${cw}: the id is used twice`); drillIds.add(c.id);
+    turnId(c.id, cw); drillIds.add(c.id);
+    if (c.points != null && !(Number.isInteger(c.points) && c.points >= 1 && c.points <= 6)) issues.push(`${cw}: points must be a whole number from 1 to 6`);
+    for (const k of ['title', 'prompt', 'debrief']) if (c[k] != null && !isText(c[k])) issues.push(`${cw}: ${k} must be text`);
     if (!comps.has(c.comp)) issues.push(`${cw}: competency "${c.comp}" is not defined`); else usedComps.add(c.comp);
     (c.refs || []).forEach((r) => { if (!lessonOk(r)) issues.push(`${cw}: ref ${r.course}/${r.lesson} is not a lesson`); });
     if (c.type === 'spot') {
       const hits = (c.lines || []).filter((l) => l.hit).length, n = (c.lines || []).length;
       if (n < 6 || n > 12) issues.push(`${cw}: ${n} lines (6 to 12)`);
       if (hits < 2 || hits > n - 3) issues.push(`${cw}: ${hits} of ${n} lines are hits (at least 2, and at least 3 that are not)`);
-      (c.lines || []).forEach((l, i) => { if (!l.text) issues.push(`${cw}: line ${i + 1} has no text`); if (!l.why) issues.push(`${cw}: line ${i + 1} needs a "why"`); });
+      if (!Array.isArray(c.lines)) issues.push(`${cw}: lines must be a list`);
+      (c.lines || []).forEach((l, i) => { if (!isText(l.text)) issues.push(`${cw}: line ${i + 1} has no text`); if (!isText(l.why)) issues.push(`${cw}: line ${i + 1} needs a "why"`); if (l.hit != null && typeof l.hit !== 'boolean') issues.push(`${cw}: line ${i + 1}: "hit" must be true or false`); });
     } else if (c.type === 'order') {
       const n = (c.items || []).length;
       if (n < 4 || n > 6) issues.push(`${cw}: ${n} items (4 to 6)`);
-      (c.items || []).forEach((it, i) => { if (!it.text || !it.why) issues.push(`${cw}: item ${i + 1} needs text and a "why"`); });
+      (c.items || []).forEach((it, i) => { if (!isText(it.text) || !isText(it.why)) issues.push(`${cw}: item ${i + 1} needs text and a "why"`); });
     } else if (c.type === 'sort') {
       const b = new Set((c.buckets || []).map((x) => x.id)), seen = new Set(), n = (c.items || []).length;
       if (b.size < 2 || b.size > 3) issues.push(`${cw}: ${b.size} buckets (2 or 3)`);
       if (n < 5 || n > 8) issues.push(`${cw}: ${n} items (5 to 8)`);
-      (c.buckets || []).forEach((x) => { if (!x.label || x.label.length > 34) issues.push(`${cw}: bucket "${x.id}" needs a label of 34 characters at most`); });
+      (c.buckets || []).forEach((x) => { if (!isText(x.label) || x.label.length > 34) issues.push(`${cw}: bucket "${x.id}" needs a label of 34 characters at most`); if (typeof x.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(x.id)) issues.push(`${cw}: bucket id "${x.id}" must be text: lower-case letters, digits and hyphens`); });
       (c.items || []).forEach((it, i) => { if (!it.text || !it.why || !b.has(it.bucket)) issues.push(`${cw}: item ${i + 1} needs text, a "why" and a bucket that exists`); seen.add(it.bucket); });
       if (seen.size < b.size) issues.push(`${cw}: a bucket has no items`);
     } else if (c.type === 'allocate') {
       need(c, ['budget', 'unit', 'tasks'], cw);
+      if (!(Number.isInteger(c.budget) && c.budget >= 1)) issues.push(`${cw}: the budget must be a whole number`);
+      if (!isText(c.unit)) issues.push(`${cw}: the unit must be text, such as "engineers"`);
       const t = c.tasks || [], total = t.reduce((n, x) => n + (x.need || 0), 0);
       if (t.length < 4 || t.length > 7) issues.push(`${cw}: ${t.length} tasks (4 to 7)`);
       t.forEach((x, i) => { if (!x.label || !x.done || !x.missed || !(x.need >= 1) || !(x.value >= 0) || !Number.isInteger(x.need) || !Number.isInteger(x.value)) issues.push(`${cw}: task ${i + 1} needs a label, need, value, done and missed`); });
@@ -93,13 +101,15 @@ for (const slug of slugs) {
     need(s, ['id', 'clock', 'phase', 'title', 'inject', 'decisions', 'discuss'], w);
     if (s.variants?.length) variants++;
     (s.variants || []).forEach((v) => cond(v, w));
-    (s.artifacts || []).forEach((a) => { if (!['log', 'email', 'chat', 'ticket', 'note'].includes(a.kind)) issues.push(`${w}: artifact kind "${a.kind}"`); if (!a.title || !a.body) issues.push(`${w}: artifact needs a title and a body`); });
+    (s.artifacts || []).forEach((a) => { if (!['log', 'email', 'chat', 'ticket', 'note'].includes(a.kind)) issues.push(`${w}: artifact kind "${a.kind}"`); if (!isText(a.title) || !isText(a.body)) issues.push(`${w}: artifact needs a title and a body, both as text`); });
     (s.board || []).forEach((b, bi) => step(b, `${w} board step ${bi + 1}`));
     (s.challenges || []).forEach((c) => drill(c, w));
     (s.decisions || []).forEach((d) => {
       decisions++;
       const dw = `${w} ${d.id || '?'}`;
       need(d, ['id', 'comp', 'prompt', 'pick', 'options', 'coach', 'refs'], dw);
+      turnId(d.id, dw);
+      if (!(Number.isInteger(d.pick) && d.pick >= 1)) issues.push(`${dw}: pick must be a whole number, 1 or more`);
       if (!comps.has(d.comp)) issues.push(`${dw}: competency "${d.comp}" is not defined`); else usedComps.add(d.comp);
       const opts = d.options || [], pick = d.pick || 1;
       if (pick === 1 && opts.length !== 4) issues.push(`${dw}: ${opts.length} options (4 when pick is 1)`);
@@ -127,10 +137,13 @@ for (const slug of slugs) {
   if (board) {
     need(board, ['title', 'view', 'nodes', 'states'], 'board');
     const ICONS = ['server', 'gateway', 'db', 'backup', 'site', 'cloud', 'chat', 'safe', 'outside', 'people', 'printer', 'laptop', 'key', 'globe', 'truck', 'page', 'phone', 'app'];
-    const [vw, vh] = board.view || [0, 0], seen = new Set();
+    const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+    if (!Array.isArray(board.view) || board.view.length !== 2 || !board.view.every((v) => isNum(v) && v > 0)) issues.push('board: view must be [width, height]');
+    const [vw, vh] = Array.isArray(board.view) ? board.view : [0, 0], seen = new Set();
     (board.nodes || []).forEach((n) => {
       const nw = `board node ${n.id || '?'}`;
       if (!n.id || seen.has(n.id)) issues.push(`${nw}: needs an id used once`); seen.add(n.id);
+      if (!isNum(n.x) || !isNum(n.y) || (n.w != null && !(isNum(n.w) && n.w >= 120))) issues.push(`${nw}: x, y and w must be numbers (w at least 120)`);
       if (!n.label || n.label.length > 13) issues.push(`${nw}: label of 13 characters at most`);
       if (n.sub && n.sub.length > 18) issues.push(`${nw}: sub "${n.sub}" is ${n.sub.length} characters (18 at most)`);
       if (!ICONS.includes(n.icon)) issues.push(`${nw}: icon "${n.icon}"`);
@@ -138,8 +151,12 @@ for (const slug of slugs) {
     });
     const box = (n) => [n.x - 8, n.y - 8, n.x + (n.w || 156) + 8, n.y + 64];
     (board.nodes || []).forEach((a, i) => (board.nodes || []).slice(i + 1).forEach((b) => { const p = box(a), q = box(b); if (p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3]) issues.push(`board: nodes ${a.id} and ${b.id} overlap or touch`); }));
-    (board.links || []).forEach((l) => { if (!l.id || !nodeIds.has(l.from) || !nodeIds.has(l.to)) issues.push(`board link ${l.id || '?'}: needs an id and two nodes that exist`); });
-    (board.zones || []).forEach((z) => { if (!z.label || !(z.w > 0 && z.h > 0)) issues.push(`board zone "${z.label || '?'}": needs a label and a size`); });
+    const linkSeen = new Set();
+    (board.links || []).forEach((l) => {
+      if (!l.id || linkSeen.has(l.id) || !nodeIds.has(l.from) || !nodeIds.has(l.to)) issues.push(`board link ${l.id || '?'}: needs an id used once and two nodes that exist`); linkSeen.add(l.id);
+      if (l.via != null && !(Array.isArray(l.via) && l.via.length === 2 && l.via.every(isNum))) issues.push(`board link ${l.id || '?'}: via must be [x, y]`);
+    });
+    (board.zones || []).forEach((z) => { if (!isText(z.label) || ![z.x, z.y, z.w, z.h].every(isNum) || !(z.w > 0 && z.h > 0)) issues.push(`board zone "${z.label || '?'}": needs a label, a position and a size, as numbers`); });
     for (const [k, v] of Object.entries(board.states || {})) { if (!v.label || v.label.length > 14) issues.push(`board state ${k}: label of 14 characters at most`); if (!TONES.includes(v.tone)) issues.push(`board state ${k}: tone "${v.tone}"`); }
     for (const [k, v] of Object.entries(board.start?.nodes || {})) { if (!nodeIds.has(k) || (v !== 'ok' && !board.states?.[v])) issues.push(`board start: "${k}": "${v}"`); usedStates.add(v); }
     for (const [k, v] of Object.entries(board.start?.links || {})) if (!linkIds.has(k) || !LINKS.includes(v)) issues.push(`board start link: "${k}": "${v}"`);
@@ -147,7 +164,11 @@ for (const slug of slugs) {
     if (boardSteps < (lab.stages || []).length) issues.push(`the board moves only ${boardSteps} times across ${(lab.stages || []).length} stages`);
     if (movedNodes.size < Math.ceil((board.nodes || []).length / 2)) issues.push(`only ${movedNodes.size} of ${(board.nodes || []).length} board nodes ever change`);
   }
-  if (lab.cold_open) { need(lab.cold_open, ['clock', 'title', 'lines'], 'cold_open'); if ((lab.cold_open.lines || []).length > 4) issues.push('cold_open: four lines at most'); }
+  if (lab.cold_open) {
+    need(lab.cold_open, ['clock', 'title', 'lines'], 'cold_open');
+    if (!Array.isArray(lab.cold_open.lines) || !lab.cold_open.lines.every(isText)) issues.push('cold_open: lines must be a list of text lines');
+    else if (lab.cold_open.lines.length > 4) issues.push('cold_open: four lines at most');
+  }
   for (const [f, where] of wanted) if (!set.has(f)) issues.push(`${where}: flag "${f}" is never set by an option`);
   for (const c of comps) if (!usedComps.has(c)) issues.push(`competency "${c}" has no decisions`);
   if (new Set(bestAt).size < 3) issues.push('the strongest option is nearly always in the same position');
