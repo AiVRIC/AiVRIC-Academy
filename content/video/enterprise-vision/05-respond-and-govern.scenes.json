@@ -1,0 +1,260 @@
+{
+  "_note": "What is on screen for each numbered section of 05-respond-and-govern.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 shows the lesson's own figure (the first and only <svg> in respond-and-govern.html). The reference format INC-YYYY-NNN is on screen only; AiVA says \"a reference\". Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 5 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision · Lesson 5",
+      "title": "Incident response and governance\u00a0documents",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "2 in the morning. Something has gone wrong.",
+          "sub": "Harbor Group, in the demo workspace",
+          "at": 0
+        },
+        {
+          "text": "Declaring an incident: one click",
+          "at": 1
+        },
+        {
+          "text": "Every action, on one record",
+          "sub": "Entries added, never edited or deleted",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 6",
+      "title": "Incident response and governance\u00a0documents",
+      "items": [
+        {
+          "text": "Declare an incident",
+          "at": "1:declare an incident"
+        },
+        {
+          "text": "The phases, on the append-only timeline",
+          "at": "1:follow its phases"
+        },
+        {
+          "text": "What makes a response hold up afterward",
+          "at": "1:see what makes"
+        },
+        {
+          "text": "A governance document's lifecycle",
+          "at": "1:Then you'll move"
+        }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Declaring an incident",
+      "title": "Declaring <span class=\"grad\">an incident</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "The incident beacon",
+          "p": "In the header: declaring is always one click\u00a0away",
+          "tone": "red",
+          "at": "1:incident beacon"
+        },
+        {
+          "k": "Two permissions",
+          "p": "declare-incident to open one, respond-incident to work\u00a0it",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "A reference",
+          "p": "In the form INC-YYYY-NNN",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "A severity",
+          "p": "Critical, high, medium or\u00a0low",
+          "tone": "cyan",
+          "at": "3:a severity"
+        }
+      ],
+      "note": {
+        "html": "A declared, tracked event, with an <b>append-only timeline</b> of every response\u00a0action.",
+        "at": "5:An incident in"
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The response timeline",
+      "title": "The response timeline",
+      "figure": {
+        "index": 0,
+        "at": "0:fixed sequence"
+      },
+      "notes": [
+        {
+          "text": "Entries added, never edited or\u00a0deleted",
+          "at": "1:Entries are added"
+        },
+        {
+          "text": "The phases say where the response\u00a0stands",
+          "at": 2
+        },
+        {
+          "text": "Lessons captured before it\u00a0closes",
+          "at": 4
+        },
+        {
+          "text": "The first draft of the\u00a0review",
+          "at": "5:first draft"
+        }
+      ]
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "Evidence, contacts, plans",
+      "title": "What makes a response <span class=\"grad\">hold up afterward</span>",
+      "cols": [
+        {
+          "k": "Evidence with custody",
+          "q": "Who handled it, and when",
+          "p": "Registered, accessed, verified, exported, transferred",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "A call list",
+          "q": "The contacts to reach",
+          "p": "In one place, during a\u00a0response",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "A resource catalog",
+          "q": "Ready in advance",
+          "p": "Response plans, playbooks and\u00a0runbooks",
+          "tone": "violet",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "The starter set",
+        "html": "<b>1</b> response plan, <b>5</b> playbooks and <b>3</b> runbooks ship with the workspace.",
+        "at": "4:a starter set"
+      }
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "Governance documents",
+      "title": "Governance documents and <span class=\"grad\">their lifecycle</span>",
+      "steps": [
+        {
+          "k": "Draft",
+          "p": "Being written, not yet in\u00a0force",
+          "at": "3:Draft"
+        },
+        {
+          "k": "In review",
+          "p": "Out for the approvals it\u00a0needs",
+          "at": "3:In review"
+        },
+        {
+          "k": "Approved",
+          "p": "Signed off, ready to publish",
+          "at": "3:Approved"
+        },
+        {
+          "k": "Published",
+          "p": "In force; this version is\u00a0frozen",
+          "at": 4
+        },
+        {
+          "k": "Retired",
+          "p": "Replaced or withdrawn, kept for the record",
+          "at": "4:And retired"
+        }
+      ],
+      "note": {
+        "html": "You can always show exactly <b>what was in force</b> at a given\u00a0time.",
+        "at": "5:So you can"
+      }
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "The frozen version",
+      "title": "One place, one version, <span class=\"grad\">one export</span>",
+      "items": [
+        {
+          "text": "Published documents print to PDF or Word, from the same governed source",
+          "at": "0:Published documents"
+        },
+        {
+          "text": "One place a policy lives, one version in force, one export",
+          "at": 1
+        },
+        {
+          "text": "A new version is published from the same place",
+          "at": 2
+        },
+        {
+          "text": "The old version is retired, not deleted",
+          "at": 3
+        },
+        {
+          "text": "Editing a published policy starts a new draft",
+          "at": "4:Editing a published"
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Declaring is one click, and gated",
+          "sub": "One permission to open an incident, another to work it",
+          "at": 1
+        },
+        {
+          "text": "The timeline is append-only",
+          "sub": "And evidence carries a custody log",
+          "at": 2
+        },
+        {
+          "text": "Published means frozen",
+          "sub": "Editing it starts a new draft",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Run a response and a document",
+          "sub": "A drill, the phases, evidence, a policy version",
+          "at": "0:then run a response"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; it counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Reporting: ROAR, GROC and\u00a0TrustSignals",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
