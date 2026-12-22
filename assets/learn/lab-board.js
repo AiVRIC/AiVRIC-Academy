@@ -70,6 +70,8 @@
     return [cx + dx * s, cy + dy * s];
   }
   var f1 = function (n) { return Math.round(n * 10) / 10; };
+  // text that would run past its box is set a little narrower: the attributes to add to its <text>
+  var fitText = function (t, per, room) { return String(t || '').length * per > room ? ' textLength="' + room + '" lengthAdjust="spacingAndGlyphs"' : ''; };
 
   // the states in use on the board right now, for the legend
   function legend(board, st) {
@@ -110,7 +112,12 @@
       var a = byId[l.from], b = byId[l.to]; if (!a || !b) return;
       var via = l.via && l.via.length === 2 ? [num(l.via[0]), num(l.via[1])] : null;
       var ac = [a.x + (a.w || W) / 2, a.y + H / 2], bc = [b.x + (b.w || W) / 2, b.y + H / 2], key = st.links[l.id] || 'ok';
-      var p1 = edge(a, via ? via[0] : bc[0], via ? via[1] : bc[1], 3), p2 = edge(b, via ? via[0] : ac[0], via ? via[1] : ac[1], 7);
+      var endPad = 7, lab = stateOf(board, st.nodes[b.id] || 'ok').label;
+      if (lab) {                                        // the label sits over the node's top right corner
+        var pwB = Math.round(lab.length * 6.9 + 16), tip = edge(b, via ? via[0] : ac[0], via ? via[1] : ac[1], endPad);
+        if (tip[1] < b.y && tip[0] > b.x + b.w - pwB - 14 && tip[0] < b.x + b.w - 2) endPad = 17;
+      }
+      var p1 = edge(a, via ? via[0] : bc[0], via ? via[1] : bc[1], 3), p2 = edge(b, via ? via[0] : ac[0], via ? via[1] : ac[1], endPad);
       var d = 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + (via ? ' Q' + via[0] + ' ' + via[1] + ' ' : ' L') + f1(p2[0]) + ' ' + f1(p2[1]);
       var mid = via ? [(p1[0] + 2 * via[0] + p2[0]) / 4, (p1[1] + 2 * via[1] + p2[1]) / 4] : [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
       h += '<g class="lb-link is-' + esc(key) + (changed.links.indexOf(l.id) >= 0 ? ' is-changed' : '') + '"><path d="' + d + '"' +
@@ -123,8 +130,8 @@
         (s.tone === 'alert' ? '<rect class="lb-pulse" x="-5" y="-5" width="' + (w + 10) + '" height="' + (H + 10) + '" rx="17"/>' : '') +
         '<rect class="lb-box" width="' + w + '" height="' + H + '" rx="13"/>' +
         '<circle class="lb-ic" cx="28" cy="28" r="17"/><g class="lb-glyph" transform="translate(16 16)"><path d="' + (ICONS[n.icon] || ICONS.server) + '"/></g>' +
-        '<text class="lb-t" x="54" y="' + (n.sub ? 25 : 33) + '">' + esc(n.label) + '</text>' +
-        (n.sub ? '<text class="lb-s" x="54" y="41">' + esc(n.sub) + '</text>' : '') +
+        '<text class="lb-t" x="54" y="' + (n.sub ? 25 : 33) + '"' + fitText(n.label, 7.3, w - 62) + '>' + esc(n.label) + '</text>' +
+        (n.sub ? '<text class="lb-s" x="54" y="41"' + fitText(n.sub, 5.7, w - 62) + '>' + esc(n.sub) + '</text>' : '') +
         (s.label ? '<g class="lb-pill" transform="translate(' + (w - pw - 8) + ' -10)"><rect width="' + pw + '" height="19" rx="9.5"/><text x="' + pw / 2 + '" y="13.2">' + esc(s.label) + '</text></g>' : '') +
         '</g>';
     });

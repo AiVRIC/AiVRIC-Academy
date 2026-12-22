@@ -357,7 +357,8 @@
   }
   var hitsOf = function (c) { return c.lines.filter(function (l) { return l.hit; }).length; };
   var bucketLabel = function (c, id) { return (c.buckets.filter(function (b) { return b.id === id; })[0] || { label: '' }).label; };
-  var units = function (n, unit) { return n + ' ' + (n === 1 ? unit.replace(/s$/, '') : unit); };   // "1 engineer", "2 engineers"
+  var ONE = { people: 'person', staff: 'member of staff' };
+  var units = function (n, unit) { return n + ' ' + (n === 1 ? ONE[unit] || unit.replace(/s$/, '') : unit); };   // "1 engineer", "2 engineers"
   function readyOf(c, a) {
     if (c.type === 'spot') return a.length === hitsOf(c);
     if (c.type === 'sort' || c.type === 'compose') return a.every(function (v) { return v != null; });
