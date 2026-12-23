@@ -1,0 +1,123 @@
+{
+  "_note": "What is on screen for each numbered section of 02-observability.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (index 0, the only <svg> in observability.html). The lesson's section 4 is split across segments 6 and 7. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 5",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AISignals · Lesson 2",
+      "title": "Observability: tracing models and\u00a0agents",
+      "title_at": 3,
+      "lines": [
+        { "text": "A customer complains about a wrong answer", "sub": "Harbor Group's support assistant", "at": 0 },
+        { "text": "It behaved in testing. And in production?", "at": 1 },
+        { "text": "You cannot secure what you cannot see", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 5",
+      "title": "Observability: tracing models and\u00a0agents",
+      "items": [
+        { "text": "What a trace is", "at": "1:what a trace is" },
+        { "text": "Read tokens, cost and latency", "at": "1:read tokens" },
+        { "text": "Follow a stitched agent trace", "at": "1:follow a stitched" },
+        { "text": "Use session replay to find the real cause", "at": "1:use session replay" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "The trace",
+      "title": "The trace: seeing <span class=\"grad\">one call</span>",
+      "cols": [
+        { "k": "Inputs", "q": "What went in", "tone": "cyan", "at": "1:the inputs" },
+        { "k": "Steps", "q": "What the model or agent\u00a0did", "tone": "violet", "at": "1:the steps" },
+        { "k": "Outputs", "q": "What came out", "tone": "green", "at": "1:and the outputs" }
+      ],
+      "def": { "k": "The atom", "html": "Evaluation <b>scores</b> a trace. A security test <b>produces</b> a trace. The governance record is a story <b>told in traces</b>.", "at": 4 }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Tokens, cost and latency",
+      "title": "The numbers on <span class=\"grad\">every trace</span>",
+      "rows": [
+        { "k": "Tokens", "tag": "The unit", "tone": "cyan", "p": "How much text went in and came out; what models are measured and billed in", "at": 1 },
+        { "k": "Cost", "tag": "Across models", "tone": "amber", "p": "What each call and each feature costs: an expensive prompt, seen before it scales", "at": 2 },
+        { "k": "Latency", "tag": "And the slow tail", "tone": "violet", "p": "How long calls take, at the typical case and at the slow tail", "at": 3 },
+        { "k": "Visible", "tag": "Catch it early", "tone": "green", "p": "Per trace, per feature and over time, while it is still a prototype", "at": 5 }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Stitching an agent together",
+      "title": "One agent run, <span class=\"grad\">one trace</span>",
+      "figure": { "index": 0, "at": 1 },
+      "notes": [
+        { "text": "The steps of one run, in a single trace", "at": "2:stitches the steps" },
+        { "text": "Decisions, tools, results, the answer", "at": "2:what the agent decided" },
+        { "text": "For security as much as debugging", "at": 3 },
+        { "text": "A specific step in a specific trace", "at": "5:a specific step" }
+      ]
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "Session replay",
+      "title": "Session <span class=\"grad\">replay</span>",
+      "steps": [
+        { "k": "Report", "p": "\"It gave a bad answer\"", "at": "0:it gave" },
+        { "k": "Replay", "p": "Inputs, responses and tools, in order", "at": 1 },
+        { "k": "Find", "p": "A tool returned stale data", "at": "4:sees that a tool" },
+        { "k": "Fix", "p": "The real cause, not a guess at the prompt", "at": "4:fixes the real cause" }
+      ],
+      "note": { "html": "A vague report becomes a <b>concrete case</b>: examine, reproduce, build a test.", "at": "4:rather than" }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Protecting what replay shows",
+      "title": "A complete record, under <span class=\"grad\">strict control</span>",
+      "left": {
+        "tag": "A complete record",
+        "k": "Replay shows",
+        "tone": "amber",
+        "at": 0,
+        "items": [
+          { "text": "Real inputs and outputs", "at": "0:real inputs" },
+          { "text": "So it can show real customer data", "at": "0:real customer data" }
+        ]
+      },
+      "right": {
+        "tag": "Strict control",
+        "k": "So it is protected",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "Access is controlled", "at": "1:access is controlled" },
+          { "text": "Sensitive content is redacted", "at": "1:sensitive content" },
+          { "text": "Who can open it, and what they see", "at": "2:who can open it" }
+        ]
+      },
+      "note": { "html": "The mental model: a <b>flight recorder</b>. Observability and privacy, both.", "at": "2:what they see" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "The trace is the atom", "sub": "Evaluation, security tests and governance build on it", "at": 1 },
+        { "text": "Stitching makes an agent auditable", "sub": "A specific step in a specific trace", "at": 2 },
+        { "text": "Replay finds the real cause", "sub": "With access control and redaction", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Read your AI", "sub": "About 45 minutes: a trace, its numbers, an agent, a replay", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Prompt management and\u00a0evaluation", "at": "1:The next lesson" }
+    }
+  }
+}

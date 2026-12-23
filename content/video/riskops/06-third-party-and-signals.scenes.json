@@ -1,0 +1,137 @@
+{
+  "_note": "What is on screen for each numbered section of 06-third-party-and-signals.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 5 shows the lesson's own figure (the first and only <svg> in third-party-and-signals.html), which names only AiVRIC's own apps. No other vendor's product is named or shown. This is the last lesson of the course, and the Platform school continues, so the final card names the next course. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 6 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 6",
+      "title": "Third-party risk, and how the signals arrive",
+      "title_at": 2,
+      "lines": [
+        { "text": "A vendor is in the news for a breach", "at": 0 },
+        { "text": "Do we use them? For what? How exposed are we?", "sub": "Three urgent questions", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 6 of 6",
+      "title": "Third-party risk, and how the signals arrive",
+      "items": [
+        { "text": "What the third-party register holds", "at": 1 },
+        { "text": "A vendor's rating, weighed against its role", "at": "1:how to weigh" },
+        { "text": "How the Signals apps publish into RiskOps", "at": 2 },
+        { "text": "RiskOps as the decide stage and hub", "at": "2:where RiskOps sits" }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "Third-party risk",
+      "title": "Third-party <span class=\"grad\">risk</span>",
+      "rows": [
+        { "k": "Third-party register", "tag": "The vendor list", "tone": "cyan", "p": "The organization's vendors, each assessed, rated and monitored", "at": 2 },
+        { "k": "Before onboarding", "tag": "Assessed", "tone": "green", "p": "When you have the most leverage", "at": "3:A vendor is assessed" },
+        { "k": "In use", "tag": "Watched", "tone": "violet", "p": "A lifecycle, not just a moment", "at": 4 },
+        { "k": "On a cadence", "tag": "Reassessed", "tone": "amber", "p": "And especially when something changes", "at": "4:And it is reassessed" }
+      ]
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Rating and watching vendors",
+      "title": "Rating and <span class=\"grad\">watching vendors</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "A grade and score", "p": "An overall rating and a cyber score, to compare vendors", "tone": "cyan", "at": 2 },
+        { "k": "Specific exposures", "p": "Susceptibility to ransomware; probable loss from a breach", "tone": "amber", "at": 3 },
+        { "k": "Elevated vendors", "p": "Rating or role puts them above the line", "tone": "red", "at": 4 },
+        { "k": "Vendor audits", "p": "The assessments and questionnaires you have run", "tone": "green", "at": "5:vendor audits" }
+      ],
+      "note": {
+        "html": "A rating is <b>an input to a decision</b>, not the decision.",
+        "at": "6:a rating is"
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "How the signals arrive",
+      "title": "How the signals <span class=\"grad\">arrive</span>",
+      "figure": { "index": 0, "at": "3:Instead" },
+      "notes": [
+        { "text": "RiskOps scans nothing itself", "at": "0:RiskOps does not" },
+        { "text": "Signed events, no shared database", "at": "3:signed events" },
+        { "text": "A connection key, from the Sources page", "at": "4:issues a connection key" },
+        { "text": "You can stop a source", "at": "5:and you can stop" }
+      ]
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "The platform's decide stage",
+      "title": "RiskOps as the platform's <span class=\"grad\">decide stage</span>",
+      "cols": [
+        { "k": "Signals apps", "q": "Feed the hub", "p": "Findings and discovered assets.", "tone": "cyan", "at": 1 },
+        { "k": "RiskOps", "q": "Decides, and keeps the record", "p": "Owned risks, treatments, exceptions and tracked remediation.", "tone": "green", "at": "1:RiskOps turns" },
+        { "k": "Vision apps", "q": "Report", "p": "Connect to RiskOps for the posture they report.", "tone": "violet", "at": 2 }
+      ],
+      "def": {
+        "k": "Remediation loop",
+        "html": "A job to AIRE Agentic Mesh, re-tested by independent validation: an item closes <b>on proof rather than assertion</b>.",
+        "at": 3
+      }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Observation to decision",
+      "title": "From observation <span class=\"grad\">to decision</span>",
+      "left": {
+        "tag": "The machine's job",
+        "k": "Ends at the observation",
+        "tone": "cyan",
+        "at": "1:the machine's job",
+        "items": [
+          { "text": "A thousand true things about your estate", "at": "1:the machine's job" },
+          { "text": "None is a decision yet", "at": "1:the machine's job" }
+        ]
+      },
+      "right": {
+        "tag": "The human's job",
+        "k": "Begins at the judgement",
+        "tone": "green",
+        "at": "1:the human's job",
+        "items": [
+          { "text": "Registers, treatments, quantification", "at": "2:the registers" },
+          { "text": "Projects and vendor tracking", "at": "2:the projects" },
+          { "text": "A short list of owned, defensible decisions", "at": "3:a short list" }
+        ]
+      },
+      "note": {
+        "html": "The tool is only as good as <b>the judgement poured into it</b>.",
+        "at": "4:the tool is only"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "A rating is an input, not the decision", "sub": "Weigh it against what the vendor does for you", "at": 1 },
+        { "text": "Findings arrive as signed events", "sub": "Authorized by a connection key", "at": 2 },
+        { "text": "RiskOps is the hub", "sub": "Where observation becomes accountable action", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Vendors and sources", "sub": "About 40 minutes in a RiskOps workspace", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions; answers count toward the certificate", "at": 1 }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Next course: Client Vision for\u00a0Providers",
+        "at": "2:the next course"
+      }
+    }
+  }
+}

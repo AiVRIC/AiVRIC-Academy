@@ -1,0 +1,269 @@
+{
+  "_note": "What is on screen for each numbered section of 05-ai-governance.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds two (OWASP, ISO 42001). Segment 4 shows the lesson's own figure (the first and only <svg> in ai-governance.html). This is the last lesson of the course, and the Platform school continues, so the final card names the next course. Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 5 of 5",
+  "say": [
+    ["OWASP", "oh-wasp"],
+    ["ISO 42001", "ISO forty-two thousand and one"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AISignals \u00b7 Lesson 5",
+      "title": "The AI System Register and governance\u00a0evidence",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "A chatbot. A model in a workflow. An agent with\u00a0tools.",
+          "sub": "Three teams, three AI systems",
+          "at": 0
+        },
+        {
+          "text": "Nobody has the full list",
+          "sub": "AI spreads faster than anyone tracks it",
+          "at": "1:In most organizations"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 5",
+      "title": "The AI System Register and governance\u00a0evidence",
+      "items": [
+        {
+          "text": "The register, discovery and risk tiers",
+          "at": "1:what the register holds"
+        },
+        {
+          "text": "The AI governance lifecycle",
+          "at": "1:Then the AI governance"
+        },
+        {
+          "text": "Evidence mapped to frameworks",
+          "at": "1:the frameworks"
+        },
+        {
+          "text": "What AISignals publishes to RiskOps",
+          "at": "1:and what AISignals"
+        }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "The AI System Register",
+      "title": "The AI System <span class=\"grad\">Register</span>",
+      "cols": [
+        {
+          "k": "Kinds of asset",
+          "q": "More than model names",
+          "p": "System, model, agent, prompt, dataset, tool, MCP\u00a0server.",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Lifecycle",
+          "q": "Each asset has its own",
+          "p": "Discovered, triaged, registered, retired.",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Risk tier",
+          "q": "Focus on high-risk AI",
+          "p": "A help-article chatbot is not an agent that can move\u00a0money.",
+          "tone": "amber",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "AI System Register",
+        "html": "The <b>discovered, risk-tiered inventory</b> of every AI system, model, agent, prompt, dataset and tool an organization\u00a0runs.",
+        "at": 4
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "The AI governance lifecycle",
+      "title": "The AI governance <span class=\"grad\">lifecycle</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:It is a lifecycle"
+      },
+      "notes": [
+        {
+          "text": "Not a one-time review",
+          "at": "0:It is a lifecycle"
+        },
+        {
+          "text": "6 stages, first idea to\u00a0retirement",
+          "at": 1
+        },
+        {
+          "text": "What good AI governance asks\u00a0for",
+          "at": 2
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Two practices that run through it",
+      "title": "Two practices that <span class=\"grad\">run through it</span>",
+      "left": {
+        "tag": "Two-person rule",
+        "k": "For production AI",
+        "tone": "cyan",
+        "at": "0:The first",
+        "items": [
+          {
+            "text": "No one puts a model in front of customers\u00a0alone",
+            "at": 1
+          },
+          {
+            "text": "The control for consequential\u00a0actions",
+            "at": "1:It's the same control"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Guardrail library",
+        "k": "Runtime protections",
+        "tone": "green",
+        "at": 2,
+        "items": [
+          {
+            "text": "Safety, privacy, integrity, compliance",
+            "at": "2:around safety"
+          },
+          {
+            "text": "Starts in monitor mode",
+            "at": 3
+          },
+          {
+            "text": "Switched to enforce once trusted",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "<b>Understand before you enforce</b>, as with the MCP\u00a0policy.",
+        "at": "4:That's the same"
+      }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "Evidence and the frameworks",
+      "title": "Evidence and the <span class=\"grad\">frameworks</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "OWASP LLM Top 10",
+          "p": "The security of the AI applications",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "NIST AI RMF",
+          "p": "A structured approach to AI risk",
+          "tone": "green",
+          "at": "2:The NIST"
+        },
+        {
+          "k": "EU AI Act",
+          "p": "The regulatory obligations on higher-risk\u00a0AI",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "ISO 42001",
+          "p": "Controls that support an AI management\u00a0system",
+          "tone": "amber",
+          "at": "3:And controls"
+        }
+      ],
+      "note": {
+        "html": "The evidence <b>falls out of the operation</b>: pointing, not\u00a0scrambling.",
+        "at": "5:The evidence falls"
+      }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "Handing off to RiskOps",
+      "title": "Handing off to <span class=\"grad\">RiskOps</span>",
+      "steps": [
+        {
+          "k": "Connection key",
+          "p": "Issued by a RiskOps workspace",
+          "at": "2:A RiskOps workspace"
+        },
+        {
+          "k": "Configure",
+          "p": "AISignals is set up with the\u00a0key",
+          "at": "2:and AISignals is configured"
+        },
+        {
+          "k": "Publish",
+          "p": "Assets and findings flow to\u00a0RiskOps",
+          "at": "2:From then on"
+        },
+        {
+          "k": "Decide",
+          "p": "In RiskOps, with every other\u00a0risk",
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "Discovering an AI system is <b>not the same as approving it</b>.",
+        "at": "5:Discovering"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "You cannot govern what you do not know you run",
+          "sub": "The register: a discovered, risk-tiered inventory",
+          "at": 1
+        },
+        {
+          "text": "Evidence falls out of the operation",
+          "sub": "Running AI well is what shows it is governed",
+          "at": 2
+        },
+        {
+          "text": "Discovery is not approval",
+          "sub": "AISignals senses and publishes; RiskOps decides",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Govern your AI",
+          "sub": "About 40 minutes in a demo or your own workspace",
+          "at": "0:then spend"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; answers count toward the certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Course complete",
+        "title": "Next course: Enterprise Vision\u00a0Administration",
+        "at": "3:the next course"
+      }
+    }
+  }
+}

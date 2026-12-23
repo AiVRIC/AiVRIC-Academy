@@ -1,0 +1,111 @@
+Cold open
+
+A team stood up a chatbot. Another wired a model into a workflow. A third gave an agent some tools.
+
+And nobody has the full list. In most organizations, AI has spread faster than anyone has tracked.
+
+You cannot govern what you do not know you are running. This lesson is about that inventory, and the evidence a program has to produce.
+
+
+Introduction
+
+Welcome back to the last lesson of AISignals: AI Security & Observability. The last lesson covered AI security checks and MCP governance. This one is about the AI System Register and governance evidence.
+
+You'll see what the register holds, and why discovery and risk tiers matter. Then the AI governance lifecycle, the frameworks the evidence maps to, and what AISignals publishes to RiskOps.
+
+
+The AI System Register
+
+Start with the AI System Register. It is an inventory of every AI system the organization runs, built partly by discovery. So it reflects reality, rather than what someone remembered to write down.
+
+The register holds more than model names. It distinguishes the kinds of AI asset: an AI system, a model, an agent, a prompt, a dataset, a tool, an MCP server. They carry different risks, and need different handling.
+
+Each asset moves through a lifecycle of its own: from discovered to triaged, registered, and eventually retired.
+
+And each carries a risk tier. So you focus governance on the high-risk AI, rather than spreading equal attention across a chatbot that suggests help articles and an agent that can move money.
+
+The inventory is the foundation. You cannot set a policy for AI you do not know exists, cannot review it, and cannot prove to a regulator that it is controlled.
+
+Many AI governance efforts stall right here, at a register that was built once by hand, and was out of date within a month. Discovery is what keeps the foundation honest.
+
+
+The AI governance lifecycle
+
+Next, the AI governance lifecycle. Governing AI is not a one-time review. It is a lifecycle that a system travels, from the first idea to retirement.
+
+There are six stages. Intake. Evaluation, with red-teaming. Deployment, with guardrails. Monitoring. Periodic review. And retirement.
+
+AISignals supports that lifecycle. And knowing its stages tells you what good AI governance actually asks for.
+
+
+Two practices that run through it
+
+Two practices run through that lifecycle. The first is a two-person rule for production AI.
+
+No single individual puts a model in front of customers alone. It's the same control serious systems have always used for consequential actions.
+
+The second is a guardrail library. It provides the runtime protections a deployed system runs behind: around safety, privacy, integrity and compliance.
+
+A new guardrail starts in a monitor mode. So you see what it would catch, before it blocks anything.
+
+It is only switched to enforce once you trust it. That's the same understand-before-you-enforce discipline as the MCP policy in the last lesson.
+
+
+Evidence and the frameworks
+
+Now, evidence. A governance program has to be able to prove itself: to a regulator, a customer or an auditor.
+
+AISignals turns the observability and testing it already does into evidence, mapped to the frameworks that matter for AI.
+
+The OWASP LLM Top Ten, for the security of the AI applications. The NIST AI Risk Management Framework, for a structured approach to AI risk.
+
+The EU AI Act, for the regulatory obligations on higher-risk AI. And controls that support an ISO 42001 AI management system.
+
+The work you do to run AI well, the tracing, the evaluation, the red-teaming and the register, is the same work that answers one question. Can you show us your AI is governed?
+
+So this is not a separate compliance exercise. The evidence falls out of the operation, exported as reports a reviewer can read.
+
+That is the difference between scrambling and pointing.
+
+
+Handing off to RiskOps
+
+Last, the handoff to RiskOps. AISignals senses and publishes. It does not decide.
+
+The AI it discovers, and the risks it detects, are published to RiskOps, the platform's decision system of record, as assets and findings.
+
+A RiskOps workspace issues a connection key, and AISignals is configured with it. From then on, the AI systems AISignals discovers flow into RiskOps, to be governed alongside every other kind of risk.
+
+The decision about whether an AI system is acceptable, and the record of that decision, lives where all the organization's risk decisions live.
+
+A governance capability that AISignals carries today, such as its AI-management control library, is planned to move to RiskOps over time. So AISignals stays focused on sensing AI, and RiskOps remains the single place decisions are made.
+
+One caution. Discovering an AI system is not the same as approving it. Finding and inventorying a model does not mean anyone has decided it is acceptable to run.
+
+That decision is made in RiskOps. Keep the observation and the decision distinct.
+
+
+Recap
+
+Three things to take with you.
+
+You cannot govern what you do not know you are running. The register is a discovered, risk-tiered inventory.
+
+Evidence falls out of the operation. The work you do to run AI well is the work that shows it is governed.
+
+And discovery is not approval. AISignals senses and publishes. The decision is made in RiskOps.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty minutes with AISignals, in a demo or your own workspace.
+
+Read the register, place a system, stage a guardrail, map to a framework and trace the handoff.
+
+Then take the knowledge check. When you've completed all five lessons and scored eighty percent across the knowledge checks, sign in to claim your certificate.
+
+After your certificate, the next course in the Platform school is Enterprise Vision Administration.
+
+AISignals watches the AI you run, and tests it against the ways AI goes wrong. Now you can turn what it finds into a governed program.
+
+Thank you for learning with me.
