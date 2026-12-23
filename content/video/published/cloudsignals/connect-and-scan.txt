@@ -1,0 +1,109 @@
+Cold open
+
+Harbor Group is about to connect its first cloud: one AWS account, for its freight platform.
+
+Suppose a step asks you to grant write or admin access to connect it.
+
+Stop. A posture scanner needs read-only. Over-granting access widens your blast radius, for no benefit.
+
+Connecting the right way is where this lesson starts.
+
+
+Introduction
+
+Welcome back to CloudSignals: Cloud Posture & Compliance. The last lesson covered what CloudSignals is, and how it's organized. This one is about connecting clouds and running scans.
+
+You'll connect an account with read-only access, match each provider to its credential, choose how scans start, and read the ThreatScore as a trend.
+
+
+Connecting a cloud account
+
+Start with connecting a cloud account. Nothing happens in CloudSignals until one is connected.
+
+Connecting is a short wizard on the Cloud Providers page. You choose the provider, add credentials, and test the connection before the first scan runs.
+
+The guiding principle throughout is read-only access. CloudSignals assesses a cloud; it does not change it. So the access you grant is the least it needs to look, never to act.
+
+The pattern is the same for every provider. Grant a read-only identity, hand CloudSignals the way to assume or use it, and confirm the connection before trusting the first scan.
+
+Slow down on the test step, because a connection that half works is worse than one that fails outright.
+
+A test confirms that the credential is valid, and that it can actually read the services CloudSignals needs to assess.
+
+If the identity is missing a permission, the test is where you find out. Not three scans later, when a whole category of findings is quietly empty.
+
+So treat a clean test as the real start of the work. And if a test passes with warnings, widen the read-only role before you rely on the results.
+
+
+The providers
+
+Next, the providers, and what each needs. The credential differs by provider, but the shape is always a scoped, read-only identity.
+
+For Amazon Web Services, CloudSignals assumes a read-only IAM role, protected by an external ID. That's where Harbor Group, the company this course follows, starts.
+
+For Microsoft Azure, it's a service principal with a reader or security-auditor role on the subscription. For Google Cloud, a service account key with security-reviewer and viewer roles.
+
+For Kubernetes, it's a kubeconfig and cluster context with read-only access. And there are more providers, including a digital attack-surface connector that needs only a domain, with no credentials at all.
+
+One habit pays off across all of them. Create the read-only identity specifically for CloudSignals, rather than reusing a role that already exists for something else.
+
+A dedicated identity is easy to reason about, easy to audit, and easy to revoke. A role named for this one purpose tells the next engineer exactly what it is, and why it exists.
+
+
+Three ways a scan starts
+
+Now, running scans. A scan is a run of the checks against a connected account. There are three ways one starts, and each has its place.
+
+Single-run at connection. The first scan fires when you connect an account, so you see posture the same day, without waiting.
+
+On-demand. Run a scan whenever you need fresh results, for example after a fix or before a review.
+
+Scheduled. A recurring scan, commonly daily, so posture stays current without anyone remembering to press the button.
+
+However it starts, each scan runs as an isolated job, sized for the account it's assessing. So one large account's scan does not starve another's.
+
+
+Choosing a cadence
+
+Next, choosing a cadence. It's a small but real decision.
+
+Too infrequent, and posture drifts between scans, so a risky change can sit undetected for days.
+
+Too frequent on a large estate, and you spend effort and cost for little new information. Most cloud configuration does not change hour to hour.
+
+A daily scan is a sensible default for most accounts, with an on-demand scan whenever you've made a change you want to confirm.
+
+Scan activity shows whether a run was triggered by hand or on a schedule. When a result jumps, check first whether a person or the clock triggered the run that surfaced it.
+
+The point of the schedule is to make posture something that maintains itself, so the team's attention goes to the findings rather than to remembering to look.
+
+
+Overview and ThreatScore
+
+Last, Overview and the ThreatScore. Once a scan has run, the Overview page is where you read the result at a glance.
+
+Its headline is the ThreatScore. Here's the definition to keep. The ThreatScore is CloudSignals' severity-weighted posture score for a connected estate, read on Overview.
+
+It's a single number that weighs the findings by severity, so a handful of critical issues are not hidden behind thousands of passing checks.
+
+Like any posture score, it's most useful as a trend.
+
+A ThreatScore that drops after a deployment is a prompt to open the findings and see what changed. It's not a grade to feel bad about.
+
+
+Recap
+
+Three things to take with you.
+
+Read-only in. Grant the least access CloudSignals needs to look, never to act, and test the connection before you trust a scan.
+
+Scans start three ways: at connection, on demand and on a schedule. A daily scan is a sensible default.
+
+And the ThreatScore is a trend. A drop is a prompt to open the findings, not a grade.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then connect and scan in a demo or test workspace: walk the wizard, run a scan on demand, set a daily schedule and read the ThreatScore.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Findings, assets and the attack surface. I'll see you there.
