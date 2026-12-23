@@ -119,7 +119,7 @@ So the provider's power over a client is real, but never invisible. The operator
 **AiVA.**
 Last, a caution. Operating the platform is not the same as owning a workspace's data.
 
-A platform operator can provision and run environments, without that being a licence to read what is inside every workspace.
+A platform operator can provision and run environments, without that being a license to read what is inside every workspace.
 
 The operator surfaces and the audit trails keep the two kinds of power distinct.
 
@@ -178,7 +178,7 @@ Then take the knowledge check: four questions on this lesson. The next lesson is
 | Because operator actions carry weight, they are recorded on their own audit surface, just as actions inside a workspace are | Section 4, first paragraph |
 | A platform operator provisioning an environment, or a provider administrator changing a client's entitlement, is written to an operator audit the same way a workspace action is written to its trail | Section 4, first paragraph; knowledge check 3 |
 | A provider administrator's entry into a client's workspace to do work is recorded on the client's own trail, so the provider's power over a client is real but never invisible; the operator surfaces enforce it | Section 4, first paragraph |
-| Operating the platform is not the same as owning a workspace's data; a platform operator can provision and run environments without that being a licence to read what is inside every workspace; the operator surfaces and the audit trails keep the two kinds of power distinct | Section 4, "Watch out"; knowledge check 4 |
+| Operating the platform is not the same as owning a workspace's data; a platform operator can provision and run environments without that being a license to read what is inside every workspace; the operator surfaces and the audit trails keep the two kinds of power distinct | Section 4, "Watch out"; knowledge check 4 |
 | This matters most in the provider case, where a provider has to be able to assure its clients that provisioning their workspace did not quietly hand the provider a key to read everything in it | Section 4, "Watch out" |
 | "Keep the two kinds of power apart in your own mind" (a summary in the script's words) | Section 4, "Watch out": "keep the two kinds of power distinct" |
 | "In practice": about **thirty** minutes, in a demo or an operator surface you can reach; name the three, map the levels, find the audit | Section 5, first line and steps 1, 2 and 4 |
