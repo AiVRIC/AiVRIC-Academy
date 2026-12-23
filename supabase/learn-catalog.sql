@@ -166,9 +166,10 @@ INSERT INTO public.learn_lessons (course_slug, lesson_slug, position, title, ans
 -- the labs, for lab results and lab badges; strong_pct is the score of a lab's top band
 INSERT INTO public.learn_labs (lab_slug, title, strong_pct, updated_at) VALUES
   ('ir-ransomware', 'Ransomware at 02:14', 85, NOW()),
-  ('bcdr-region-outage', 'The region goes dark', 85, NOW())
+  ('bcdr-region-outage', 'The region goes dark', 85, NOW()),
+  ('ctf-five-flags', 'Five flags at Big Venture', 85, NOW())
 ON CONFLICT (lab_slug) DO UPDATE SET title = EXCLUDED.title, strong_pct = EXCLUDED.strong_pct, updated_at = NOW();
 
-DELETE FROM public.learn_labs WHERE lab_slug NOT IN ('ir-ransomware', 'bcdr-region-outage');
+DELETE FROM public.learn_labs WHERE lab_slug NOT IN ('ir-ransomware', 'bcdr-region-outage', 'ctf-five-flags');
 
 COMMIT;
