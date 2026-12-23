@@ -1,0 +1,105 @@
+Cold open
+
+A tool for cloud. A different tool for endpoints. Another for applications.
+
+Each with its own console, its own data format, and its own idea of what a finding is. And a security team stitching them together by hand.
+
+The Signals model is a deliberate rejection of that sprawl.
+
+That's what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for The Signals Layer.
+
+In this lesson you'll learn what makes an app a Signal app and where it stops, which two are live today, and how a new signal plugs into the same contract.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+What makes an app a Signal
+
+Start with what makes an app a Signal. Across this school you've met two Signal apps, CloudSignals and AISignals, and seen them described the same way: they sense, normalize and publish.
+
+That shared description is not a coincidence. It's a pattern the platform is built around.
+
+A Signal app is any app whose job is to watch one domain of risk, turn what it sees into a consistent shape, and publish it for the rest of the platform to act on.
+
+It senses, and it stops at sensing. It does not decide what the findings mean, or what to do about them.
+
+Here's the definition to keep. A Signal app watches one domain of risk, normalizes what it sees into a consistent shape, and publishes it for the platform to act on, without deciding.
+
+
+A common language
+
+Next, the word normalize. It carries more weight than it first appears.
+
+A cloud misconfiguration and a risky AI behavior are wildly different things in their raw form. One is a setting on a server. The other is a pattern in a model's output.
+
+If each arrived in its own shape, the stages downstream would need special handling for every kind of signal.
+
+Normalization means each Signal app translates its findings into a common language before publishing. So RiskOps can treat a cloud finding and an AI finding as the same kind of object, a finding, and reason about them together.
+
+Every source of risk speaks the same language, and feeds the same decision and reporting stages. That replaces a pile of disconnected tools with one program that happens to have many eyes.
+
+So remember this. That shared shape is the quiet piece of engineering that makes the whole layered model possible.
+
+
+The two live today
+
+Now the two that are live today. Two Signal apps are live and in use, and they cover the two domains most organizations most need watched.
+
+CloudSignals watches the clouds an organization runs. It checks configuration against hundreds of controls, and publishes cloud posture and compliance findings. It's the backbone of most programs.
+
+AISignals watches the AI an organization runs. It observes models and agents, tests them against the ways AI goes wrong, and publishes AI findings and an inventory of AI systems.
+
+These domains would once have needed entirely separate, unrelated tools. In the Signals model they're two instances of the same pattern.
+
+So a program can read cloud posture and AI risk side by side, in one place, decided in one RiskOps and reported in one Vision.
+
+And a leader can prioritize across them, deciding that a critical cloud exposure outranks a medium AI concern this week.
+
+The sameness of the model is what makes the variety of the domains manageable.
+
+
+How a new signal plugs in
+
+Next, how a new signal plugs in. A new Signal app joins the platform the same way the existing ones do, through the same contract.
+
+It publishes its findings, and the assets it discovers, as signed events to RiskOps, authorized by a connection key. Exactly as CloudSignals and AISignals do.
+
+It does not reach into anyone else's database, and nothing reaches into its. It simply becomes another source feeding the decision stage.
+
+Look at the third box in the figure. OTSignals is the signal in build, and the next lesson introduces it.
+
+It's designed to be another set of eyes for the same program, speaking the same language into the same decision and reporting stages.
+
+
+Why the layer can grow
+
+Last, why the layer can grow. Every Signal app does the same job in the same way. So a new one can be added to cover a new domain without changing anything downstream.
+
+RiskOps already knows how to receive published findings. The Vision apps already know how to report on them.
+
+The hard, stable work, deciding and reporting, is done once. Adding coverage is a matter of adding a new sensor that speaks the same language, not of re-architecting the program around it.
+
+That's the single most important thing to carry out of this lesson. Every future expansion of the platform is, for you, a small addition to something you already know, rather than a new product to master.
+
+
+Recap
+
+Three things to take with you.
+
+A Signal app senses, normalizes and publishes. It stops at sensing, and it does not decide.
+
+Two are live today: CloudSignals for the clouds, and AISignals for AI. Two instances of the same pattern.
+
+And a new signal plugs into the same contract: signed events to RiskOps, authorized by a connection key. So the layer grows without the rest of the platform being rebuilt.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about twenty minutes on the exercise: state the job, name the two, trace the contract, and imagine a third.
+
+Then take the knowledge check: four questions on this lesson. The next lesson is OTSignals: in build. I'll see you there.
