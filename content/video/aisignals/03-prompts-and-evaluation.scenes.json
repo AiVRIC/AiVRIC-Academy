@@ -1,0 +1,125 @@
+{
+  "_note": "What is on screen for each numbered section of 03-prompts-and-evaluation.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in prompts-and-evaluation.html). The lesson's section 4 is split across segments 6 and 7. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 5",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AISignals · Lesson 3",
+      "title": "Prompt management and evaluation",
+      "title_at": 3,
+      "lines": [
+        { "text": "A prompt, in a string somewhere", "sub": "Edited in place, with no history", "at": 0 },
+        { "text": "One small wording change", "sub": "Fix a bug, or quietly break a hundred things", "at": 1 },
+        { "text": "Did it change? Did it help?", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 5",
+      "title": "Prompt management and evaluation",
+      "items": [
+        { "text": "Why a prompt is versioned", "at": "1:why a prompt" },
+        { "text": "Approval, rollback and the playground", "at": "1:control a change" },
+        { "text": "A model judge and human annotation", "at": "1:measure quality" },
+        { "text": "Catch regressions before customers do", "at": "1:catch regressions" }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "A prompt is production code",
+      "title": "A prompt is <span class=\"grad\">production code</span>",
+      "rows": [
+        { "k": "Versioning", "tag": "The record", "tone": "cyan", "p": "Every change is a new version, with a record of what changed", "at": 1 },
+        { "k": "History", "tag": "Answerable", "tone": "green", "p": "\"Did someone change the prompt?\" becomes a question you can answer", "at": 3 },
+        { "k": "Harbor Group", "tag": "First check", "tone": "violet", "p": "Odd answers: see which version is live, and what changed in it", "at": 4 },
+        { "k": "The habit", "tag": "Like production", "tone": "amber", "p": "Controlled on the way in, and measured on the way out", "at": 6 }
+      ]
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Approval, rollback, playground",
+      "title": "Experiment, review, release, <span class=\"grad\">roll back</span>",
+      "figure": { "index": 0, "at": 1 },
+      "notes": [
+        { "text": "Playground: real examples, linked to traces", "at": "1:against real examples" },
+        { "text": "Approval gate: reviewed, not shipped on a\u00a0whim", "at": "2:approval gate" },
+        { "text": "Rollback: the last good version, in\u00a0moments", "at": "3:supports rollback" },
+        { "text": "Recoverable, so you can change boldly", "at": 5 }
+      ]
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "Measuring quality",
+      "title": "Measuring <span class=\"grad\">quality</span>",
+      "cols": [
+        { "k": "Model as judge", "q": "Scores outputs against criteria you set", "p": "Scales to volumes a human cannot, and is consistent", "tone": "cyan", "at": 2 },
+        { "k": "Human annotation", "q": "People review a queue and label outputs", "p": "The ground truth a model judge is checked against", "tone": "green", "at": 3 },
+        { "k": "Used together", "q": "Each covers the other's weaknesses", "p": "The judge scores everything; humans calibrate it", "tone": "violet", "at": 4 }
+      ],
+      "def": { "k": "Over time", "html": "A <b>trustworthy, scalable measure</b> of quality rather than a gut feeling.", "at": 5 }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "The regression run",
+      "title": "The dataset <span class=\"grad\">regression run</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "A fixed set of examples", "p": "Representative, and a change is scored against all of them", "tone": "cyan", "at": "0:a fixed set" },
+        { "k": "Catches the quiet break", "p": "Fixing one thing quietly broke another", "tone": "amber", "at": 1 },
+        { "k": "Before release", "p": "Harbor Group runs every change to the assistant against it", "tone": "green", "at": 2 },
+        { "k": "The set grows", "p": "Every real failure becomes a new example in it", "tone": "violet", "at": 3 }
+      ],
+      "note": { "html": "So the same mistake can <b>never ship twice</b>.", "at": 4 }
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Comparing models, trusting scores",
+      "title": "Evidence, <span class=\"grad\">not a verdict</span>",
+      "left": {
+        "tag": "Switching models",
+        "k": "Model comparison",
+        "tone": "cyan",
+        "at": "0:Model comparison",
+        "items": [
+          { "text": "The same examples, through different models", "at": "0:the same examples" },
+          { "text": "Your examples, your criteria", "at": "1:your examples" },
+          { "text": "Not a benchmark unrelated to your use case", "at": "1:a benchmark" }
+        ]
+      },
+      "right": {
+        "tag": "One caution",
+        "k": "A model judge",
+        "tone": "amber",
+        "at": 4,
+        "items": [
+          { "text": "Is itself a model, and can be wrong", "at": "4:itself a model" },
+          { "text": "Calibrate it against human annotation", "at": "4:Calibrate it" },
+          { "text": "Strong evidence to confirm, not an infallible verdict", "at": "5:strong evidence" }
+        ]
+      },
+      "note": { "html": "The same discipline the whole platform asks of <b>AI output</b>.", "at": "5:the same discipline" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "A prompt is production code", "sub": "Version it, review it, keep the ability to roll back", "at": 1 },
+        { "text": "A judge and people, together", "sub": "Each covers the other's weaknesses", "at": 2 },
+        { "text": "Regression before release", "sub": "The score is strong evidence to confirm", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Change and measure", "sub": "About 45 minutes: history, playground, a regression run", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "AI security checks and MCP\u00a0governance", "at": "1:The next lesson" }
+    }
+  }
+}
