@@ -1,0 +1,57 @@
+{
+  "_note": "What is on screen for each numbered section of 03-ai-assistant-incident.md, and when. \"lab\" names the lab whose situation board the board template draws. The board step is the lab's own stage 1 entry step.",
+  "lab": "ai-assistant-incident",
+  "aiva": { "image": "aiva-cover-1" },
+  "lessonLabel": "AI incident tabletop",
+  "segments": {
+    "1": { "template": "hook", "camera": true, "kicker": "Lab briefing · AI incident tabletop", "title": "The assistant said so", "title_at": "2:What you do next",
+      "lines": [
+        { "text": "Thursday, 16:40", "sub": "The duty phone is ringing", "at": 0 },
+        { "text": "Three complaints, one screenshot", "sub": "Three people who misread, or something in the system?", "at": 1 },
+        { "text": "You are the AI governance lead on duty", "at": 2 }
+      ] },
+    "2": { "template": "cards", "camera": 1, "chapter": "Your role", "title": "Big Venture, and <span class=\"grad\">your place in it</span>", "cols": 3,
+      "cards": [
+        { "k": "Big Venture", "p": "Freight software, about 600 people", "tone": "cyan", "at": 1 },
+        { "k": "Ask BV", "p": "About 9,000 conversations a day", "tone": "cyan", "at": 2 },
+        { "k": "The support team", "p": "38 agents take the rest", "tone": "cyan", "at": "2:Two in three" },
+        { "k": "You", "p": "AI governance lead, with the duty phone", "tone": "violet", "at": 3 },
+        { "k": "Yours to decide", "p": "Restricting the assistant, out of hours", "tone": "green", "at": "3:Out of hours" },
+        { "k": "Needs its owner or the COO", "p": "Switching the assistant off", "tone": "amber", "at": 4 }
+      ] },
+    "3": { "template": "board", "chapter": "The situation board", "clock": "Thu 16:40",
+      "views": [
+        { "at": 1, "nodes": ["KB", "PROMPT", "ASSIST", "MODEL"], "pad": 30 },
+        { "at": 2, "nodes": ["ASSIST", "TOOL", "SHIP", "CUST"], "pad": 40 },
+        { "at": 3, "nodes": ["REG", "CHANGE", "R15", "BREACH"], "pad": 40 },
+        { "at": 4, "nodes": ["FORUM", "CUST", "ASSIST", "KB"], "pad": 40 }
+      ],
+      "spots": [
+        { "at": "1:a language model", "until": "1:a prompt", "nodes": ["MODEL"] },
+        { "at": "1:a prompt", "until": "1:and an index", "nodes": ["PROMPT"] },
+        { "at": "1:and an index", "until": 2, "nodes": ["KB"] },
+        { "at": "2:a lookup tool", "until": 3, "nodes": ["TOOL"] },
+        { "at": "3:the AI register", "until": "3:and the risk", "nodes": ["REG"] },
+        { "at": "3:and the risk", "until": 4, "nodes": ["R15"] }
+      ],
+      "steps": [
+        { "at": "4:three complaints", "set": { "CUST": "complaints", "FORUM": "shot" }, "say": "Three customers were charged a fee after Ask BV quoted terms that are not Big Venture's. One posted it." }
+      ] },
+    "4": { "template": "steps", "chapter": "How the lab runs", "title": "How the lab <span class=\"grad\">runs</span>",
+      "steps": [
+        { "k": "Decide", "p": "Every decision is a turn", "at": "0:Every decision" },
+        { "k": "Watch", "p": "The board shows what changed", "at": "0:the board shows" },
+        { "k": "Work the evidence", "p": "Hands-on drills between turns", "at": 1 },
+        { "k": "Count the cost", "p": "Harmful answers, support wait, trust", "at": 2 }
+      ],
+      "note": { "text": "No perfect answers: every option costs something.", "at": 3 } },
+    "5": { "template": "cards", "chapter": "A strong run", "title": "A strong run: <span class=\"grad\">three habits</span>", "cols": 3,
+      "cards": [
+        { "k": "Find out before you take away", "p": "What is the assistant doing?", "tone": "cyan", "at": 1 },
+        { "k": "Contain, and keep the evidence", "p": "At a cost support can carry", "tone": "green", "at": 2 },
+        { "k": "Tell the right people", "p": "In the right order", "tone": "violet", "at": 3 }
+      ],
+      "note": { "html": "Then: an <b>after-action report</b> against the strongest run, turn by turn", "at": 4 } },
+    "6": { "template": "statement", "camera": true, "kicker": "Thursday, 16:40", "html": "Nobody has broken in. The assistant is doing this itself. <b>Take the call.</b>", "sub": { "text": "Start the exercise below this video", "at": 1 } }
+  }
+}
