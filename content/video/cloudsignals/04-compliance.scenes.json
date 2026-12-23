@@ -1,0 +1,292 @@
+{
+  "_note": "What is on screen for each numbered section of 04-compliance.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds three (CIS Benchmarks, MITRE ATT&CK, FedRAMP). Segment 3 shows the lesson's own figure (the first and only <svg> in compliance.html). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 4 of 6",
+  "say": [
+    [
+      "CIS Benchmarks",
+      "C I S Benchmarks"
+    ],
+    [
+      "MITRE ATT&CK",
+      "MITER attack"
+    ],
+    [
+      "FedRAMP",
+      "Fed ramp"
+    ]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "CloudSignals · Lesson 4",
+      "title": "Compliance frameworks and\u00a0TrustSignals",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "SOC 2. GDPR. HIPAA.",
+          "sub": "Three asks from Harbor Group's customers",
+          "at": 0
+        },
+        {
+          "text": "Are you meeting this standard?",
+          "sub": "The same question behind each one",
+          "at": 1
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "Compliance frameworks and\u00a0TrustSignals",
+      "items": [
+        {
+          "text": "Live findings into framework status",
+          "at": "1:how framework status"
+        },
+        {
+          "text": "The framework families it covers",
+          "at": "1:which framework families"
+        },
+        {
+          "text": "Audit schedules and evidence",
+          "at": "1:audit schedules"
+        },
+        {
+          "text": "A trust portal, not raw findings",
+          "at": "1:sharing posture"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "From findings to framework status",
+      "title": "From findings to <span class=\"grad\">framework status</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:A scan produces"
+      },
+      "notes": [
+        {
+          "text": "Checks mapped onto requirements",
+          "at": 1
+        },
+        {
+          "text": "Each requirement: met or not",
+          "at": "1:met or not"
+        },
+        {
+          "text": "Current, not a snapshot",
+          "at": 2
+        },
+        {
+          "text": "One scan, many frameworks",
+          "at": 3
+        }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "What the status claims",
+      "title": "What framework status <span class=\"grad\">claims</span>",
+      "left": {
+        "tag": "It tells you",
+        "k": "Where you meet the standard",
+        "tone": "green",
+        "at": 1,
+        "items": [
+          {
+            "text": "Honestly and continuously",
+            "at": "1:honestly"
+          },
+          {
+            "text": "Where configuration meets the technical requirements",
+            "at": "1:where your cloud"
+          },
+          {
+            "text": "And where it does\u00a0not",
+            "at": "1:and where it does not"
+          }
+        ]
+      },
+      "right": {
+        "tag": "It does not",
+        "k": "Make you certified",
+        "tone": "amber",
+        "at": 2,
+        "items": [
+          {
+            "text": "Policy, process and evidence a tool cannot\u00a0see",
+            "at": "2:policy"
+          },
+          {
+            "text": "Granted by an auditor, not a\u00a0dashboard",
+            "at": "2:granted"
+          },
+          {
+            "text": "The other half: the written\u00a0program",
+            "at": 4
+          }
+        ]
+      },
+      "note": {
+        "html": "The scan alone is <b>a strong, current start</b> on a compliance posture.",
+        "at": "5:The scan alone"
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The frameworks it covers",
+      "title": "The frameworks <span class=\"grad\">it covers</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Security baselines",
+          "p": "The CIS Benchmarks; cloud providers' own best-practice\u00a0sets",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Audit and attestation",
+          "p": "SOC 2, ISO 27001, PCI DSS and HIPAA",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Government and sector",
+          "p": "The NIST families, FedRAMP and sector\u00a0regimes",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Threat-informed",
+          "p": "Mappings such as MITRE ATT&CK",
+          "tone": "amber",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Coverage <b>differs by provider</b>: confirm what is available for your clouds.",
+        "at": "5:Coverage differs"
+      }
+    },
+    "6": {
+      "template": "checklist",
+      "chapter": "Audit schedules and evidence",
+      "title": "Audit schedules <span class=\"grad\">and evidence</span>",
+      "items": [
+        {
+          "text": "Plan reviews ahead on Audit Schedules",
+          "at": 1
+        },
+        {
+          "text": "The evidence: findings, their history, the framework mappings",
+          "at": 2
+        },
+        {
+          "text": "Dated and attributable, straight from the scan",
+          "at": "2:straight from the scan"
+        },
+        {
+          "text": "History: a control has passed across the audit period",
+          "at": 3
+        },
+        {
+          "text": "Gather evidence as controls run, not before fieldwork",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "TrustSignals: sharing safely",
+      "title": "TrustSignals: <span class=\"grad\">sharing posture safely</span>",
+      "rows": [
+        {
+          "k": "Trust portal",
+          "tag": "What it shares",
+          "tone": "cyan",
+          "p": "A branded, curated view of your posture and compliance",
+          "at": 1
+        },
+        {
+          "k": "Managed entity",
+          "tag": "The scope",
+          "tone": "violet",
+          "p": "Who the portal is built for and shared about",
+          "at": "1:scoped"
+        },
+        {
+          "k": "Artifact requests",
+          "tag": "Structured asks",
+          "tone": "green",
+          "p": "A SOC 2 report, a bridge letter, a completed questionnaire",
+          "at": 2
+        },
+        {
+          "k": "You decide",
+          "tag": "Per customer",
+          "tone": "green",
+          "p": "What each one sees: small, recorded decisions",
+          "at": "2:you decide"
+        },
+        {
+          "k": "Watch out",
+          "tag": "Not a live window",
+          "tone": "amber",
+          "p": "A curated, approved view. Raw finding detail stays in the workspace",
+          "at": 4
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Framework status is live",
+          "sub": "One scan answers many frameworks",
+          "at": 1
+        },
+        {
+          "text": "The technical half, not a certificate",
+          "sub": "And coverage differs by provider",
+          "at": 2
+        },
+        {
+          "text": "Share a curated view, not raw findings",
+          "sub": "Plan audits ahead; gather evidence as controls run",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Read and share compliance",
+          "sub": "About 40 minutes in a demo or test workspace",
+          "at": "0:then spend"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; answers count toward the certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "The Vision assistant and the AI\u00a0briefs",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}

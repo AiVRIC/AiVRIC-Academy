@@ -1,0 +1,133 @@
+{
+  "_note": "What is on screen for each numbered section of 01-platform.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 3 uses the lesson's own figure (index 0, the only <svg> in platform.html). The lesson's sections 1 and 2 share segment 3. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Selling AiVRIC · Lesson 1",
+      "title": "The platform in one conversation",
+      "title_at": 3,
+      "lines": [
+        { "text": "“What is it?”", "sub": "Early in a first call, every seller is asked.", "at": 0 },
+        { "text": "Short. True. Simple enough to repeat", "sub": "To a colleague.", "at": 1 },
+        { "text": "Four jobs, and one thing it doesn't do", "at": "2:Can a listener" }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "The four stages of the platform", "at": "2:the four stages" },
+        { "text": "The apps that ship today", "at": "2:the apps that" },
+        { "text": "A two-minute description, without slides", "at": "2:a two-minute" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 3 }
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "What AiVRIC is",
+      "title": "Sense, decide, act, <span class=\"grad\">show</span>",
+      "figure": { "index": 0, "at": "1:each with one job" },
+      "notes": [
+        { "text": "A Signal app stops at sensing", "at": "2:It stops" },
+        { "text": "RiskOps: the hub, the system of record", "at": "2:the hub" },
+        { "text": "Fixes inside limits a person set", "at": "3:inside limits" },
+        { "text": "Not said: compliant, certified, secure", "at": "4:It doesn't say" }
+      ]
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Why the stages matter",
+      "title": "Why the stages matter <span class=\"grad\">to a buyer</span>",
+      "rows": [
+        { "k": "A finding is not a\u00a0decision", "tag": "Deciding has its own record", "tone": "cyan", "p": "A customer can show who accepted a risk, when and why.", "at": 1 },
+        { "k": "The same numbers in every room", "tag": "One set of governed stores", "tone": "green", "p": "The figure in the board report is the one the team worked from.", "at": 2 },
+        { "k": "More coverage, not more tools", "tag": "The same kind of object", "tone": "violet", "p": "A leader can weigh a cloud finding against an AI finding.", "at": 3 },
+        { "k": "Automation with limits", "tag": "Deciding and acting kept apart", "tone": "amber", "p": "Deciding stays in RiskOps; acting is in AIRE Agentic Mesh.", "at": 4 }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The apps today",
+      "title": "The apps, and what each does <span class=\"grad\">today</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "CloudSignals · Signal", "p": "Read-only access to the clouds; scans, and publishes findings", "tone": "cyan", "at": 1 },
+        { "k": "AISignals · Signal", "p": "Watches the AI an organization runs", "tone": "cyan", "at": "1:AISignals" },
+        { "k": "RiskOps · Decide", "p": "The registers; treatments, acceptances, exceptions. The hub", "tone": "green", "at": 2 },
+        { "k": "AIRE Agentic Mesh · Act", "p": "Remediation jobs, under a trust ladder, approval and rollback", "tone": "amber", "at": 3 },
+        { "k": "Enterprise Vision · Show", "p": "The workspace a company runs its own program in", "tone": "violet", "at": 4 },
+        { "k": "Client Vision · Show", "p": "White-label, for service providers; each client\u00a0sealed", "tone": "violet", "at": "4:Client Vision" }
+      ],
+      "note": { "html": "The Vision apps <b>gather nothing themselves</b>. They connect to RiskOps.", "at": "5:The Vision apps" }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Live, or in build",
+      "title": "Live today, or <span class=\"grad\">in build</span>",
+      "left": {
+        "tag": "Live today",
+        "k": "Say what it does",
+        "tone": "green",
+        "at": 1,
+        "items": [
+          { "text": "CloudSignals, AISignals", "at": "1:CloudSignals" },
+          { "text": "RiskOps, AIRE Agentic Mesh", "at": "1:RiskOps" },
+          { "text": "Enterprise Vision, Client Vision", "at": "1:Enterprise Vision" },
+          { "text": "Present tense, and ready to show it", "at": "1:Use the present" }
+        ]
+      },
+      "right": {
+        "tag": "In build",
+        "k": "Say what it is designed to do",
+        "tone": "amber",
+        "at": 2,
+        "items": [
+          { "text": "OTSignals: operational technology", "at": "2:OTSignals" },
+          { "text": "“Not available today”", "at": "2:not available" },
+          { "text": "“Designed to”, never “does”", "at": "3:designed to" },
+          { "text": "No date, not even a rough one", "at": "3:Give no date" }
+        ]
+      },
+      "note": { "html": "Don't let something in build <b>carry a deal</b>.", "at": 4 }
+    },
+    "7": {
+      "template": "steps",
+      "chapter": "The two-minute description",
+      "title": "The <span class=\"grad\">two-minute</span> description",
+      "steps": [
+        { "k": "Their problem", "p": "Found, argued over and reported in different places", "at": "1:One, their problem" },
+        { "k": "The idea", "p": "One chain: sense, decide, act, show", "at": "1:Two, the idea" },
+        { "k": "What ships", "p": "Only the apps that answer this buyer", "at": "2:Three, what ships" },
+        { "k": "The honest edge", "p": "Your auditor still judges; one part in build", "at": "3:Four, the honest" },
+        { "k": "Hand it back", "p": "“Which job is hardest for you today?”", "at": "4:Five, hand it" }
+      ],
+      "note": { "html": "The fourth move is what makes the first three <b>believable</b>.", "at": 5 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Sense, decide, act, show", "sub": "One idea, and one job for each app", "at": 1 },
+        { "text": "Live today, or in build", "sub": "In build: name the status, and give no date", "at": 2 },
+        { "text": "Keep the honest edge", "sub": "The customer runs it; an auditor or a regulator judges it", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Write your two-minute description", "sub": "For one real account. Say it aloud, timed", "at": "0:then write" },
+        { "text": "Take the knowledge check", "sub": "Five questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Who AiVRIC is for", "at": "1:The next lesson" }
+    }
+  }
+}

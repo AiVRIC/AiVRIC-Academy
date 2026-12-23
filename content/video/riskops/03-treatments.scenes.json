@@ -1,0 +1,124 @@
+{
+  "_note": "What is on screen for each numbered section of 03-treatments.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 3 uses the lesson's own figure (index 0, the only <svg> in treatments.html). The lesson's section 1 is split across segments 3 and 4, and its section 3 across segments 6 and 7. POA&M is on screen only; AiVA says \"plan of action and milestones\". Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 3",
+      "title": "Treatments, acceptances and exceptions",
+      "title_at": 3,
+      "lines": [
+        { "text": "An assessed risk, and no decision", "sub": "It sits in the register", "at": 0 },
+        { "text": "The exposure of acceptance", "sub": "Without the accountability", "at": "1:That's the exposure" },
+        { "text": "Only four honest answers", "sub": "Each one goes on the record", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Treatments, acceptances and exceptions",
+      "items": [
+        { "text": "Choose and record one of the four treatments", "at": "1:choose and record" },
+        { "text": "Run an acceptance", "at": "1:run an acceptance" },
+        { "text": "Raise a security exception", "at": "1:raise a security exception" },
+        { "text": "Read a pattern of exceptions as a signal", "at": "1:read a pattern" }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "The four treatments",
+      "title": "The four ways to <span class=\"grad\">treat a risk</span>",
+      "figure": { "index": 0, "at": "0:four honest answers" },
+      "notes": [
+        { "text": "Mitigate: a project or a POA&M item", "at": 3 },
+        { "text": "Accept: a real decision, not a shrug", "at": 4 },
+        { "text": "Transfer: only the loss is shared", "at": 5 },
+        { "text": "Avoid: stop the activity", "at": 6 }
+      ]
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Every risk ends in one",
+      "title": "Every assessed risk <span class=\"grad\">ends in one</span>",
+      "sub": "Chosen deliberately, and recorded",
+      "rows": [
+        { "k": "No treatment decision", "tag": "Worst of both worlds", "tone": "amber", "p": "An open question, carried without anyone having decided to", "at": 1 },
+        { "k": "Mitigate by reflex", "tag": "Not the heroic one", "tone": "violet", "p": "Doing something feels responsible", "at": 2 },
+        { "k": "A trivial risk", "tag": "At great cost", "tone": "amber", "p": "Mitigating it is worse than accepting it with eyes open", "at": 3 },
+        { "k": "A mature program", "tag": "Uses all four", "tone": "green", "p": "Why this one is carried, that one transferred, another simply stopped", "at": 5 }
+      ]
+    },
+    "5": {
+      "template": "checklist",
+      "chapter": "The acceptance workflow",
+      "title": "The <span class=\"grad\">acceptance</span> workflow",
+      "items": [
+        { "text": "A justification: why carrying the risk is the right call", "at": "2:a justification" },
+        { "text": "Approved by someone with the authority, not by whoever found it", "at": "2:approved by" },
+        { "text": "Compensating controls: keep the accepted risk from getting worse", "at": "3:compensating controls" },
+        { "text": "An expiry: revisited, rather than permanent by neglect", "at": "3:an expiry" },
+        { "text": "On a date: \"Is this still the right call?\"", "at": "5:is this still" }
+      ]
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Security exceptions",
+      "title": "Acceptance, or <span class=\"grad\">exception?</span>",
+      "left": {
+        "tag": "Acceptance",
+        "k": "\"We will carry this risk\"",
+        "tone": "cyan",
+        "at": "1:An acceptance says",
+        "items": [
+          { "text": "Compensating controls, an expiry, approval", "at": "3:carries compensating" },
+          { "text": "Against a risk", "at": "3:against a risk" }
+        ]
+      },
+      "right": {
+        "tag": "Security exception",
+        "k": "\"We cannot meet this standard right now\"",
+        "tone": "violet",
+        "at": "1:An exception says",
+        "items": [
+          { "text": "An approved, time-limited plan to deviate", "at": "1:approved, time-limited" },
+          { "text": "Compensating controls, an expiry, approval", "at": "3:carries compensating" },
+          { "text": "Against a standard or control", "at": "3:against a standard" }
+        ]
+      },
+      "note": { "html": "A growing pile of exceptions against one standard is a <b>signal</b>.", "at": 5 }
+    },
+    "7": {
+      "template": "columns",
+      "chapter": "Keeping an exception honest",
+      "title": "What keeps an exception <span class=\"grad\">honest</span>",
+      "cols": [
+        { "k": "The gap", "q": "\"We cannot encrypt this data store this quarter\"", "p": "Not the end of the sentence", "tone": "amber", "at": 1 },
+        { "k": "Instead", "q": "The compensating control", "p": "Restricting network access, adding monitoring, or shortening retention", "tone": "cyan", "at": 2 },
+        { "k": "The trade", "q": "Bounded and defensible", "p": "A temporary gap in one control, held in check by others, with a date to close it", "tone": "green", "at": 3 }
+      ],
+      "def": { "k": "Watch out", "html": "Neither an acceptance nor an exception should ever be the <b>quiet default</b> for work you simply have not done.", "at": 4 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Four treatments, one recorded", "sub": "Mitigate, accept, transfer or avoid", "at": 1 },
+        { "text": "An acceptance expires", "sub": "A justification, an approver and an expiry", "at": 2 },
+        { "text": "Risk, or standard?", "sub": "An acceptance is against a risk; an exception, a standard or control", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Treat three risks", "sub": "About 40 minutes: 3 treatments, 1 acceptance, 1 exception", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Quantification and portfolio\u00a0analytics", "at": "1:The next lesson" }
+    }
+  }
+}
