@@ -1,0 +1,128 @@
+{
+  "_note": "What is on screen for each numbered section of 02-people-and-identity.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (index 0, the only <svg> in people-and-identity.html). The lesson's section 4 is split across segments 6 and 7. No other vendor's product is named or shown: the two sign-in vendors the lesson names are left to the written lesson. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 4",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision Administration · Lesson 2",
+      "title": "People, roles and identity",
+      "title_at": 3,
+      "lines": [
+        { "text": "A contractor has left", "sub": "Their access hasn't", "at": 0 },
+        { "text": "An elevated role, for one incident", "sub": "Never removed", "at": 1 },
+        { "text": "Access that outlived its reason", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 4",
+      "title": "People, roles and identity",
+      "items": [
+        { "text": "Use the built-in roles", "at": "1:built-in roles" },
+        { "text": "Reason about access in permissions", "at": "1:reason about" },
+        { "text": "Scope and time-box assignments", "at": "1:scope and time-box" },
+        { "text": "How people sign in, and how they're brought in", "at": "1:how people sign in" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Users and roles",
+      "title": "The <span class=\"grad\">built-in roles</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Administrator", "p": "Runs the workspace", "tone": "cyan", "at": "1:An Administrator" },
+        { "k": "Security Analyst", "p": "Works the findings and risk", "tone": "green", "at": "1:A Security Analyst" },
+        { "k": "Compliance Officer", "p": "Owns the control and framework work", "tone": "violet", "at": 2 },
+        { "k": "Read-Only", "p": "For people who need to see but not touch", "tone": "amber", "at": "2:Read-Only" }
+      ],
+      "note": { "html": "<b>A role</b> is a named bundle of permissions.", "at": 5 }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "The permission model",
+      "title": "Permissions, and <span class=\"grad\">working authority</span>",
+      "left": {
+        "tag": "Permission flags",
+        "k": "Each a specific capability",
+        "tone": "cyan",
+        "at": "0:permission flags",
+        "items": [
+          { "text": "Manage users", "at": "0:manage users" },
+          { "text": "Manage integrations", "at": "0:manage integrations" },
+          { "text": "Run scans", "at": "0:run scans" },
+          { "text": "See everything", "at": "0:see everything" }
+        ]
+      },
+      "right": {
+        "tag": "Authority",
+        "k": "The authority permissions",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          { "text": "Assign an owner", "at": "1:assign an owner" },
+          { "text": "Set a treatment", "at": "1:set a treatment" },
+          { "text": "Approve an acceptance", "at": "1:approve an acceptance" },
+          { "text": "Declare an incident, manage controls", "at": "1:declare an incident" }
+        ]
+      },
+      "note": { "html": "<b>Working authority</b> commits the organization: grant it most carefully.", "at": "3:working authority" }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Scoped and time-boxed access",
+      "title": "Scoped and <span class=\"grad\">time-boxed access</span>",
+      "figure": { "index": 0, "at": "0:bound to a scope" },
+      "notes": [
+        { "text": "A region, and everything beneath it", "at": 1 },
+        { "text": "Delegate without the keys to the whole estate", "at": 2 },
+        { "text": "Time-boxed: active only for a period", "at": "3:time-boxed" },
+        { "text": "Expires on its own", "at": "4:expires on its own" }
+      ]
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "Identity and sign-in",
+      "title": "Identity and <span class=\"grad\">sign-in</span>",
+      "cols": [
+        { "k": "Sign-in", "q": "The shared identity provider", "p": "Brokers your organization's own sign-in behind it", "tone": "cyan", "at": "0:shared identity provider" },
+        { "k": "Just-in-time provisioning", "q": "On first sign-in", "p": "A matching person, mapped to a role, on a claimed domain", "tone": "green", "at": "2:just-in-time" },
+        { "k": "Invitations", "q": "One by one", "p": "Simple and fine for a small team", "tone": "violet", "at": 3 }
+      ],
+      "def": { "k": "Watch out", "html": "People not appearing on sign-in? <b>Check the domain claim first.</b> It is the usual cause.", "at": "5:If people are not" }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Guardrails",
+      "title": "Two guardrails, and <span class=\"grad\">one thing to plan around</span>",
+      "rows": [
+        { "k": "Local passwords", "tag": "Not the path", "tone": "amber", "p": "Access runs through real organizational identity", "at": 1 },
+        { "k": "Break-glass", "tag": "Emergencies only", "tone": "red", "p": "Tightly limited: the highest level only, and behind a switch", "at": 2 },
+        { "k": "Directory sync", "tag": "Not built", "tone": "violet", "p": "Automated user provisioning through the common standard is not built", "at": 3 },
+        { "k": "Growth in people", "tag": "Instead", "tone": "green", "p": "Just-in-time provisioning and invitations", "at": 4 },
+        { "k": "Every audit asks", "tag": "The question", "tone": "cyan", "p": "Who can do what, and why", "at": "5:who can do what" }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Access is the union of a person's roles", "sub": "A second role only ever adds capability", "at": 1 },
+        { "text": "Grant working authority most carefully", "sub": "Scope and time-box assignments", "at": 2 },
+        { "text": "Sign-in runs through real organizational identity", "sub": "People not appearing? Check the domain claim first", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Run access", "sub": "About 45 minutes: roles, a scoped assignment, time-boxed access", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Signal sources and connectors", "at": "1:The next lesson" }
+    }
+  }
+}
