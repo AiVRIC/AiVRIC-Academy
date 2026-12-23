@@ -1,0 +1,109 @@
+Cold open
+
+You open a new workspace, and the screens aren't empty. There are devices listed.
+
+None of them is real. It's a sample estate: fictional devices, clearly chipped so no one mistakes them for real data.
+
+The moment a real source is connected and synced, the sample estate gives way to your organization's actual posture.
+
+Connecting those sources is an administrator's job. That's this lesson.
+
+
+Introduction
+
+Welcome back to Enterprise Vision Administration. The last lesson covered people, roles and identity. This one is about signal sources and connectors.
+
+You'll connect sources with read-only access, and read the connector registry to tell live from planned. Then you'll set a sync schedule, and learn to state coverage honestly. Think of this video as the map.
+
+
+Connecting the signals
+
+Start with why this is your job. Enterprise Vision reports on posture, but the posture has to come from somewhere.
+
+Until a source is connected, a workspace runs on the sample estate. Getting the right sources connected, with the right access, is the step that turns a set-up workspace into a working program.
+
+The guiding rule is the one from the practitioner course. Sources are granted read-only access, because Enterprise Vision reads posture. It never changes your estate.
+
+For an administrator, that rule is also a reassurance to offer the teams who own the clouds being connected. Granting Enterprise Vision access does not give it the power to change anything, only to look.
+
+That usually turns a nervous conversation about access into a short one.
+
+Here's the definition to keep. A connector is a configured, read-only link from Enterprise Vision to a signal source, such as RiskOps.
+
+
+The connector registry
+
+Next, the connector registry. The connectors available to a workspace are listed in a registry, each with what it brings, and whether it is ready today.
+
+RiskOps is the primary connection, live today. The Signals apps, CloudSignals and AISignals, publish their findings to RiskOps, which aggregates and normalizes them.
+
+So this one connection brings in findings from every Signals app, the full cloud posture included.
+
+Another connector brings device and vulnerability data, extending coverage beyond cloud posture.
+
+Further cloud-security sources are planned, as the platform's data layer grows. And metric sources are feeds that supply specific measures, such as training completion or vulnerability counts, for the program's indicators.
+
+Read the registry honestly. A connector that is planned rather than live is a gap to design around, not a feature to assume.
+
+
+Start with one source
+
+Now, how to plan the connections. A complete picture of posture rarely comes from one place. Cloud posture is the backbone, but device security, training and other signals round it out.
+
+Each connector reflects the same least-privilege principle in its own credentials. Whatever a source needs, it needs only in read-only form.
+
+So grant each connector the minimum it requires and nothing more. That keeps the workspace's reach over the organization's systems as small as the job allows.
+
+A sensible way to plan is to start from the one source that covers the most, usually the connection to RiskOps. Get it connected and syncing cleanly.
+
+Then add the others in order of how much coverage each brings, rather than wiring everything at once and leaving several half-configured.
+
+A program with one source working well is further ahead than one with five sources all nearly connected.
+
+
+Setting a sync schedule
+
+Next, the sync schedule. A connected source is read on a schedule the administrator sets.
+
+The choices run from manual, where a sync happens only when someone asks, through every few hours, to daily or weekly.
+
+Crucially, nothing is synced until a workspace opts in. Connecting a source and choosing to sync it are two steps. So you control both whether, and how often, data flows.
+
+Choosing a cadence is the same trade-off as in CloudSignals. Too infrequent, and posture drifts between syncs. Too frequent on a large estate, and you spend effort for little new information.
+
+Daily is a sound default for most workspaces, with a manual sync available whenever a change needs confirming.
+
+Each sync is stamped with a time. So every figure the program shows carries an honest answer to the question of how fresh it is.
+
+
+Reading coverage honestly
+
+Last, reading coverage honestly, both to yourself and to the people reading the program.
+
+A workspace with one cloud connected, and the rest still to come, has real posture for that cloud and nothing for the others. A report should make that plain.
+
+The provenance chips and as-of times exist for exactly this. Your job is to make sure what is connected matches what the program claims to cover.
+
+A posture score that looks healthy because half the estate is not yet connected is worse than no score, because it misleads.
+
+The honest move is to state coverage alongside the score. And treat closing the coverage gap as a visible item of work, rather than a quiet omission.
+
+So before anyone presents the program as complete, confirm which sources are actually connected and synced. A gap in coverage is a real risk to communicate, not a blank to leave unexplained.
+
+
+Recap
+
+Three things to take with you.
+
+Sources are granted read-only access. Enterprise Vision reads posture, and never changes your estate.
+
+Connecting and syncing are two steps. Nothing syncs until the workspace opts in, and daily is a sound default.
+
+And state coverage alongside the score. A planned connector is a gap to design around, not a feature to assume.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty minutes in a workspace you can administer, or a demo: read the registry, set a cadence, and state coverage.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Launch, plans and the audit trail. I'll see you there.
