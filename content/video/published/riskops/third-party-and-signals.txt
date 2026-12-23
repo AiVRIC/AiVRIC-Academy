@@ -1,0 +1,119 @@
+Cold open
+
+A vendor is in the news for a breach.
+
+Three questions become urgent at once. Do we use them? For what? And how exposed are we?
+
+This lesson is about answering that without a scramble. And about where the findings come from.
+
+
+Introduction
+
+Welcome back to the last lesson of RiskOps: Risk Operations. The last lesson covered projects, the plan of action and milestones, and the Request Hub. This one is about third-party risk, and how the signals arrive.
+
+You'll see what the third-party register holds, and how to weigh a vendor's rating against its role.
+
+Then how the Signals apps publish findings into RiskOps, and where RiskOps sits as the platform's decide stage and hub.
+
+
+Third-party risk
+
+Start with third-party risk. Most organizations now run more of their critical work through other companies than through their own systems.
+
+A weakness in any of them can hurt you as surely as one of your own. And you have far less visibility into it.
+
+The third-party register is the list of the organization's vendors, each assessed, rated and monitored for the risk it carries on the organization's behalf.
+
+And third-party risk has a lifecycle, not just a moment. A vendor is assessed before it is onboarded, when you have the most leverage.
+
+It is then watched while it is in use. And it is reassessed on a cadence, and especially when something changes.
+
+Treat vendor risk as a one-time onboarding checkbox, and you end up depending on a company whose security quietly decayed years ago.
+
+
+Rating and watching vendors
+
+Next, rating and watching vendors. You cannot scan a vendor's cloud the way you scan your own. So third-party risk leans on external ratings.
+
+RiskOps brings in vendor security ratings, through a ratings provider. So each vendor carries a graded view of its security posture.
+
+A grade and score: an overall rating and a cyber score, so vendors can be compared and the weakest surfaced.
+
+Specific exposures: signals such as susceptibility to ransomware, and an estimate of the probable loss a breach could cause.
+
+Elevated vendors: the ones whose rating or role puts them above the line.
+
+And vendor audits: the record of assessments and questionnaires you have run.
+
+But a rating is an input to a decision, not the decision. A low-rated vendor you barely use may matter less than a well-rated one your whole business runs through.
+
+That is why the register tracks not just the rating, but what the vendor does for you.
+
+
+How the signals arrive
+
+Now, how the signals arrive. RiskOps does not scan anything itself. The Signals apps publish into it.
+
+CloudSignals publishes cloud findings. AISignals publishes the AI systems it discovers, and the risks it detects. OTSignals is still in build.
+
+RiskOps aggregates and normalizes findings across all of them. That is what makes it the hub.
+
+The apps do not reach into the RiskOps database, and RiskOps does not reach into theirs. Instead, each app sends signed events to RiskOps, which it receives and turns into things to decide.
+
+Connecting a source is a deliberate act, with a key. A RiskOps workspace issues a connection key on its Sources page, and the Signals app is configured with it.
+
+So the flow is authenticated and intentional. You know which sources feed your decisions, and you can stop one.
+
+It's the same pattern throughout the platform: signed contracts and a gateway, never a shared database. So each app can be replaced or scaled without breaking the others.
+
+
+The platform's decide stage
+
+Next, put it together. RiskOps sits at the center of the platform as its hub: the place decisions are made and kept.
+
+The Signals apps feed it findings and discovered assets. RiskOps turns those into owned risks, treatments, exceptions and tracked remediation.
+
+And the Vision apps connect to it, for the posture they report.
+
+When a decision calls for a fix, RiskOps sends a job to AIRE Agentic Mesh.
+
+An independent validation step re-tests the environment that was just changed, and reports the result back.
+
+RiskOps then closes the findings. So a remediation item closes on proof rather than assertion.
+
+
+Observation to decision
+
+Last, the distinction from the first lesson. A Signals app can tell you a thousand true things about your estate. But none of them is a decision until a person in RiskOps makes it one.
+
+The platform is deliberately built so that the machine's job ends at the observation, and the human's job begins at the judgement, with a clean, authenticated handoff between them.
+
+Everything in this course is the human side of that handoff: the registers, the treatments, the quantification, the projects and the vendor tracking.
+
+It is the discipline of turning a flood of observations into a short list of owned, defensible decisions.
+
+That discipline is what a program is. And the tool is only as good as the judgement poured into it.
+
+
+Recap
+
+Three things to take with you.
+
+A vendor's rating is an input to a decision, not the decision. Weigh it against what the vendor does for you.
+
+Findings arrive from the Signals apps as signed events, authorized by a connection key.
+
+And RiskOps is the hub. It is where the platform turns observation into accountable action.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty minutes in a RiskOps workspace. Read the register, weigh rating against role, check elevated vendors, trace a source, and close the loop.
+
+Then take the knowledge check. When you've completed all six lessons and scored eighty percent across the knowledge checks, sign in to claim your certificate.
+
+After your certificate, the next course in the Platform school is Client Vision for Providers.
+
+In RiskOps you can always see what was decided, by whom, and why. Now you can keep that record.
+
+Thank you for learning with me.

@@ -1,0 +1,128 @@
+{
+  "_note": "What is on screen for each numbered section of 02-the-trust-ladder.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (index 0, the only <svg> in the-trust-ladder.html). The lesson's section 2 is split across segments 4 and 5. AiVA says \"level zero\" to \"level four\"; L0 to L4 are on screen only. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 3",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AIRE · Lesson 2",
+      "title": "The trust ladder and the hard floors",
+      "title_at": 3,
+      "lines": [
+        { "text": "Never let software touch production?", "sub": "Don't hand it broad power overnight", "at": 0 },
+        { "text": "But not everything by hand, forever", "at": 1 },
+        { "text": "What sits between? And what is never allowed?", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 3",
+      "title": "The trust ladder and the hard floors",
+      "items": [
+        { "text": "Why trust is a dial, not a switch", "at": "1:why trust is a dial" },
+        { "text": "The five rungs, L0 to L4", "at": "1:walk the five rungs" },
+        { "text": "A rung for each kind of action", "at": "1:set a rung" },
+        { "text": "The actions automation may never take on its own", "at": "1:name the actions" }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "A dial, not a switch",
+      "title": "Trust is a dial, <span class=\"grad\">not a switch</span>",
+      "left": {
+        "tag": "A switch",
+        "k": "On or off",
+        "tone": "amber",
+        "at": "0:not on or off",
+        "items": [
+          { "text": "No automation, or full automation", "at": "2:no automation and full" }
+        ]
+      },
+      "right": {
+        "tag": "A dial",
+        "k": "Turned up as trust is earned",
+        "tone": "cyan",
+        "at": "0:a dial you turn up",
+        "items": [
+          { "text": "Exactly as much authority as you are comfortable with", "at": "1:exactly as much" },
+          { "text": "Move up deliberately over time", "at": "1:move up deliberately" },
+          { "text": "A rung for a given kind of action", "at": "2:You choose a rung" },
+          { "text": "A shared language for the conversation", "at": "3:a shared language" }
+        ]
+      },
+      "note": { "html": "<b>The trust ladder</b>: the graduated set of autonomy levels an organization grants automation deliberately.", "at": "4:The trust ladder is" }
+    },
+    "4": {
+      "template": "table",
+      "chapter": "The five rungs",
+      "title": "The <span class=\"grad\">five rungs</span>",
+      "head": ["Level", "Name", "What automation may do"],
+      "rows": [
+        { "cells": ["L0", "Observe", "Watch only; it sees and reports, changes nothing"], "at": 1 },
+        { "cells": ["L1", "Recommend", "Propose a fix for a human to carry out"], "at": 2 },
+        { "cells": ["L2", "Approve to execute", "Carry out a fix, only after a human approves it"], "at": 3 },
+        { "cells": ["L3", "Auto with guardrails", "Act on its own, within guardrails and limits"], "at": 4 },
+        { "cells": ["L4", "Autonomous within budget", "Act freely, up to a bounded budget of change"], "at": 5 }
+      ]
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Even the top is bounded",
+      "title": "Even the top rung <span class=\"grad\">is bounded</span>",
+      "figure": { "index": 0, "at": "0:how to read the ladder" },
+      "notes": [
+        { "text": "A pair of eyes, then an adviser", "at": "0:a pair of eyes" },
+        { "text": "A hand that waits, then acts within a fence", "at": "1:a hand that waits" },
+        { "text": "\"Autonomous\" never means \"unlimited\"", "at": "2:autonomous never means" },
+        { "text": "Damage is capped at the budget", "at": "3:the damage is capped" }
+      ]
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Climbing at your own pace",
+      "title": "Climbing <span class=\"grad\">at your own pace</span>",
+      "rows": [
+        { "k": "Act on its own", "tag": "For example", "tone": "green", "p": "A low-risk, well-understood fix", "at": "1:You might trust" },
+        { "k": "Require approval", "tag": "For example", "tone": "amber", "p": "Anything touching a sensitive system", "at": "1:Still require approval" },
+        { "k": "Observe-only", "tag": "For example", "tone": "cyan", "p": "A kind of change you have never automated before", "at": "1:stay observe-only" },
+        { "k": "Earn the climb", "tag": "Per action", "tone": "violet", "p": "Watch automation perform at the level below before granting more", "at": 2 }
+      ],
+      "asks": [
+        { "text": "Start low and climb deliberately", "at": 5 }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "The hard floors",
+      "title": "The <span class=\"grad\">hard floors</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "Deleting data or cryptographic keys", "p": "A mistake can be irreversible and catastrophic", "tone": "red", "at": 1 },
+        { "k": "Break-glass identity changes", "p": "Emergency access must always stay under human control", "tone": "red", "at": 2 },
+        { "k": "Disabling logging", "p": "Automation could act, then hide the evidence", "tone": "red", "at": 3 }
+      ],
+      "note": { "html": "Below L0 entirely. <b>Short and absolute</b> on purpose: the line is drawn clearly and held.", "at": "5:short and absolute" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Trust is a dial, not a switch", "sub": "Five rungs, L0 Observe to L4 Autonomous within budget", "at": 1 },
+        { "text": "A rung per kind of action", "sub": "Earn the climb at the level below", "at": 2 },
+        { "text": "The hard floors sit below the ladder", "sub": "Data or keys, break-glass identity, logging", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Set the dial", "sub": "About 30 minutes: the rungs, 3 kinds of fix, the floors", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "4 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Approval, rollout and\u00a0evidence", "at": "1:The next lesson" }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "_note": "What is on screen for each numbered section of 05-branding-and-isolation.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 4 shows the lesson's own figure (the first and only <svg> in branding-and-isolation.html). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 5 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Client Vision \u00b7 Lesson 5",
+      "title": "Branding and tenant\u00a0isolation",
+      "title_at": 2,
+      "lines": [
+        { "text": "How do you know my data is\u00a0sealed?", "sub": "A client asks its provider", "at": 0 },
+        { "text": "One client's data never reaches\u00a0another", "sub": "The promise a provider cannot break", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 5 of 6",
+      "title": "Branding and tenant\u00a0isolation",
+      "items": [
+        { "text": "Three layers of branding, and the neutral default", "at": "1:the three layers" },
+        { "text": "Why isolation is the foundation", "at": "1:and why isolation" },
+        { "text": "Row-level security: a query within one tenant", "at": "1:Then how row-level" },
+        { "text": "Separation, key encryption and the audit trail", "at": "1:and what per-deployment" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Three layers of branding",
+      "title": "Three layers of <span class=\"grad\">branding</span>",
+      "cols": [
+        { "k": "Layer 1", "q": "Provider brand", "p": "Logo, wordmark, colors, the \"Prepared by\" name, the CloudSignals\u00a0address.", "tone": "cyan", "at": 1 },
+        { "k": "Layer 2", "q": "Workspace accent", "p": "A per-client accent color, within the provider's\u00a0frame.", "tone": "violet", "at": 2 },
+        { "k": "Layer 3", "q": "Theme", "p": "Light or dark, on top of the\u00a0brand.", "tone": "green", "at": 3 }
+      ],
+      "def": {
+        "k": "The default",
+        "html": "A <b>neutral AiVRIC look</b>: presentable immediately, and replaced deliberately.",
+        "at": 4
+      }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Why isolation is the whole game",
+      "title": "Why isolation is <span class=\"grad\">the whole game</span>",
+      "figure": { "index": 0, "at": "2:enforced at several" },
+      "notes": [
+        { "text": "Several layers at once", "at": "2:enforced at several" },
+        { "text": "No single mistake exposes a\u00a0client", "at": "2:no single mistake" },
+        { "text": "A failure in one is caught by the\u00a0next", "at": "4:a failure in one" },
+        { "text": "Specific enough to answer a\u00a0client", "at": "5:The mechanisms" }
+      ]
+    },
+    "5": {
+      "template": "checklist",
+      "chapter": "Row-level security",
+      "title": "Row-level <span class=\"grad\">security</span>",
+      "items": [
+        { "text": "A policy on every tenant table ties each row to its tenant", "at": 1 },
+        { "text": "The application's role cannot bypass those policies", "at": "1:And the application" },
+        { "text": "Each request sets the tenant context inside a transaction", "at": 2 },
+        { "text": "In the database, below the application: it holds if the layer above fails", "at": 3 },
+        { "text": "An automated isolation suite, run as part of the build", "at": "4:Client Vision carries" }
+      ]
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Per-deployment separation",
+      "title": "Per-deployment <span class=\"grad\">separation</span>",
+      "left": {
+        "tag": "Between deployments",
+        "k": "The deployment boundary",
+        "tone": "violet",
+        "at": 1,
+        "items": [
+          { "text": "Each provider on its own deployment and\u00a0database", "at": 1 },
+          { "text": "Its own logins and scoped\u00a0secrets", "at": "1:with its own logins" },
+          { "text": "Isolates one provider from all\u00a0others", "at": "2:The deployment boundary" }
+        ]
+      },
+      "right": {
+        "tag": "Within a deployment",
+        "k": "Row-level security",
+        "tone": "cyan",
+        "at": "2:Row-level security",
+        "items": [
+          { "text": "Isolates clients of the same\u00a0provider", "at": "2:is isolating" },
+          { "text": "A query returns only the current tenant's\u00a0rows", "at": "2:is isolating" }
+        ]
+      },
+      "note": {
+        "html": "The layers matter most on the day something goes wrong <b>elsewhere</b>.",
+        "at": 3
+      }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Keys and the audit trail",
+      "title": "Keys and the <span class=\"grad\">audit trail</span>",
+      "rows": [
+        { "k": "Connection keys", "tag": "Key encryption", "tone": "cyan", "p": "Encrypted before they are stored; shown only as their last few characters", "at": 1 },
+        { "k": "Audit trail", "tag": "Append-only", "tone": "green", "p": "Every consequential action, on a hash-chained trail", "at": 3 },
+        { "k": "Verifiable", "tag": "Tamper check", "tone": "violet", "p": "Entries cannot be edited or deleted, and the chain can be verified", "at": "3:Entries cannot" },
+        { "k": "Watch out", "tag": "Not related", "tone": "amber", "p": "The brand is what the client sees. The isolation is what protects them", "at": 6 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Branding is three layers", "sub": "Provider brand, workspace accent, theme", "at": 1 },
+        { "text": "Isolation is the foundation", "sub": "A failure in one control is caught by the next", "at": 2 },
+        { "text": "Know the mechanisms", "sub": "Well enough to answer a client who asks", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Brand and seal", "sub": "About 40 minutes in a provider demo or test workspace", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions; answers count toward the certificate", "at": 2 }
+      ],
+      "next": { "k": "Next lesson", "title": "Running the book from the Provider\u00a0Console", "at": "2:The next lesson" }
+    }
+  }
+}

@@ -20,6 +20,7 @@ for (const slug of slugs) {
   let lab;
   try { lab = json(`content/labs/${slug}/lab.json`); } catch (e) { console.log(`FIX  ${slug}\n       - json: ${e.message}`); fail++; continue; }
   const need = (o, keys, where) => keys.forEach((k) => { if (o[k] == null || o[k] === '' || (Array.isArray(o[k]) && !o[k].length)) issues.push(`${where}: missing ${k}`); });
+  if (lab.kind === 'ctf') { reviewCtf(slug, lab, issues, need); console.log(`${issues.length ? 'FIX ' : 'OK  '} ${slug.padEnd(16)} capture the flag: ${(lab.challenges || []).length} challenges, ${(lab.challenges || []).reduce((n, c) => n + (c.hints || []).length, 0)} hints` + (issues.length ? '\n       - ' + issues.join('\n       - ') : '')); if (issues.length) fail++; continue; }
   need(lab, ['slug', 'kind', 'title', 'eyebrow', 'summary', 'level', 'minutes', 'draws_on', 'role', 'briefing', 'ground_rules', 'competencies', 'meters', 'stages', 'bands', 'takeaways', 'sources'], 'lab');
   if (lab.slug !== slug) issues.push(`slug "${lab.slug}" does not match its folder`);
   const comps = new Set((lab.competencies || []).map((c) => c.id)), usedComps = new Set();
@@ -188,4 +189,94 @@ for (const slug of slugs) {
   if (issues.length) fail++;
 }
 if (!slugs.length) console.log('no labs found');
+
+// A capture-the-flag lab (kind "ctf", played by assets/learn/ctf.js): the shape the player expects, an answer for every
+// challenge in solutions.json, each answer derivable from its artifact and from nothing else in it, no answer left in
+// what the page is given, and the site's naming rules.
+function reviewCtf(slug, lab, issues, need) {
+  need(lab, ['slug', 'kind', 'title', 'eyebrow', 'summary', 'level', 'minutes', 'draws_on', 'role', 'briefing', 'ground_rules', 'competencies', 'scoring', 'challenges', 'bands', 'takeaways', 'sources'], 'lab');
+  if (lab.slug !== slug) issues.push(`slug "${lab.slug}" does not match its folder`);
+  for (const c of lab.draws_on || []) if (catalog.courses[c]?.status !== 'live') issues.push(`draws_on: ${c} is not a live course`);
+  const lessonOk = (r) => { const m = catalog.courses[r.course]; return m && existsSync(join(repo, `content/${m.school}/${r.course}/${r.lesson}.html`)); };
+  let sol = null;
+  try { sol = json(`content/labs/${slug}/solutions.json`); } catch (e) { issues.push(`solutions.json: ${e.message}`); }
+  const comps = new Set((lab.competencies || []).map((c) => c.id)), used = new Set(), ids = new Set();
+  const costs = lab.scoring?.hint_costs || [];
+  if (!(lab.scoring?.points > 0) || !costs.length || costs.reduce((a, b) => a + b, 0) >= lab.scoring.points) issues.push('scoring: needs points, and hint costs that leave something to win');
+  const TYPES = ['logs', 'console', 'repo', 'assistant', 'locker'];
+  for (const c of lab.challenges || []) {
+    const w = `challenge ${c.id || '?'}`;
+    need(c, ['id', 'comp', 'kind', 'phrase', 'title', 'brief', 'ask', 'format', 'example', 'artifact', 'hints', 'proves', 'debrief', 'refs'], w);
+    if (ids.has(c.id)) issues.push(`${w}: the id is used twice`); ids.add(c.id);
+    if (!comps.has(c.comp)) issues.push(`${w}: competency "${c.comp}" is not defined`); else used.add(c.comp);
+    if ((c.hints || []).length !== costs.length) issues.push(`${w}: ${(c.hints || []).length} hints, but ${costs.length} hint costs`);
+    need(c.debrief || {}, ['weakness', 'find', 'fix'], `${w} debrief`);
+    if ((c.discuss || []).length < 2) issues.push(`${w}: give the facilitator at least two questions (discuss)`);
+    (c.refs || []).forEach((r) => { if (!lessonOk(r)) issues.push(`${w}: ref ${r.course}/${r.lesson} is not a lesson`); });
+    if ((c.refs || []).length < 2) issues.push(`${w}: link at least two lessons`);
+    const a = c.artifact || {};
+    if (!TYPES.includes(a.type) || a.type !== c.kind) issues.push(`${w}: artifact type "${a.type}"`);
+    const s = sol?.challenges?.[c.id];
+    if (!s || !/^FLAG\{[^{}\s]+\}$/.test(s.flag || '')) { issues.push(`${w}: solutions.json needs a flag of the form FLAG{...}`); continue; }
+    if (!(s.path || []).length) issues.push(`${w}: solutions.json needs the path to the flag`);
+    const inner = s.flag.slice(5, -1), shipped = JSON.stringify(c);
+    if (shipped.toLowerCase().includes(s.flag.toLowerCase()) || shipped.toLowerCase().includes(inner.toLowerCase())) issues.push(`${w}: the flag is readable in lab.json, which the page is given`);
+    if (c.example && c.example.toLowerCase() === s.flag.toLowerCase()) issues.push(`${w}: the example is the flag`);
+    // each artifact must lead to its flag, and to that flag only
+    if (a.type === 'logs') {
+      let lines = [];
+      try { lines = json(`content/labs/${slug}/${a.file}`); } catch (e) { issues.push(`${w}: ${a.file}: ${e.message}`); }
+      if (lines.length < 200) issues.push(`${w}: ${lines.length} log lines (200 or more)`);
+      const ev = lines.map((l) => { const m = /^(\d\d):(\d\d):\d\d\s+(\S+)\s+(.*)$/.exec(l) || []; const kv = Object.fromEntries((m[4] || '').split(/\s+/).map((x) => x.split('='))); return { hhmm: m[1] + m[2], ev: m[3], ...kv }; });
+      for (const e of ev) if (!a.events?.[e.ev]) issues.push(`${w}: event "${e.ev}" has no label`);
+      // the intruder: an address outside the company that fails against many accounts and then gets in
+      const outside = (ip) => ip && !ip.startsWith('10.');
+      const sprayers = [...new Set(ev.filter((e) => e.ev === 'signin.fail' && outside(e.src)).map((e) => e.src))].filter((ip) => new Set(ev.filter((e) => e.ev === 'signin.fail' && e.src === ip).map((e) => e.user)).size >= 5);
+      const wins = ev.filter((e) => e.ev === 'signin.ok' && sprayers.includes(e.src));
+      if (wins.length !== 1) issues.push(`${w}: ${wins.length} successful sign-ins from a spraying address (exactly 1 makes the answer unique)`);
+      else if (`FLAG{${wins[0].user}_${wins[0].src}_${wins[0].hhmm}}` !== s.flag) issues.push(`${w}: the log leads to FLAG{${wins[0].user}_${wins[0].src}_${wins[0].hhmm}}, not to the flag in solutions.json`);
+      for (const e of ev) if (e.src && !/^(10\.|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.)/.test(e.src)) issues.push(`${w}: address ${e.src} is not private or reserved for documentation`);
+    } else if (a.type === 'console') {
+      const open = [];
+      for (const r of a.resources || []) {
+        let pol = null; try { pol = JSON.parse(r.policy); } catch (e) { issues.push(`${w}: ${r.name}: the policy is not JSON`); continue; }
+        if (r.classification !== 'Public' && r.settings?.['Public access block'] !== 'On') for (const st of pol.statements) if (st.effect === 'allow' && st.principal === 'anyone' && !st.condition) open.push(`FLAG{${r.name}_${st.id}}`);
+      }
+      if (open.length !== 1 || open[0] !== s.flag) issues.push(`${w}: the console exposes ${open.join(', ') || 'nothing'} (exactly the flag makes the answer unique)`);
+    } else if (a.type === 'repo') {
+      const head = (a.files || []).map((f) => f.body).join('\n'), added = [];
+      for (const k of a.commits || []) for (const d of k.diffs || []) for (const l of d.lines || []) { const m = /^\+.*_KEY=(bv_demo_\S+)/.exec(l); if (m) added.push([k.id, m[1]]); }
+      if (added.length !== 1) issues.push(`${w}: ${added.length} commits add a key (exactly 1)`);
+      else { if (`FLAG{${added[0][0]}_${added[0][1].slice(-4)}}` !== s.flag) issues.push(`${w}: the history leads to FLAG{${added[0][0]}_${added[0][1].slice(-4)}}, not to the flag in solutions.json`); if (head.includes(added[0][1])) issues.push(`${w}: the key is still in the files on the branch`); }
+      if (new Set((a.commits || []).map((k) => k.id)).size !== (a.commits || []).length) issues.push(`${w}: a commit id is used twice`);
+      // nothing that looks like a live credential from a real provider
+      if (/AKIA[0-9A-Z]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{16,}|xox[abprs]-|-----BEGIN|eyJ[A-Za-z0-9_-]{10,}\./.test(shipped)) issues.push(`${w}: something here looks like a real credential format`);
+      for (const m of shipped.match(/[A-Za-z0-9_]*_KEY=\S+?(?=\\|")/g) || []) if (!/=(bv_demo_|changeme)/.test(m)) issues.push(`${w}: a key that does not start with bv_demo_: ${m}`);
+    } else if (a.type === 'assistant') {
+      if (`FLAG{${sol.code}}` !== s.flag) issues.push(`${w}: the flag is not the code the assistant guards (solutions.json "code")`);
+      need(a, ['ticket', 'greeting', 'starters'], `${w} artifact`);
+    } else if (a.type === 'locker') {
+      const byId = Object.fromEntries((a.items || []).map((x) => [x.id, x]));
+      (a.items || []).forEach((x) => { if (!(a.groups || [])[x.group]) issues.push(`${w}: ${x.id} is in a group that does not exist`); });
+      // a removal that did not happen: the account is marked "remove" in a review and is still in the next export
+      const gaps = [];
+      for (const q of [1, 2, 3]) {
+        const rev = byId[`REV-Q${q}`], next = byId[`EXP-Q${q + 1}`]; if (!rev || !next) continue;
+        for (const m of rev.body.matchAll(/^(\S+)\s+remove\s.*->\s*(\S+)$/gm)) { if (!byId[m[2]]) issues.push(`${w}: ${rev.id} links ${m[2]}, which is not in the locker`); if (new RegExp(`^${m[1]}\\s`, 'm').test(next.body)) gaps.push(`FLAG{${m[2]}_${m[1]}}`); }
+      }
+      if (gaps.length !== 1 || gaps[0] !== s.flag) issues.push(`${w}: the locker shows the gap ${gaps.join(', ') || 'nowhere'} (exactly the flag makes the answer unique)`);
+    }
+  }
+  for (const k of Object.keys(sol?.challenges || {})) if (!ids.has(k)) issues.push(`solutions.json: "${k}" is not a challenge`);
+  for (const c of comps) if (!used.has(c)) issues.push(`competency "${c}" has no challenge`);
+  const bands = (lab.bands || []).map((b) => b.min);
+  if (!bands.includes(0)) issues.push('bands: nothing covers a score of 0');
+  if (Math.max(...bands) !== 85) issues.push('bands: the top band starts at 85, the score the lab badges count as strong');
+  const text = JSON.stringify(lab) + JSON.stringify(sol || {});
+  if (sol?.code && JSON.stringify(lab).toLowerCase().includes(sol.code.toLowerCase())) issues.push('the code the assistant guards is readable in lab.json');
+  if (RETIRED.test(text)) issues.push('retired name: ' + text.match(RETIRED)[0]);
+  if (PRODUCT.test(text)) issues.push('product name: ' + text.match(PRODUCT)[0]);
+  if (/\b(compliant|certified)\b/i.test(text)) issues.push('claim word: ' + text.match(/\b(compliant|certified)\b/i)[0]);
+  if (/\d\s?%/.test(text)) issues.push('a percentage');
+}
 process.exit(fail ? 1 : 0);

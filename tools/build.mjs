@@ -6,6 +6,7 @@
 // content/<school>/<course>/<lesson>.html + .json   a written lesson (sections) and its objectives, checks and product bridge
 // A lesson listed in course.json without its .html is shown as "in writing" and not linked.
 // content/labs/<slug>/lab.json   a lab: a simulation played by assets/learn/labs.js, with a situation board drawn by lab-board.js (check with tools/review-labs.mjs)
+//                                 or, with "kind": "ctf", a capture-the-flag lab played by assets/learn/ctf.js; its answers are in solutions.json beside it
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
@@ -60,10 +61,31 @@ const COURSES = Object.keys(catalog.courses).map(course);
 const bySlug = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
 const schoolOf = (c) => catalog.schools.find((s) => s.key === c.school) || { key: c.school, name: c.school };
 
+// A capture-the-flag lab: challenges with a working artifact each, answered by a flag. The flags live in solutions.json,
+// which is not published; the page gets a salted SHA-256 of each one, which assets/learn/ctf.js compares with what the
+// learner types. flagCanon() must stay the same as canon() there.
+const flagCanon = (v) => { const t = String(v).toLowerCase().replace(/[\s:]/g, ''); return /^flag\{.*\}$/.test(t) ? t : `flag{${t}}`; };
+const sha256 = (v) => createHash('sha256').update(v).digest();
+function ctfLab(lab, k) {
+  const sol = json(`content/labs/${k}/solutions.json`);
+  lab.nDecisions = 0; lab.nDrills = 0; lab.nChallenges = lab.challenges.length; lab.salt = sol.salt; lab.solutions = sol;
+  for (const c of lab.challenges) {
+    c.hash = sha256(`${sol.salt}:${c.id}:${flagCanon(sol.challenges[c.id].flag)}`).toString('hex');
+    c.refs = (c.refs || []).filter((r) => bySlug[r.course]).map((r) => {
+      const co = bySlug[r.course], l = co.lessons.find((x) => x.slug === r.lesson);
+      return { title: `${co.short || co.title}: ${l ? l.title : r.lesson}`, url: `${co.url}${r.lesson}/` };
+    });
+    if (c.artifact.file) { c.artifact.lines = json(`content/labs/${k}/${c.artifact.file}`); delete c.artifact.file; }
+    // the value the simulated assistant guards is kept out of plain sight in the page: XORed with a key made from the salt
+    if (c.artifact.type === 'assistant') { const key = sha256(`${sol.salt}:seal`); c.artifact.sealed = Buffer.from(sol.code, 'utf8').map((b, i) => b ^ key[i % key.length]).toString('base64'); }
+  }
+  return lab;
+}
 // Labs: exercises that put several courses to work at once (content/labs/<slug>/lab.json; tools/review-labs.mjs checks them).
 const LABS = (catalog.labs || []).filter((k) => existsSync(join(repo, `content/labs/${k}/lab.json`))).map((k) => {
   const lab = json(`content/labs/${k}/lab.json`);
   lab.url = `labs/${k}/`;
+  if (lab.kind === 'ctf') return ctfLab(lab, k);
   lab.nDecisions = lab.stages.reduce((n, st) => n + st.decisions.length, 0);
   // a reference to a lesson becomes the title and URL the player links to
   lab.nDrills = lab.stages.reduce((n, st) => n + (st.challenges || []).length, 0);
@@ -103,7 +125,7 @@ const drillGuide = (c) => {
           <ol class="lab-g-opts">${rows}</ol>
           <p><b>What to draw out.</b> ${esc(c.debrief)}</p>`;
 };
-const labChips = (lab) => `<span class="lx-chip"><b>${esc(lab.level)}</b></span><span class="lx-chip">About ${lab.minutes} min</span><span class="lx-chip">${lab.nDecisions} decisions</span>${lab.nDrills ? `<span class="lx-chip">${lab.nDrills} hands-on drills</span>` : ''}<span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>`;
+const labChips = (lab) => `<span class="lx-chip"><b>${esc(lab.level)}</b></span><span class="lx-chip">About ${lab.minutes} min</span>${lab.kind === 'ctf' ? `<span class="lx-chip">${lab.nChallenges} challenges</span><span class="lx-chip">${lab.nChallenges} flags</span>` : `<span class="lx-chip">${lab.nDecisions} decisions</span>`}${lab.nDrills ? `<span class="lx-chip">${lab.nDrills} hands-on drills</span>` : ''}<span class="lx-chip is-cyan"><span class="lx-dot"></span>Free</span>`;
 const labCard = (lab, root) => `<a class="lab-card sx-card" href="${root}${lab.url}" data-reveal data-lab-card="${lab.slug}">
             <p class="sx-eyebrow">${esc(lab.eyebrow)}</p>
             <h3>${esc(lab.title)}</h3>
@@ -142,7 +164,7 @@ function navMenus() {
   const labs = school('labs');
   if (labs) menus.push({ key: 'labs', label: 'Labs', k: 'Labs', desc: labs.tagline, all: ['All labs', 'labs/'], cols: 1,
     items: [...LABS.map((l) => ({ key: `lab-${l.slug}`, href: l.url, title: l.title, full: l.title, summary: l.summary, line: l.summary, meta: `${l.eyebrow} · about ${l.minutes} min`, kicker: l.eyebrow,
-      chips: [l.level, `About ${l.minutes} min`, `${l.nDecisions} decisions`, 'After-action report'], lab: l.slug })),
+      chips: [l.level, `About ${l.minutes} min`, l.kind === 'ctf' ? `${l.nChallenges} challenges` : `${l.nDecisions} decisions`, 'After-action report'], lab: l.slug })),
     ...(catalog.labs_planned || []).map((x) => ({ key: null, href: null, title: x.title, full: x.title, summary: x.summary, line: x.summary, meta: 'In development', kicker: x.eyebrow, chips: ['In development'] }))] });
   const paths = school('paths');
   if (paths) menus.push({ key: 'paths', label: 'Paths', k: 'Paths by role', desc: paths.tagline, all: ['All paths', 'paths/'], cols: 2,
@@ -560,6 +582,7 @@ for (const lab of LABS) {
   const sch = catalog.schools.find((s) => s.key === 'labs') || { name: 'Labs', tone: '#ffc46b' };
   const courses = (lab.draws_on || []).map((k) => bySlug[k]).filter((c) => c && c.status === 'live');
   const KIND = { log: 'Log', email: 'Email', chat: 'Chat', ticket: 'Ticket', note: 'Note' };
+  if (lab.kind === 'ctf') { ctfPages(lab, root, sch, courses); continue; }
   const { url, nDecisions, nDrills, terms, ...playable } = lab;
   // AiVA's briefing video, when one is published for this lab (content/video/labs/, key "labs/<slug>"): it leads the
   // written briefing, with its chapters and its transcript. The gate treats it as a video like any other.
@@ -680,6 +703,124 @@ ${(lab.terms || []).length ? `        <h2>Terms the group will need</h2>
         <h2>The debrief</h2>
         <ul>${lab.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <p class="lab-sources"><b>Sources.</b> ${lab.sources.map(esc).join(' · ')}. This exercise is training, not legal advice.</p>
+      </div></section>`,
+  });
+}
+
+/* A capture-the-flag lab: the briefing page that assets/learn/ctf.js plays in place, and its facilitator guide. */
+function ctfPages(lab, root, sch, courses) {
+  const { url, nDecisions, nDrills, nChallenges, solutions, ...rest } = lab;
+  const playable = { ...rest, challenges: lab.challenges.map(({ discuss, ...c }) => c) };
+  const costs = lab.scoring.hint_costs, n = lab.challenges.length;
+  page({
+    path: `${lab.url}index.html`,
+    title: `${lab.title} — ${lab.eyebrow} | AiVRIC Learning`,
+    desc: lab.summary, css: ['labs', 'ctf'], js: ['gate', 'ctf'],
+    data: { lab: playable, root },
+    crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url]],
+    ld: [{ '@type': 'LearningResource', name: lab.title, description: lab.summary, url: SITE + lab.url, isAccessibleForFree: true, timeRequired: `PT${lab.minutes}M`, learningResourceType: 'Hands-on exercise', educationalLevel: lab.level, provider: { '@type': 'Organization', name: 'AiVRIC', url: 'https://aivric.com/' } }],
+    body: `
+      <div id="lab-brief">
+      <section class="sx-hero" aria-labelledby="lx-h1">
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="${root}">AiVRIC Learning</a></li><li><a href="../">${esc(sch.name)}</a></li><li><span aria-current="page">${esc(lab.title)}</span></li></ol></nav>
+        <div class="sx-wrap">
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" data-reveal style="color:${sch.tone}">${esc(lab.eyebrow)}</p>
+            <h1 class="sx-h1" id="lx-h1" data-reveal style="--d:.08s">${esc(lab.title)}</h1>
+            <p class="sx-lede" data-reveal style="--d:.16s">${esc(lab.summary)}</p>
+            <div class="lx-meta" data-reveal style="--d:.2s">${labChips(lab)}</div>
+            <div class="sx-actions" data-reveal style="--d:.24s">
+              <a class="sx-btn sx-btn-primary" href="#lab-app" data-lab-start>Start the challenges <span class="sx-arrow" aria-hidden="true">→</span></a>
+              <a class="sx-btn sx-btn-ghost" href="facilitator/">Facilitator guide</a>
+            </div>
+            <div class="lab-status" data-lab-status></div>
+            <noscript><p>The challenges need JavaScript. The <a href="facilitator/">facilitator guide</a> describes each one, with its solution.</p></noscript>
+          </div>
+        </div>
+      </section>
+      <section class="sx-section" style="padding-top:0">
+        <div class="sx-wrap lab-brief-grid">
+          <div class="lab-brief-body">
+            <p class="lab-role"><b>Your role</b>${esc(lab.role)}</p>
+            <h2>The situation</h2>
+            ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
+            <h2>The five challenges</h2>
+            <ol class="ctf-brief-list">${lab.challenges.map((c, i) => `<li><span aria-hidden="true">${i + 1}</span><div><b>${esc(c.phrase)}</b><p>${esc(c.ask)}</p></div></li>`).join('')}</ol>
+            <h2>Ground rules</h2>
+            <ul class="lab-rules">${lab.ground_rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+            <h2>What the report scores</h2>
+            <ul class="lab-rules">${lab.competencies.map((c) => `<li><b style="color:var(--sx-ink)">${esc(c.label)}.</b> ${esc(c.blurb || '')}</li>`).join('')}</ul>
+          </div>
+          <aside class="lab-side" aria-label="About this lab">
+            <h3>Puts these courses to work</h3>
+            <ul>${courses.map((c) => `<li><a href="${root}${c.url}">${esc(c.title)}</a><small>${esc(schoolOf(c).name)}</small></li>`).join('')}</ul>
+            <h3>How it runs</h3>
+            <ul><li>${n} challenges, in any order</li><li>A working artifact in each: logs, a cloud console, a repository, an assistant, an evidence locker</li><li>A flag to capture and submit in each</li><li>Three hints a challenge, each at a cost</li><li>A debrief after every flag: the weakness, how a defender finds it, how to fix it</li><li>An after-action report you can print</li></ul>
+          </aside>
+        </div>
+      </section>
+      </div>
+      <div id="lab-app" hidden></div>`,
+  });
+  // the facilitator guide. Like the other labs' guides it is a public page that search engines are asked not to list, and
+  // it holds the answers: the route to each flag, folded away until it is opened (and all of them open for printing).
+  // The flags themselves are not printed on any page; they stay in solutions.json.
+  const sol = solutions.challenges;
+  page({
+    path: `${lab.url}facilitator/index.html`,
+    title: `Facilitator guide: ${lab.title} | AiVRIC Learning`,
+    desc: `How to run "${lab.title}" with a team: every challenge, its hints, its solution and what to draw out, on one printable page.`,
+    css: ['labs', 'ctf'], noindex: true,
+    crumbs: [['AiVRIC Learning', ''], [sch.name, 'labs/'], [lab.title, lab.url], ['Facilitator guide', `${lab.url}facilitator/`]],
+    body: `
+      <section class="sx-hero" aria-labelledby="lx-h1">
+        <nav class="sx-crumbs sx-wrap" aria-label="Breadcrumb"><ol><li><a href="../../../">AiVRIC Learning</a></li><li><a href="../../">${esc(sch.name)}</a></li><li><a href="../">${esc(lab.title)}</a></li><li><span aria-current="page">Facilitator guide</span></li></ol></nav>
+        <div class="sx-wrap">
+          <div class="sx-hero-inner">
+            <p class="sx-eyebrow" style="color:${sch.tone}">Facilitator guide</p>
+            <h1 class="sx-h1" id="lx-h1">${esc(lab.title)}</h1>
+            <p class="sx-lede">Everything you need to run these challenges with a group: what each one asks, the hints in order, the solution, and the points to draw out afterwards.</p>
+            <div class="sx-actions lab-print-hide"><a class="sx-btn sx-btn-primary" href="#" onclick="document.querySelectorAll('details.ctf-sol').forEach(function(d){d.open=true});window.print();return false">Print this guide <span class="sx-arrow" aria-hidden="true">→</span></a><a class="sx-btn sx-btn-ghost" href="../">Open the challenges</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="sx-section" style="padding-top:0"><div class="sx-wrap lab-guide">
+        <p class="ctf-spoiler" role="note"><b>This page has the answers.</b> Each solution is folded shut until you open it. If you plan to play the challenges yourself, do that first.</p>
+        <h2>Running it</h2>
+        <ul>
+          <li>Allow ${Math.round(lab.minutes * 1.5 / 15) * 15} minutes for a group: about ${Math.round(lab.minutes / n)} minutes a challenge, and fifteen for the debrief.</li>
+          <li>Pairs work best: one person drives the artifact and the other reads and keeps notes. Mix backgrounds, so that an engineer sits with someone from risk or audit.</li>
+          <li>Each pair opens the <a href="../">challenges</a> on its own screen. Nothing needs installing, and nothing typed there leaves the browser.</li>
+          <li>Let pairs choose their order. Give a hint from this page before a pair takes one on screen, since on-screen hints cost points: ${costs.join(', ')} in turn, from the ${lab.scoring.points} each challenge is worth.</li>
+          <li>Stop after each flag, or at the end, and ask the group how they found it before you show the debrief. The route matters more than the flag.</li>
+          <li>Finish on the questions under each challenge. Turn each "we do not know" into an action with an owner and a date.</li>
+        </ul>
+        <h2>The situation</h2>
+        <p><b>The role.</b> ${esc(lab.role)}</p>
+        ${lab.briefing.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
+        <h2>The challenges</h2>
+        ${lab.challenges.map((c, i) => `<div class="lab-g-stage">
+          <p class="lab-clock"><span>${i + 1} of ${n}</span>${esc(c.phrase)}</p>
+          <h3>${esc(c.title)}</h3>
+          ${c.brief.map((p) => `<p>${esc(p)}</p>`).join('')}
+          <p><b>The task.</b> ${esc(c.ask)} The flag takes the form <code>${esc(c.format)}</code>.</p>
+          <h4>Hints, in order</h4>
+          <ol class="lab-g-opts">${c.hints.map((h, hi) => `<li><b>−${costs[hi]}</b><span>${esc(h)}</span></li>`).join('')}</ol>
+          <details class="ctf-sol"><summary>Solution: the route to the flag</summary>
+            <ol class="ctf-sol-path">${sol[c.id].path.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+            <p><b>The flag.</b> Put what the route found into <code>${esc(c.format)}</code>. The challenge page checks it, so a pair that has the flag will know.</p>
+          </details>
+          <h4>What to draw out</h4>
+          <p><b>The weakness.</b> ${esc(c.debrief.weakness)}</p>
+          <p><b>How a defender finds it.</b> ${esc(c.debrief.find)}</p>
+          <p><b>How to fix it.</b> ${esc(c.debrief.fix)}</p>
+          <h4>Ask the group</h4>
+          <ul class="lab-g-q">${(c.discuss || []).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+          ${c.refs.length ? `<p><b>Lessons that cover it.</b> ${c.refs.map((r) => `<a href="${root}../${r.url}">${esc(r.title)}</a>`).join(' · ')}</p>` : ''}
+        </div>`).join('\n        ')}
+        <h2>The debrief</h2>
+        <ul>${lab.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="lab-sources"><b>Sources.</b> ${lab.sources.map(esc).join(' · ')}. This exercise is training. Use the techniques only on systems you are responsible for or have written permission to test.</p>
       </div></section>`,
   });
 }

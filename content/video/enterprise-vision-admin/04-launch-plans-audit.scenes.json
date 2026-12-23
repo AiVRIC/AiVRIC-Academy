@@ -1,0 +1,124 @@
+{
+  "_note": "What is on screen for each numbered section of 04-launch-plans-audit.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 7 uses the lesson's own figure (index 0, the only <svg> in launch-plans-audit.html). The lesson's section 1 is split across segments 3 and 4, and its section 2 across segments 5 and 6. This is the last lesson of the course, and the Platform school continues, so the final card names the next course. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 4 of 4",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision Administration · Lesson 4",
+      "title": "Launch, plans and the audit\u00a0trail",
+      "title_at": 2,
+      "lines": [
+        { "text": "The AI narratives have stopped", "sub": "Third week of the month", "at": 0 },
+        { "text": "Nothing is broken", "sub": "The monthly AI allowance is reached", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 4",
+      "title": "Launch, plans and the audit\u00a0trail",
+      "items": [
+        { "text": "Walk the eight-step launch guide", "at": "1:eight-step" },
+        { "text": "Manage the AI allowance", "at": "1:manage the AI allowance" },
+        { "text": "Choose whose provider key to use", "at": "1:choose whose" },
+        { "text": "Verify and export the audit trail", "at": "1:Then the audit trail" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "The launch guide",
+      "title": "The launch guide: <span class=\"grad\">steps 1 to 4</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "1 · Welcome", "p": "Orienting to what the workspace is for", "tone": "cyan", "at": "2:Welcome" },
+        { "k": "2 · Say where you stand", "p": "A first read of the organization's starting posture", "tone": "green", "at": "2:Say where you stand" },
+        { "k": "3 · Choose your framework", "p": "The standard the program will answer to first", "tone": "violet", "at": "3:Choose your framework" },
+        { "k": "4 · Let the estate speak", "p": "Connecting a source so real posture appears", "tone": "amber", "at": "3:Let the estate speak" }
+      ]
+    },
+    "4": {
+      "template": "checklist",
+      "chapter": "Ending on a decision",
+      "title": "Steps 5 to 8, and <span class=\"grad\">a first real decision</span>",
+      "items": [
+        { "text": "5 · Say where decisions live: self-managed or governed by RiskOps", "at": "0:Say where decisions live" },
+        { "text": "6 · Be ready to declare: preparing incident response", "at": "1:Be ready to declare" },
+        { "text": "7 · Invite your people: the team, with their roles", "at": "1:Invite your people" },
+        { "text": "8 · Publish a trust page: making posture shareable", "at": "2:Publish a trust page" },
+        { "text": "Then decide: start remediation now, or plan it over the next 90 days", "at": "3:a first real decision" }
+      ]
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "The AI allowance",
+      "title": "The AI <span class=\"grad\">allowance</span>",
+      "rows": [
+        { "k": "Metered", "tag": "Monthly tokens", "tone": "cyan", "p": "An allowance set by the plan, and watched by the system", "at": 1 },
+        { "k": "Warning", "tag": "Running low", "tone": "amber", "p": "Appears as the allowance runs low", "at": "1:A warning" },
+        { "k": "Hard stop", "tag": "At the limit", "tone": "red", "p": "Further AI requests are refused, not silently billed", "at": 2 },
+        { "k": "Predictable", "tag": "By design", "tone": "green", "p": "Know in advance what AI use will cost", "at": 3 },
+        { "k": "Watch out", "tag": "A mid-month stop", "tone": "amber", "p": "Check the allowance first; the fix is more allowance, through the plan", "at": 4 }
+      ]
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Whose AI key",
+      "title": "Whose AI <span class=\"grad\">provider key?</span>",
+      "left": {
+        "tag": "Option 1",
+        "k": "Your own sealed key",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "Your own AI account and agreements", "at": "1:its own AI account" },
+          { "text": "The platform key as a fallback", "at": "1:fallback" },
+          { "text": "Usage on an account you control and can\u00a0govern", "at": "2:sits on an account" }
+        ]
+      },
+      "right": {
+        "tag": "Option 2",
+        "k": "The platform key",
+        "tone": "violet",
+        "at": 3,
+        "items": [
+          { "text": "For a workspace without an AI provider relationship", "at": 3 },
+          { "text": "The full feature set from day one", "at": "3:full feature set" }
+        ]
+      },
+      "note": { "html": "Either way, <b>the metering and the honesty rules apply</b>.", "at": 4 }
+    },
+    "7": {
+      "template": "figure",
+      "chapter": "The audit trail",
+      "title": "The <span class=\"grad\">audit trail</span>",
+      "figure": { "index": 0, "at": "1:append-only" },
+      "notes": [
+        { "text": "Entries are added, never edited or deleted", "at": "1:Entries are added" },
+        { "text": "Hash-chained: tampering would show", "at": 2 },
+        { "text": "A one-click integrity check", "at": 3 },
+        { "text": "A safeguard and a deliverable", "at": "4:a safeguard" }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "The launch ends on a first real decision", "sub": "8 steps, from an empty workspace to a running program", "at": 1 },
+        { "text": "The AI allowance is a hard stop", "sub": "Narratives stopped mid-month? Check the allowance first", "at": 2 },
+        { "text": "The audit trail is append-only and hash-chained", "sub": "Verify its integrity, and export it to your SIEM", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Finish the setup", "sub": "About 35 minutes in a workspace you can administer, or a demo", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions; answers count toward the certificate", "at": 1 }
+      ],
+      "next": { "k": "Course complete", "title": "Next course: Platform\u00a0Administration: Control\u00a0Panel", "at": "2:the next course" }
+    }
+  }
+}

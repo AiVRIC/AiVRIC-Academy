@@ -1,0 +1,107 @@
+Cold open
+
+Your organization has never let software touch its production systems. It's not going to hand it broad power overnight. And it shouldn't.
+
+But it shouldn't be stuck doing everything by hand forever, either.
+
+So what sits between those two extremes? And what is automation never allowed to do on its own?
+
+That's what this lesson is about.
+
+
+Introduction
+
+Welcome back to AIRE Agentic Mesh: Governed Remediation. The last lesson covered what AIRE is: the Act stage, governed first. This one is about the trust ladder and the hard floors.
+
+You'll see why trust is a dial, walk the five rungs, set a rung for each kind of action, and name the actions automation may never take on its own.
+
+
+A dial, not a switch
+
+Start with the central idea of AIRE's governance. Automation's authority is not on or off. It's a dial you turn up as trust is earned.
+
+The trust ladder is the set of rungs between the two extremes. You grant automation exactly as much authority as you're comfortable with, and no more, and move up deliberately over time.
+
+So you don't have to choose between no automation and full automation. You choose a rung, for a given kind of action, that matches how much you trust the automation to get that kind of action right.
+
+The ladder also gives everyone a shared language. Instead of arguing about whether to trust automation at all, a team can agree that a particular kind of fix sits at a particular rung today, and revisit that as evidence accumulates.
+
+Here's the definition to keep. The trust ladder is the graduated set of autonomy levels, from observe-only to autonomous-within-limits, that an organization grants automation deliberately.
+
+
+The five rungs
+
+Now the five rungs. The ladder runs from level zero to level four, each a meaningful step up in what automation may do without a human in the moment.
+
+Level zero is Observe. Automation watches only. It sees and reports, but changes nothing.
+
+Level one is Recommend. It proposes a fix for a human to carry out.
+
+Level two is Approve to execute. It carries out a fix, but only after a human approves it.
+
+Level three is Auto with guardrails. It acts on its own, within defined guardrails and limits.
+
+And level four is Autonomous within budget. It acts freely, up to a bounded budget of change.
+
+
+Even the top is bounded
+
+Next, how to read the ladder. The progression is intuitive. At the bottom, automation is a pair of eyes. One step up, an adviser.
+
+Then a hand that waits for a go-ahead. Then a hand that acts within a fence. And at the top, a trusted operator working to a budget.
+
+Each rung keeps a human meaningfully in control. Even level four is bounded, acting only within a budget a human set. So autonomous never means unlimited.
+
+That budget is what keeps even the most trusted automation honest. If something does go wrong, the damage is capped at whatever the budget allowed, rather than running until a human happens to notice.
+
+That's the difference between a bad day and a disaster.
+
+
+Climbing at your own pace
+
+Now, climbing at your own pace. The ladder is not something you climb once, for everything. The right way to use it is per kind of action.
+
+You might trust automation to act on its own for a low-risk, well-understood fix. Still require approval for anything touching a sensitive system. And stay observe-only for a kind of change you've never automated before.
+
+An organization earns its way up each action's rung by watching automation perform at the level below, and gaining confidence before granting more.
+
+It's how a sensible manager delegates to a new team member. Small, reversible tasks first, with review. Then more autonomy as trust is earned, always keeping the high-stakes decisions close.
+
+The organizations that get automation badly wrong are almost always the ones that skipped the lower rungs. They discovered its failure modes in production rather than in observation.
+
+Starting low and climbing deliberately is not timidity. It's the only responsible way to adopt something this powerful.
+
+
+The hard floors
+
+Last, the hard floors. Some actions are so consequential that no rung of the ladder permits automation to take them alone. They sit below level zero entirely.
+
+There are three. The first is deleting data or cryptographic keys, where a mistake can be irreversible and catastrophic.
+
+The second is break-glass identity changes, the emergency access that must always stay under human control.
+
+The third is disabling logging. An automation that could turn off the very record of what it did is a contradiction no governance can allow.
+
+That one is especially telling. It closes the loophole where automation could act and then hide the evidence.
+
+The hard floors are short and absolute on purpose. A long, negotiable list of exceptions would invite the slow erosion by which never quietly becomes usually not.
+
+So the line is drawn clearly and held. Anything on the wrong side of it stays a human responsibility, no matter how trusted the automation becomes.
+
+
+Recap
+
+Three things to take with you.
+
+Trust is a dial, not a switch. Five rungs, from Observe at level zero to Autonomous within budget at level four.
+
+Set the rung per kind of action, and earn the climb by watching automation perform at the level below.
+
+And the hard floors sit below the ladder: deleting data or keys, break-glass identity changes, and disabling logging. A human must always stand behind those.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes on the exercise: walk the rungs, pick three kinds of fix and choose a different rung for each, and name the hard floors.
+
+Then take the knowledge check: four questions on this lesson. The next lesson is Approval, rollout and evidence. I'll see you there.

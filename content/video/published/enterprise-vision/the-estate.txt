@@ -1,0 +1,109 @@
+Cold open
+
+Harbor Group has just connected Enterprise Vision to RiskOps. The posture score reads: No scan yet.
+
+That isn't a zero. And it doesn't mean posture is perfect.
+
+It usually means the first sync hasn't run.
+
+Once it has, that one sync gives you four ways to read the estate.
+
+
+Introduction
+
+Welcome back to AiVRIC Enterprise Vision. The last lesson covered what Enterprise Vision is, and where it sits in the platform. This one is about the estate.
+
+You'll connect a signal source, and read the posture score and what moved it.
+
+Then you'll tell Assets from Landscape, and triage a threat against what you run. Think of this video as the map.
+
+
+Connecting a signal source
+
+Start with the source. Enterprise Vision shows posture, but it doesn't gather it. Before the estate means anything, you connect a signal source.
+
+The main source is RiskOps. The Signals apps, CloudSignals and AISignals today, publish their findings to RiskOps, which aggregates and normalizes them.
+
+So when Enterprise Vision connects to RiskOps, that one connection brings in findings from every Signals app. Other sources connect on the same page.
+
+That's the Connectors page. Each connector has a level that tells you how much it brings. A posture source like RiskOps brings in the full estate. A narrower feed adds one domain.
+
+Until a source is connected, the workspace runs on a sample estate: fictional devices, stood up so the screens aren't empty, and clearly chipped so no one mistakes them for real posture.
+
+And a connected source that has never synced shows a No scan yet state, not a zero.
+
+
+The posture score
+
+Next, the posture score. It's the organization's headline number: a severity-weighted pass ratio across every check, read for the scope you're standing in.
+
+One formula computes it everywhere. So the number on the home page, on Posture and in the ROAR always agree.
+
+The number is a single score for the scope, with its as-of time. It rolls up from every scanned account beneath the scope you're reading.
+
+The movement is the trend over time, and the specific new findings, resolved findings or newly connected accounts that explain the change since the last read.
+
+The score is useful less as a grade than as a trend. A drop is traced to the findings or accounts behind it, not left as a mystery.
+
+And because the score is scope-aware, a drop in one region doesn't hide inside a healthy company-wide average when you stand in that region.
+
+
+Assets and the landscape
+
+Now, what you actually run. One synced store feeds four views: the posture score, the inventory, the landscape map and the threat view. Two of those pages answer the question.
+
+Assets is the inventory of scanned resources: every cloud resource the source found, with its findings. Find a specific bucket, cluster or database, and the findings attached to it.
+
+Landscape is the estate drawn as a map of accounts, services and regions, each with its pass rate and open findings. You see where the weight of the estate, and of the risk, sits.
+
+The landscape is honest about its own limits. Cloud and account rollups are exact. Service and region footprints are drawn from what has synced, never invented.
+
+And a topology link between workloads appears only when a feed actually carries it. The map never draws a connection it can't see.
+
+
+Threats, triaged
+
+Next, threats. The Threats page brings in external intelligence, so the team works what deserves attention first.
+
+It pulls known-exploited-vulnerability data and security news feeds. Sources include the CISA Known Exploited Vulnerabilities catalog.
+
+But the point isn't the feed. It's the triage. Each item is marked relevant, and why, or dismissed, and why.
+
+A relevant threat can be linked to a risk in the register. Then it stops being news, and becomes tracked work.
+
+Make that call against the inventory you just read on Assets and Landscape. A threat that names a service you don't run is noise for you, however loud it is elsewhere.
+
+The same item can be urgent for one organization and irrelevant to the next. The only way to know which you are is to read it against your own estate, not against the headline.
+
+Triage is where that call gets made and written down. Intelligence that is never triaged is just a feed.
+
+
+Exposure
+
+Last, exposure. Some workspaces also run an Exposure view: an attack graph that joins assets into paths.
+
+It raises a Critical Exposure alert when a known-exploited issue lines up with a reachable asset.
+
+It's a newer capability, switched on by a feature flag. And it keeps a firm rule: an asset identity match that feeds the graph is confirmed by a person, never by the model alone.
+
+Treat exposure as a sharper lens on the same estate, not a separate source of truth.
+
+And here's the definition to keep. The estate is everything the connected signals observe: the resources, their findings, the posture that rolls up from them, and the external threats that bear on them.
+
+
+Recap
+
+Three things to take with you.
+
+One connection to RiskOps brings in findings from every Signals app. And No scan yet is not a zero.
+
+Read the score as a trend, for your scope, and trace what moved it.
+
+Triage threats against what you run, and link the relevant ones to a risk in the register.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then read the estate in the demo workspace: check the source, read the score and its cause, and triage one threat.
+
+Then take the knowledge check. The next lesson is The control baseline and the crosswalk. I'll see you there.
