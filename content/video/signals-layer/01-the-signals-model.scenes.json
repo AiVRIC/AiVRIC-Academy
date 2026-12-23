@@ -1,0 +1,121 @@
+{
+  "_note": "What is on screen for each numbered section of 01-the-signals-model.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 6 uses the lesson's own figure (index 0, the only <svg> in the-signals-model.html); it names only AiVRIC apps and shows OTSignals as \"in build\". The lesson's sections 1 and 3 are each split across two segments. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 2",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Signals Layer · Lesson 1",
+      "title": "The Signals model and how it grows",
+      "title_at": 3,
+      "lines": [
+        { "text": "A tool for cloud. Another for endpoints. Another for applications.", "at": 0 },
+        { "text": "Each with its own idea of what a finding is", "sub": "Stitched together by hand", "at": 1 },
+        { "text": "The Signals model rejects that sprawl", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "What makes an app a Signal app, and where it stops", "at": "1:what makes an app" },
+        { "text": "The two that are live today", "at": "1:which two" },
+        { "text": "How a new signal plugs into the same contract", "at": "1:how a new signal" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What makes an app a Signal",
+      "title": "What makes an app <span class=\"grad\">a Signal</span>",
+      "cols": [
+        { "k": "Sense", "q": "Watch one domain of risk", "p": "It senses, and it stops at sensing", "tone": "cyan", "at": "2:watch one domain" },
+        { "k": "Normalize", "q": "A consistent shape", "p": "Turn what it sees into a consistent shape", "tone": "violet", "at": "2:turn what it sees" },
+        { "k": "Publish", "q": "For the platform to act on", "p": "It does not decide what the findings mean", "tone": "green", "at": "2:publish it" }
+      ],
+      "def": { "k": "A Signal app", "html": "Watches <b>one domain of risk</b>, normalizes what it sees into a consistent shape, and publishes it for the platform to act on, <b>without deciding</b>.", "at": "4:A Signal app watches" }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "A common language",
+      "title": "Normalize: <span class=\"grad\">a common language</span>",
+      "left": {
+        "tag": "Raw form",
+        "k": "Wildly different things",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          { "text": "A cloud misconfiguration: a setting on a server", "at": "1:One is a setting" },
+          { "text": "A risky AI behavior: a pattern in a model's output", "at": "1:The other is" },
+          { "text": "Special handling for every kind of signal", "at": "2:special handling" }
+        ]
+      },
+      "right": {
+        "tag": "Normalized",
+        "k": "The same kind of object: a finding",
+        "tone": "cyan",
+        "at": 3,
+        "items": [
+          { "text": "Each Signal app translates its findings before publishing", "at": "3:translates its findings" },
+          { "text": "RiskOps reasons about them together", "at": "3:reason about them" },
+          { "text": "The same decision and reporting stages", "at": "4:feeds the same" }
+        ]
+      },
+      "note": { "html": "<b>One program</b> that happens to have many eyes.", "at": "4:one program" }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The two live today",
+      "title": "The two <span class=\"grad\">live today</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "CloudSignals", "p": "Watches the clouds an organization runs. Cloud posture and compliance\u00a0findings.", "tone": "cyan", "at": 1 },
+        { "k": "AISignals", "p": "Watches the AI an organization runs. AI findings and an inventory of AI\u00a0systems.", "tone": "violet", "at": 2 }
+      ],
+      "note": { "html": "Side by side, in one place: decided in <b>one RiskOps</b>, reported in <b>one Vision</b>.", "at": "4:side by side" }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "How a new signal plugs in",
+      "title": "How a new signal <span class=\"grad\">plugs in</span>",
+      "figure": { "index": 0, "at": "0:through the same contract" },
+      "notes": [
+        { "text": "The same contract as the live ones", "at": "0:the same contract" },
+        { "text": "Signed events, authorized by a connection\u00a0key", "at": "1:as signed events" },
+        { "text": "No reaching into anyone's database", "at": "2:It does not reach" },
+        { "text": "OTSignals: in build", "at": "3:OTSignals is" }
+      ]
+    },
+    "7": {
+      "template": "statement",
+      "chapter": "Why the layer can grow",
+      "kicker": "Why it grows",
+      "html": "Adding coverage is adding <b>a new sensor</b> that speaks the same language, not <b>re-architecting the program</b>.",
+      "sub": { "text": "For you: a small addition to something you already know.", "at": "3:a small addition" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Sense, normalize, publish", "sub": "A Signal app stops at sensing; it does not decide", "at": 1 },
+        { "text": "Two are live today", "sub": "CloudSignals and AISignals: the same pattern", "at": 2 },
+        { "text": "A new signal, the same contract", "sub": "Signed events to RiskOps, authorized by a connection key", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "See the pattern", "sub": "About 20 minutes: the job, the two, the contract, a third", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "4 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "OTSignals: in\u00a0build", "at": "1:The next lesson" }
+    }
+  }
+}
