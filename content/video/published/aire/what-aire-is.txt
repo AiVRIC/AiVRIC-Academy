@@ -1,0 +1,107 @@
+Cold open
+
+A fix is applied to the wrong resource. A change cascades. An action is taken on a misread signal.
+
+Automation doesn't just make mistakes. It makes them at machine speed and scale.
+
+So how do you let automation act on production, and still account for every change it made?
+
+That's what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for AIRE Agentic Mesh: Governed Remediation.
+
+In this lesson you'll learn where AIRE sits in the platform and what it acts on, why remediation is built governance-first, and how its handoffs with RiskOps keep deciding and acting apart.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+The stage that acts
+
+Start with where AIRE sits. So far this school has covered sensing, with CloudSignals and AISignals, deciding, with RiskOps, and reporting, with the Vision apps.
+
+The stage that remained is the one that actually does something: AIRE Agentic Mesh, the platform's Act stage.
+
+When a decision has been made that a problem should be fixed, AIRE is the part that can carry out the fix. And, crucially, carry it out in a way the organization can defend afterward.
+
+The word that matters most in its description is governed. It's not hard to write automation that changes a cloud configuration.
+
+What's hard is doing so safely, accountably, and within limits a human set. Then automated remediation is a controlled tool, rather than a loaded gun pointed at production.
+
+Here's the definition to keep. AIRE Agentic Mesh is the platform's Act stage: it carries out remediation on a decision, under a governance model designed to make every action safe and defensible.
+
+
+Governance first
+
+Next, why remediation is built governance-first. Letting software change a production system on its own is one of the most consequential things an organization can allow.
+
+AIRE is built the other way round from a naive automation tool. That tool says: here is a powerful engine, be careful.
+
+AIRE starts from: here are the controls, and the power is granted within them. The governance is not a wrapper around the capability. It is the point of the product.
+
+An organization adopts AIRE not because it wants automation, which it could get anywhere. It wants automation it can trust, audit and bound.
+
+So the value AIRE offers is not speed or cleverness. It's letting automation act on production, and still being able to look a regulator, a board or an incident reviewer in the eye, and account for every change it made.
+
+
+The remediation loop
+
+Now where AIRE fits, and its handoffs. AIRE sits downstream of RiskOps.
+
+A decision to remediate something is made in the decision system of record, and AIRE acts on it. It does not decide for itself what should be fixed.
+
+The remediation loop runs like this. When a decision in RiskOps calls for a fix, RiskOps sends a job to AIRE Agentic Mesh, where it enters a remediation queue.
+
+When the fix is complete, an independent validation step re-tests the environment that was just changed, and reports the result back to RiskOps.
+
+RiskOps then closes the findings and updates risk posture in real time. So an item is marked resolved on proof rather than assertion.
+
+This keeps AIRE in its lane: acting on decisions and reporting outcomes, rather than becoming a second place where risk is decided.
+
+
+Why the lanes are kept
+
+Next, why the lanes are kept. That placement is what makes automated remediation safe to add at all.
+
+Suppose the thing that could change production were also the thing that decided what to change. A single compromised or mistaken component could both choose a harmful action and carry it out.
+
+So deciding is kept in RiskOps and acting in AIRE, with an authenticated handoff between them. No one part holds both the judgment and the power to act on it alone.
+
+It's the same reasoning that keeps the person who approves a payment separate from the person who requests it, scaled to automation.
+
+The separation is a structural guarantee that a single failure, whether a bug, a misread signal or an attacker, cannot both decide on a harmful action and carry it out.
+
+
+Available today
+
+Last, available today, adopted deliberately. AIRE Agentic Mesh is available today. The governance model in this course, the trust ladder, the approvals, the evidence, is how it works.
+
+What differs from one organization to the next is not the product but the configuration: which kinds of action are enabled for an environment, and at which rung of the trust ladder each one sits.
+
+That's a choice the organization makes, and changes deliberately.
+
+So before you rely on AIRE to act on something, confirm which actions are enabled for your environment, and at which rung, rather than assume.
+
+One warning. Automated remediation is a capability to adopt deliberately and gradually, starting from the lowest, safest rungs of the trust ladder.
+
+Treat any claim that it's safe to hand automation broad power over production from day one with suspicion. The whole design of AIRE argues the opposite.
+
+
+Recap
+
+Three things to take with you.
+
+AIRE Agentic Mesh is the platform's Act stage. It carries out a fix in a way the organization can defend afterward.
+
+It's built governance-first. The controls come first, and the power is granted within them.
+
+And deciding stays in RiskOps, acting stays in AIRE. Before you rely on it, confirm which actions are enabled for your environment, and at which rung.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about twenty-five minutes on the exercise: place the stage, name the danger, and keep the lanes.
+
+Then take the knowledge check: four questions on this lesson. The next lesson is The trust ladder and the hard floors. I'll see you there.

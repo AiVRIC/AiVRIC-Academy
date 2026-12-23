@@ -1,0 +1,111 @@
+Cold open
+
+Automation reports success. The change was applied.
+
+But is the problem gone? Who approved the change? And could you show any of it afterward, to an auditor or a regulator?
+
+This lesson is about what turns a fix into something you can defend.
+
+
+Introduction
+
+Welcome back to the last lesson of AIRE Agentic Mesh: Governed Remediation. The last lesson covered the trust ladder and the hard floors. This one is about approval, rollout and evidence.
+
+You'll see what two-person signed approval defends against, how canary rollout and rollback bound the downside, why a fix closes on independent validation, and why a hash-chained evidence trail makes the model defensible.
+
+
+Two-person approval
+
+Start with two-person approval. The trust ladder decides how much automation may do on its own. For the actions that still need a human, AIRE adds a second safeguard.
+
+For consequential changes, approval is two-person, and signed. No single individual can authorize a high-impact automated action alone.
+
+Two people have to agree, and their agreement is recorded cryptographically. So the approval is both a real check and a permanent record of who approved what.
+
+This is one of the oldest controls in serious operations, the two-person rule, applied to automated remediation.
+
+Its logic is simple and strong. A single person can be wrong, be rushed, be tricked, or act in bad faith. Requiring a second agreement defends against all four at once.
+
+Here's the definition to keep. Two-person approval requires two people to agree, with a signed record, before a consequential automated action proceeds.
+
+
+Canary and rollback
+
+Next, canary rollout and rollback. Even an approved, correct-looking change can have unexpected effects. So AIRE does not apply a change everywhere at once.
+
+It uses a canary rollout. The change goes to a small part of the estate first, and its effect is watched before it spreads further.
+
+If the canary shows a problem, the change is held or reversed before it reaches everything.
+
+Paired with that is automatic rollback. If a change misbehaves, it can be undone without a human having to scramble to reconstruct the previous state.
+
+Together these turn a change from a leap into a step you can retrace. The worst outcome of a bad automated change is not that it happened, but that it could not be undone.
+
+So the downside of letting automation act is bounded and recoverable, rather than open-ended.
+
+
+Independent validation
+
+Now independent validation. A change that was applied is not the same as a problem that was fixed.
+
+So after a remediation, the fix is checked, by something other than the thing that made it, to confirm it actually worked. Only then does the remediation count as done.
+
+The validation step re-tests the environment that was just changed, and reports the result back to RiskOps. RiskOps closes the findings and updates risk posture in real time.
+
+So the loop closes on proof rather than assertion. An item does not become resolved because automation reported success. It becomes resolved because the fix was independently confirmed.
+
+This matters because "I applied the fix" and "the problem is gone" are different claims. And automation, like anyone, can be confidently wrong about the second.
+
+Requiring the check before closing is what lets an organization trust a closed remediation item, without re-verifying it by hand.
+
+
+Hash-chained evidence
+
+Next, the evidence. Everything AIRE does is recorded on a hash-chained evidence trail, the same tamper-evident structure the Vision apps use for their audit.
+
+Every action, every approval, every rollout and rollback, every validation, is written to a record where each entry is linked to the last.
+
+So the whole history of what automation did can be verified, and nothing can be quietly removed.
+
+For automation acting on production, this is not optional bookkeeping. It's the thing that makes the whole arrangement defensible.
+
+Trust without a record is just hope. Approval, canary rollouts and validation produce their value only if you can later show they happened: to an auditor, to a regulator, or to yourself after an incident.
+
+A hash-chained record turns every control in this course from a promise into a fact on an unalterable ledger.
+
+
+A set, not a menu
+
+Last, a warning. The controls in this course work as a set, not a menu.
+
+Two-person approval without a record, or automation without rollback, each leaves a gap the others were meant to close.
+
+Governed remediation is the whole model together, which is why it's worth learning as one thing.
+
+If you're evaluating automated remediation, ask not whether a tool can act, which many can, but whether it brings all of these controls.
+
+And remember the difference between careful and governed. Careful is a quality of a person on a particular day. Governed is a property of a system that holds whoever is on shift, and however tired they are.
+
+
+Recap
+
+Three things to take with you.
+
+Consequential actions need two people, with a signed record. Then the change goes to a canary first, with automatic rollback.
+
+A remediation closes on proof: independent validation, not a report of success.
+
+And everything is recorded on a hash-chained evidence trail. The controls work as a set, not a menu.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes tracing a governed fix: justify two people, bound the downside, demand proof, and keep the record.
+
+Then take the knowledge check. When you've completed all three lessons and scored eighty percent across the knowledge checks, sign in to claim your certificate.
+
+After your certificate, the next course in the Platform school is The Signals Layer.
+
+This course began with a question: how do you let automation act on production, and still account for every change it made? Now you know the controls that answer it.
+
+Thank you for learning with me.
