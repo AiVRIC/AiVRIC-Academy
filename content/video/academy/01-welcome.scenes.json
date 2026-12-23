@@ -1,0 +1,325 @@
+{
+  "_note": "What is on screen for each numbered section of 01-welcome.md, and when. This video uses the flagship kit (tools/video/kits/flagship.html): titlecard, mosaic, schools, roles, spotlight, rewards, access and cta are its templates, and the numbers, school names, course names, paths, covers and badges they show are read from the repository when the video is rendered (tools/video/kits/flagship.mjs), not written here. \"lead\" is the silence before AiVA's first word, which the title sequence fills. \"brand\" is the word beside the logo, top left. \"lab\" names the lab whose situation board section 6 draws; its one step is the first of that lab's own stage 1 entry steps.",
+  "kit": "flagship",
+  "brand": "Academy",
+  "lead": 2.8,
+  "lab": "ai-assistant-incident",
+  "aiva": {
+    "image": "aiva-cover-1"
+  },
+  "lessonLabel": "Welcome",
+  "segments": {
+    "1": {
+      "template": "titlecard",
+      "camera": true,
+      "label": "Academy",
+      "kicker": "Welcome",
+      "line": "Welcome to the",
+      "title": "AiVRIC Academy",
+      "tagline": {
+        "html": "Learn the work. <span class=\"fk-grad\">Then prove it.</span>",
+        "at": "1:learn the work"
+      },
+      "sub": {
+        "text": "Security, risk and compliance, taught by practitioners",
+        "at": "1:security"
+      }
+    },
+    "2": {
+      "template": "mosaic",
+      "chapter": "What's inside",
+      "title": "What's <span class=\"grad\">inside</span>",
+      "title_at": "start",
+      "dim_at": "0:more than a hundred",
+      "counters": [
+        {
+          "n": "courses",
+          "label": "courses",
+          "sub": "Written by practitioners",
+          "at": "0:more than twenty"
+        },
+        {
+          "n": "lessons",
+          "label": "lessons",
+          "sub": "Each with its own video",
+          "at": "0:more than a hundred"
+        }
+      ],
+      "every": {
+        "k": "In every lesson",
+        "at": 1,
+        "items": [
+          {
+            "icon": "play",
+            "text": "A short video from AiVA",
+            "at": "1:a short video"
+          },
+          {
+            "icon": "doc",
+            "text": "The written lesson",
+            "at": "1:the written lesson"
+          },
+          {
+            "icon": "check",
+            "text": "A knowledge check",
+            "at": "1:a knowledge check"
+          }
+        ]
+      }
+    },
+    "3": {
+      "template": "schools",
+      "chapter": "Three schools",
+      "title": "Three <span class=\"grad\">schools</span>",
+      "all_at": "3$",
+      "schools": [
+        {
+          "key": "foundations",
+          "line": "Vendor-neutral courses on the work itself",
+          "at": 1
+        },
+        {
+          "key": "platform",
+          "line": "Operator training for AiVRIC's own apps",
+          "at": 2
+        },
+        {
+          "key": "sales-marketing",
+          "line": "For the teams who take it to market",
+          "at": 3
+        }
+      ]
+    },
+    "4": {
+      "template": "roles",
+      "chapter": "Who it's for",
+      "title": "Built for <span class=\"grad\">the job you do</span>",
+      "lit": [
+        {
+          "roles": [
+            "GRC analyst"
+          ],
+          "at": "0:Analysts"
+        },
+        {
+          "roles": [
+            "Security leader / CISO"
+          ],
+          "at": "0:security leaders"
+        },
+        {
+          "roles": [
+            "Auditor"
+          ],
+          "at": "0:auditors"
+        },
+        {
+          "roles": [
+            "Privacy lead / DPO"
+          ],
+          "at": "0:privacy leads"
+        },
+        {
+          "roles": [
+            "Cloud security operator",
+            "AI governance / ML engineer",
+            "Application security / DevSecOps engineer"
+          ],
+          "at": "0:engineers"
+        },
+        {
+          "roles": [
+            "MSP or vCISO"
+          ],
+          "at": "0:service providers"
+        }
+      ],
+      "route_at": "1:Pick a path",
+      "routes": [
+        {
+          "role": "GRC analyst",
+          "at": "1:Pick a path"
+        },
+        {
+          "role": "Account executive",
+          "at": "1:in order"
+        }
+      ]
+    },
+    "5": {
+      "template": "spotlight",
+      "camera": true,
+      "chapter": "Labs",
+      "kicker": "Hands-on",
+      "lines": [
+        {
+          "text": "Know it.",
+          "at": "0+0.07"
+        },
+        {
+          "text": "Then run it under pressure.",
+          "grad": true,
+          "at": "0:Running it"
+        }
+      ],
+      "pics": "lab",
+      "pics_at": 0
+    },
+    "6": {
+      "template": "board",
+      "clock": "Thu 16:40",
+      "views": [
+        {
+          "at": "0:You decide",
+          "nodes": [
+            "FORUM",
+            "CUST",
+            "ACCT",
+            "KB",
+            "ASSIST",
+            "DOCS",
+            "HUMAN",
+            "TOOL"
+          ],
+          "pad": 34
+        },
+        {
+          "at": 1,
+          "box": [
+            0,
+            -6,
+            1000,
+            528
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "at": "0:a live situation board",
+          "until": 1,
+          "nodes": [
+            "CUST",
+            "FORUM"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "at": "0:You decide",
+          "set": {
+            "CUST": "complaints",
+            "FORUM": "shot"
+          },
+          "say": "Three customers were charged a fee after Ask BV quoted terms that are not Big Venture's. One posted it."
+        }
+      ]
+    },
+    "7": {
+      "template": "rewards",
+      "chapter": "What you earn",
+      "title": "What you <span class=\"grad\">earn</span>",
+      "items": [
+        {
+          "icon": "tools",
+          "k": "Skills you can use at work",
+          "p": "Lessons end with something to try on your own program",
+          "at": "0:Skills"
+        },
+        {
+          "icon": "medal",
+          "k": "A certificate anyone can verify",
+          "p": "80% across a course's knowledge checks",
+          "at": 1
+        },
+        {
+          "icon": "star",
+          "k": "Badges and a profile to share",
+          "p": "Earned as you learn",
+          "at": 2
+        }
+      ],
+      "cert": {
+        "at": "1:a certificate",
+        "course": "GRC Management Fundamentals",
+        "pass": "80% across the knowledge checks",
+        "verify": "academy.aivric.com/verify.html"
+      },
+      "badges": {
+        "at": "2:badges",
+        "ids": [
+          "first-steps",
+          "certified",
+          "incident-commander",
+          "flawless",
+          "completionist",
+          "grand-master"
+        ]
+      },
+      "profile": {
+        "at": "2:a profile"
+      }
+    },
+    "8": {
+      "template": "access",
+      "chapter": "Free to start",
+      "title": "Free to <span class=\"grad\">start</span>",
+      "tiers": [
+        {
+          "icon": "book",
+          "k": "No sign-up",
+          "h": "Read every lesson",
+          "p": "The courses are free, and every lesson is open to read.",
+          "at": 0
+        },
+        {
+          "icon": "play",
+          "k": "No account",
+          "h": "Your first video and your first lab",
+          "p": "Watch one lesson video and run one lab before you sign up.",
+          "at": 1
+        },
+        {
+          "icon": "lock",
+          "key": true,
+          "tag": "Free",
+          "k": "A free account",
+          "h": "Unlocks the rest",
+          "items": [
+            "Every lesson video and lab",
+            "Your progress on any device",
+            "Certificates, badges and a profile"
+          ],
+          "at": "1:A free account"
+        }
+      ]
+    },
+    "9": {
+      "template": "cta",
+      "camera": true,
+      "kicker": "Start here",
+      "lines": [
+        {
+          "text": "Pick a course.",
+          "at": 0
+        },
+        {
+          "text": "Or pick a path.",
+          "grad": true,
+          "at": "0:or pick a path"
+        }
+      ],
+      "url": "academy.aivric.com",
+      "url_at": "0:start your first",
+      "chips": [
+        {
+          "text": "Free to read",
+          "at": 1
+        },
+        {
+          "text": "No sign-up",
+          "at": "1+0.4"
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,8 @@
 //   --silent          no narration: timings are estimated from word counts (for checking the visuals)
 //   --clean           do not burn captions into the picture (the .vtt is always written)
 //   --stills          draw one frame per segment instead of the video (fast visual check)
+//   --aiva-still      with --silent, in a video with an animated AiVA: use her timing and her on-camera framing, with
+//                     her still picture standing in for the clips (a free storyboard of an animated video)
 //   --from <s> --to <s>   render only part of the timeline
 //   --fps <n>  --workers <n>
 // The ElevenLabs key is never read here: requests go through curl, and the environment's proxy adds the key.
@@ -81,10 +83,12 @@ const silence = (sec, f) => { run('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi',
 
 if (!SILENT && !VOICE) { console.error('No voice: pass --voice <id>, set "voice" in the scenes file, or use --silent.'); process.exit(2); }
 process.stdout.write(SILENT ? 'timing (silent) ' : `narration (${MODEL}) `);
-const LEAD = 0.8, GAP = 0.34, HOLD = 0.3, BETWEEN = 0.25, TAIL = 1.4;
+const LEAD = scenes.lead == null ? 0.8 : +scenes.lead, GAP = 0.34, HOLD = 0.3, BETWEEN = 0.25, TAIL = 1.4;
 // An animated AiVA ("aiva" in the scenes file, clips made by animate.mjs): each paragraph gets a slot of whole seconds,
-// because a clip is whole seconds long, and the clips then play back to back. Not in a silent render, which has no narration.
-const AIVA = scenes.aiva && !SILENT && !flag('no-aiva') ? { ...AIVA_DEFAULTS, ...scenes.aiva } : null;
+// because a clip is whole seconds long, and the clips then play back to back. Not in a silent render, which has no narration,
+// unless --aiva-still asks for her timing and framing with her still picture. "lead" in the scenes file is the silence
+// before her first word (0.8 seconds unless a video's opening needs longer).
+const AIVA = scenes.aiva && (!SILENT || flag('aiva-still')) && !flag('no-aiva') ? { ...AIVA_DEFAULTS, ...scenes.aiva } : null;
 let t = LEAD; const audio = [[null, LEAD]], segments = [];
 for (const s of sections) {
   const seg = { n: s.n, title: s.title, chapter: scenes.segments[s.n].chapter || '', start: t, paras: [] };
@@ -123,7 +127,7 @@ function when(seg, cue) {
   const p = seg.paras[+m[1]] || seg.paras[seg.paras.length - 1];
   return m[2] ? p.end : m[3] ? p.start + +m[3] * (p.end - p.start) : m[4] ? phrase(p, m[4]) : p.start;
 }
-const CUES = new Set(['at', 'until', 'title_at', 'count_to']);
+const CUES = new Set(['at', 'until', 'title_at', 'count_to', 'dim_at', 'all_at', 'route_at', 'url_at', 'pics_at']);   // the last five are the flagship kit's
 const resolveCues = (o, seg) => { if (Array.isArray(o)) o.forEach((x) => resolveCues(x, seg)); else if (o && typeof o === 'object') for (const k of Object.keys(o)) { if (CUES.has(k)) o[k] = +when(seg, o[k]).toFixed(3); else resolveCues(o[k], seg); } };
 for (const seg of segments) { seg.scene = structuredClone(scenes.segments[seg.n]); if (seg.scene.at == null) seg.scene.at = 'start'; resolveCues(seg.scene, seg); }
 
@@ -198,6 +202,16 @@ if (scenes.lab) {
     .join('\n').replace(/var\(--sx-ui\)/g, 'var(--ui)').replace(/animation:[^;}]*;?/g, '').replace(/min-width:[^;}]*;?/g, '');
   boardKit = `<style>${css}</style><script>${readFileSync(join(repo, 'assets/learn/lab-board.js'), 'utf8').replace(/<\/script/g, '<\\/script')}</script>`;
 }
+// A video can ask for a kit of extra scene templates ("kit": "flagship" in its scenes file): tools/video/kits/<kit>.html
+// is added to the stage, and tools/video/kits/<kit>.mjs gives it what it draws from (for the flagship kit: the catalog's
+// own numbers, schools and paths, the published covers and the badge artwork). Videos that name no kit get neither.
+if (scenes.kit) {
+  if (!/^[a-z0-9-]+$/.test(scenes.kit) || !existsSync(join(here, 'kits', `${scenes.kit}.html`))) { console.error(`No kit at tools/video/kits/${scenes.kit}.html`); process.exit(2); }
+  const dataFile = join(here, 'kits', `${scenes.kit}.mjs`);
+  if (existsSync(dataFile)) { const kit = await (await import(pathToFileURL(dataFile).href)).default({ repo, work, run, scenes }); DATA.kit = kit.data; boardKit += kit.head || ''; }
+  boardKit += readFileSync(join(here, 'kits', `${scenes.kit}.html`), 'utf8');
+  if (scenes.brand) DATA.kitBrand = scenes.brand;   // the word beside the logo, top left ("Learning" unless the video says otherwise)
+}
 /* ---------------- an animated AiVA: her clips as one picture per frame ---------------- */
 if (AIVA) {
   const imagePath = join(here, 'assets', `${AIVA.image}.jpg`), imageHash = createHash('sha1').update(readFileSync(imagePath)).digest('hex').slice(0, 12);
@@ -217,7 +231,7 @@ if (AIVA) {
     } else missing.push(p.id);
     clips.push({ start: +p.start.toFixed(3), end: +(p.start + p.slot).toFixed(3), n, dir: `aiva/${key}` });
   }
-  if (missing.length) console.warn(`  no AiVA clip yet for ${missing.join(', ')}: her still picture stands in (run tools/video/animate.mjs)`);
+  if (missing.length && !SILENT) console.warn(`  no AiVA clip yet for ${missing.join(', ')}: her still picture stands in (run tools/video/animate.mjs)`);
   // when she is on camera: a whole segment, or a segment's first paragraphs; neighbouring stretches join up
   const cam = [];
   for (const seg of segments) {

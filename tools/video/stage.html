@@ -477,6 +477,8 @@
   };
 
   /* ---------------- build ---------------- */
+  // a kit of extra templates (render.mjs adds it for a video that names one): it registers its builders here
+  if (window.STAGE_KIT) window.STAGE_KIT({ B: B, D: D, $: $, el: el, esc: esc, rev: rev, ease: ease, clamp: clamp, TICK: TICK, TONE: TONE });
   $('#brand').innerHTML = D.logo + '<span>Learning</span>';
   $('#label').innerHTML = '<b>' + esc(D.course) + '</b> · ' + esc(D.lessonLabel);
   $('#ring img').src = D.portrait;

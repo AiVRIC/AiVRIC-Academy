@@ -408,11 +408,41 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
   const grc = bySlug['grc-management'];
   const bySchool = (key) => catalog.schools.find((x) => x.key === key);
   const fnd = bySchool('foundations'), plat = bySchool('platform'), gtm = bySchool('sales-marketing'), paths = bySchool('paths');
+  // The welcome video (content/video/academy/01-welcome.md, published as "academy/welcome"): once it is in published.json
+  // it sits directly under the hero, the first thing a new visitor can play. It belongs to no course and no lab, and it is
+  // open to everyone: assets/learn/gate.js never counts an "academy/" video against a visitor's one free video. Like every
+  // player here it loads nothing and plays nothing until it is pressed. Until it is published the home page is built
+  // exactly as before.
+  const wvid = videoFor('academy', 'welcome'), wmin = wvid ? Math.max(1, Math.round(wvid.duration / 60)) : 0;
+  const wtxt = wvid && existsSync(join(repo, 'content/video/published/academy/welcome.txt')) ? read('content/video/published/academy/welcome.txt') : '';
+  const wtranscript = wtxt.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
+    .map((b) => (!/[.?!"”:]$/.test(b) && b.length < 60 ? `<h3>${esc(b.replace(/\s*\(.*\)$/, ''))}</h3>` : `<p>${esc(b)}</p>`)).join('');
+  const welcome = wvid ? `
+      <section class="sx-section lx-welcome" aria-labelledby="lx-welcome-h">
+        <div class="sx-wrap">
+          <div class="lx-welcome-grid" data-reveal>
+            <div class="lx-welcome-copy">
+              <p class="sx-eyebrow">New here? Start with this</p>
+              <h2 class="sx-h" id="lx-welcome-h">The academy in <span class="sx-grad">${wmin === 1 ? 'a minute' : `${['', '', 'two', 'three', 'four', 'five'][wmin] || wmin} minutes`}.</span></h2>
+              <p class="sx-lede">AiVA, AiVRIC's AI guide, shows you what is in the academy, who it is for, what you earn and what is free.</p>
+              <p class="lx-welcome-note"><span class="lx-dot"></span>Anyone can watch this one. It does not use your free lesson video.</p>
+            </div>
+            <section class="lx-video is-welcome" id="welcome-video" aria-label="Welcome video, ${wmin} minute${wmin === 1 ? '' : 's'}" data-lx-video data-key="academy/welcome">
+              ${videoFrame(wvid, 'assets/learn/video/academy/welcome.jpg', `Play the welcome video: the AiVRIC Academy in ${wmin} minute${wmin === 1 ? '' : 's'}`, 'The transcript is below the player.')}
+              <ol class="lx-video-chapters" aria-label="Chapters">${[{ start: 0, title: 'Welcome' }, ...wvid.chapters].map((ch) => `<li><button type="button" data-t="${ch.start}"><span>${clock(ch.start)}</span>${esc(ch.title)}</button></li>`).join('')}</ol>
+              ${wtranscript ? `<details class="lx-video-tr"><summary>Read the transcript</summary><div class="lx-video-tr-body">${wtranscript}</div></details>` : ''}
+            </section>
+          </div>
+        </div>
+      </section>
+` : '';
+  const welcomeLd = wvid ? [{ '@type': 'VideoObject', name: 'Welcome to the AiVRIC Academy', description: 'AiVA, AiVRIC\'s AI guide, introduces the academy: its courses and schools, who it is for, the labs, what you earn and what is free.', thumbnailUrl: `${SITE}assets/learn/video/academy/welcome.jpg`, uploadDate: wvid.published,
+    duration: `PT${Math.floor(wvid.duration / 60)}M${Math.round(wvid.duration % 60)}S`, embedUrl: `${SITE}#welcome-video`, isAccessibleForFree: true, inLanguage: 'en' }] : [];
   page({
     path: 'index.html',
     title: 'AiVRIC Learning — security, risk and compliance, taught by practitioners',
     desc: 'Free courses in GRC management, AI governance, AI auditing, security operations, DevSecOps, data privacy and information management, training and certification for the AiVRIC platform, and courses for the sales and marketing teams who take it to market.',
-    data: catalogData(), ld: [orgLd], css: LABS.length ? ['labs'] : [],
+    data: catalogData(), ld: [orgLd, ...welcomeLd], css: [...(LABS.length ? ['labs'] : []), ...(wvid ? ['video'] : [])], js: wvid ? ['gate', 'video'] : [],
     body: `
       <section class="sx-hero center" aria-labelledby="lx-h1">
         <div class="sx-wrap">
@@ -429,7 +459,7 @@ function shareBody({ art, eyebrow, title, lede, facts, outcomes, cta }) {
         </div>
         <canvas class="sx-scene" data-scene="rise" aria-hidden="true" data-tiers='["Learn","Check","Practice","Certify"]'></canvas>
       </section>
-
+${welcome}
       <section class="sx-section" aria-labelledby="lx-schools-h">
         <div class="sx-wrap">
           <div class="sx-head" data-reveal>

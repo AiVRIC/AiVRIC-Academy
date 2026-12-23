@@ -110,3 +110,21 @@
 @media (prefers-reduced-motion: reduce) { .lx-video-play img, .lx-video-pill, .lx-video-chapters button { transition: none; } }
 @media print { .lx-video-frame, .lx-video-chapters { display: none; } .lx-video-tr-body { max-height: none; overflow: visible; }
   .lx-title-covered { margin: 14px 0 0; font: 600 34px/1.1 var(--sx-display); letter-spacing: -.02em; color: var(--sx-ink); } }
+
+/* ---- on the home page: the welcome video, directly under the hero. The words sit beside the player on a wide screen and
+   above it on a narrow one. Shown only once the video is published (tools/build.mjs). ---- */
+.lx-welcome { padding-top: clamp(28px, 5vh, 64px); }
+.lx-welcome-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.lx-welcome-copy .sx-h { margin-top: 12px; }
+.lx-welcome-copy .sx-lede { margin-top: 16px; }
+.lx-welcome-copy .lx-welcome-note { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0 0; font-size: 14px; line-height: 1.5; color: var(--sx-ink-3); }
+.lx-welcome-note .lx-dot { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: #2ee59d; box-shadow: 0 0 0 4px rgba(46, 229, 157, .16); }
+.lx-video.is-welcome { margin: 0; padding: 10px 10px 6px; border-radius: 22px; position: relative;
+  box-shadow: inset 0 0 0 1px var(--sx-line), 0 40px 90px -50px rgba(0, 209, 255, .55); }
+.lx-video.is-welcome .lx-video-frame { margin-top: 0; }
+.lx-video.is-welcome .lx-video-chapters { margin: 12px 6px 6px; }
+.lx-video.is-welcome .lx-video-tr { margin: 6px 6px 0; }
+.lx-video.is-welcome .lx-video-tr summary { padding: 12px 0 10px; }
+@media (max-width: 960px) {
+  .lx-welcome-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

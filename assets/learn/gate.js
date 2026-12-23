@@ -2,6 +2,8 @@
    every other video or lab asks them to create a free account (signing up and signing in are the same step).
    - The first video a visitor plays and the first lab they start become their free ones, and stay open to them.
    - Signed-in learners are never asked. Lesson text, knowledge checks and the course-card previews stay open to all.
+   - The academy's own videos (keys that begin "academy/", such as the welcome video on the home page) are open to
+     everyone, always: they are never asked for and never become, or use up, a visitor's free video.
    - The allowance is kept in this browser only (localStorage "aivric.free.v1" = { video: "<course>/<lesson>", lab: "<slug>" }).
      It is a sign-up prompt, not access control: the video files are public, so someone who clears their browser
      storage or digs the address out of the page can still watch.
@@ -20,9 +22,11 @@
     if (window.AivricAccount && window.AivricAccount.signedIn) return window.AivricAccount.signedIn();
     try { var s = JSON.parse(localStorage.getItem(STORE)); return !!(s && (s.user || (s.currentSession && s.currentSession.user))); } catch (e) { return false; }
   }
-  // 'member' (signed in), 'free' (this is, or would become, the visitor's free one) or 'locked'
+  function open(kind, id) { return kind === 'video' && String(id || '').indexOf('academy/') === 0; }
+  // 'member' (signed in), 'open' (open to everyone), 'free' (this is, or would become, the visitor's free one) or 'locked'
   function check(kind, id) {
     if (signedIn()) return 'member';
+    if (open(kind, id)) return 'open';
     var used = read()[kind];
     return !used || used === id ? 'free' : 'locked';
   }

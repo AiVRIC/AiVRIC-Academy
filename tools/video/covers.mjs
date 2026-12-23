@@ -8,6 +8,8 @@
 // and saves assets/learn/video/<course>/<lesson>.jpg. For each course with at least one video it also draws the
 // course's cover, assets/learn/video/<course>/cover.jpg, which the course page shows in its featured player.
 // A lab's briefing video (key "labs/<lab>") gets assets/learn/video/labs/<lab>.jpg, drawn from the lab's own title.
+// The academy's own videos (key "academy/<name>") get assets/learn/video/academy/<name>.jpg, from the words in
+// content/video/academy/_course.json.
 // Every live Foundations course also gets a card picture, assets/learn/video/<course>/card.jpg, for its course card.
 // AiVA's picture comes from tools/video/assets/aiva-cover-*.jpg; lessons take them in turn so neighbours differ.
 // Free and local: it needs Playwright, nothing else. tools/video/publish.mjs runs it for you.
@@ -42,6 +44,7 @@ for (const slug of courses) {
     });
     continue;
   }
+  if (slug === 'academy') continue;   // the academy's own videos belong to no course: their covers are drawn below
   const school = (catalog.courses[slug] || {}).school; if (!school) { console.error(`${slug}: not in content/catalog.json`); process.exit(1); }
   const course = json(`content/${school}/${slug}/course.json`), lessons = course.lessons || [];
   const withVideo = lessons.filter((l) => manifest.videos[`${slug}/${l.slug}`]);
@@ -67,6 +70,17 @@ for (const [slug, c] of Object.entries(catalog.courses)) {
   const course = json(`content/${c.school}/${slug}/course.json`);
   jobs.push({ out: `assets/learn/video/${slug}/card.jpg`, photo: coursePhoto(slug), variant: 'card', scale: 0.6, eyebrow: '', badge: '', title: course.short || course.title, sub: '' });
 }
+// The academy's own videos (key "academy/<name>", such as the welcome video on the home page) belong to no course and
+// no lab. Their covers are written in content/video/academy/_course.json ("covers": { "<name>": { eyebrow, badge,
+// title, titleHtml?, sub } }) and saved as assets/learn/video/academy/<name>.jpg. They are drawn for every one that is
+// published, and for all of them when asked for by name (--course academy), so a cover can be seen before publishing.
+{
+  const file = 'content/video/academy/_course.json', own = existsSync(join(repo, file)) ? json(file).covers || {} : {};
+  Object.entries(own).forEach(([name, c]) => {
+    if (only ? only !== 'academy' : !(manifest.videos || {})[`academy/${name}`]) return;
+    jobs.push({ out: `assets/learn/video/academy/${name}.jpg`, photo: photos[0], eyebrow: c.eyebrow || '', badge: c.badge || '', title: c.title, titleHtml: c.titleHtml, sub: c.sub || '' });
+  });
+}
 if (!jobs.length) { console.log('No covers to draw.'); process.exit(0); }
 
 const require = createRequire(import.meta.url);
@@ -77,7 +91,7 @@ const pages = {};   // one page per output scale: the template is 1600 x 900, a 
 const pageAt = async (scale) => pages[scale] || (pages[scale] = await (async () => { const p = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: scale }); p.on('pageerror', (e) => console.error('cover error:', e.message)); return p; })());
 for (const j of jobs) {
   const page = await pageAt(j.scale || 1);
-  const data = { photo: j.photo, logo, eyebrow: j.eyebrow, badge: j.badge, title: j.title, sub: j.sub, variant: j.variant || '' };
+  const data = { photo: j.photo, logo, eyebrow: j.eyebrow, badge: j.badge, title: j.title, sub: j.sub, variant: j.variant || '', ...(j.titleHtml ? { titleHtml: j.titleHtml } : {}) };
   await page.setContent(template.replace('/*DATA*/', `window.DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};`), { waitUntil: 'load' });
   await page.evaluate(() => window.ready);
   await page.waitForTimeout(150);

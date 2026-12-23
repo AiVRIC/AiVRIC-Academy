@@ -78,6 +78,34 @@ Server names stay on the board: the script says "the jump host", not "JMP-01". A
 
 Publish with `--course labs` (files named `<nn>-<lab slug>.mp4` become `labs/<lab slug>` in `published.json`), then build.
 
+## The flagship kit, and the welcome video
+
+The academy's own videos (the welcome video on the home page, `content/video/academy/01-welcome.md`) use a kit of extra templates, a step above the lesson templates. A scenes file asks for it with `"kit": "flagship"`. `render.mjs` then adds `tools/video/kits/flagship.html` to the stage and gives it `DATA.kit` from `tools/video/kits/flagship.mjs`: the catalog's own numbers, the schools and their courses, the paths, the published course covers, the lab previews and the badge artwork (`assets/learn/badges.js`). Those are read at render time, so a re-render after a course or a lab is added brings the picture up to date. A video that names no kit never loads any of this, and renders exactly as before.
+
+Three more settings in the scenes file go with it: `"lead"` is the silence before AiVA's first word (0.8 seconds by default; the title sequence needs about 2.8), `"brand"` is the word beside the logo top left ("Learning" by default), and `"lab"` still names the lab whose board a `board` segment draws.
+
+| Template | Fields | What it draws |
+|---|---|---|
+| `titlecard` | `label`, `kicker`, `line`, `title`, `tagline: { html, at }`, `sub?: { text, at }` | The title sequence: the mark rises on a dark curtain with `label` under it, the curtain opens on AiVA and the mark flies to its place top left; then `line` and `title` (in the gradient) beside her. First segment, with `"camera": true`. |
+| `mosaic` | `title`, `title_at`, `dim_at`, `counters: [{ n, label, sub?, at }]` (two), `every: { k, at, items: [{ icon, text, at }] }` | A wall of the real course covers and lab previews in depth, which dims at `dim_at` for two counters and a list. `n` names a count from the catalog: `courses`, `lessons`, `videos`, `paths`, `labs`. |
+| `schools` | `title`, `schools: [{ key, line, at }]`, `all_at` | One panel per school, in its own color, with its courses' names and their number from the catalog. Each glows while it is talked about; all three settle at `all_at`. |
+| `roles` | `title`, `lit: [{ roles: [..], at }]`, `route_at`, `routes: [{ role, at, sub? }]` | Every role the catalog has a path for, drifting past in three rows; `lit` lights roles as they are named. At `route_at` a panel shows each `routes` path in turn, a line running through its courses. |
+| `spotlight` | `kicker`, `lines: [{ text, grad?, at }]`, `pics` (`"lab"` or `"course"`), `pics_at`, `max?` | A few large words beside AiVA, and up to four real page previews fanned under them. With `"camera": true`. |
+| `rewards` | `title`, `items: [{ icon, k, p, at }]` (three), `cert: { at, course, pass, verify }`, `badges: { at, ids: [..] }`, `profile: { at }` | What a learner earns: three lines that light in turn, the site's certificate made out to "Your name", badge medallions drawn by `badges.js`, and a profile bar from the first level to the last. |
+| `access` | `title`, `tiers: [{ icon, k, h, p?, items?, key?, tag?, at }]` (three), `note?` | Three panels joined by arrows; the `key` one is brighter, and `"icon": "lock"` opens as it arrives. |
+| `cta` | `kicker`, `lines: [{ text, grad?, at }]`, `url`, `url_at`, `chips: [{ text, at }]` | The close beside AiVA: two lines, the address in a lit panel, and short notes. Last segment, with `"camera": true`. |
+
+Icons are `play`, `doc`, `check`, `tools`, `medal`, `star`, `book`, `person`, `globe` (and `lock` in `access`). `dim_at`, `all_at`, `route_at`, `url_at` and `pics_at` are cues like `at`.
+
+To see an animated video before paying for anything, ask for AiVA's timing and framing with her still picture standing in:
+
+```
+node tools/video/render.mjs content/video/academy/01-welcome.md --silent --aiva-still --stills --out <dir>   # frames
+node tools/video/render.mjs content/video/academy/01-welcome.md --silent --aiva-still --out <dir>            # a silent storyboard video
+```
+
+Publish with `--course academy`: `01-welcome.mp4` becomes `academy/welcome` in `published.json`, its cover is drawn from the words under `"covers"` in `content/video/academy/_course.json` (`node tools/video/covers.mjs --course academy` draws it at any time), and after `node tools/build.mjs` the home page shows the player directly under its hero. It belongs to no course and no lab, and `assets/learn/gate.js` leaves every `academy/` video open to everyone: it is never a visitor's one free video.
+
 ## An animated AiVA
 
 A video can show AiVA moving instead of her still portrait. Lab briefings do. Ask for it in the scenes file:
