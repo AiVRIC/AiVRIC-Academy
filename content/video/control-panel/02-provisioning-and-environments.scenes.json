@@ -1,0 +1,272 @@
+{
+  "_note": "What is on screen for each numbered section of 02-provisioning-and-environments.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. The lesson has no figure, so every beat uses a standard template. Segment 7 is the lesson's \"Watch out\" from section 4, with one sentence from section 2. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 3",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Control Panel · Lesson 2",
+      "title": "Provisioning and the central console",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A client, onboarded in seconds",
+          "sub": "A customer, working the same day",
+          "at": 0
+        },
+        {
+          "text": "It can look like magic",
+          "at": 1
+        },
+        {
+          "text": "A deliberate operator action",
+          "sub": "With a record attached",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 3",
+      "title": "Provisioning and the central console",
+      "items": [
+        {
+          "text": "What provisioning is, and what it spares the user",
+          "at": "1:what provisioning is"
+        },
+        {
+          "text": "An environment as a real boundary",
+          "at": "1:why an environment"
+        },
+        {
+          "text": "What the central console's views are for",
+          "at": "1:what the central console"
+        },
+        {
+          "text": "Why a born-ready workspace matters",
+          "at": "1:why a born-ready"
+        }
+      ]
+    },
+    "3": {
+      "template": "steps",
+      "chapter": "What provisioning is",
+      "title": "What <span class=\"grad\">provisioning is</span>",
+      "steps": [
+        {
+          "k": "The space",
+          "p": "Created for the workspace to live in",
+          "at": "1:create the space"
+        },
+        {
+          "k": "Its defaults",
+          "p": "Set for the workspace",
+          "at": "1:set its defaults"
+        },
+        {
+          "k": "First sign-in",
+          "p": "Ready: they sign in, and it works",
+          "at": "1:make it ready"
+        }
+      ],
+      "note": {
+        "html": "<b>Provisioning</b>: the operator action that creates a workspace or provider, configured and ready.",
+        "at": 5
+      }
+    },
+    "4": {
+      "template": "columns",
+      "chapter": "What an environment is",
+      "title": "An environment is a <span class=\"grad\">real boundary</span>",
+      "cols": [
+        {
+          "k": "Per provider",
+          "q": "Its own deployment and database",
+          "p": "Separate from every other provider",
+          "tone": "cyan",
+          "at": "1:each provider"
+        },
+        {
+          "k": "A real boundary",
+          "q": "Not just a setting",
+          "p": "Its own data, its own secrets, its own isolation",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "What it explains",
+          "q": "Isolation proven, not promised",
+          "p": "The boundary is physical, not just a filter",
+          "tone": "green",
+          "at": 4
+        }
+      ],
+      "def": {
+        "k": "Mental model",
+        "html": "An environment is a <b>sealed room</b>, with its own lock and its own contents.",
+        "at": 6
+      }
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The central console",
+      "title": "The central <span class=\"grad\">console</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Environments",
+          "p": "The spaces workspaces run in: see and manage the boundaries",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Provisioning",
+          "p": "Where new workspaces and providers are created",
+          "tone": "green",
+          "at": 2
+        },
+        {
+          "k": "Admins",
+          "p": "The platform operators: who holds the highest-level access",
+          "tone": "violet",
+          "at": 3
+        },
+        {
+          "k": "Audit",
+          "p": "The record of operator actions",
+          "tone": "amber",
+          "at": 4
+        }
+      ],
+      "note": {
+        "html": "Runs from the <b>same codebase as the apps</b>, in an operator mode.",
+        "at": 5
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Why born-ready matters",
+      "title": "Why <span class=\"grad\">born-ready matters</span>",
+      "left": {
+        "tag": "Manual setup",
+        "k": "Waiting for infrastructure",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          {
+            "text": "Days for infrastructure to be built",
+            "at": "1:does not wait"
+          },
+          {
+            "text": "Slow and error-prone",
+            "at": "5:slow, error-prone"
+          },
+          {
+            "text": "Up and running next month",
+            "at": "5:rather than next month"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Born ready",
+        "k": "Provisioned in one action",
+        "tone": "green",
+        "at": "1:provisioned in one action",
+        "items": [
+          {
+            "text": "Immediately usable",
+            "at": "1:immediately usable"
+          },
+          {
+            "text": "Even born live, with its data already connected",
+            "at": 2
+          },
+          {
+            "text": "Fast, repeatable, audited",
+            "at": "5:fast, repeatable"
+          },
+          {
+            "text": "Up and running this week",
+            "at": "5:this week"
+          }
+        ]
+      },
+      "note": {
+        "html": "More clients, <b>without a proportional increase</b> in setup work.",
+        "at": 6
+      }
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "Provisioning carries weight",
+      "title": "Provisioning <span class=\"grad\">carries weight</span>",
+      "items": [
+        {
+          "text": "Provisioning creates a real environment",
+          "at": "0:Because provisioning"
+        },
+        {
+          "text": "Undoing it is not as simple as deleting a row",
+          "at": "0:undoing it"
+        },
+        {
+          "text": "Creating and removing environments: consequential operator actions",
+          "at": 2
+        },
+        {
+          "text": "Lean on the audit record: what was provisioned, and by whom",
+          "at": 3
+        }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Provisioning is one recorded operator action",
+          "sub": "The user signs in, and it works",
+          "at": 1
+        },
+        {
+          "text": "An environment is a real boundary",
+          "sub": "Each provider: its own deployment and database",
+          "at": 2
+        },
+        {
+          "text": "The central console is where the work is done",
+          "sub": "Environments, Provisioning, Admins, Audit",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Understand provisioning",
+          "sub": "About 35 minutes: define it, the boundary, the console",
+          "at": "0:spend about"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "4 questions on this lesson",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Running the Provider Console",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

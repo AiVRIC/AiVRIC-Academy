@@ -1,0 +1,111 @@
+Cold open
+
+A provider onboards a new client in seconds. A customer signs up, and is working the same day.
+
+From the outside, that can look like magic.
+
+It isn't a mystery. It's a known, deliberate operator action, with a record attached.
+
+This lesson shows where a workspace comes from.
+
+
+Introduction
+
+Welcome back to Platform Administration: Control Panel. The last lesson covered the three operator surfaces and the levels they serve. This one is about provisioning and the central console.
+
+You'll see what provisioning is, and what it spares the person who receives the workspace. Then why an environment is a real boundary, what the central console's views are for, and why a born-ready workspace matters.
+
+
+What provisioning is
+
+Start with what provisioning is. Provisioning is the act of bringing a new workspace, or a whole new provider, into existence, complete and ready to use.
+
+When a customer signs up for Enterprise Vision, or a provider onboards a client, something has to create the space that workspace will live in, set its defaults, and make it ready for its first sign-in.
+
+That something is provisioning. From the operator surfaces, it is a deliberate, recorded action, rather than a server someone builds by hand.
+
+The goal of good provisioning is that the person who receives the workspace never has to think about the machinery behind it. They sign in, and it works.
+
+All the setup that would otherwise be a project has already happened, triggered by one operator action: the space, its configuration, and its connection to the rest of the platform.
+
+Here's the definition to keep. Provisioning is the operator action that creates a workspace or provider, configured and ready, so its users can simply sign in and work.
+
+
+What an environment is
+
+Next, what an environment is. Behind every workspace is an environment: the configured space it actually runs in.
+
+For a single company, this is straightforward. For a provider it is more pointed, because each provider runs on its own deployment and its own database, separate from every other provider.
+
+So an environment is not just a setting. It is a real boundary. Provisioning a provider means standing up that separate space, with its own data, its own secrets and its own isolation.
+
+That explains a lot of how the platform behaves. It is why one provider's world cannot touch another's: they are in different environments.
+
+It is why isolation can be proven rather than promised: the boundary is physical, not just a filter.
+
+And it is why provisioning is an operator action with weight. Creating or changing an environment is creating or changing one of those boundaries.
+
+So think of an environment as a sealed room, with its own lock and its own contents. That is the right mental model for everything that follows.
+
+
+The central console
+
+Now the central console. Platform operators do this work from the central console, the platform-level surface that gathers the operator functions into one place. It has four views.
+
+Environments shows the spaces workspaces run in. Here an operator can see and manage the boundaries the platform is divided into.
+
+Provisioning is where new workspaces and providers are created.
+
+Admins shows the platform operators themselves: who holds the highest-level access, and can act at this level.
+
+And Audit is the record of operator actions, so provisioning and environment changes are accountable, like everything else.
+
+The central console runs from the same codebase as the apps, in an operator mode. So the operator surface stays consistent with the product, rather than drifting into a separate, neglected tool.
+
+The central console is where the platform-level answers live: how many environments exist, who the operators are, and what was provisioned and when.
+
+
+Why born-ready matters
+
+Next, why born-ready matters. The payoff of all this machinery is the experience it produces: a workspace that is born ready.
+
+A provider onboarding a client does not wait days for infrastructure to be built. The client's workspace is provisioned in one action, and is immediately usable.
+
+It can even be born live, with its data already connected.
+
+The operator work is front-loaded and automated, so that the customer-facing moment is instant.
+
+This is the quiet value an operator provides. A client who is live the same day is a client who forms a good first impression.
+
+The operator surfaces turn slow, error-prone manual setup into a fast, repeatable, audited action. That reliability lets a provider promise a new client they will be up and running this week, rather than next month.
+
+And a provider who can onboard quickly and consistently can take on more clients, without a proportional increase in setup work.
+
+
+Provisioning carries weight
+
+Last, a caution. Because provisioning creates a real environment, undoing it is not as simple as deleting a row.
+
+A sealed room full of a client's data is not something you knock down on a whim. That is why environments are not created or destroyed casually.
+
+So treat creating and removing environments as the consequential operator actions they are.
+
+And lean on the audit record, so there is always a clear account of what was provisioned, and by whom.
+
+
+Recap
+
+Three things to take with you.
+
+Provisioning is one deliberate, recorded operator action. The person who receives the workspace signs in, and it works.
+
+An environment is a real boundary. Each provider runs on its own deployment and its own database.
+
+And the central console is where platform operators do this work, with provisioning and environment changes on the audit record.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty-five minutes in a demo, or an operator surface you can reach: define provisioning, picture the boundary, and tour the console.
+
+Then take the knowledge check: four questions on this lesson. The next lesson is Running the Provider Console. I'll see you there.

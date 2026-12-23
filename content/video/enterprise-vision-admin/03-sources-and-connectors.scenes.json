@@ -1,0 +1,126 @@
+{
+  "_note": "What is on screen for each numbered section of 03-sources-and-connectors.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. No other vendor's product is named or shown: the lesson's figure prints one (the name of the registry's second connector), so the figure is left to the written lesson and every beat uses a standard template. The lesson's section 2 is split across segments 4 and 5. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 4",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision Administration · Lesson 3",
+      "title": "Signal sources and connectors",
+      "title_at": 3,
+      "lines": [
+        { "text": "A new workspace, and the screens aren't\u00a0empty", "at": 0 },
+        { "text": "A sample estate", "sub": "Fictional devices, clearly chipped", "at": 1 },
+        { "text": "Until a real source is connected and\u00a0synced", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 4",
+      "title": "Signal sources and connectors",
+      "items": [
+        { "text": "Connect sources with read-only access", "at": "1:connect sources" },
+        { "text": "Read the connector registry: live or planned", "at": "1:read the connector registry" },
+        { "text": "Set a sync schedule", "at": "1:set a sync schedule" },
+        { "text": "State coverage honestly", "at": "1:state coverage" }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Connecting the signals",
+      "title": "Connecting <span class=\"grad\">the signals</span>",
+      "left": {
+        "tag": "Until connected",
+        "k": "A sample estate",
+        "tone": "amber",
+        "at": "1:sample estate",
+        "items": [
+          { "text": "Fictional devices, clearly chipped", "at": "1:sample estate" },
+          { "text": "Connect the right sources, with the right\u00a0access", "at": "1:Getting the right" }
+        ]
+      },
+      "right": {
+        "tag": "The guiding rule",
+        "k": "Read-only access",
+        "tone": "cyan",
+        "at": "2:read-only access",
+        "items": [
+          { "text": "Enterprise Vision reads posture", "at": "2:reads posture" },
+          { "text": "It never changes your estate", "at": "2:never changes" },
+          { "text": "A reassurance for the teams who own the\u00a0clouds", "at": 3 }
+        ]
+      },
+      "note": { "html": "<b>A connector</b>: a configured, read-only link from Enterprise Vision to a signal source.", "at": 5 }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "The connector registry",
+      "title": "The connector <span class=\"grad\">registry</span>",
+      "rows": [
+        { "k": "RiskOps", "tag": "Live today", "tone": "green", "p": "The primary connection: findings from CloudSignals and AISignals", "at": 1 },
+        { "k": "Device data", "tag": "Beyond cloud posture", "tone": "cyan", "p": "Device and vulnerability data", "at": 3 },
+        { "k": "Cloud-security sources", "tag": "Planned", "tone": "amber", "p": "Further sources, as the platform's data layer grows", "at": 4 },
+        { "k": "Metric sources", "tag": "Indicators", "tone": "violet", "p": "Feeds for specific measures: training completion, vulnerability counts", "at": "4:metric sources" },
+        { "k": "Planned, not live", "tag": "Read it honestly", "tone": "amber", "p": "A gap to design around, not a feature to assume", "at": "5:A connector that" }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Start with one source",
+      "title": "Start with the source that <span class=\"grad\">covers the most</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "Least privilege", "p": "Whatever a source needs, it needs only in read-only form", "tone": "cyan", "at": 1 },
+        { "k": "Start with one", "p": "The source that covers the most: usually the connection to RiskOps", "tone": "green", "at": 3 },
+        { "k": "Then add the others", "p": "In order of how much coverage each brings", "tone": "violet", "at": 4 }
+      ],
+      "note": { "html": "One source <b>working well</b> is further ahead than five all nearly connected.", "at": 5 }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Setting a sync schedule",
+      "title": "Setting a <span class=\"grad\">sync schedule</span>",
+      "head": ["Sync", "What it means"],
+      "rows": [
+        { "cells": ["Manual", "A sync happens only when someone asks"], "at": "1:manual" },
+        { "cells": ["Scheduled", "Every few hours, daily or weekly"], "at": "1:every few hours" },
+        { "cells": ["Opt-in", "Nothing syncs until the workspace opts in"], "at": 2 },
+        { "cells": ["Daily", "A sound default for most workspaces"], "at": 4 },
+        { "cells": ["Time stamp", "Every figure shows how fresh it is"], "at": 5 }
+      ]
+    },
+    "7": {
+      "template": "checklist",
+      "chapter": "Reading coverage honestly",
+      "title": "Reading coverage <span class=\"grad\">honestly</span>",
+      "items": [
+        { "text": "One cloud connected: real posture for that cloud, nothing for the others", "at": 1 },
+        { "text": "What is connected must match what the program claims to cover", "at": "2:Your job" },
+        { "text": "A healthy score over half an estate misleads", "at": 3 },
+        { "text": "State coverage alongside the score", "at": 4 },
+        { "text": "Before calling it complete: confirm what is connected and synced", "at": 5 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Sources get read-only access", "sub": "Enterprise Vision reads posture; it never changes your estate", "at": 1 },
+        { "text": "Connecting and syncing are two steps", "sub": "Nothing syncs until the workspace opts in", "at": 2 },
+        { "text": "State coverage alongside the score", "sub": "A planned connector is a gap to design around", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Connect the signals", "sub": "About 40 minutes: the registry, a cadence, coverage", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Launch, plans and the audit\u00a0trail", "at": "1:The next lesson" }
+    }
+  }
+}

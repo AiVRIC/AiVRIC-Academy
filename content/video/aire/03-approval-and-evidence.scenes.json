@@ -1,0 +1,124 @@
+{
+  "_note": "What is on screen for each numbered section of 03-approval-and-evidence.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in approval-and-evidence.html). The lesson's section 4 is split across segments 6 and 7. This is the last lesson of the course: segment 9 ends on the certificate and the next course in the Platform school. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 3",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AIRE · Lesson 3",
+      "title": "Approval, rollout and evidence",
+      "title_at": 2,
+      "lines": [
+        { "text": "Automation reports success", "sub": "The change was applied", "at": 0 },
+        { "text": "Is the problem gone? Who approved it?", "sub": "Could you show any of it afterward?", "at": 1 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 3",
+      "title": "Approval, rollout and evidence",
+      "items": [
+        { "text": "What two-person signed approval defends against", "at": "1:what two-person" },
+        { "text": "How canary rollout and rollback bound the downside", "at": "1:how canary" },
+        { "text": "Why a fix closes on independent validation", "at": "1:why a fix" },
+        { "text": "Why a hash-chained evidence trail makes it defensible", "at": "1:why a hash-chained" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Two-person approval",
+      "title": "Two-person approval: <span class=\"grad\">what it defends against</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Wrong", "tone": "amber", "at": "4:be wrong" },
+        { "k": "Rushed", "tone": "amber", "at": "4:be rushed" },
+        { "k": "Tricked", "tone": "amber", "at": "4:be tricked" },
+        { "k": "Acting in bad faith", "tone": "red", "at": "4:act in bad faith" }
+      ],
+      "note": { "html": "<b>Two-person approval</b>: two people agree, with a signed record, before a consequential automated action proceeds.", "at": "5:Two-person approval requires" }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Canary and rollback",
+      "title": "Canary rollout <span class=\"grad\">and rollback</span>",
+      "figure": { "index": 0, "at": "1:a canary rollout" },
+      "notes": [
+        { "text": "Not everywhere at once", "at": "0:everywhere at once" },
+        { "text": "A small part of the estate first, and watched", "at": "1:a small part" },
+        { "text": "Held or reversed before it reaches everything", "at": "2:held or reversed" },
+        { "text": "The downside is bounded and recoverable", "at": "5:bounded and recoverable" }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Independent validation",
+      "title": "Independent <span class=\"grad\">validation</span>",
+      "left": {
+        "tag": "A report of success",
+        "k": "\"I applied the fix\"",
+        "tone": "amber",
+        "at": "0:A change that was applied",
+        "items": [
+          { "text": "A change applied is not a problem fixed", "at": "0:a problem that was fixed" },
+          { "text": "Automation can be confidently wrong", "at": "4:confidently wrong" }
+        ]
+      },
+      "right": {
+        "tag": "Proof",
+        "k": "\"The problem is gone\"",
+        "tone": "green",
+        "at": "1:the fix is checked",
+        "items": [
+          { "text": "Checked by something other than the thing that made it", "at": "1:by something other" },
+          { "text": "Re-tests the environment that was just changed", "at": "2:re-tests the environment" },
+          { "text": "Reports the result back to RiskOps", "at": "2:reports the result" },
+          { "text": "RiskOps closes the findings, updates risk posture", "at": "2:RiskOps closes" }
+        ]
+      },
+      "note": { "html": "The loop closes <b>on proof rather than assertion</b>.", "at": "3:on proof" }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Hash-chained evidence",
+      "title": "Hash-chained <span class=\"grad\">evidence</span>",
+      "rows": [
+        { "k": "Action", "tag": "Every one", "tone": "cyan", "p": "Everything AIRE does is on the evidence trail", "at": "1:Every action" },
+        { "k": "Approval", "tag": "Every one", "tone": "violet", "p": "Who approved what", "at": "1:every approval" },
+        { "k": "Rollout, rollback", "tag": "Every one", "tone": "amber", "p": "The canary, the wider rollout, anything undone", "at": "1:every rollout" },
+        { "k": "Validation", "tag": "Every one", "tone": "green", "p": "That the fix was independently confirmed", "at": "1:every validation" }
+      ],
+      "asks": [
+        { "text": "Each entry is linked to the last", "at": "1:each entry" },
+        { "text": "Nothing can be quietly removed", "at": "2:nothing can be" }
+      ]
+    },
+    "7": {
+      "template": "statement",
+      "chapter": "A set, not a menu",
+      "kicker": "Watch out",
+      "html": "The controls in this course work as <b>a set</b>, not <b>a menu</b>.",
+      "sub": { "text": "Careful is a quality of a person on a particular day. Governed is a property of a system.", "at": "4:Careful is" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Two people, then a canary", "sub": "A signed record; automatic rollback", "at": 1 },
+        { "text": "Close on proof", "sub": "Independent validation, not a report of success", "at": 2 },
+        { "text": "A set, on the record", "sub": "A hash-chained evidence trail", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Trace a governed fix", "sub": "About 30 minutes: two people, the downside, proof, the record", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "4 questions; answers count toward the certificate", "at": 1 }
+      ],
+      "next": { "k": "Course complete", "title": "Next course: The\u00a0Signals\u00a0Layer", "at": "2:the next course" }
+    }
+  }
+}
