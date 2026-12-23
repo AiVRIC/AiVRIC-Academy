@@ -1,0 +1,115 @@
+Cold open
+
+Your scans produce findings. Thousands of them, perhaps.
+
+Then an auditor asks a hard question. Who signed off on carrying that risk, and when?
+
+A pile of findings cannot answer that. A decision record can.
+
+That's what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for RiskOps: Risk Operations.
+
+In this lesson you'll learn why the platform gives deciding its own stage, how to tell a Finding from an Issue, and where RiskOps lives and who may accept risk in it.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+The stage that decides
+
+Start with where RiskOps sits. The platform is built so that each stage does one job.
+
+The Signals apps sense and publish. The Vision apps report. In between sits RiskOps, the stage where decisions are made and kept.
+
+When CloudSignals finds a misconfiguration, that's an observation, not yet a decision. RiskOps is where someone decides what the organization is going to do about it, records that decision with an owner, and tracks it to a close.
+
+Separating deciding from sensing is not bureaucracy.
+
+A scanner that also decided which findings mattered would quietly bury the inconvenient ones. A decision log fed straight from raw findings, with no one owning the call, would drown in noise.
+
+Giving deciding its own stage makes the judgement visible. You can always see what was decided, by whom, and why.
+
+Here's the definition to keep. RiskOps is the platform's decision system of record: where findings become owned risks, treatments, exceptions and tracked remediation.
+
+
+Finding versus Issue
+
+Next, the single most useful distinction in this course: a Finding versus an Issue. They sound similar, and the platform keeps them apart on purpose.
+
+A Finding is an observation. CloudSignals checked a resource and it failed a control. A finding is true or false, and it's produced by a machine. Nobody has yet decided it matters.
+
+An Issue is a decision. A person has looked at one or more findings and judged that they represent a risk worth tracking, owning and treating. An issue has a human behind it.
+
+Thousands of findings may collapse into a handful of issues. Many findings are symptoms of one underlying problem, or are accepted, or do not apply.
+
+Confuse the two, and you either ignore a real risk because it looked like just another finding, or drown because you treated every finding as an issue to project-manage.
+
+So the journey of this course is from the first to the second: from a machine's observation to a person's accountable decision.
+
+
+Where RiskOps lives
+
+Now, where RiskOps lives. It's its own application, and it's the hub the rest of the platform connects to.
+
+The registers, treatments, projects and third-party risk all live there. RiskOps scans nothing itself.
+
+The Signals apps publish into it. CloudSignals and AISignals publish their findings into RiskOps today. OTSignals is still in build.
+
+RiskOps aggregates and normalizes findings across all signals, and holds the decisions made about them.
+
+The Vision apps, Enterprise Vision and Client Vision, connect to RiskOps for risk posture, so their reports rest on the same record.
+
+So a decision is made once, against the whole picture, rather than separately in each tool that happened to notice the problem.
+
+
+How a fix flows, and access
+
+The hub also shapes how a fix flows. When a decision in RiskOps calls for a fix, RiskOps sends a job to AIRE Agentic Mesh, where it enters a remediation queue.
+
+When the fix is complete, an independent validation step re-tests the environment that was just changed, and reports the result back to RiskOps.
+
+RiskOps then closes the findings and updates risk posture in real time. So the decision, the fix and the proof meet in one record.
+
+Access is still governed. On a white-label provider deployment, risk operations is a capability that is often off by default and switched on per client.
+
+So if a client cannot reach it, that is an entitlement, not a missing feature.
+
+The risk work is also gated by permissions. Seeing the registers, and making decisions in them, depends on the access your role carries.
+
+
+Who decides, who approves
+
+Last, who decides, and who approves. Because RiskOps is about decisions, roles are central.
+
+The platform separates the people who do the risk work from the people who have the authority to accept risk on the organization's behalf.
+
+The analyst identifies and assesses risks, drafts treatments, and keeps the registers current. The analyst does the work and proposes the decision.
+
+The risk owner is the named person accountable for a specific risk, who owns its treatment and its outcome.
+
+The approver holds the authority to approve an acceptance or an exception: the decisions that commit the organization to carrying a risk.
+
+And the auditor reads the record to confirm that decisions were made and evidenced properly, without changing them.
+
+Keeping these apart lets an analyst move quickly on the day-to-day. But accepting a risk above appetite, or granting an exception to a standard, still requires someone with the authority to carry that weight.
+
+
+Recap
+
+Three things to take with you.
+
+RiskOps is the platform's decision system of record. The Signals apps sense, the Vision apps report, and RiskOps is where decisions are made and kept.
+
+A Finding is a machine's observation. An Issue is a person's decision. Many findings become a few owned issues.
+
+And the analyst proposes, but an approver accepts.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes in a RiskOps workspace: pick one finding and say what would make it an issue, open the risk register, and check your own role.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is The registers: risk, threat and scenario. I'll see you there.
