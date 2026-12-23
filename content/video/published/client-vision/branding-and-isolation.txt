@@ -1,0 +1,107 @@
+Cold open
+
+A client asks Keystone Security, the provider this course follows: how do you know my data is not visible to the company you serve down the hall?
+
+A provider's business depends on a promise it cannot afford to break: that one client's data never reaches another.
+
+This lesson covers branding briefly. Then it spends most of its time on what makes multi-client work safe: isolation.
+
+
+Introduction
+
+Welcome back to Client Vision for Providers. The last lesson covered delivery and the trust center. This one is about branding and tenant isolation.
+
+You'll see the three layers of branding and the neutral default, and why isolation is the foundation. Then how row-level security keeps a query within one tenant, and what per-deployment separation, key encryption and the audit trail add.
+
+
+Three layers of branding
+
+Start with branding. White-labeling is more than dropping in a logo. Client Vision models it as three layers that stack.
+
+The provider brand is set in the branding studio: the logo, the wordmark, light and dark colors, the "Prepared by" name on report covers, and the provider's own CloudSignals address. Every client inherits this identity.
+
+The workspace accent is a per-client accent color. So an individual client's workspace can carry a touch of its own identity, within the provider's frame.
+
+And the theme is light or dark: the display preference that sits on top of the brand.
+
+Before a provider sets anything, the default is a neutral AiVRIC look. So a new deployment is presentable immediately, and the provider replaces it deliberately.
+
+The studio makes the brand a configuration rather than a project. A provider can get it right once, and have it apply everywhere a client looks.
+
+
+Why isolation is the whole game
+
+Now isolation, and why it is the whole game. A single leak across clients is not a bug to patch. It is the kind of event that ends a provider's reputation and, often, its business.
+
+So in Client Vision, isolation is not one feature among many. It is the foundation the whole product is built to protect.
+
+It is enforced at several layers at once, so that no single mistake can expose one client to another.
+
+The layers are a separate deployment, row-level security, encrypted keys, and an audit trail over all of it.
+
+Think of it as defense in depth. Any one control could, in principle, be misconfigured. The point of stacking several independent controls is that a failure in one is caught by the next.
+
+And you do not have to take the platform's word that clients are sealed. The mechanisms are specific, and you should understand them well enough to answer a client who asks.
+
+
+Row-level security
+
+Next, row-level security. This is the core control, and it lives in the database.
+
+Every table that holds tenant data carries a policy that ties each row to its tenant. And the application connects as a role that cannot bypass those policies.
+
+Each request sets the tenant context inside a transaction. So a query can only ever return the current tenant's rows, even if the application code above it had a bug.
+
+The protection lives in the database, below the application. That is the right place for it: it holds even when the layer above makes a mistake.
+
+And this is not taken on faith. Client Vision carries an automated isolation suite: a large and growing set of checks that prove the boundaries hold.
+
+It runs as part of the build, so a change that would weaken isolation is caught before it ships. A provider can point to that as evidence rather than assurance.
+
+
+Per-deployment separation
+
+Now per-deployment separation. Above row-level security sits a coarser, stronger boundary.
+
+Each provider runs on its own deployment and database, with its own logins and scoped secrets. One provider's entire world is physically separate from another's.
+
+So the two boundaries do different jobs. Row-level security, within a deployment, is isolating clients of the same provider. The deployment boundary isolates one provider from all others entirely.
+
+These layers matter most on the day something goes wrong elsewhere. That is when a single boundary would have been the thing standing between a mistake and a disaster.
+
+
+Keys and the audit trail
+
+Last, two more controls complete the picture: key encryption and the audit trail.
+
+Connection keys are encrypted before they are stored, with strong encryption. And they are only ever shown as their last few characters.
+
+So even an operator with database access does not see a client's raw credential.
+
+Every consequential action is written to an append-only, hash-chained audit trail. Entries cannot be edited or deleted, and the chain can be verified.
+
+So a client can trust that the record of who did what has not been tampered with.
+
+Access by a provider administrator, which you met in the onboarding lesson, lands here too, on the client's own trail.
+
+One caution. Branding and isolation are not related, and should never be confused. The brand is what the client sees. The isolation is what protects them.
+
+
+Recap
+
+Three things to take with you.
+
+Branding is three layers that stack: the provider brand, the workspace accent and the theme.
+
+Isolation is the foundation, enforced at several layers at once. A failure in one control is caught by the next.
+
+And know the mechanisms: row-level security, per-deployment separation, encrypted keys and a hash-chained audit trail. Know them well enough to answer a client who asks.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty minutes in a provider demo or test workspace.
+
+Set the brand, add an accent, explain row-level security, find the boundary, and answer a client.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Running the book from the Provider Console. I'll see you there.

@@ -1,0 +1,125 @@
+{
+  "_note": "What is on screen for each numbered section of 02-onboarding-clients.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in onboarding-clients.html). The lesson's section 4 is split across segments 6 and 7. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Client Vision · Lesson 2",
+      "title": "Onboarding a client workspace",
+      "title_at": 3,
+      "lines": [
+        { "text": "A client's first sign-in", "sub": "Meridian, a new client of Keystone Security", "at": 0 },
+        { "text": "Their posture is already there", "sub": "Not an empty shell, and not a demo", "at": 1 },
+        { "text": "Nobody at Meridian touched a settings page", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "Onboarding a client workspace",
+      "items": [
+        { "text": "Create a sealed client workspace", "at": "1:create a sealed" },
+        { "text": "Make it born live", "at": "1:make it born live" },
+        { "text": "Access by authority, not Join", "at": "1:see how access" },
+        { "text": "Assign client roles", "at": "1:assign client roles" }
+      ]
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Creating a client workspace",
+      "title": "Creating a <span class=\"grad\">client workspace</span>",
+      "cols": [
+        { "k": "Where", "q": "The Provider Console", "p": "Onboarding a client begins\u00a0here", "tone": "cyan", "at": "0:Onboarding a client" },
+        { "k": "What you set", "q": "A name and a slug", "p": "And the brand and settings it will run\u00a0under", "tone": "green", "at": 1 },
+        { "k": "What it is", "q": "A sealed environment", "p": "The boundary that keeps one client's data from\u00a0another's", "tone": "violet", "at": 2 }
+      ],
+      "def": { "k": "Definition", "html": "A <b>client workspace</b> is the sealed environment a provider creates for one client, carrying that client's data, brand and program.", "at": 4 }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Born live",
+      "title": "Born <span class=\"grad\">live</span>",
+      "figure": { "index": 0, "at": "0:the client's first sign-in" },
+      "notes": [
+        { "text": "The create form can take a connection\u00a0key", "at": "1:the create form" },
+        { "text": "Syncing from RiskOps from the instant it\u00a0exists", "at": "2:syncing" },
+        { "text": "The white-glove path: a read-only key", "at": "3:white-glove" },
+        { "text": "Or the client pastes a key in: next\u00a0lesson", "at": 4 }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Access by authority",
+      "title": "Access by authority, <span class=\"grad\">not by joining</span>",
+      "left": {
+        "tag": "Retired",
+        "k": "Join",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          { "text": "A membership in the client's workspace", "at": "1:taking on a membership" },
+          { "text": "Older material that says Join is out of date", "at": 3 }
+        ]
+      },
+      "right": {
+        "tag": "Now",
+        "k": "Access by authority",
+        "tone": "cyan",
+        "at": 2,
+        "items": [
+          { "text": "A super administrator: every workspace", "at": "2:A super administrator" },
+          { "text": "A provider administrator: those assigned", "at": "2:A provider administrator" },
+          { "text": "Without being made a member of each", "at": "2:without being made" },
+          { "text": "Every entry audited, on the client's own trail", "at": 4 }
+        ]
+      },
+      "note": { "html": "<b>Provisioning</b> a client is not <b>access to its data</b>. Reaching in is a separate, audited\u00a0act.", "at": "6:Provisioning a client" }
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Client roles",
+      "title": "Client users and <span class=\"grad\">their roles</span>",
+      "rows": [
+        { "k": "Client Admin", "tag": "Manages", "tone": "cyan", "p": "The client's own users and settings; connects or re-syncs the data source", "at": 2 },
+        { "k": "Client Executive", "tag": "Reads", "tone": "green", "p": "The reports and the posture: the view a client's leadership wants", "at": 3 },
+        { "k": "Client Ops Team", "tag": "Works", "tone": "amber", "p": "The day-to-day findings and remediation on the client side", "at": 4 },
+        { "k": "Client Auditor", "tag": "Reads only", "tone": "violet", "p": "The record and the evidence, without changing it", "at": 5 }
+      ]
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Inviting, and how much to open",
+      "title": "Inviting a user, and <span class=\"grad\">how much to open up</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "The invitation", "p": "An invitation, a token link, an accept\u00a0step", "tone": "cyan", "at": "0:Inviting follows" },
+        { "k": "Report only", "p": "A single Executive account, or none at\u00a0all", "tone": "green", "at": 3 },
+        { "k": "Working alongside you", "p": "Ops Team accounts: genuinely collaborative", "tone": "amber", "at": 4 },
+        { "k": "Change it later", "p": "Read-only now, working access later; the structure stays", "tone": "violet", "at": 5 }
+      ],
+      "note": { "html": "Grant <b>exactly the access that client wants</b>, and no\u00a0more.", "at": 6 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Born live", "sub": "A connection key on the create form: real posture at first sign-in", "at": 1 },
+        { "text": "Access by authority, not by joining", "sub": "Join is retired; every entry is audited on the client's own trail", "at": 2 },
+        { "text": "Four client roles, narrower than yours", "sub": "Admin, Executive, Ops Team, Auditor", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Onboard a client", "sub": "About 45 minutes, in a provider demo or test workspace", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Delivering the ROAR", "at": "1:The next lesson" }
+    }
+  }
+}
