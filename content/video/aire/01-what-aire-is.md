@@ -93,14 +93,14 @@ This keeps AIRE in its lane: acting on decisions and reporting outcomes, rather 
 
 ## 6. Beat four: why the lanes are kept (3:55)
 
-**On screen.** Title: "Why the lanes are kept". Three columns, each appearing as AiVA reaches it: Deciding (stays in RiskOps), Handoff (authenticated), Acting (stays in AIRE). A box beneath lands the point: no one part holds both the judgement and the power to act on it alone.
+**On screen.** Title: "Why the lanes are kept". Three columns, each appearing as AiVA reaches it: Deciding (stays in RiskOps), Handoff (authenticated), Acting (stays in AIRE). A box beneath lands the point: no one part holds both the judgment and the power to act on it alone.
 
 **AiVA.**
 Next, why the lanes are kept. That placement is what makes automated remediation safe to add at all.
 
 Suppose the thing that could change production were also the thing that decided what to change. A single compromised or mistaken component could both choose a harmful action and carry it out.
 
-So deciding is kept in RiskOps and acting in AIRE, with an authenticated handoff between them. No one part holds both the judgement and the power to act on it alone.
+So deciding is kept in RiskOps and acting in AIRE, with an authenticated handoff between them. No one part holds both the judgment and the power to act on it alone.
 
 It's the same reasoning that keeps the person who approves a payment separate from the person who requests it, scaled to automation.
 
@@ -168,7 +168,7 @@ Then take the knowledge check: four questions on this lesson. The next lesson is
 | On screen, step 3, "AIRE carries it out" | Section 1 ("AIRE is the part that can carry out the fix"); key terms, "Remediation queue" ("before the fix is carried out") |
 | That placement is what makes automated remediation safe to add at all | Section 3, second paragraph |
 | If the thing that could change production were also the thing that decided what to change, a single compromised or mistaken component could both choose a harmful action and carry it out | Section 3, second paragraph |
-| Deciding is kept in RiskOps and acting in AIRE, with an authenticated handoff between them; no one part holds both the judgement and the power to act on it alone | Section 3, second paragraph |
+| Deciding is kept in RiskOps and acting in AIRE, with an authenticated handoff between them; no one part holds both the judgment and the power to act on it alone | Section 3, second paragraph |
 | On screen: "The decision goes to AIRE; the outcome comes back" | Key terms, "Handoff" |
 | The same reasoning that keeps the person who approves a payment separate from the person who requests it, scaled to automation | Section 3, second paragraph |
 | The separation is a structural guarantee that a single failure, whether a bug, a misread signal or an attacker, cannot both decide on a harmful action and carry it out | Section 3, second paragraph |
