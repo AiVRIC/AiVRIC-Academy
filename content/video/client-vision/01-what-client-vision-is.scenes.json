@@ -1,0 +1,125 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-client-vision-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one say entry, so that vCISO is read as the letter V and then \"see-so\". Segment 5 uses the lesson's own figure (index 0, the only <svg> in what-client-vision-is.html). The lesson's section 1 is split across segments 3 and 4. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "say": [["vCISO", "vee see-so"]],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Client Vision · Lesson 1",
+      "title": "What Client Vision is: one console, every\u00a0client",
+      "title_at": 3,
+      "lines": [
+        { "text": "Why can't I see the Provider Console?", "sub": "A client's own user, signed in to their workspace", "at": 0 },
+        { "text": "Nothing is broken", "sub": "The console belongs to the provider", "at": 1 },
+        { "text": "Which level is this person at?", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "What Client Vision is, and who it's for", "at": "1:what Client Vision is" },
+        { "text": "How its three levels work", "at": "1:how its three levels" },
+        { "text": "How it relates to Enterprise Vision", "at": "1:how it relates" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "What Client Vision is",
+      "title": "One console, every client, <span class=\"grad\">your brand</span>",
+      "cols": [
+        { "k": "Who it's for", "q": "A service provider with many clients", "p": "Each client sealed in its own space, from one\u00a0console", "tone": "cyan", "at": 1 },
+        { "k": "White-label", "q": "Not cosmetic", "p": "Your domain, your logo and colors, your name on the report\u00a0cover", "tone": "green", "at": 3 },
+        { "k": "The credit", "q": "Powered by the AiVRIC Platform", "p": "The relationship your client sees is with\u00a0you", "tone": "violet", "at": "4:says so quietly" }
+      ],
+      "def": { "k": "Definition", "html": "<b>Client Vision</b> is the white-label, multi-client edition of the AiVRIC workspace, run by a service provider to deliver security and compliance programs to its clients under its own brand.", "at": 5 }
+    },
+    "4": {
+      "template": "cards",
+      "chapter": "Why it exists",
+      "title": "One <span class=\"grad\">hard problem</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "A real program for each client", "p": "Defensible, for each of a dozen or 50\u00a0clients", "tone": "cyan", "at": 1 },
+        { "k": "Each client's data apart", "p": "Rigorously", "tone": "violet", "at": "1:keep each client's" },
+        { "k": "Under the provider's own brand", "p": "Everything the client sees", "tone": "green", "at": "1:present everything" },
+        { "k": "Without a person per client", "p": "And still do all of it", "tone": "amber", "at": 2 }
+      ],
+      "note": { "html": "<b>One place</b> to run every client: separation, branding and scale built in, not bolted\u00a0on.", "at": "4:one place" }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "The three-level hierarchy",
+      "title": "Three levels, <span class=\"grad\">not two</span>",
+      "figure": { "index": 0, "at": "0:three levels" },
+      "notes": [
+        { "text": "Platform: AiVRIC itself", "at": 2 },
+        { "text": "Provider: runs the Provider Console", "at": 3 },
+        { "text": "Client: sealed in its own workspace", "at": 4 },
+        { "text": "Authority flows down, never sideways", "at": 6 }
+      ]
+    },
+    "6": {
+      "template": "rows",
+      "chapter": "Client and Enterprise Vision",
+      "title": "Siblings, built from <span class=\"grad\">the same core</span>",
+      "rows": [
+        { "k": "The same core", "tag": "Shared", "tone": "cyan", "p": "Scoring, the report model, the connection to RiskOps, the look", "at": 1 },
+        { "k": "Carries over", "tag": "From Enterprise Vision", "tone": "green", "p": "The estate, the control baseline, decisions, the ROAR and the GROC", "at": 2 },
+        { "k": "Client Vision adds", "tag": "Multi-client", "tone": "violet", "p": "The Provider Console, the branding engine, client onboarding, a delivery view", "at": 4 },
+        { "k": "One set of concepts", "tag": "A practical gift", "tone": "amber", "p": "Applied across every client, not a different tool for each engagement", "at": 5 }
+      ]
+    },
+    "7": {
+      "template": "compare",
+      "chapter": "Name the level first",
+      "title": "The provider's view, and <span class=\"grad\">a client's</span>",
+      "left": {
+        "tag": "Provider level",
+        "k": "A provider administrator",
+        "tone": "cyan",
+        "at": "1:A provider administrator",
+        "items": [
+          { "text": "Sees across clients", "at": "1:sees across" },
+          { "text": "From the console", "at": "1:from the console" }
+        ]
+      },
+      "right": {
+        "tag": "Client level",
+        "k": "A client's own user",
+        "tone": "green",
+        "at": "1:A client's own user",
+        "items": [
+          { "text": "Sees only their single workspace", "at": "1:sees only" }
+        ]
+      },
+      "note": { "html": "Stuck on who can see what? <b>Name the level first</b>: platform, provider or\u00a0client.", "at": "3:name the level" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "One console, every client, your brand", "sub": "The white-label, multi-client edition of the AiVRIC workspace", "at": 1 },
+        { "text": "Three levels: platform, provider, client", "sub": "Authority flows down, never sideways", "at": 2 },
+        { "text": "The same core as Enterprise Vision", "sub": "This course covers what is distinct to a book of clients", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Place the levels", "sub": "About 30 minutes: your level, the brand, authority", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Onboarding a client\u00a0workspace", "at": "1:The next lesson" }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+Cold open
+
+It's your first time in a CloudSignals workspace. There's a sidebar with five groups, and a posture score on Overview.
+
+Before you click anything, two questions. What does this app do? And what will it never do?
+
+Then a third. Where does everything live?
+
+That's what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for CloudSignals: Cloud Posture & Compliance.
+
+In this lesson you'll learn what CloudSignals does and where it sits in the platform, how editions and roles shape what you see, and how to find your way around the sidebar.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+What CloudSignals is
+
+Start with what CloudSignals is. It's the platform's cloud security posture engine.
+
+It connects to the clouds an organization runs, checks every resource against hundreds of controls, and turns the result into findings, a posture score and compliance status.
+
+In the platform's four stages, it's a Signal app. It senses, normalizes and publishes, and it leaves the decisions to the stages downstream of it.
+
+What it publishes goes to RiskOps, the platform's hub. There it becomes the raw material for risk decisions and, through RiskOps, for the reports in the Vision apps.
+
+Here's the definition to keep. CloudSignals is the cloud security posture and compliance engine that senses an organization's clouds and publishes findings the rest of the platform acts on.
+
+This course follows Harbor Group, a freight-software company, as it connects its first cloud and grows into continuous compliance.
+
+
+What it is not
+
+Next, what CloudSignals is not. It helps to be clear about this early.
+
+It is not an agent you install on every server. And it is not a tool that changes your cloud for you.
+
+It reads your configuration from the outside, through credentials you grant it. Then it tells you where that configuration falls short of a control.
+
+The fixing happens in your cloud, by your team or, further along the platform, through governed remediation.
+
+Keep that boundary in mind, because it explains many design choices: the read-only access CloudSignals asks for, and the way it hands findings onward rather than acting on them itself.
+
+So remember the boundary. CloudSignals reads, and tells you what it found. It does not change anything.
+
+
+The editions
+
+Now the editions. CloudSignals is sold in tiers, and knowing which one a workspace is on tells you what to expect on screen.
+
+Free is one cloud account, limited scans and a framework preview, to get started. Growth Trial is a time-limited trial that opens up the full risk and compliance features.
+
+Premium is for a team running a real program, with a set number of GRC users and a support commitment. Enterprise is for larger programs that need single sign-on, long retention and a dedicated contact.
+
+The white-label provider edition is a different shape. A provider runs many client tenants from one console, under its own branding.
+
+There, some capabilities, such as risk operations, are off by default and switched on per client. And you'll see a Provider Console that a single-company deployment does not have.
+
+Knowing which world you're in saves you from hunting for a feature that was never enabled, or from assuming a branding choice is a bug.
+
+
+Roles and tenancy
+
+Next, roles and tenancy. CloudSignals is multi-tenant. Each tenant's data is isolated at the database level by row-level security, so one tenant can never read another's findings.
+
+Within a tenant, access is controlled on two levels.
+
+The first is platform access. Membership is Owner or Member, and a set of permissions controls what each person can do: manage users, manage integrations, run scans, and risk permissions such as approve an acceptance.
+
+The second is GRC roles. Governance roles such as ISO Manager, Risk Owner, Auditor and Viewer gate the risk and compliance work.
+
+Separating the two matters. An engineer may need to run scans and read findings, without the authority to accept a risk or approve an exception.
+
+So the person who runs scans is not automatically the person who accepts risk.
+
+
+The five sidebar groups
+
+Last, a tour of the navigation. The sidebar groups the work into five areas, and learning them is the fastest way to find your way around.
+
+Command holds Overview, where the posture score and the shape of the estate live, and the Vision assistant.
+
+Surface holds Assets, Findings and Attack Surface: what you run, and what is wrong with it.
+
+RiskOps is the way into risk governance: the registers, treatments, projects and third-party risk, gated by the risk permissions.
+
+Assurance holds compliance, scans and reports: framework status, TrustSignals, scan scheduling and the AI briefs.
+
+And Platform holds Settings: cloud providers, users and roles, integrations, API keys and the audit log.
+
+If you ever lose your bearings, the groups are a reliable map.
+
+What you run, and what is wrong with it, is in Surface. Proving or governing it is in Assurance and RiskOps. Running the workspace itself is in Platform.
+
+
+Recap
+
+Three things to take with you.
+
+CloudSignals is a Signal app. It senses the clouds and publishes findings, and leaves the decisions downstream.
+
+It reads your configuration from the outside. The fixing happens in your cloud.
+
+And access has two levels, platform permissions and GRC roles, with the work in five sidebar groups.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes in a CloudSignals workspace: find the edition, read your own access, and walk the five groups.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Connecting clouds and running scans. I'll see you there.

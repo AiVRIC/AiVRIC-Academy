@@ -1,0 +1,282 @@
+{
+  "_note": "What is on screen for each numbered section of 04-ai-security.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one (OWASP). Segment 5 shows the lesson's own figure (the first and only <svg> in ai-security.html). Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 4 of 5",
+  "say": [
+    ["OWASP", "oh-wasp"]
+  ],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AISignals \u00b7 Lesson 4",
+      "title": "AI security checks and MCP\u00a0governance",
+      "title_at": 2,
+      "lines": [
+        {
+          "text": "It reads. It calls a tool. It talks to\u00a0customers.",
+          "sub": "Harbor Group's support assistant",
+          "at": 0
+        },
+        {
+          "text": "Can it be made to misbehave?",
+          "sub": "You can see what it does",
+          "at": "1:But can it"
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 5",
+      "title": "AI security checks and MCP\u00a0governance",
+      "items": [
+        {
+          "text": "Why AI needs its own security testing",
+          "at": "1:why AI needs"
+        },
+        {
+          "text": "Match a run type to a target",
+          "at": "1:how to match"
+        },
+        {
+          "text": "The surfaces the check library covers",
+          "at": "1:Then the surfaces"
+        },
+        {
+          "text": "MCP governance: monitor, audit, block",
+          "at": "1:how to stage"
+        }
+      ]
+    },
+    "3": {
+      "template": "rows",
+      "chapter": "The ways AI goes wrong",
+      "title": "The ways AI <span class=\"grad\">goes wrong</span>",
+      "rows": [
+        {
+          "k": "A model",
+          "tag": "Inputs",
+          "tone": "cyan",
+          "p": "Talked out of its instructions by a cleverly worded input",
+          "at": 1
+        },
+        {
+          "k": "An agent",
+          "tag": "Tools",
+          "tone": "green",
+          "p": "Steered into calling a tool it should not",
+          "at": "1:An agent"
+        },
+        {
+          "k": "A system that reads",
+          "tag": "Documents",
+          "tone": "violet",
+          "p": "Poisoned by a document that contains hidden instructions",
+          "at": 2
+        },
+        {
+          "k": "A model file",
+          "tag": "Downloads",
+          "tone": "red",
+          "p": "Downloaded from the internet, it can carry malicious code",
+          "at": "2:And a model file"
+        },
+        {
+          "k": "OWASP LLM Top 10",
+          "tag": "The shared map",
+          "tone": "amber",
+          "p": "The most important classes of weakness in LLM applications",
+          "at": 4
+        }
+      ]
+    },
+    "4": {
+      "template": "table",
+      "chapter": "The security runs",
+      "title": "The security <span class=\"grad\">runs</span>",
+      "head": ["Run type", "What it does"],
+      "rows": [
+        {
+          "cells": ["Red-team", "Adversarial probing: misbehave, leak, be manipulated"],
+          "at": 2
+        },
+        {
+          "cells": ["Static analysis", "Examines code and configuration for weaknesses"],
+          "at": 3
+        },
+        {
+          "cells": ["Model scan", "Inspects a model artifact, without executing it"],
+          "at": 4
+        },
+        {
+          "cells": ["MCP test", "Probes an MCP server and the tools it exposes"],
+          "at": 5
+        },
+        {
+          "cells": ["Compare", "The same tests across options"],
+          "at": "5:And a compare run"
+        }
+      ],
+      "note": {
+        "html": "A run is <b>a kind of test</b> aimed at <b>a kind of target</b>.",
+        "at": "5:to compare their security"
+      }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Targets and your own runners",
+      "title": "Targets, and <span class=\"grad\">your own runners</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:The targets are"
+      },
+      "notes": [
+        {
+          "text": "Targets: what the runs point\u00a0at",
+          "at": 1
+        },
+        {
+          "text": "Runs execute on your own runners",
+          "at": 2
+        },
+        {
+          "text": "Models, prompts and data stay with\u00a0you",
+          "at": 3
+        },
+        {
+          "text": "A tool a security team can\u00a0approve",
+          "at": 4
+        }
+      ]
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "What the checks cover",
+      "title": "What the checks <span class=\"grad\">cover</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Prompts and outputs",
+          "p": "Injection, jailbreaks, leaking the system prompt or sensitive\u00a0data",
+          "tone": "cyan",
+          "at": 1
+        },
+        {
+          "k": "Retrieval systems",
+          "p": "Poisoning through the documents a system\u00a0reads",
+          "tone": "green",
+          "at": "1:Retrieval systems"
+        },
+        {
+          "k": "Agents and tools",
+          "p": "Manipulated into misusing the tools it can\u00a0call",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "MCP servers",
+          "p": "The tools an agent is given, and whether they can be\u00a0abused",
+          "tone": "amber",
+          "at": "2:MCP servers"
+        },
+        {
+          "k": "Privacy",
+          "p": "Sensitive data appearing where it should\u00a0not",
+          "tone": "red",
+          "at": 3
+        },
+        {
+          "k": "Supply chain",
+          "p": "Unsafe model artifacts and dependencies",
+          "tone": "cyan",
+          "at": "3:And supply chain"
+        }
+      ],
+      "note": {
+        "html": "A check library is <b>never finished</b>, but a maintained set beats a blank\u00a0page.",
+        "at": 6
+      }
+    },
+    "7": {
+      "template": "columns",
+      "chapter": "Governing the tools agents use",
+      "title": "Governing the tools <span class=\"grad\">agents use</span>",
+      "cols": [
+        {
+          "k": "Monitor",
+          "q": "Watch only",
+          "p": "Record what tools are called, without blocking anything.",
+          "tone": "cyan",
+          "at": 2
+        },
+        {
+          "k": "Audit",
+          "q": "Flag concerns",
+          "p": "Surface tool calls that break policy for review, without stopping them\u00a0yet.",
+          "tone": "amber",
+          "at": 3
+        },
+        {
+          "k": "Block",
+          "q": "Enforce",
+          "p": "Stop tool calls that policy disallows, with rules that allow or deny specific\u00a0tools.",
+          "tone": "red",
+          "at": 4
+        }
+      ],
+      "def": {
+        "k": "The safe path",
+        "html": "Monitor, then audit, then block: <b>understand before you enforce</b>.",
+        "at": 5
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Seeing is not enough: probe your AI",
+          "sub": "Against the OWASP LLM Top 10",
+          "at": 1
+        },
+        {
+          "text": "Runs execute on your own runners",
+          "sub": "Models, prompts and data stay in your environment",
+          "at": 2
+        },
+        {
+          "text": "Monitor, then audit, then block",
+          "sub": "Understand before you enforce",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Test an AI system",
+          "sub": "About 45 minutes in a demo or your own workspace",
+          "at": "0:then spend"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; answers count toward the certificate",
+          "at": 2
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "The AI System Register and governance\u00a0evidence",
+        "at": "2:The next lesson"
+      }
+    }
+  }
+}
