@@ -1,0 +1,107 @@
+Cold open
+
+It's the third week of the month, and the AI narratives have stopped generating.
+
+Nothing is broken. The workspace has reached its monthly AI allowance, and further requests are refused by design.
+
+Knowing that, and being able to prove what happened in a workspace, is what finishes the setup.
+
+
+Introduction
+
+Welcome back to the last lesson of Enterprise Vision Administration. The last lesson covered signal sources and connectors. This one is about the launch guide, the AI allowance and the audit trail.
+
+You'll walk the eight-step launch guide, manage the AI allowance, and choose whose provider key to use. Then the audit trail: why it can't be quietly rewritten, and how to verify and export it.
+
+
+The launch guide
+
+Start with the launch guide. A blank workspace is daunting. Enterprise Vision answers that with a guided launch: an eight-step sequence, from an empty workspace to a running program.
+
+Nothing essential is forgotten, and the order makes sense. Each step is a real setup decision. Here are the first four.
+
+One: Welcome, orienting to what the workspace is for. Two: Say where you stand, a first read of the organization's starting posture.
+
+Three: Choose your framework, the standard the program will answer to first. Four: Let the estate speak, connecting a source so real posture appears.
+
+
+Ending on a decision
+
+Now the second half of the launch. Five: Say where decisions live, self-managed or governed by RiskOps.
+
+Six: Be ready to declare, preparing incident response. Seven: Invite your people, bringing in the team with their roles.
+
+Eight: Publish a trust page, making posture shareable.
+
+The launch ends by asking for a first real decision: whether to start remediation now, or plan it over the next ninety days.
+
+That closing nudge is deliberate. The failure mode of a setup process is a workspace that is perfectly configured, and then sits idle because nobody decided what to do first.
+
+By ending on a decision, the launch guide makes the natural next step a piece of real work, rather than a return to an empty dashboard.
+
+
+The AI allowance
+
+Next, the AI allowance. Enterprise Vision uses AI for its narratives and explanations, and that use is metered, so it cannot run away with cost.
+
+Each workspace has a monthly token allowance set by its plan, and the system watches it. A warning appears as the allowance runs low.
+
+When it is reached, further AI requests are refused rather than silently billed. The behavior is deliberately a hard stop, not a soft overage, so AI cost is predictable.
+
+An organization can know in advance what its AI use will cost, rather than discovering it on a bill. The trade is that heavy AI use needs enough allowance planned for.
+
+So if AI narratives stop generating mid-month, check the allowance before assuming a fault. Hitting the monthly limit is a refusal by design. The fix is more allowance, through the plan, not a configuration change.
+
+
+Whose AI key
+
+Now the one real choice an administrator has here: whether the workspace uses its own AI provider key, or the platform's.
+
+A workspace can supply its own sealed key. That lets an organization use its own AI account and agreements, with the platform key as a fallback.
+
+Most organizations that already have an AI provider relationship prefer to use their own key. The AI usage then sits on an account they control and can govern.
+
+A workspace without such a relationship can rely on the platform key, and still get the full feature set from day one.
+
+Either way, the metering and the honesty rules apply. So the choice is about whose account and contract the AI runs under, not about whether the controls are in place.
+
+
+The audit trail
+
+Last, the audit trail. Everything consequential that happens in a workspace is recorded on it, and its properties are what make the whole program trustworthy.
+
+The trail is append-only. Entries are added, never edited or deleted, so the record of what happened cannot be quietly rewritten.
+
+It is hash-chained. Each entry is linked to the one before by a cryptographic hash, so the chain can be checked, and any tampering would show.
+
+A one-click integrity check verifies the chain. And the trail can be exported to a SIEM, so your organization's own security monitoring sees workspace activity alongside everything else it watches.
+
+For an administrator, the trail is both a safeguard and a deliverable. It makes actions accountable, and it is itself evidence an auditor will want.
+
+It also protects good administrators as much as it catches bad actors. When every action is on an unalterable record, an administrator who did the right thing can prove it.
+
+That's worth explaining to a nervous team. The trail is not surveillance of their work. It is protection for everyone.
+
+
+Recap
+
+Three things to take with you.
+
+The launch guide has eight steps, and it ends on a first real decision.
+
+The AI allowance is a hard stop by design. If narratives stop mid-month, check the allowance first.
+
+And the audit trail is append-only and hash-chained. Verify its integrity, and export it to your SIEM.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty-five minutes in a workspace you can administer, or a demo: run the launch, read the allowance, and verify the chain.
+
+Then take the knowledge check. When you've completed all four lessons and scored eighty percent across the knowledge checks, sign in to claim your certificate.
+
+After your certificate, the next course in the Platform school is Platform Administration: Control Panel.
+
+This course began with the decisions an administrator makes once, and lives with for a long time. Now you can make each one deliberately.
+
+Thank you for learning with me.

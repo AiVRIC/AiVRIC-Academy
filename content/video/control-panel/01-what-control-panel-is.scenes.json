@@ -1,0 +1,262 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-control-panel-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. The lesson has no figure, so every beat uses a standard template. The lesson's section 4 is split across segments 6 and 7. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 3",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Control Panel · Lesson 1",
+      "title": "The operator surfaces behind the apps",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "A new client workspace, ready to use",
+          "sub": "Nobody built a server by hand",
+          "at": 0
+        },
+        {
+          "text": "So where did it come from?",
+          "at": 1
+        },
+        {
+          "text": "A front users work in, a back operators run",
+          "sub": "Most people never see the back",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "The three operator surfaces, and what each does",
+          "at": "1:name the three"
+        },
+        {
+          "text": "The level each one maps to",
+          "at": "1:map each one"
+        },
+        {
+          "text": "Why they're kept apart, and how operator actions are audited",
+          "at": "1:see why"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "columns",
+      "chapter": "Three operator surfaces",
+      "title": "The surfaces <span class=\"grad\">behind the apps</span>",
+      "cols": [
+        {
+          "k": "Central console",
+          "q": "Where platform operators work",
+          "p": "Environments, provisioning and operator audit, for the whole platform",
+          "tone": "cyan",
+          "at": "1:The central console"
+        },
+        {
+          "k": "Control plane",
+          "q": "The machinery underneath",
+          "p": "Provisions and runs the infrastructure",
+          "tone": "violet",
+          "at": 2
+        },
+        {
+          "k": "Provider Console",
+          "q": "Where a service provider works",
+          "p": "Runs the provider's own book of clients",
+          "tone": "green",
+          "at": 3
+        }
+      ],
+      "def": {
+        "k": "Operator surfaces",
+        "html": "The consoles and control plane that <b>run the apps</b>, as distinct from the apps users work in.",
+        "at": 6
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Three surfaces, three levels",
+      "title": "Three surfaces, <span class=\"grad\">three levels</span>",
+      "rows": [
+        {
+          "k": "Platform level",
+          "tag": "Super administrators",
+          "tone": "cyan",
+          "p": "The central console and the control plane: AiVRIC's platform operators",
+          "at": 1
+        },
+        {
+          "k": "Provider level",
+          "tag": "Provider administrators",
+          "tone": "green",
+          "p": "The Provider Console: a book of client workspaces",
+          "at": 2
+        },
+        {
+          "k": "Client level",
+          "tag": "Its own workspace",
+          "tone": "violet",
+          "p": "No operator surface of its own",
+          "at": 3
+        },
+        {
+          "k": "Why apart",
+          "tag": "Blast radius",
+          "tone": "amber",
+          "p": "An action at one level cannot accidentally reach beyond it",
+          "at": 4
+        }
+      ]
+    },
+    "5": {
+      "template": "compare",
+      "chapter": "Why they are kept apart",
+      "title": "Why operator surfaces are <span class=\"grad\">kept apart</span>",
+      "left": {
+        "tag": "Folded into the apps",
+        "k": "Simpler, in one sense",
+        "tone": "amber",
+        "at": "0:It would be simpler",
+        "items": [
+          {
+            "text": "Higher-consequence actions in the everyday interface",
+            "at": 1
+          },
+          {
+            "text": "A routine click becomes an accident with reach",
+            "at": 2
+          }
+        ]
+      },
+      "right": {
+        "tag": "Kept separate",
+        "k": "What the platform does",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Fewer people ever see the dangerous controls",
+            "at": "3:It narrows"
+          },
+          {
+            "text": "Operator actions are easy to audit, in a known place",
+            "at": 4
+          },
+          {
+            "text": "The apps stay simple for the people who use them",
+            "at": 5
+          }
+        ]
+      },
+      "note": {
+        "html": "Like an electrical room: <b>its own door</b>, its own access list, its own record of who went in.",
+        "at": "6:Those controls"
+      }
+    },
+    "6": {
+      "template": "table",
+      "chapter": "Operator actions are audited",
+      "title": "Operator actions are <span class=\"grad\">audited too</span>",
+      "head": [
+        "Operator action",
+        "Where it is recorded"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "A platform operator provisions an environment",
+            "The operator audit"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "A provider administrator changes an entitlement",
+            "The operator audit"
+          ],
+          "at": 2
+        },
+        {
+          "cells": [
+            "A provider administrator enters a client's workspace",
+            "The client's own trail"
+          ],
+          "at": 3
+        }
+      ],
+      "note": {
+        "html": "The provider's power over a client is <b>real, but never invisible</b>.",
+        "at": 4
+      }
+    },
+    "7": {
+      "template": "statement",
+      "chapter": "Operating is not owning",
+      "kicker": "Watch out",
+      "html": "<b>Operating the platform</b> is not the same as <b>owning a workspace's data</b>.",
+      "sub": {
+        "text": "Provisioning a client's workspace does not hand the provider a key to read everything in it.",
+        "at": 3
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Three operator surfaces, three levels",
+          "sub": "Central console, control plane, Provider Console",
+          "at": 1
+        },
+        {
+          "text": "Kept apart from the user apps",
+          "sub": "Operator actions are higher-consequence",
+          "at": 2
+        },
+        {
+          "text": "Operating is not owning",
+          "sub": "Operator actions are audited",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Place the surfaces",
+          "sub": "About 30 minutes: the 3 surfaces, the levels, the audit",
+          "at": "0:spend about"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "4 questions on this lesson",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Provisioning and the central console",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

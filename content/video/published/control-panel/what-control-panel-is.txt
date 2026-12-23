@@ -1,0 +1,111 @@
+Cold open
+
+A new client workspace appears, ready to use. Nobody had to build an empty server by hand.
+
+So where did it come from? And who runs it?
+
+Every app has a front that users work in, and a back that operators run. Most people who use the platform never see the back.
+
+That's what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for Platform Administration: Control Panel.
+
+In this lesson you'll name the three operator surfaces and what each does, map each one to its level, and see why they're kept apart from the user apps, and how operator actions are audited.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+Three operator surfaces
+
+Start with the surfaces behind the apps. Every app in this school, Enterprise Vision, Client Vision, CloudSignals, has a front and a back. The back is a set of operator surfaces, and this course is about them.
+
+There are three worth knowing by name. The central console is where platform operators, at AiVRIC itself, run the environments, provisioning and operator audit for the whole platform.
+
+The control plane is the machinery underneath, which actually provisions and runs the infrastructure.
+
+And the Provider Console is the surface a service provider works in, to run its own book of clients. Together, they are the control panel of the platform.
+
+For most learners, the one that matters in daily work is the Provider Console. That is where a service provider actually runs its business.
+
+But even a provider administrator benefits from knowing the other two exist. They explain why a new client workspace appears ready to use.
+
+Here's the definition to keep. The operator surfaces are the consoles and control plane that run the apps, as distinct from the apps users work in.
+
+
+Three surfaces, three levels
+
+Next, the levels. The operator surfaces map onto a three-level hierarchy. Holding that map in mind is the fastest way to keep them straight.
+
+The platform level is the central console and the control plane, operated by AiVRIC's platform operators, the super administrators. This level runs the ground everything else stands on.
+
+The provider level is the Provider Console, operated by a service provider's administrators. It runs a book of client workspaces, under the provider's brand and entitlements.
+
+The client level has no operator surface of its own. A client works in its own workspace. The operator surfaces exist above the client.
+
+Why separate them this way? Each level has a different job and a different blast radius. Keeping them apart means an action at one level cannot accidentally reach beyond it.
+
+A provider administrator has real power over their own clients, and none at all over another provider's. The surfaces enforce that, rather than relying on good behavior.
+
+
+Why they are kept apart
+
+Now, why the operator surfaces are kept apart from the apps. It would be simpler, in one sense, to fold the operator functions into the apps. The platform deliberately does not.
+
+Operator actions are higher-consequence than anything a normal user does: creating an environment, provisioning a workspace, changing what a client is entitled to.
+
+Mixing them into the everyday interface is how a routine click becomes an accident with reach.
+
+Keeping the operator surfaces separate does three things. It narrows who ever sees the dangerous controls, to the small number of people who operate the platform or a provider.
+
+It makes operator actions easy to audit, because they happen in a known place, rather than scattered through the apps.
+
+And it lets the apps stay simple for the people who use them.
+
+Think of a building's electrical room, locked and separate from its offices. Those controls deserve their own door, their own access list, and their own record of who went in.
+
+
+Operator actions are audited
+
+Next, the audit. Because operator actions carry weight, they are recorded on their own audit surface, just as actions inside a workspace are.
+
+When a platform operator provisions an environment, that is written to an operator audit, the same way a workspace action is written to its trail.
+
+The same is true when a provider administrator changes a client's entitlement.
+
+And when a provider administrator enters a client's workspace to do work, that entry is recorded on the client's own trail.
+
+So the provider's power over a client is real, but never invisible. The operator surfaces enforce that.
+
+
+Operating is not owning
+
+Last, a caution. Operating the platform is not the same as owning a workspace's data.
+
+A platform operator can provision and run environments, without that being a license to read what is inside every workspace.
+
+The operator surfaces and the audit trails keep the two kinds of power distinct.
+
+This matters most in the provider case. A provider has to be able to assure its clients that provisioning their workspace did not quietly hand the provider a key to read everything in it.
+
+So keep the two kinds of power apart in your own mind. Operating the platform is one. Owning a workspace's data is the other.
+
+
+Recap
+
+Three things to take with you.
+
+There are three operator surfaces: the central console, the control plane and the Provider Console. They map to three levels.
+
+They're kept apart from the user apps, because operator actions are higher-consequence.
+
+And operator actions are audited. Operating the platform is not the same as owning a workspace's data.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes in a demo, or an operator surface you can reach: name the three surfaces, map the levels, and find the audit.
+
+Then take the knowledge check: four questions on this lesson. The next lesson is Provisioning and the central console. I'll see you there.

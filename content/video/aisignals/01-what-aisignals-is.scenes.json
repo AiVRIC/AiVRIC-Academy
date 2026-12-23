@@ -1,0 +1,128 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-aisignals-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in what-aisignals-is.html). The lesson's section 1 is split across segments 3 and 4. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 5",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "AISignals · Lesson 1",
+      "title": "What AISignals is, and why AI needs its\u00a0own\u00a0signal",
+      "title_at": 3,
+      "lines": [
+        { "text": "A new customer-support assistant", "sub": "Harbor Group, the company this course follows", "at": 0 },
+        { "text": "A scanner can tell you the server is patched", "at": 1 },
+        { "text": "It cannot see how the AI goes wrong", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "Why AI needs its own signal", "at": "1:why AI needs" },
+        { "text": "What AISignals does, and who uses it", "at": "1:what AISignals does" },
+        { "text": "How access to it is controlled", "at": "1:how access" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Why AI needs its own signal",
+      "title": "Why AI needs <span class=\"grad\">its own signal</span>",
+      "left": {
+        "tag": "Existing tools",
+        "k": "A cloud posture scanner",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          { "text": "Can tell you the server is patched", "at": "1:the server is patched" },
+          { "text": "Cannot tell you the model leaks its system prompt", "at": "2:leaks its system prompt" },
+          { "text": "Or that an agent can be talked into calling a tool it should not", "at": "2:an agent can be talked" }
+        ]
+      },
+      "right": {
+        "tag": "The example",
+        "k": "Harbor Group's assistant",
+        "tone": "cyan",
+        "at": "4:Harbor Group",
+        "items": [
+          { "text": "Reads from a knowledge base", "at": "5:reads from" },
+          { "text": "Calls a tool to look up orders", "at": "5:calls a tool" },
+          { "text": "Talks to customers in their own words", "at": "5:talks to customers" }
+        ]
+      },
+      "note": { "html": "Each is a place something can go wrong, and exactly what <b>AISignals is built to watch</b>.", "at": "6:And each" }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "A Signal app",
+      "title": "Observe, test, <span class=\"grad\">then publish</span>",
+      "figure": { "index": 0, "at": "0:a Signal app" },
+      "notes": [
+        { "text": "A Signal app, sibling to CloudSignals", "at": "0:a sibling" },
+        { "text": "It stops at detection", "at": "2:stops at detection" },
+        { "text": "Built on an open-source observability engine", "at": "3:open-source engine" },
+        { "text": "Observes, evaluates, tests; publishes the findings", "at": "4:it observes, evaluates" }
+      ]
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "What AISignals does",
+      "title": "What it does, in <span class=\"grad\">one place</span>",
+      "rows": [
+        { "k": "Observe", "tag": "Traces", "tone": "cyan", "p": "Every model and agent call, with cost, latency and session replay", "at": 1 },
+        { "k": "Manage prompts", "tag": "Like code", "tone": "green", "p": "Version prompts, gate changes behind approval, roll back", "at": 2 },
+        { "k": "Evaluate", "tag": "Measured", "tone": "violet", "p": "A model as judge, human annotation and regression runs", "at": 3 },
+        { "k": "Test for security", "tag": "Red-team", "tone": "amber", "p": "Red-team the AI, scan model artifacts, probe an agent's tools and servers", "at": 4 },
+        { "k": "Govern", "tag": "Evidence", "tone": "cyan", "p": "An inventory of every AI system, and the evidence a governance program needs", "at": 5 }
+      ]
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "Who uses it",
+      "title": "Who uses it, and why that is <span class=\"grad\">unusual</span>",
+      "cols": [
+        { "k": "An engineer", "q": "Tracing and evaluation", "p": "To build a better, cheaper, more reliable system", "tone": "cyan", "at": 1 },
+        { "k": "A security engineer", "q": "Red-teaming and the register", "p": "To know what AI is running, and whether it is safe", "tone": "amber", "at": 2 },
+        { "k": "A compliance owner", "q": "The evidence", "p": "To show a regulator or a customer the AI is governed", "tone": "green", "at": 3 }
+      ],
+      "def": { "k": "One set of traces", "html": "The same traces that help an engineer <b>debug a slow agent</b> are the raw material for the <b>governance record</b>.", "at": 4 }
+    },
+    "7": {
+      "template": "cards",
+      "chapter": "Getting in: one sign-on",
+      "title": "Getting in: <span class=\"grad\">one sign-on</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "The shared identity provider", "p": "The same one the other apps federate to", "tone": "cyan", "at": "1:shared identity provider" },
+        { "k": "Local passwords: off", "p": "Your organization's identity, not a standalone account", "tone": "amber", "at": 2 },
+        { "k": "Self-registration: off", "p": "Access stays tied to your joiners-and-leavers process", "tone": "amber", "at": "2:open self-registration" },
+        { "k": "Traces are sensitive", "p": "Prompts, inputs, outputs: customer data, intellectual property", "tone": "violet", "at": 4 }
+      ],
+      "note": { "html": "The <b>redaction and access controls</b> exist because this data matters.", "at": 5 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "AISignals is a Signal app", "sub": "It senses AI, and stops at detection", "at": 1 },
+        { "text": "Builders and defenders share it", "sub": "The same traces serve both", "at": 2 },
+        { "text": "One sign-on, sensitive traces", "sub": "Through the shared identity provider", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Place AISignals", "sub": "About 30 minutes, in a demo or your own workspace", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Observability: tracing models and\u00a0agents", "at": "1:The next lesson" }
+    }
+  }
+}

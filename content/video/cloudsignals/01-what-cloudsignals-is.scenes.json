@@ -1,0 +1,129 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-cloudsignals-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 3 uses the lesson's own figure (index 0, the only <svg> in what-cloudsignals-is.html). The lesson's section 1 is split across segments 3 and 4. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "CloudSignals · Lesson 1",
+      "title": "What CloudSignals is, and how it is organized",
+      "title_at": 3,
+      "lines": [
+        { "text": "Your first time in CloudSignals", "sub": "A sidebar of five groups, and a posture score", "at": 0 },
+        { "text": "What does it do? What will it never do?", "at": 1 },
+        { "text": "And where does everything live?", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "What CloudSignals does, and where it sits in the platform", "at": "1:what CloudSignals does" },
+        { "text": "How editions and roles shape what you see", "at": "1:how editions" },
+        { "text": "How to find your way around the sidebar", "at": "1:how to find" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "What CloudSignals is",
+      "title": "Sense, then <span class=\"grad\">publish</span>",
+      "figure": { "index": 0, "at": "1:connects to the clouds" },
+      "notes": [
+        { "text": "Findings, a posture score, compliance status", "at": "1:turns the result" },
+        { "text": "A Signal app: senses, normalizes, publishes", "at": "2:a Signal app" },
+        { "text": "RiskOps is the hub", "at": "3:the platform's hub" },
+        { "text": "The course follows Harbor Group", "at": "5:Harbor Group" }
+      ]
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "What it is not",
+      "title": "What it is not, and <span class=\"grad\">what it does</span>",
+      "left": {
+        "tag": "Not",
+        "k": "What CloudSignals is not",
+        "tone": "amber",
+        "at": 1,
+        "items": [
+          { "text": "Not an agent you install on every server", "at": "1:not an agent" },
+          { "text": "Not a tool that changes your cloud for you", "at": "1:not a tool" }
+        ]
+      },
+      "right": {
+        "tag": "What it does",
+        "k": "Reads and reports",
+        "tone": "cyan",
+        "at": 2,
+        "items": [
+          { "text": "Reads your configuration from the outside", "at": "2:from the outside" },
+          { "text": "Through credentials you grant it", "at": "2:through credentials" },
+          { "text": "Tells you where it falls short of a control", "at": "2:falls short" },
+          { "text": "Read-only access; hands findings onward", "at": "4:read-only access" }
+        ]
+      },
+      "note": { "html": "The fixing happens <b>in your cloud</b>: by your team, or through governed remediation.", "at": 3 }
+    },
+    "5": {
+      "template": "table",
+      "chapter": "The editions",
+      "title": "The <span class=\"grad\">editions</span>",
+      "head": ["Edition", "Who it is for"],
+      "rows": [
+        { "cells": ["Free", "One cloud account, limited scans, a framework preview"], "at": "1:Free is" },
+        { "cells": ["Growth Trial", "Time-limited; the full risk and compliance features"], "at": "1:Growth Trial" },
+        { "cells": ["Premium", "A team running a real program"], "at": "2:Premium is" },
+        { "cells": ["Enterprise", "Single sign-on, long retention, a dedicated contact"], "at": "2:Enterprise is" },
+        { "cells": ["White-label Provider", "Many client tenants, under the provider's own brand"], "at": "3:white-label provider" }
+      ],
+      "note": { "html": "On a provider deployment: a <b>Provider Console</b>, and capabilities switched on per client.", "at": "4:Provider Console" }
+    },
+    "6": {
+      "template": "columns",
+      "chapter": "Roles and tenancy",
+      "title": "Roles and <span class=\"grad\">tenancy</span>",
+      "cols": [
+        { "k": "Tenancy", "q": "Each tenant's data is isolated", "p": "Row-level security, at the database level", "tone": "violet", "at": "0:multi-tenant" },
+        { "k": "Platform access", "q": "Owner or Member, plus permissions", "p": "Manage users, manage integrations, run scans, risk permissions", "tone": "cyan", "at": 2 },
+        { "k": "GRC roles", "q": "Gate the risk and compliance work", "p": "ISO Manager, Risk Owner, Auditor, Viewer", "tone": "green", "at": 3 }
+      ],
+      "def": { "k": "Why two levels", "html": "The person who <b>runs scans</b> is not automatically the person who <b>accepts risk</b>.", "at": 5 }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "The five sidebar groups",
+      "title": "A tour of the <span class=\"grad\">navigation</span>",
+      "rows": [
+        { "k": "Command", "tag": "Overview", "tone": "cyan", "p": "The posture score, the shape of the estate, and the Vision assistant", "at": 1 },
+        { "k": "Surface", "tag": "What you run", "tone": "green", "p": "Assets, Findings and Attack Surface", "at": 2 },
+        { "k": "RiskOps", "tag": "Risk governance", "tone": "amber", "p": "Registers, treatments, projects and third-party risk", "at": 3 },
+        { "k": "Assurance", "tag": "Proving it", "tone": "violet", "p": "Compliance, scans and reports; TrustSignals and the AI briefs", "at": 4 },
+        { "k": "Platform", "tag": "Settings", "tone": "cyan", "p": "Cloud providers, users and roles, integrations, API keys, the audit log", "at": 5 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "CloudSignals senses and publishes", "sub": "A Signal app: the decisions are made downstream", "at": 1 },
+        { "text": "It reads from the outside", "sub": "The fixing happens in your cloud", "at": 2 },
+        { "text": "Two levels of access, five groups", "sub": "Platform permissions and GRC roles", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Orient yourself in a workspace", "sub": "About 30 minutes: the edition, your access, the 5 groups", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Connecting clouds and running\u00a0scans", "at": "1:The next lesson" }
+    }
+  }
+}

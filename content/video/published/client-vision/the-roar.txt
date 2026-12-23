@@ -1,0 +1,123 @@
+Cold open
+
+You're about to present a client's report at a board meeting. And the figures look suspiciously perfect.
+
+Before you present them, check the sync history. Confirm the last successful live sync.
+
+A healthy-looking report on a failed sync should be impossible here, by design.
+
+This lesson shows you why.
+
+
+Introduction
+
+Welcome back to Client Vision for Providers. The last lesson covered onboarding a client workspace. This one is about delivering the ROAR.
+
+You'll walk the report's sections, follow the pipeline behind it, learn the no-silent-fallback rule, and read a provenance chip.
+
+
+The ROAR and its sections
+
+Start with the report itself. The ROAR, the Risk and Opportunities Assessment Report, is the flagship deliverable a provider gives each client.
+
+It's the document a client's leadership reads to understand where they stand and what to do next. And it carries the provider's brand on the cover.
+
+It runs as nine sections, from the headline to the detail. An executive summary. The scope, and how the assessment was done. The risk landscape. The findings.
+
+Then a risk analysis on the familiar five-by-five scale, an opportunity analysis of the quick wins worth taking, and a remediation roadmap.
+
+And last, the trends over time, and an appendix of evidence and accepted risks.
+
+The opportunity analysis is what separates a ROAR from a plain audit report. An audit tells a client everything that is wrong. A ROAR also tells them what is most worth doing about it.
+
+It ranks opportunities by the value they return against the effort they take, so the client's limited budget goes to the quick wins first.
+
+A client who receives only problems feels audited. A client who receives a ranked set of next moves feels advised.
+
+So read the opportunity analysis as carefully as the risk analysis before every delivery.
+
+Here's the definition to keep. The ROAR is the branded, client-facing risk and opportunity report, generated from a client workspace's own data.
+
+
+Fetch, normalize, persist, serve
+
+Next, how the ROAR is generated. This lesson follows Keystone Security, the provider this course follows, delivering the ROAR for its client, Meridian.
+
+And it focuses on the thing that makes the report trustworthy: knowing exactly where its numbers come from.
+
+A report is only as good as the pipeline behind it, and Client Vision uses one clear path: fetch, normalize, persist, serve.
+
+Data is fetched from the source, normalized into a consistent shape, persisted into the workspace's store, and then served to the report.
+
+The report never reads the source directly. It reads the persisted store, which is what makes it fast, stable and consistent across every section.
+
+And every sync is stamped with a time, so a figure always knows how fresh it is.
+
+
+Two sources, one seam
+
+Now the design choice that defines the product's honesty. The same sync seam accepts two kinds of source.
+
+One is the live RiskOps connection. It brings in the client's real posture, from every Signals app that publishes to RiskOps.
+
+The other is a simulated feed: a deterministic demo dataset, for showing the product before a client is connected.
+
+Both produce a ROAR that looks the same. That's exactly why the next rule matters so much.
+
+A live workspace never silently falls back to simulated numbers.
+
+If a live sync fails, the failure is recorded in the sync history and shown on screen. The report does not quietly substitute fake data so the dashboard looks healthy.
+
+This is the difference between a tool you can put in front of a client's board and one you cannot.
+
+A provider's entire credibility rests on the client being able to trust that the numbers in their report are their numbers.
+
+The no-silent-fallback rule is what protects that trust, even when something upstream breaks.
+
+
+Connecting a source
+
+Next, connecting a source. When a client is not born live, connecting them is deliberately simple.
+
+On Settings, the client or the provider pastes the connection key from the welcome pack, and presses Connect & sync.
+
+The app checks the server, pulls the first snapshot, and the status flips to Live.
+
+The key is sealed before it is stored, and only ever shown as its last four characters. It can be removed in a couple of clearly labelled steps.
+
+The deeper settings sit under an Advanced area, for operators: the server address, operational key references and raw connection diagnostics.
+
+So for a client who was not born live, it's one key and one button.
+
+
+Reading provenance
+
+Last, reading provenance. Throughout the app, a provenance chip tells everyone what they're looking at, so a demo is never mistaken for live posture.
+
+There are five. Demo is simulated data, for showing the product. No scan yet means connected, but never synced.
+
+Synced means served from the store after a sync. Live means from this client's connected scanner.
+
+And Projected marks figures that are projected rather than measured.
+
+Reading the chip should become reflexive. It's the first thing to glance at on any report.
+
+It's the one-word answer to the question that matters most before you trust a number: where did that number come from?
+
+
+Recap
+
+Three things to take with you.
+
+The ROAR pairs risks with opportunities in one report. Read the opportunity analysis as carefully as the risk analysis.
+
+Two sources plug into one seam, and a live workspace never silently falls back to simulated numbers. A failed sync is shown.
+
+And read the provenance chip first. It tells you where a number came from.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty-five minutes in a provider demo or test workspace: walk the sections of a ROAR, read the chip, and find the sync history.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Delivery and the trust center. I'll see you there.

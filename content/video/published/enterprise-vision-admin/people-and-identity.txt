@@ -1,0 +1,111 @@
+Cold open
+
+A contractor has left. Their access hasn't.
+
+An elevated role was granted for one incident, and never removed.
+
+The access that causes trouble is usually access that outlived its reason.
+
+This lesson is about giving each person the right access. No more, and no less.
+
+
+Introduction
+
+Welcome back to Enterprise Vision Administration. The last lesson covered setting up a workspace: its plan and its scope tree. This one is about people, roles and identity.
+
+You'll use the built-in roles and reason about access in permissions. You'll scope and time-box assignments. And you'll see how people sign in, and how they're brought in. Think of this video as the map.
+
+
+Users and roles
+
+Start with users and roles. A program is run by people, and an administrator's job is to give each the right access, no more and no less.
+
+Enterprise Vision ships a set of built-in roles that cover the common shapes. An Administrator runs the workspace. A Security Analyst works the findings and risk.
+
+A Compliance Officer owns the control and framework work. And a Read-Only role is for people who need to see but not touch.
+
+Each role also has a sensible home: the page a person of that role lands on. So an executive opens to a briefing, and an analyst to their queue.
+
+Roles are a starting point, not a straitjacket. They're built from individual permissions, so you can grant exactly the combination a person needs.
+
+Here's the definition to keep. A role is a named bundle of permissions. A person's access is the sum of the permissions in the roles they hold.
+
+
+The permission model
+
+Next, the permission model. Underneath the roles is a set of permission flags, each a specific capability: manage users, manage integrations, run scans, see everything.
+
+Then there are the authority permissions, such as assign an owner, set a treatment, approve an acceptance, declare an incident or manage controls.
+
+A person's effective access is the union of the permissions across all their roles. So giving someone a second role only ever adds capability.
+
+A useful idea to hold is working authority: the cluster of permissions that let someone actually change the program. These are the permissions that commit the organization, and they are the ones to grant most carefully.
+
+An analyst can do a great deal of useful work without any of them. Reserve them for the people who are meant to carry that weight.
+
+A good test when granting a role: ask what the worst thing is that this person could now do, and whether that matches their responsibility.
+
+
+Scoped and time-boxed access
+
+Now two refinements that make access precise. The first is scope. An assignment can be bound to a scope.
+
+So a regional lead has analyst authority over their region and everything beneath it, but not over the rest of the organization.
+
+This is how a large program delegates, without handing everyone the keys to the whole estate.
+
+The second is time. An assignment can be time-boxed, active only for a period. That's exactly what you want for a contractor, an auditor who needs access for a review, or anyone whose need is temporary.
+
+Time-boxing is quietly important for hygiene. An assignment that expires on its own closes the gap, without anyone having to remember.
+
+That's the kind of control that holds up, precisely because it does not depend on vigilance.
+
+
+Identity and sign-in
+
+Next, identity and sign-in. People reach the workspace through the platform's shared identity provider, which brokers an organization's own sign-in behind it.
+
+In practice, an organization's existing identity provider can sit behind the shared one. So people use the login they already have.
+
+When a verified email domain is claimed, just-in-time provisioning can bring a matching person in on first sign-in, mapped to a role, rather than waiting for an invitation.
+
+Inviting people individually still works too. For a small team, invitations are simple and fine.
+
+For a large organization, just-in-time provisioning on a claimed domain is what makes onboarding scale. So the right choice depends on how many people will come through, and how often.
+
+One warning. Just-in-time provisioning only brings in people whose email domain is verified and claimed. If people are not appearing on sign-in as expected, check the domain claim first. It is the usual cause.
+
+
+Guardrails
+
+Last, two guardrails, and one thing to plan around.
+
+First, local password sign-in is not the path. Access runs through real organizational identity, which keeps it tied to joiners and leavers.
+
+Second, a tightly limited break-glass credential exists for emergencies. It's available only to the highest level, and behind a switch, for the rare case where normal sign-in is unavailable.
+
+And the thing to plan around. Automated user provisioning through the common directory-sync standard is not built.
+
+So growth in people is managed through just-in-time provisioning and invitations, rather than a directory sync.
+
+Access is one of the places where your care is most visible to a security auditor. It answers the question every audit asks: who can do what, and why.
+
+A workspace where every answer is deliberate passes that scrutiny without a scramble.
+
+
+Recap
+
+Three things to take with you.
+
+Access is the union of a person's roles. A second role only ever adds capability.
+
+Grant working authority most carefully. And scope and time-box assignments, so access doesn't outlive its reason.
+
+And sign-in runs through real organizational identity. If people aren't appearing, check the domain claim first.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty-five minutes in a workspace you can administer, or a demo: map the roles, scope an assignment, and time-box access.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Signal sources and connectors. I'll see you there.

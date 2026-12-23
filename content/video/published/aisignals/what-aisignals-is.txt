@@ -1,0 +1,115 @@
+Cold open
+
+Harbor Group, the company this course follows, has a new customer-support assistant. It talks to customers in their own words.
+
+A cloud posture scanner can tell you the server is patched.
+
+It cannot tell you the ways the AI on that server can go wrong.
+
+That gap is what this lesson is about.
+
+
+Introduction
+
+I'm AiVA, AiVRIC's AI guide, and I'll be your trainer for AISignals: AI Security & Observability.
+
+In this lesson you'll learn why AI needs its own signal, what AISignals does and who uses it, and how access to it is controlled.
+
+The full lesson is on this page, with an exercise and a knowledge check. Think of this video as the map.
+
+
+Why AI needs its own signal
+
+Start with why AI needs its own signal. When an organization runs a model in production, it has created a new kind of system that its existing tools cannot see.
+
+A cloud posture scanner can tell you the server is patched.
+
+It cannot tell you that the model on it leaks its system prompt when asked nicely. Or that an agent can be talked into calling a tool it should not.
+
+AISignals is the platform's answer to that gap. It's the signal that watches the AI an organization runs, and tests it against the specific ways AI goes wrong.
+
+This course follows a team at Harbor Group, putting its new customer-support assistant under AISignals. The assistant is a good example of why the gap is real.
+
+It reads from a knowledge base, calls a tool to look up orders, and talks to customers in their own words.
+
+Each of those is a place something can go wrong, in a way no server scanner would ever notice. And each is exactly what AISignals is built to watch.
+
+
+A Signal app
+
+Next, where AISignals sits. In the platform's four stages, it's a Signal app, a sibling to CloudSignals. Where CloudSignals senses clouds, AISignals senses AI.
+
+It observes models and agents in production, evaluates them, detects AI-specific risk, and publishes what it finds.
+
+Like every Signal app, it stops at detection. The deciding happens in RiskOps, and the reporting in the Vision apps.
+
+It's built on a well-known open-source engine for language-model observability, extended with security testing and governance. So the tracing foundation is mature, and familiar to engineers who have used it before.
+
+Here's the definition to keep. AISignals is the platform's AI-security Signal app: it observes, evaluates and tests the AI systems an organization runs, and publishes the findings.
+
+
+What AISignals does
+
+Now, what AISignals does. It brings together things that are often scattered across separate tools.
+
+Observe. Trace every model and agent call, with cost, latency, and the ability to replay a session step by step.
+
+Manage prompts. Version prompts, gate changes behind approval, and roll back, so a prompt is treated like the production code it is.
+
+Evaluate. Score outputs with a model as judge, with human annotation and regression runs, so quality is measured, not guessed.
+
+Test for security. Red-team the AI, scan model artifacts, and probe the tools and servers an agent uses, against the known classes of AI risk.
+
+And govern. Keep an inventory of every AI system, and produce the evidence an AI governance program needs.
+
+Bringing these together means the team building an AI system and the team securing it are looking at the same place.
+
+
+Who uses it
+
+Next, who uses it, and why that's unusual. AISignals is useful to the engineers who build the AI, and to the security and governance people who have to answer for it.
+
+An engineer uses the tracing and evaluation to build a better, cheaper, more reliable system.
+
+A security engineer uses the red-teaming and the register to know what AI is running, and whether it's safe.
+
+A compliance owner uses the evidence to show a regulator or a customer that the organization's AI is governed.
+
+The same traces that help an engineer debug a slow agent are the raw material for the governance record.
+
+That shared value is deliberate. AI risk cannot be bolted on by a separate team after the fact, because the risks live in the prompts, the model choices and the agent designs that engineers make daily.
+
+So AISignals is designed so that looking is the default, because looking is what engineers do with it anyway.
+
+
+Getting in: one sign-on
+
+Last, getting in. Because AISignals can hold sensitive traces of what your AI systems do, access is controlled through the platform's single identity.
+
+Sign-in is through the shared identity provider, the same one the other apps federate to. So there's one place that governs who can reach your AI observability data.
+
+Local password sign-in and open self-registration are turned off. You get in through your organization's identity, not a standalone account.
+
+That keeps access to a product full of sensitive AI data tied to your real joiners-and-leavers process.
+
+And treat AISignals traces as sensitive. They can contain the prompts, inputs and outputs of your AI systems, which may include customer data or your own intellectual property.
+
+The redaction and access controls in this course exist because this data matters.
+
+
+Recap
+
+Three things to take with you.
+
+AISignals is a Signal app. It senses AI as CloudSignals senses clouds, and it stops at detection.
+
+The people who build the AI and the people who answer for it use the same product. The same traces serve both.
+
+And you get in through the shared identity provider, because the traces are sensitive.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about thirty minutes exploring AISignals, in a demo or your own workspace: name the gap, and place the stage.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Observability: tracing models and agents. I'll see you there.

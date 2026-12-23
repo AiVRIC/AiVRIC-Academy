@@ -1,0 +1,115 @@
+{
+  "_note": "What is on screen for each numbered section of 03-the-roar.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (index 0, the only <svg> in the-roar.html); it names no other vendor's product. The lesson's section 4 is split across segments 6 and 7. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Client Vision · Lesson 3",
+      "title": "Delivering the ROAR",
+      "title_at": 3,
+      "lines": [
+        { "text": "The figures look suspiciously perfect", "sub": "A client's report, before a board meeting", "at": 0 },
+        { "text": "Check the sync history", "sub": "Confirm the last successful live sync", "at": 1 },
+        { "text": "A healthy report on a failed sync?", "sub": "It should be impossible here, by design", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Delivering the ROAR",
+      "items": [
+        { "text": "Walk the report's sections", "at": "1:walk the report's" },
+        { "text": "Follow the pipeline behind it", "at": "1:follow the pipeline" },
+        { "text": "The no-silent-fallback rule", "at": "1:learn the" },
+        { "text": "Read a provenance chip", "at": "1:read a provenance" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "The ROAR and its sections",
+      "title": "The ROAR: the report <span class=\"grad\">your client reads</span>",
+      "cols": 3,
+      "cards": [
+        { "k": "Executive summary", "p": "The headline", "tone": "cyan", "at": "2:An executive summary" },
+        { "k": "Scope", "p": "And how the assessment was\u00a0done", "tone": "cyan", "at": "2:The scope" },
+        { "k": "Risk landscape and findings", "p": "From the headline to the\u00a0detail", "tone": "violet", "at": "2:The risk landscape" },
+        { "k": "Risk and opportunity analysis", "p": "A 5×5 scale; the quick wins worth\u00a0taking", "tone": "amber", "at": 3 },
+        { "k": "Remediation roadmap", "p": "What to do next", "tone": "green", "at": "3:a remediation roadmap" },
+        { "k": "Trends and appendix", "p": "Trends over time; evidence and accepted\u00a0risks", "tone": "violet", "at": 4 }
+      ],
+      "note": { "html": "<b>The ROAR</b>: the branded, client-facing risk and opportunity report, generated from a client workspace's own\u00a0data.", "at": 9 }
+    },
+    "4": {
+      "template": "steps",
+      "chapter": "Fetch, normalize, persist, serve",
+      "title": "One <span class=\"grad\">clear path</span>",
+      "steps": [
+        { "k": "Fetch", "p": "From the source", "at": "3:fetched" },
+        { "k": "Normalize", "p": "Into a consistent shape", "at": "3:normalized" },
+        { "k": "Persist", "p": "Into the workspace's store", "at": "3:persisted" },
+        { "k": "Serve", "p": "To the report", "at": "3:served" }
+      ],
+      "note": { "html": "The report reads the <b>persisted store</b>, never the source. Every sync is <b>stamped with a time</b>.", "at": 4 }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Two sources, one seam",
+      "title": "Two sources, one seam, <span class=\"grad\">no silent fallback</span>",
+      "figure": { "index": 0, "at": "0:two kinds of source" },
+      "notes": [
+        { "text": "Live RiskOps: the client's real posture", "at": 1 },
+        { "text": "Simulated feed: a demo dataset", "at": 2 },
+        { "text": "Both produce a ROAR that looks the\u00a0same", "at": 3 },
+        { "text": "A failed live sync is recorded and shown", "at": 5 }
+      ]
+    },
+    "6": {
+      "template": "checklist",
+      "chapter": "Connecting a source",
+      "title": "Connecting <span class=\"grad\">a source</span>",
+      "items": [
+        { "text": "On Settings, paste the connection key from the welcome pack", "at": 1 },
+        { "text": "Press Connect & sync", "at": "1:presses" },
+        { "text": "Server checked, first snapshot pulled: the status flips to Live", "at": 2 },
+        { "text": "The key is sealed, and shown only as its last 4 characters", "at": 3 },
+        { "text": "Deeper settings sit under an Advanced area, for operators", "at": 4 }
+      ]
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Reading provenance",
+      "title": "The <span class=\"grad\">provenance chip</span>",
+      "head": ["Chip", "What you are looking at"],
+      "rows": [
+        { "cells": ["Demo", "Simulated data, for showing the product"], "at": "1:Demo is" },
+        { "cells": ["No scan yet", "Connected, but never synced"], "at": "1:No scan yet" },
+        { "cells": ["Synced", "Served from the store after a sync"], "at": "2:Synced means" },
+        { "cells": ["Live", "From this client's connected scanner"], "at": "2:Live means" },
+        { "cells": ["Projected", "Projected rather than measured"], "at": 3 }
+      ],
+      "note": { "html": "The first thing to glance at: <b>where did that number come\u00a0from?</b>", "at": 4 }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Risks and opportunities, in one report", "sub": "Read the opportunity analysis as carefully as the risk analysis", "at": 1 },
+        { "text": "No silent fallback", "sub": "Two sources, one seam; a failed live sync is shown", "at": 2 },
+        { "text": "Read the chip first", "sub": "It says where a number came from", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Deliver a ROAR", "sub": "About 45 minutes: the sections, the chip, the sync history", "at": "0:then spend" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Delivery and the trust\u00a0center", "at": "1:The next lesson" }
+    }
+  }
+}

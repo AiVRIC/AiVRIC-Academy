@@ -1,0 +1,116 @@
+{
+  "_note": "What is on screen for each numbered section of 01-what-riskops-is.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in what-riskops-is.html). The lesson's section 3 is split across segments 5 and 6. The application's address is shown in segment 5 and not spoken. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 1",
+      "title": "What RiskOps is: the decision system of\u00a0record",
+      "title_at": 3,
+      "lines": [
+        { "text": "Thousands of findings", "sub": "Your scans keep producing them", "at": 0 },
+        { "text": "Who signed off on carrying that risk?", "sub": "And when?", "at": 1 },
+        { "text": "A pile of findings cannot answer", "sub": "A decision record can", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        { "text": "Why the platform gives deciding its own stage", "at": "1:why the platform" },
+        { "text": "How to tell a Finding from an Issue", "at": "1:how to tell" },
+        { "text": "Where RiskOps lives, and who may accept risk", "at": "1:where RiskOps lives" }
+      ],
+      "foot": { "text": "The full lesson, its exercise and a knowledge check are on this page.", "at": 2 }
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "The stage that decides",
+      "title": "The stage where the platform <span class=\"grad\">decides</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Each stage does one job", "p": "Signals sense and publish; Vision reports; RiskOps decides", "tone": "cyan", "at": "0:each stage" },
+        { "k": "If the scanner decided", "p": "It would quietly bury the inconvenient findings", "tone": "amber", "at": "4:A scanner" },
+        { "k": "If nobody owned the call", "p": "A log fed from raw findings would drown in noise", "tone": "amber", "at": "4:A decision log" },
+        { "k": "Deciding has its own stage", "p": "What was decided, by whom, and why", "tone": "green", "at": 5 }
+      ],
+      "note": { "html": "RiskOps: the platform's <b>decision system of record</b>.", "at": "6:RiskOps is" }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Finding versus Issue",
+      "title": "Finding versus <span class=\"grad\">Issue</span>",
+      "figure": { "index": 0, "at": "0:a Finding versus" },
+      "notes": [
+        { "text": "Finding: a machine's observation", "at": 1 },
+        { "text": "Issue: a person's decision", "at": 2 },
+        { "text": "Thousands may become a handful", "at": 3 },
+        { "text": "Confuse them: ignore, or drown", "at": 4 }
+      ]
+    },
+    "5": {
+      "template": "rows",
+      "chapter": "Where RiskOps lives",
+      "title": "Where RiskOps <span class=\"grad\">lives</span>",
+      "rows": [
+        { "k": "RiskOps", "tag": "The hub", "tone": "cyan", "p": "Its own application, at riskops.aivric.com", "at": "0:its own application" },
+        { "k": "Signals apps", "tag": "Publish in", "tone": "green", "p": "CloudSignals and AISignals publish today; OTSignals is still in build", "at": 2 },
+        { "k": "RiskOps", "tag": "Holds decisions", "tone": "cyan", "p": "Scans nothing itself; aggregates and normalizes findings across all signals", "at": 3 },
+        { "k": "Vision apps", "tag": "Connect to it", "tone": "violet", "p": "Enterprise Vision and Client Vision, for risk posture", "at": 4 }
+      ],
+      "asks": [
+        { "text": "A decision is made once, against the whole picture", "at": 5 }
+      ]
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "How a fix flows, and access",
+      "title": "How a fix <span class=\"grad\">flows</span>",
+      "steps": [
+        { "k": "Decision", "p": "In RiskOps: it calls for a fix", "at": "0:When a decision" },
+        { "k": "Job", "p": "To AIRE Agentic Mesh: a remediation\u00a0queue", "at": "0:sends a job" },
+        { "k": "Validation", "p": "An independent re-test of what\u00a0changed", "at": "1:an independent" },
+        { "k": "Close", "p": "Findings closed, risk posture\u00a0updated", "at": 2 }
+      ],
+      "note": { "html": "Access is governed: an <b>entitlement</b> per client, and the <b>permissions</b> your role carries.", "at": 3 }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Who decides, who approves",
+      "title": "Who decides, and <span class=\"grad\">who approves</span>",
+      "head": ["Role", "What the role does"],
+      "rows": [
+        { "cells": ["Analyst", "Identifies, assesses, drafts; proposes the decision"], "at": 2 },
+        { "cells": ["Risk owner", "The named person accountable for a specific risk"], "at": 3 },
+        { "cells": ["Approver", "Approves an acceptance or an exception"], "at": 4 },
+        { "cells": ["Auditor", "Reads the record, without changing it"], "at": 5 }
+      ],
+      "note": { "html": "The analyst <b>proposes</b>. Accepting risk takes <b>authority</b>.", "at": "6:But accepting" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "RiskOps is where the platform decides", "sub": "The decision system of record", "at": 1 },
+        { "text": "A Finding is not an Issue", "sub": "A machine's observation; a person's decision", "at": 2 },
+        { "text": "The analyst proposes; an approver accepts", "sub": "Accepting risk takes authority", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Trace a decision in a workspace", "sub": "About 30 minutes: a finding, the risk register, your role", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "The registers: risk, threat and\u00a0scenario", "at": "1:The next lesson" }
+    }
+  }
+}

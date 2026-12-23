@@ -1,0 +1,289 @@
+{
+  "_note": "What is on screen for each numbered section of 01-setup-and-scopes.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 6 uses the lesson's own figure (index 0, the only <svg> in setup-and-scopes.html). The lesson's section 3 is split across segments 5 and 6. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 1 of 4",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision Administration · Lesson 1",
+      "title": "Setting up a workspace and its\u00a0scopes",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Free plan: 1 connected account",
+          "sub": "The program: 5 cloud accounts",
+          "at": 0
+        },
+        {
+          "text": "No setting will fix that",
+          "sub": "The fix is a plan change",
+          "at": 1
+        },
+        {
+          "text": "Decisions made once",
+          "sub": "And lived with for a long time",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "intro",
+      "tag": "AI presenter",
+      "name": "AiVA",
+      "role": "AiVRIC's AI guide",
+      "course": "your trainer for this course",
+      "items": [
+        {
+          "text": "How a workspace is created, and what a domain claim does",
+          "at": "1:how a workspace"
+        },
+        {
+          "text": "How to read a plan's limits",
+          "at": "1:how to read"
+        },
+        {
+          "text": "How to build a scope tree that mirrors your organization",
+          "at": "1:how to build"
+        }
+      ],
+      "foot": {
+        "text": "The full lesson, its exercise and a knowledge check are on this page.",
+        "at": 2
+      }
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "Starting a workspace",
+      "title": "Two ways a workspace <span class=\"grad\">begins</span>",
+      "left": {
+        "tag": "Path 1",
+        "k": "Created by AiVRIC",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          {
+            "text": "A standard workspace",
+            "at": "1:standard workspace"
+          },
+          {
+            "text": "The usual path for a customer",
+            "at": "1:usual path"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Path 2",
+        "k": "Self-registration",
+        "tone": "violet",
+        "at": 2,
+        "items": [
+          {
+            "text": "A verified company email",
+            "at": "2:verified company email"
+          },
+          {
+            "text": "Creates the organization and its first\u00a0administrator",
+            "at": "2:creates the organization"
+          },
+          {
+            "text": "Claims the email domain",
+            "at": "2:claims their email domain"
+          },
+          {
+            "text": "Behind a switch: not every deployment offers\u00a0it",
+            "at": 3
+          }
+        ]
+      },
+      "note": {
+        "html": "<b>Domain claim</b>: people with that company email belong to this organization.",
+        "at": "4:It establishes"
+      }
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "Plans",
+      "title": "The plan sets <span class=\"grad\">the limits</span>",
+      "rows": [
+        {
+          "k": "Free",
+          "tag": "Self-serve start",
+          "tone": "cyan",
+          "p": "1 connected account, a shorter history, 1 framework in full, on-demand or weekly sync",
+          "at": 1
+        },
+        {
+          "k": "Members",
+          "tag": "Never limited",
+          "tone": "green",
+          "p": "A whole team can use the Free plan",
+          "at": 2
+        },
+        {
+          "k": "Standard",
+          "tag": "AiVRIC-created",
+          "tone": "violet",
+          "p": "A larger AI allowance, and the room a real program needs",
+          "at": 3
+        },
+        {
+          "k": "Upgrading",
+          "tag": "From Free",
+          "tone": "amber",
+          "p": "A conversation rather than a button",
+          "at": "3:The upgrade path"
+        },
+        {
+          "k": "AI allowance",
+          "tag": "Monthly tokens",
+          "tone": "cyan",
+          "p": "Modest on Free: AI-written narratives will feel it quickly",
+          "at": 4
+        }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "The scope tree",
+      "title": "The scope tree: <span class=\"grad\">five kinds of scope</span>",
+      "cols": 3,
+      "cards": [
+        {
+          "k": "Organization",
+          "tone": "cyan",
+          "at": "2:organization"
+        },
+        {
+          "k": "Business unit",
+          "tone": "green",
+          "at": "2:business unit"
+        },
+        {
+          "k": "Subsidiary",
+          "tone": "violet",
+          "at": "2:subsidiary"
+        },
+        {
+          "k": "Region",
+          "tone": "amber",
+          "at": "2:region"
+        },
+        {
+          "k": "Environment",
+          "tone": "cyan",
+          "at": "2:environment"
+        }
+      ],
+      "note": {
+        "html": "A business unit should be a <b>real business unit</b>; a region, a <b>real region</b>.",
+        "at": 3
+      }
+    },
+    "6": {
+      "template": "figure",
+      "chapter": "Binding accounts",
+      "title": "Accounts bind <span class=\"grad\">to the tree</span>",
+      "figure": {
+        "index": 0,
+        "at": "0:bound to the scope"
+      },
+      "notes": [
+        {
+          "text": "An unbound account counts at the root",
+          "at": 1
+        },
+        {
+          "text": "Reports carry their scope",
+          "at": 2
+        },
+        {
+          "text": "Model it on the organization",
+          "at": "3:Model it on"
+        },
+        {
+          "text": "Accounts come and go; the tree stays",
+          "at": 5
+        }
+      ]
+    },
+    "7": {
+      "template": "columns",
+      "chapter": "Getting it right early",
+      "title": "Sketch it the way <span class=\"grad\">leadership reads it</span>",
+      "cols": [
+        {
+          "k": "By business unit",
+          "q": "For the unit leads",
+          "tone": "cyan",
+          "at": "2:By business unit"
+        },
+        {
+          "k": "By region",
+          "q": "Where law and residency\u00a0differ",
+          "tone": "violet",
+          "at": "2:By region"
+        },
+        {
+          "k": "At the root",
+          "q": "Rolled up for the board",
+          "tone": "green",
+          "at": "2:Rolled up"
+        }
+      ],
+      "def": {
+        "k": "Before you build",
+        "html": "Sketch the tree <b>on paper, with a leader</b>: cheap to redraw there, expensive to restructure once a program is running on\u00a0it.",
+        "at": 4
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "A workspace's identity starts at creation",
+          "sub": "The domain claim lets people be brought in automatically",
+          "at": 1
+        },
+        {
+          "text": "The plan is a real constraint",
+          "sub": "Know its limits before you build on it",
+          "at": 2
+        },
+        {
+          "text": "Model the tree on the organization",
+          "sub": "Not on your cloud accounts",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Set up the foundation",
+          "sub": "About 40 minutes: the origin, the plan, the tree",
+          "at": "0:spend about"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions on this lesson",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "People, roles and identity",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}
