@@ -1,0 +1,111 @@
+Cold open
+
+Harbor Group, the company this course follows, runs a customer-support assistant. It reads from a knowledge base, calls a tool to look up orders, and talks to customers in their own words.
+
+By now you can see what it does. But can it be made to misbehave?
+
+Seeing is necessary, but not sufficient. This lesson is about probing your AI, the same way a penetration test probes a network.
+
+
+Introduction
+
+Welcome back to AISignals: AI Security & Observability. The last lesson covered prompt management and evaluation. This one is about AI security checks and MCP governance.
+
+You'll see why AI needs its own security testing, and how to match a run type to a target. Then the surfaces the check library covers, and how to stage MCP governance from monitor to audit to block.
+
+
+The ways AI goes wrong
+
+Start with the ways AI goes wrong. AI systems fail in ways traditional software does not.
+
+A model can be talked out of its instructions by a cleverly worded input. An agent can be steered into calling a tool it should not.
+
+A system that reads documents can be poisoned by a document that contains hidden instructions. And a model file downloaded from the internet can carry malicious code.
+
+These are not bugs in the ordinary sense. They are a new class of weakness, and the security community has organized the most important ones into a shared map.
+
+That map is the OWASP LLM Top Ten: the security community's shared list of the most important classes of weakness in large-language-model applications.
+
+AISignals tests your AI against those classes of risk. Because seeing is not enough, you also have to actively probe your AI for the ways it can be made to misbehave.
+
+
+The security runs
+
+Next, the security runs. AISignals tests AI through runs. Each run is a kind of test, aimed at a kind of target.
+
+Understanding the run types is the fastest way to know what the product can check. There are five.
+
+A red-team run is adversarial probing. It tries to make the AI misbehave, leak or be manipulated.
+
+Static analysis examines the code and configuration of an AI system for weaknesses.
+
+A model scan inspects a model artifact for malicious or unsafe content, without executing it.
+
+An MCP test probes a Model Context Protocol server, and the tools it exposes to agents. And a compare run runs the same tests across options, to compare their security.
+
+
+Targets and your own runners
+
+Now the targets, and where the runs execute. The targets are the things these runs point at.
+
+An agent, a retrieval-augmented system, a prompt, a model, a code repository, or an MCP server.
+
+A crucial property is that the runs execute on your own runners. The testing happens in your environment.
+
+So your models, prompts and data do not have to leave it to be tested.
+
+For a security product handling sensitive AI systems, that is the difference between a tool a security team can approve, and one it cannot.
+
+
+What the checks cover
+
+Next, what the checks cover. Within the runs, AISignals ships a library of AI security checks, on the order of thirty, spread across the surfaces where AI risk lives.
+
+Prompts and outputs: injection, jailbreaks, and leaking the system prompt or sensitive data. Retrieval systems: poisoning through the documents a system reads.
+
+Agents and tools: being manipulated into misusing the tools it can call. MCP servers: the tools an agent is given, and whether they can be abused.
+
+Privacy: sensitive data appearing where it should not. And supply chain: unsafe model artifacts and dependencies.
+
+A curated library encodes what the field has learned about how AI breaks. So a team does not have to discover each failure mode the hard way.
+
+An organization without its own AI red team can still test against the attacks that red teams elsewhere have discovered, simply by running the library.
+
+New risks appear constantly in AI, so a check library is never finished. But starting from a maintained set is far better than starting from a blank page.
+
+
+Governing the tools agents use
+
+Last, governing the tools agents use. An agent is only as safe as the tools it can call. And an MCP server can expose powerful tools to a model that can be manipulated.
+
+AISignals offers MCP governance: a registry of the MCP servers in use, and policy over them, with three modes.
+
+Monitor is watch only. It records what tools are called, without blocking anything. It's the safe way to start, so you learn what normal looks like.
+
+Audit flags concerns. It surfaces tool calls that break policy for review, without stopping them yet.
+
+Block enforces. It stops tool calls that policy disallows, with rules that allow or deny specific tools.
+
+Monitor, then audit, then block is the same safe path good security always takes. Understand before you enforce, so you do not break legitimate work on day one.
+
+Watch your agents' tool use, learn what is normal, and write policy that reflects it. Only then turn on blocking, confident it will stop abuse rather than the business.
+
+
+Recap
+
+Three things to take with you.
+
+Seeing is not enough. Probe your AI against the OWASP LLM Top Ten, the same way a penetration test probes a network.
+
+Runs execute on your own runners. So your models, prompts and data stay in your environment.
+
+And stage MCP policy: monitor, then audit, then block. Understand before you enforce.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then spend about forty-five minutes with AISignals, in a demo or your own workspace.
+
+Map a risk, pick a run, note the runner, read the coverage and stage MCP policy.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is The AI System Register and governance evidence. I'll see you there.
