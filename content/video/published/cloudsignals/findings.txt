@@ -1,0 +1,115 @@
+Cold open
+
+Harbor Group's first scan returns thousands of results. Most pass.
+
+The work is not to read every line.
+
+It's to find the few that matter, and move them toward a fix.
+
+That's what this lesson is about.
+
+
+Introduction
+
+Welcome back to CloudSignals: Cloud Posture & Compliance. The last lesson covered connecting clouds and running scans. This one is about findings, assets and the attack surface.
+
+You'll read a finding and its severity, filter to what matters, judge urgency with Assets and Attack Surface, and use the mutelist honestly.
+
+
+What a finding is
+
+Start with what a finding is. A finding is the result of one check against one resource.
+
+Each check either passes or fails. A failed check becomes a finding you can act on: which resource, which check, why it failed and how to fix it.
+
+That makes a finding more useful than a bare alert, because it comes with its context already attached.
+
+It names the exact resource, so there's no hunting for which bucket or which role is meant. It names the check that failed, so you can see the rule in full rather than guessing at intent.
+
+And it carries remediation guidance, so the person who picks it up is not starting from a web search.
+
+That completeness is what lets a finding travel. It can become a ticket an engineer can act on, without coming back to ask what it means.
+
+
+Severity
+
+Next, severity. Findings carry a severity, and the severity is what turns a long list into a priority order.
+
+Critical is exploitable now, or a direct path to serious loss. Fix it first. High is a serious weakness that should be fixed soon.
+
+Medium is a real issue to schedule, with lower urgency. Low is minor hardening, to fix when convenient.
+
+And Informational is context, not a failure to act on.
+
+Think of Harbor Group, the company this course follows, with its thousands of results. Severity, filters and the attack surface are the three tools for finding the few that matter.
+
+
+Filtering to what matters
+
+Now, filtering to what matters. The Findings area gives you ready-made views, and a filter for everything else.
+
+The quick views, All, Critical and High, get you to the pointed end of the list in one click. Start from Critical and High, to triage the sharpest risk first.
+
+Advanced Filters is where you narrow by what matters to your situation: provider, account, resource type, framework, status and more.
+
+Filter to one account or resource type when you're working a specific area. Filter by framework when you're preparing for a particular audit.
+
+The filter is also how you turn a scan into a fair piece of work to assign. Handing an engineer all the findings is a way to guarantee nothing gets done.
+
+Handing them the high-severity, failing findings on the payments account, this week, is a task with edges.
+
+A good filter answers three questions at once: how bad, where, and in what state. The result is a list someone can finish, rather than a backlog they'll avoid.
+
+
+Assets and Attack Surface
+
+Next, Assets and Attack Surface. Findings tell you what is wrong. These two tell you where, and how exposed.
+
+Assets is the inventory of everything the scan found, from critical to inactive resources. So you can start from a resource and see its findings, rather than the other way around.
+
+Attack Surface is the view from the outside: what of your estate is reachable, and therefore what an attacker would meet first.
+
+Reading a finding alongside its asset and its exposure is what separates urgent from merely bad.
+
+A high-severity finding on an internet-facing resource is a different problem from the same finding on something isolated and unused.
+
+The inventory also shows what you had forgotten about. Inactive and orphaned resources are exactly where risk accumulates quietly, because no one is watching them.
+
+A resource with no owner and an old high-severity finding is a stronger candidate for attention than its severity alone suggests.
+
+So read findings and assets together, rather than one or the other.
+
+
+The mutelist, used honestly
+
+Last, the mutelist. Not every finding is work. Some are accepted risks, some are false positives for your environment, and some are out of scope.
+
+The mutelist is how you take those out of the active view, one finding at a time or in bulk, so the list stays about real work.
+
+Used well, it keeps attention on what matters. Used badly, it hides risk.
+
+The test for an honest mute is simple. Could you explain it out loud to an auditor without flinching?
+
+A mute with a clear reason that anyone can read passes. A mute whose real purpose is to make the dashboard look better does not.
+
+And muting is not deciding. Anything you're muting because you've chosen to live with it is a risk acceptance.
+
+That belongs in a decision with an owner and, usually, an expiry. Not a quiet mute that nobody revisits.
+
+
+Recap
+
+Three things to take with you.
+
+Triage by severity. Start from Critical and High, and filter down to a list someone can finish.
+
+Judge urgency by exposure. Read a finding alongside its asset, and what's reachable from the outside.
+
+And muting is not deciding. A risk you've chosen to live with belongs in a decision with an owner.
+
+
+Your turn
+
+Now it's your turn. Work through the lesson below, then triage a scan in a demo or test workspace. Read three Critical findings, narrow with a filter, and mute one false positive with a reason.
+
+Then take the knowledge check: five questions on this lesson. The next lesson is Compliance frameworks and TrustSignals. I'll see you there.

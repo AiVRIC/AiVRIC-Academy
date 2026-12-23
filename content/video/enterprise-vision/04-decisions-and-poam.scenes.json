@@ -1,0 +1,295 @@
+{
+  "_note": "What is on screen for each numbered section of 04-decisions-and-poam.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds none. Segment 3 shows the lesson's own figure (the first and only <svg> in decisions-and-poam.html). POA&M is written on screen only; AiVA says \"plan of action and milestones\". Non-breaking spaces (\\u00a0) keep the last words of a line together where a wrap would leave one word alone.",
+  "lessonLabel": "Lesson 4 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision · Lesson 4",
+      "title": "Decisions, risk appetite and the\u00a0POA&M",
+      "title_at": 3,
+      "lines": [
+        {
+          "text": "Ransomware exposure: above the appetite line",
+          "sub": "Harbor Group, in the demo workspace",
+          "at": 0
+        },
+        {
+          "text": "Leadership decides to carry it",
+          "sub": "For now",
+          "at": 1
+        },
+        {
+          "text": "What does the workspace require?",
+          "at": 2
+        }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 4 of 6",
+      "title": "Decisions, risk appetite and the\u00a0POA&M",
+      "items": [
+        {
+          "text": "Read a risk appetite",
+          "at": "1:read a risk appetite"
+        },
+        {
+          "text": "Work the decisions queue",
+          "at": "1:work the decisions queue"
+        },
+        {
+          "text": "Choose a treatment",
+          "at": "1:choose a treatment"
+        },
+        {
+          "text": "Track a gap to closure, in the right place",
+          "at": "1:track a gap"
+        }
+      ]
+    },
+    "3": {
+      "template": "figure",
+      "chapter": "Risk appetite",
+      "title": "Risk appetite: the line decisions are measured against",
+      "figure": {
+        "index": 0,
+        "at": "4:The figure shows"
+      },
+      "notes": [
+        {
+          "text": "A level from 1 to 5 for each risk\u00a0area",
+          "at": "1:a level from one to five"
+        },
+        {
+          "text": "Measured: compared with live\u00a0posture",
+          "at": 2
+        },
+        {
+          "text": "Declared only: no live signal\u00a0yet",
+          "at": 3
+        },
+        {
+          "text": "Above the line: the area exceeds\u00a0it",
+          "at": 5
+        }
+      ]
+    },
+    "4": {
+      "template": "rows",
+      "chapter": "The decisions queue",
+      "title": "The <span class=\"grad\">decisions queue</span>",
+      "rows": [
+        {
+          "k": "Treatments",
+          "tag": "To approve",
+          "tone": "cyan",
+          "p": "The chosen response to a risk.",
+          "at": "1:treatments to approve"
+        },
+        {
+          "k": "Exception requests",
+          "tag": "To rule on",
+          "tone": "cyan",
+          "p": "A request to deviate from a standard.",
+          "at": "1:exception requests"
+        },
+        {
+          "k": "Acceptances",
+          "tag": "To sign off",
+          "tone": "cyan",
+          "p": "A risk decision, not a fix: the exposure stays.",
+          "at": "1:acceptances to sign off"
+        },
+        {
+          "k": "The order",
+          "tag": "One queue",
+          "tone": "green",
+          "p": "Overdue first, then soonest due, then undated.",
+          "at": "2:Overdue first"
+        },
+        {
+          "k": "Above appetite",
+          "tag": "Not a silent act",
+          "tone": "amber",
+          "p": "A written justification, recorded where an auditor will find it.",
+          "at": "3:Accepting a risk"
+        }
+      ]
+    },
+    "5": {
+      "template": "cards",
+      "chapter": "Treatments and exceptions",
+      "title": "Treatments and <span class=\"grad\">exceptions</span>",
+      "cols": 2,
+      "cards": [
+        {
+          "k": "Mitigate",
+          "p": "Reduce the risk with a control or a fix; leads to tracked\u00a0work",
+          "tone": "green",
+          "at": 1
+        },
+        {
+          "k": "Accept",
+          "p": "Carry the risk, with a written justification and usually an\u00a0expiry",
+          "tone": "amber",
+          "at": 2
+        },
+        {
+          "k": "Transfer",
+          "p": "Shift the loss through insurance or a contract; still yours to\u00a0watch",
+          "tone": "cyan",
+          "at": 3
+        },
+        {
+          "k": "Avoid",
+          "p": "Stop doing the thing that creates the\u00a0risk",
+          "tone": "violet",
+          "at": "3:And avoid"
+        }
+      ],
+      "note": {
+        "html": "A <b>security exception</b>: time-limited, approved, with compensating controls and an\u00a0expiry.",
+        "at": "4:A security exception"
+      }
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "The POA&M",
+      "title": "The POA&M: every gap, <span class=\"grad\">owned and tracked</span>",
+      "left": {
+        "tag": "Open states",
+        "k": "Where the work stands",
+        "tone": "amber",
+        "at": 2,
+        "items": [
+          {
+            "text": "Draft Finding, then Assigned",
+            "at": "2:Draft Finding"
+          },
+          {
+            "text": "In-Remediation",
+            "at": "2:In-Remediation"
+          },
+          {
+            "text": "Partially, then Largely Remediated",
+            "at": "2:Partially Remediated"
+          },
+          {
+            "text": "Assessor Validation: the fix is being\u00a0checked",
+            "at": "2:Assessor Validation"
+          }
+        ]
+      },
+      "right": {
+        "tag": "Closed states",
+        "k": "Why it is no longer open",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          {
+            "text": "Closed - Remediated",
+            "at": "3:Remediated"
+          },
+          {
+            "text": "Closed - Descoped",
+            "at": "3:Descoped"
+          },
+          {
+            "text": "Closed - Finding in Error",
+            "at": "3:Finding in Error"
+          },
+          {
+            "text": "Closed - Information for Audit",
+            "at": "3:Information for Audit"
+          }
+        ]
+      },
+      "note": {
+        "html": "Each item: a reference (<b>POAM.YYYY.###</b>), a risk rating, a class, an owner and a\u00a0date.",
+        "at": "6:with an owner"
+      }
+    },
+    "7": {
+      "template": "table",
+      "chapter": "Where the decision is made",
+      "title": "Where the decision is <span class=\"grad\">actually made</span>",
+      "head": [
+        "Mode",
+        "The decision",
+        "Enterprise Vision"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Self-managed",
+            "Treatments and exceptions are recorded here",
+            "Holds the decision"
+          ],
+          "at": 1
+        },
+        {
+          "cells": [
+            "Governed by RiskOps",
+            "Made in RiskOps",
+            "Shows it and links out"
+          ],
+          "at": 2
+        }
+      ],
+      "note": {
+        "html": "Before you record an acceptance, <b>confirm the mode</b>.",
+        "at": "3:confirm the mode"
+      }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        {
+          "text": "Appetite: a level for each risk area",
+          "sub": "Measured areas are compared with live posture",
+          "at": 1
+        },
+        {
+          "text": "Above appetite: a written justification",
+          "sub": "A risk decision, not a fix",
+          "at": 2
+        },
+        {
+          "text": "Every gap, owned and tracked",
+          "sub": "A POA&M item, carried to a closed state",
+          "at": 3
+        }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        {
+          "text": "Work through the lesson",
+          "sub": "On this page, below the video",
+          "at": "0:Work through"
+        },
+        {
+          "text": "Work the queue in the demo workspace",
+          "sub": "The appetite, one decision, one POA&M item",
+          "at": "0:then work the queue"
+        },
+        {
+          "text": "Take the knowledge check",
+          "sub": "5 questions; it counts toward the course certificate",
+          "at": 1
+        }
+      ],
+      "next": {
+        "k": "Next lesson",
+        "title": "Incident response and governance documents",
+        "at": "1:The next lesson"
+      }
+    }
+  }
+}

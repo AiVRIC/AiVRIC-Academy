@@ -1,0 +1,129 @@
+{
+  "_note": "What is on screen for each numbered section of 03-findings.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 5 uses the lesson's own figure (index 0, the only <svg> in findings.html). The lesson's section 1 is split across segments 3 and 4. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 3 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "CloudSignals · Lesson 3",
+      "title": "Findings, assets and the attack surface",
+      "title_at": 3,
+      "lines": [
+        { "text": "A first scan: thousands of results", "sub": "Most of them pass", "at": 0 },
+        { "text": "The work is not to read every line", "at": 1 },
+        { "text": "Find the few that matter", "sub": "And move them toward a fix", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 3 of 6",
+      "title": "Findings, assets and the attack surface",
+      "items": [
+        { "text": "Read a finding and its severity", "at": "1:read a finding" },
+        { "text": "Filter to what matters", "at": "1:filter to what matters" },
+        { "text": "Judge urgency with Assets and Attack Surface", "at": "1:judge urgency" },
+        { "text": "Use the mutelist honestly", "at": "1:use the mutelist" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "What a finding is",
+      "title": "What a finding <span class=\"grad\">carries</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Which resource", "p": "The exact one: no hunting for which bucket or role", "tone": "cyan", "at": "1:which resource" },
+        { "k": "Which check", "p": "The rule in full, rather than guessing at intent", "tone": "violet", "at": "1:which check" },
+        { "k": "Why it failed", "p": "One check against one resource: pass or fail", "tone": "amber", "at": "1:why it failed" },
+        { "k": "How to fix it", "p": "Remediation guidance, already attached", "tone": "green", "at": "1:how to fix it" }
+      ],
+      "note": { "html": "A finding can become <b>a ticket an engineer can act on</b>, without coming back to ask.", "at": "5:It can become" }
+    },
+    "4": {
+      "template": "table",
+      "chapter": "Severity",
+      "title": "Severity: <span class=\"grad\">a priority order</span>",
+      "head": ["Severity", "Roughly means"],
+      "rows": [
+        { "cells": ["Critical", "Exploitable now, or a direct path to serious loss; fix first"], "at": "1:Critical is" },
+        { "cells": ["High", "Serious weakness that should be fixed soon"], "at": "1:High is" },
+        { "cells": ["Medium", "A real issue to schedule, lower urgency"], "at": "2:Medium is" },
+        { "cells": ["Low", "Minor hardening, fix when convenient"], "at": "2:Low is" },
+        { "cells": ["Informational", "Context, not a failure to act on"], "at": 3 }
+      ],
+      "note": { "html": "Three tools for finding the few that matter: <b>severity, filters and the attack surface</b>.", "at": "4:Severity, filters" }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Filtering to what matters",
+      "title": "From a scan to <span class=\"grad\">a short list</span>",
+      "figure": { "index": 0, "at": "0:ready-made views" },
+      "notes": [
+        { "text": "Quick views: All, Critical, High", "at": "1:The quick views" },
+        { "text": "Advanced Filters: account, framework", "at": 2 },
+        { "text": "A fair piece of work to assign", "at": "4:fair piece" },
+        { "text": "How bad, where, and in what state", "at": "6:how bad" }
+      ]
+    },
+    "6": {
+      "template": "compare",
+      "chapter": "Assets and Attack Surface",
+      "title": "Where, and <span class=\"grad\">how exposed</span>",
+      "left": {
+        "tag": "Inventory",
+        "k": "Assets",
+        "tone": "cyan",
+        "at": 1,
+        "items": [
+          { "text": "Everything the scan found", "at": "1:everything the scan" },
+          { "text": "From critical to inactive resources", "at": "1:from critical" },
+          { "text": "Start from a resource, see its findings", "at": "1:start from a resource" },
+          { "text": "Shows what you had forgotten about", "at": 5 }
+        ]
+      },
+      "right": {
+        "tag": "From the outside",
+        "k": "Attack Surface",
+        "tone": "amber",
+        "at": 2,
+        "items": [
+          { "text": "What of your estate is reachable", "at": "2:reachable" },
+          { "text": "What an attacker would meet first", "at": "2:an attacker" },
+          { "text": "Internet-facing, or isolated and unused?", "at": 4 }
+        ]
+      },
+      "note": { "html": "Asset and exposure separate <b>urgent</b> from <b>merely bad</b>.", "at": "3:separates urgent" }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "The mutelist, used honestly",
+      "title": "The mutelist, <span class=\"grad\">used honestly</span>",
+      "rows": [
+        { "k": "What it is for", "tag": "Not every finding is work", "tone": "cyan", "p": "Accepted risks, false positives for your environment, out of scope", "at": "0:Not every finding" },
+        { "k": "Well or badly", "tag": "One at a time, or in bulk", "tone": "green", "p": "Used well, it keeps attention on what matters. Used badly, it hides risk", "at": 2 },
+        { "k": "The honest test", "tag": "A clear reason", "tone": "violet", "p": "Could you explain it out loud to an auditor without flinching?", "at": 3 },
+        { "k": "Muting is not deciding", "tag": "A risk acceptance", "tone": "amber", "p": "A decision with an owner and, usually, an expiry. Not a quiet mute", "apart": true, "at": 5 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "Triage by severity", "sub": "Start from Critical and High; filter to a list someone can finish", "at": 1 },
+        { "text": "Judge urgency by exposure", "sub": "A finding, its asset, and what is reachable", "at": 2 },
+        { "text": "Muting is not deciding", "sub": "A chosen risk belongs in a decision with an owner", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Triage a scan", "sub": "In a demo or test workspace: read, filter, mute", "at": "0:then triage" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Compliance frameworks and\u00a0TrustSignals", "at": "1:The next lesson" }
+    }
+  }
+}

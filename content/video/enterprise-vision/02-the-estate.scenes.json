@@ -1,0 +1,127 @@
+{
+  "_note": "What is on screen for each numbered section of 02-the-estate.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds one say entry (CISA). Segment 5 uses the lesson's own figure (the first <svg> in the-estate.html). Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "say": [["CISA", "sis-uh"]],
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "Enterprise Vision \u00b7 Lesson 2",
+      "title": "The estate: posture, assets, landscape and\u00a0threats",
+      "title_at": 3,
+      "lines": [
+        { "text": "Posture score: No scan yet", "sub": "Harbor Group, just connected to RiskOps", "at": "0:The posture score" },
+        { "text": "Not a zero", "sub": "And not perfect posture", "at": 1 },
+        { "text": "The first sync hasn't run", "sub": "That is the usual reason", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "The estate: posture, assets, landscape and\u00a0threats",
+      "items": [
+        { "text": "Connect a signal source", "at": "1:connect a signal source" },
+        { "text": "The posture score, and what moved it", "at": "1:read the posture score" },
+        { "text": "Assets and Landscape", "at": "2:tell Assets" },
+        { "text": "Triage a threat against what you run", "at": "2:triage a threat" }
+      ]
+    },
+    "3": {
+      "template": "cards",
+      "chapter": "Connecting a signal source",
+      "title": "Connecting a <span class=\"grad\">signal source</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "RiskOps, the main source", "p": "One connection brings in findings from every Signals\u00a0app", "tone": "cyan", "at": 1 },
+        { "k": "The Connectors page", "p": "Each connector has a level: the full estate, or one\u00a0domain", "tone": "cyan", "at": 3 },
+        { "k": "Sample estate", "p": "Fictional devices, clearly chipped, until a source is\u00a0connected", "tone": "violet", "at": "4:sample estate" },
+        { "k": "No scan yet", "p": "A connected source that has never synced", "tone": "amber", "at": "5:connected source" }
+      ],
+      "note": { "html": "No scan yet is <b>not a zero</b>.", "at": "5:not a zero" }
+    },
+    "4": {
+      "template": "compare",
+      "chapter": "The posture score",
+      "title": "Posture, and <span class=\"grad\">what moved the score</span>",
+      "left": {
+        "tag": "The number",
+        "k": "A severity-weighted pass ratio",
+        "tone": "cyan",
+        "at": "0:severity-weighted",
+        "items": [
+          { "text": "One formula, everywhere", "at": "1:One formula" },
+          { "text": "A single score for the scope", "at": "2:single score" },
+          { "text": "With its as-of time", "at": "2:as-of time" },
+          { "text": "Rolls up from every scanned account", "at": "2:rolls up" }
+        ]
+      },
+      "right": {
+        "tag": "The movement",
+        "k": "What moved it",
+        "tone": "green",
+        "at": 3,
+        "items": [
+          { "text": "The trend over time", "at": "3:the trend" },
+          { "text": "New findings, resolved findings", "at": "3:specific new findings" },
+          { "text": "Newly connected accounts", "at": "3:newly connected" }
+        ]
+      },
+      "note": { "html": "A <b>trend</b> more than a grade: trace a drop to what's behind\u00a0it.", "at": "4:less as a grade" }
+    },
+    "5": {
+      "template": "figure",
+      "chapter": "Assets and the landscape",
+      "title": "One sync, <span class=\"grad\">four ways to read it</span>",
+      "figure": { "index": 0, "at": "0:One synced store" },
+      "notes": [
+        { "text": "Assets: the resource-level inventory", "at": 1 },
+        { "text": "Landscape: the map, with pass rate and open\u00a0findings", "at": 2 },
+        { "text": "Exact at the account level", "at": "3:rollups are exact" },
+        { "text": "No link the map can't see", "at": 4 }
+      ]
+    },
+    "6": {
+      "template": "steps",
+      "chapter": "Threats, triaged",
+      "title": "Threats, triaged against <span class=\"grad\">what you run</span>",
+      "steps": [
+        { "k": "The feed", "p": "Known-exploited data, security news", "at": 1 },
+        { "k": "Triage", "p": "Relevant or dismissed, and why", "at": "2:the triage" },
+        { "k": "Link", "p": "To a risk in the register", "at": 3 }
+      ],
+      "note": { "html": "Intelligence that is never triaged is <b>just a feed</b>.", "at": "6:Intelligence" }
+    },
+    "7": {
+      "template": "columns",
+      "chapter": "Exposure",
+      "title": "Exposure, <span class=\"grad\">where it is switched on</span>",
+      "cols": [
+        { "k": "Exposure view", "q": "An attack graph that joins assets into paths", "p": "Newer; switched on by a feature flag", "tone": "cyan", "at": "0:Exposure view" },
+        { "k": "Critical Exposure", "q": "A known-exploited issue lines up with a reachable asset", "p": "The alert the view raises", "tone": "amber", "at": 1 },
+        { "k": "The firm rule", "q": "An asset identity match is confirmed by a person", "p": "Never by the model alone", "tone": "green", "at": "2:firm rule" }
+      ],
+      "def": { "k": "The estate", "html": "Everything the connected signals observe: <b>the resources, their findings, the posture</b> that rolls up from them, and <b>the external threats</b> that bear on them.", "at": "4:The estate is" }
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "One connection, every Signals app", "sub": "Through RiskOps. No scan yet is not a zero", "at": 1 },
+        { "text": "Read the score as a trend", "sub": "For your scope, and trace what moved it", "at": 2 },
+        { "text": "Triage against what you run", "sub": "Link relevant threats to a risk in the register", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Read the estate", "sub": "The source, the score and its cause, one threat", "at": "0:then read" },
+        { "text": "Take the knowledge check", "sub": "Five questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "The control baseline and the\u00a0crosswalk", "at": "1:The next lesson" }
+    }
+  }
+}

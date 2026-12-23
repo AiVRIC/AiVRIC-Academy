@@ -1,0 +1,128 @@
+{
+  "_note": "What is on screen for each numbered section of 02-registers.md, and when. A cue is a paragraph number (0 is the first thing AiVA says in the section), \"2$\" (when paragraph 2 ends), \"2+0.5\" (halfway through it) or \"2:the words\" (when those words are spoken). tools/video/render.mjs turns cues into times. Course, voice, model and the shared pronunciations come from _course.json; this lesson adds no say entry. Segment 4 uses the lesson's own figure (index 0, the only <svg> in registers.html). \"Check 4.1.3 failed\" in segment 3 was spoken in the cold open. Non-breaking spaces (\\u00a0) keep a line from wrapping with one word left alone.",
+  "lessonLabel": "Lesson 2 of 6",
+  "segments": {
+    "1": {
+      "template": "hook",
+      "kicker": "RiskOps · Lesson 2",
+      "title": "The registers: risk, threat and scenario",
+      "title_at": 3,
+      "lines": [
+        { "text": "An internet-facing database holding customer records is unencrypted", "at": "0:An internet-facing" },
+        { "text": "Check 4.1.3 failed", "at": "1:Check four" },
+        { "text": "One is a register entry", "sub": "The other is a finding that might feed one", "at": 2 }
+      ]
+    },
+    "2": {
+      "template": "agenda",
+      "kicker": "Lesson 2 of 6",
+      "title": "The registers: risk, threat and scenario",
+      "items": [
+        { "text": "Write a register entry at the right level", "at": "1:write a register entry" },
+        { "text": "Assess it by inherent and residual risk", "at": "1:assess it by" },
+        { "text": "Link active threats to the risks they affect", "at": "1:link active threats" },
+        { "text": "Use scenarios and business processes", "at": "1:use scenarios" }
+      ]
+    },
+    "3": {
+      "template": "compare",
+      "chapter": "The risk register",
+      "title": "The risk register: <span class=\"grad\">the spine of the operation</span>",
+      "left": {
+        "tag": "Not an entry",
+        "k": "A finding",
+        "tone": "amber",
+        "at": "1:dumping ground",
+        "items": [
+          { "text": "The register is not a dumping ground for findings", "at": "1:dumping ground" },
+          { "text": "\"Check 4.1.3 failed\" might feed an entry", "at": "1:It's a considered" }
+        ]
+      },
+      "right": {
+        "tag": "A register entry",
+        "k": "A risk a leader would recognize",
+        "tone": "cyan",
+        "at": "1:a leader would",
+        "items": [
+          { "text": "What the risk is, and who owns it", "at": "2:what the risk is" },
+          { "text": "How likely it is, and how much it would hurt", "at": "2:how likely" },
+          { "text": "What is being done about it", "at": "2:what is being done" },
+          { "text": "The evidence behind all of that", "at": "2:the evidence" }
+        ]
+      },
+      "note": { "html": "The risk register: the <b>authoritative list</b> of known risks, each identified, assessed, owned and tracked to a decision.", "at": "5:The risk register is" }
+    },
+    "4": {
+      "template": "figure",
+      "chapter": "Assessing a risk",
+      "title": "Assessing <span class=\"grad\">a risk</span>",
+      "figure": { "index": 0, "at": 1 },
+      "notes": [
+        { "text": "Likelihood by impact, on a common scale", "at": 2 },
+        { "text": "Inherent: before any controls", "at": "3:Inherent risk" },
+        { "text": "Residual: after the controls you have", "at": "3:Residual risk" },
+        { "text": "A decision is made against the residual", "at": "4:the residual" }
+      ]
+    },
+    "5": {
+      "template": "columns",
+      "chapter": "The threat register",
+      "title": "The <span class=\"grad\">threat register</span>",
+      "cols": [
+        { "k": "Threat register", "q": "The threats the organization is watching", "p": "Especially those being actively exploited, triaged against what you run", "tone": "amber", "at": 1 },
+        { "k": "CloudSignals threats view", "q": "A relevant item becomes a tracked threat", "p": "Linked to the risks it bears on", "tone": "cyan", "at": 2 },
+        { "k": "Different speeds", "q": "Separate records, but linked", "p": "Risks are relatively stable; the threat landscape changes weekly", "tone": "violet", "at": 4 }
+      ],
+      "def": { "k": "Why link them", "html": "A fast-moving threat updates the <b>urgency</b> of a standing risk, <b>without rewriting</b> the risk itself.", "at": 5 }
+    },
+    "6": {
+      "template": "cards",
+      "chapter": "The scenario library",
+      "title": "The <span class=\"grad\">scenario library</span>",
+      "cols": 2,
+      "cards": [
+        { "k": "Reusable scenarios", "p": "A ransomware outbreak, a third-party breach, an insider exfiltration", "tone": "cyan", "at": 1 },
+        { "k": "A tested structure", "p": "The likely paths, the usual impacts, the controls that matter", "tone": "green", "at": 2 },
+        { "k": "Consistent across analysts", "p": "Two people begin from the same shared picture", "tone": "violet", "at": 3 },
+        { "k": "Risks not suffered yet", "p": "The fire you have not had", "tone": "amber", "at": 4 }
+      ],
+      "note": { "html": "A guard against the <b>blind spots</b> of assessing only what is in front of you.", "at": 5 }
+    },
+    "7": {
+      "template": "rows",
+      "chapter": "Business processes",
+      "title": "Business processes: <span class=\"grad\">where impact becomes real</span>",
+      "rows": [
+        { "k": "Business processes", "tag": "The map", "tone": "cyan", "p": "The processes the organization runs: what a risk would actually disrupt", "at": 1 },
+        { "k": "Same failure", "tag": "Different impact", "tone": "violet", "p": "A minor annoyance for an internal tool; a crisis for billing or shipping", "at": 2 },
+        { "k": "An unmapped process", "tag": "Inflates risk", "tone": "amber", "p": "Its importance is unwritten, so a risk against it is easy to under-rate", "at": 3 },
+        { "k": "Privacy registers", "tag": "Also in RiskOps", "tone": "green", "p": "AI use cases and processing activities: for RoPA and DPIAs", "at": "4:It also holds" }
+      ],
+      "asks": [
+        { "text": "Not only \"how broken is this\", but \"what does it break\"", "at": 6 }
+      ]
+    },
+    "8": {
+      "template": "recap",
+      "chapter": "Recap",
+      "kicker": "Recap",
+      "title": "Three things to take with you",
+      "items": [
+        { "text": "An entry is a real risk", "sub": "Written at the level a leader would recognize", "at": 1 },
+        { "text": "Record inherent and residual", "sub": "A decision is made against the residual", "at": 2 },
+        { "text": "Ask what it breaks", "sub": "Tie each risk to a business process", "at": 3 }
+      ]
+    },
+    "9": {
+      "template": "handoff",
+      "chapter": "Your turn",
+      "title": "Now it's <span class=\"grad\">your turn</span>",
+      "steps": [
+        { "text": "Work through the lesson", "sub": "On this page, below the video", "at": "0:Work through" },
+        { "text": "Build a register entry", "sub": "About 45 minutes: write, assess twice, link a threat, tie to a process", "at": "0:spend about" },
+        { "text": "Take the knowledge check", "sub": "5 questions on this lesson", "at": 1 }
+      ],
+      "next": { "k": "Next lesson", "title": "Treatments, acceptances and\u00a0exceptions", "at": "1:The next lesson" }
+    }
+  }
+}
