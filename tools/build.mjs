@@ -286,9 +286,12 @@ function page({ path, title, desc, body, data, ld, crumbs, image, noindex, css =
     <meta name="twitter:description" content="${esc(desc)}" />
     <meta name="twitter:image" content="${ogImg}" />
 ${noindex ? '    <meta name="robots" content="noindex" />\n' : ''}    <meta name="theme-color" content="#050c18" />
-    <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="${root}assets/brand/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="apple-touch-icon" href="${root}assets/brand/apple-touch-icon.png" />
+    <link rel="icon" href="${root}assets/brand/academy-icon/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="${root}assets/brand/academy-icon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="${root}assets/brand/academy-icon/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="${root}assets/brand/academy-icon/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="${root}assets/brand/academy-icon/apple-touch-icon.png" />
+    <link rel="manifest" href="${root}assets/brand/academy-icon/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500;600;700&family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
